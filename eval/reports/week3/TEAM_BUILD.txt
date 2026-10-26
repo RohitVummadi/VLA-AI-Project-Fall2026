@@ -1,0 +1,99 @@
+Project5_Week3_Report: editable source and build record
+Review date: October 25, 2026
+Status: 21-page revised draft with explicit evidence gaps, not a submitted report.
+
+Deliverables
+output/pdf/Project5_Week3_Report.pdf
+output/pdf/Project5_Week3_Report_source.zip
+eval/reports/week3/Project5_Week3_Report.tex
+eval/reports/week3/MISSING_INPUTS.txt
+
+Source inputs
+Project5_Week3_Report.tex, paper_draft.tex, baseline_availability.tex,
+references.tex, and figures/*.png. Keep those files together for compilation.
+The older student_e_week3.tex and BUILD.txt are the earlier Student E-only
+handoff. Their uncompiled-status note predates this successful team build.
+
+Toolchain
+The existing main.pdf was created with LaTeX/pdfTeX, but its original source
+was unavailable. This report uses LaTeX and Tectonic 0.17.0, downloaded from
+the official release into /private/tmp/vla-tectonic/, without installing a
+system TeX distribution. TeX resources are cached under
+/private/tmp/vla-tectonic/cache/.
+Official compiler release:
+https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0
+
+Exact successful final command, run from the repository root:
+env TECTONIC_CACHE_DIR=/private/tmp/vla-tectonic/cache \
+  /private/tmp/vla-tectonic/tectonic --only-cached --keep-logs \
+  --outdir output/pdf eval/reports/week3/Project5_Week3_Report.tex
+
+On another computer with Tectonic installed, allow the initial resource
+download by omitting --only-cached. Inside the editable source ZIP, run:
+tectonic --keep-logs Project5_Week3_Report.tex
+
+Alternatively, with TeX Live/MiKTeX, change into the source directory and run
+pdflatex -interaction=nonstopmode -halt-on-error Project5_Week3_Report.tex
+twice. Packages: geometry, fontenc, lmodern, amsmath, array, booktabs,
+longtable, graphicx, pdflscape, xurl, hyperref, fancyhdr. The bibliography is
+directly included; no BibTeX step is needed. The pdflatex alternative was
+not executed here.
+
+Compilation and visual checks
+The final Tectonic build succeeded. No undefined citations, overfull boxes,
+oversized figures, or engine errors remain. Some underfull-box spacing
+warnings remain; rendered review found no clipping or overlaps.
+All 21 final pages were rendered with macOS PDFKit and inspected in page contact
+sheets. The revised numerical-results page, D probe/schema page, and D's
+original-figure page were also examined at full size. The summary occupies only
+page 1. All 15 papers fit on one landscape page. All 18 perturbation levels
+and six clean-reference copies appear across three readable figure pages.
+Render artifacts and extracted text: artifacts/week3/rendered/.
+Final build log: output/pdf/Project5_Week3_Report.log.
+
+Evidence reproduction
+From the actual project Git checkout, run:
+python3 scripts/audit_week3_evidence.py
+python3 scripts/check_week3_schema.py
+It copies immutable A/B code snapshots to artifacts/week3/evidence/, runs
+their CPU tests and the local perturbation tests, audits CSV counts/IDs,
+checks a numerical ADE/FDE example, and regenerates the demo grid and
+report figure panels. The audit itself is uncommitted and identified by
+SHA-256 in its manifest. It does not run a model or produce ground-truth labels.
+
+Source revisions tested in this new coordinator run:
+A: 08d4cc22ad1c98e510550d235317c5d776027873, 3 CPU tests passed.
+B: 0056ecf87407b4f119905b62d408ebfe6c1608fc, 31 metric tests passed.
+E: local uncommitted source, 78 tests passed; producing commit/PR missing.
+These source revisions do not prove historical student runs.
+The B CSV generation script and original run provenance remain missing.
+Manifest and logs: artifacts/week3/evidence/.
+
+D: README/writer at 5c90e492e15a06958f9c33b59c08c717c71cf3df.
+Three new synthetic contract probes confirm stationary MAINTAIN and
+directionless LANE_CHANGE for both signed lane shifts. The output keys differ
+from C's required schema. The probe script is local/uncommitted and checks
+the pinned README SHA-256 before loading only definitions/imports.
+Results/hashes: artifacts/week3/evidence/student_d_contract_check.json.
+This does not run the placeholder writer or generate real ground-truth labels.
+
+The editable ZIP includes report sources, figures, the original demo grid,
+these instructions, the missing-inputs checklist, pinned A/B/D source snapshots,
+extracted B/D report text and original embedded plots, new execution logs,
+and audit/probe scripts for reference. To rerun
+the audit, use it at scripts/audit_week3_evidence.py in the project Git checkout;
+the report-only ZIP is not a replacement Git repository.
+
+Scope and remaining inputs
+Read MISSING_INPUTS.txt and sections 2 and 5 of the PDF. Week 3 report
+files for B and D were found in Downloads and inspected. A's separate report
+and C's material remain unavailable. D's linked README/writer were verified;
+the packaged extractor module and real loader are absent. Label review,
+coverage, stationary STOP agreement, calibrated thresholds, and handoff
+evidence remain missing.
+No splits are declared frozen. C2-C4 remain placeholders.
+The October 27, 2026 deadline remains stated, with its conflict against the
+recurring Thursday/Friday instructions flagged, without a replacement date.
+
+All work stays local. No commit, push, email, submission, visibility change,
+or collaborator invitation was performed. No GPU/model experiment occurred.

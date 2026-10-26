@@ -1,0 +1,603 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,array,booktabs,longtable,graphicx,pdflscape}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{CPSC 4420: Project 5, Week 3}
+\fancyhead[R]{DRAFT: evidence gaps}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\missing}{\textbf{Missing evidence}}
+\newcommand{\afile}[2]{\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/blob/08d4cc22ad1c98e510550d235317c5d776027873/#1}{\nolinkurl{#2}}}
+\newcommand{\bfile}[2]{\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/blob/0056ecf87407b4f119905b62d408ebfe6c1608fc/#1}{\nolinkurl{#2}}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Project 5, Week 3 Team Report}\par
+{\normalsize CoRS: Consistency-of-Reasoning Selection}\par
+Assembled by Student E, Rohit Vummadi\par
+Evidence review: October 25, 2026\par
+\textbf{DRAFT: incomplete team results and validation evidence}
+\end{center}
+
+\section{Summary}
+The available repository evidence supports initial sampling, metric, split,
+and perturbation components, not a completed driving-model experiment.
+Student A and B branch code was inspected at fixed revisions and tested in
+isolated snapshots. Student E's local perturbation component and paper
+draft are included. Owen's and Adeniyi's reports were read from Downloads;
+Adeniyi's linked source was inspected at its cited commit. Student C's
+material is unavailable, as confirmed by the coordinator. Missing execution
+evidence is identified without inferring completed tasks.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+New local component checks & Verified result \\
+\midrule
+Student A sampling contract tests & 3 passed, CPU only \\
+Student B metric tests & 31 passed \\
+Student E perturbation tests & 78 passed \\
+Split manifest sizes & Dev 300; test 1,000 \\
+Dev categories: stop/deceleration; turn/lane change; neither & 60; 45; 195 \\
+Test categories in the same order & 200; 150; 650 \\
+Dev/test clip-ID overlap & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are new coordinator checks, not evidence that an earlier student run
+occurred. The split percentages are 20\%, 15\%, and 65\% in both files.
+Label correctness, temporal coverage, manual review, and generating-script
+provenance remain unverified. \textbf{The splits are not declared frozen.}
+No team GPU runtime, memory, GPU-hours, 10-clip model output, or CoRS accuracy
+result is supported by the available artifacts. The example perturbation
+images are synthetic demonstrations.
+
+\textbf{Decisions needed.} Confirm C2--C4 and Student C ownership; obtain A's
+report and C's material; fix D's schema/loader/module gaps; reconcile stationary
+STOP semantics before freezing splits; supply missing execution provenance.
+\textbf{Deadline conflict.} The instructor states October 27, 2026, a Tuesday,
+and also specifies recurring Thursday collection and Friday submission.
+The conflict remains unresolved; this report invents no replacement deadline~\cite{week3}.
+No email, invitation, visibility change, or push was performed.
+\clearpage
+
+\section{Task sections by student}
+\subsection{Student A: Zach Fogle, Model and Inference}
+\textbf{Work completed.} The branch supplies a sampling CLI, JSONL row
+construction, seeded sampling controls, warmup/runtime/memory instrumentation,
+and CPU contract tests. Its README explicitly states Palmetto is pending and
+does not claim GPU inference. The coordinator verified source and ran its tests.
+
+\textbf{Methods, settings, and data.} Defaults are Alpamayo-1.5-10B, $K=1$,
+temperature 0.6, top-$p=0.98$, seed 42, one warmup call, 256 generation tokens,
+and $t_0=5.1$ seconds. The benchmark plan uses $K=1,4,8,16$ in fresh processes,
+with optional diffusion CUDA graphs. Output is one JSONL row per sample,
+including a $64\times3$ ego-frame trajectory, reasoning text, and null log
+probability. CPU tests use hand-made fixture trajectories, not driving clips.
+
+\textbf{Exact results.} The newly executed CPU test suite passed 3 tests.
+The required model measurements remain missing:
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+$K$ & Measured runtime/clip & Peak GPU memory & Real clips completed \\
+\midrule
+1 & Missing & Missing & Not evidenced \\
+4 & Missing & Missing & Not evidenced \\
+8 & Missing & Missing & Not evidenced \\
+16 & Missing & Missing & Not evidenced \\
+\bottomrule
+\end{tabular}
+\end{center}
+The 10-clip JSONL, 2--3 reasoning/trajectory figures, and a numeric GPU-hour
+estimate are unavailable. Published hardware estimates were not substituted
+for team measurements.
+
+\textbf{Code and provenance.}
+\afile{sampling/sample.py}{sampling/sample.py},
+\afile{sampling/test_sample.py}{sampling/test_sample.py}, and
+\afile{sampling/README.md}{sampling/README.md}, at source revision
+\path{08d4cc22ad1c98e510550d235317c5d776027873}.
+The new test run used exactly that snapshot. An original Palmetto producing
+commit/run record is missing. Test logs and source hashes are in the appendix.
+
+\textbf{Problems and handling.} GPU/access blockers remain open. The CLI
+supports validation without importing the CUDA stack. The recorded runtime
+is for the entire $K$-sample call and is repeated on each row; summing rows
+would overcount compute. It excludes loading, preprocessing, warmup, transfer,
+and serialization. Partial JSONL files must be checked for clip/sample coverage.
+No two-level sampling or log-probability extraction is claimed implemented.
+
+\subsection{Student B: Owen R., Data and Evaluation}
+\textbf{Work completed.} Owen's branch contains dev/test CSV manifests,
+a distribution CSV, planar ADE/FDE, paired bootstrap intervals, and numerical
+unit tests. The coordinator inspected these files and reran the tests.
+Owen's supplied Week 3 report describes split construction and 31 passing
+development tests; its historical test-run revision/log is not supplied~\cite{owenreport}.
+
+\textbf{Methods, settings, and data.} Metrics accept matching arrays shaped
+$(N,64,2)$ or $(N,64,3)$, use $x,y$ only, and assume samples at
+$t_0+0.1,\ldots,t_0+6.4$ seconds. Horizons use steps 10, 30, and 64;
+$t_0$ is excluded. Bootstrap defaults are 1,000 paired clip resamples,
+95\% intervals, and seed 42. Input alignment by clip ID is the caller's job.
+Owen reports filtering the Alpamayo-aligned test partition for four-camera
+and ego-motion availability, sorting IDs, and sampling without replacement
+with seed 42. These generation steps are reported, not independently executed.
+His STOP label includes speed below 0.5 m/s for at least 1 s, including
+already-stationary clips. Deceleration is a drop of at least 2 m/s between
+0.5 s average-speed windows separated by 2 s. Turns require at least
+$30^\circ$ net heading change and 5 m travel. Lane changes are not classified.
+Clips in both groups are excluded. The CSV column name includes lane changes,
+but the report says the quota is met using turns alone~\cite{owenreport}.
+
+The pinned upstream loader returns camera tensors $(C,T,3,H,W)$, ego history,
+future positions/rotations, and timestamps~\cite{upstreamloader}. Its defaults
+are four cameras, four image frames, 16 history steps, and 64 future steps.
+Agent boxes/map labels are not returned by that loader interface. NVIDIA's
+dataset card separately lists camera/radar/lidar, ego-motion, autogenerated
+obstacle labels, calibration, metadata, and Alpamayo-aligned partitions~\cite{datasetcard}.
+Autogenerated obstacle labels are not human ground truth. Owen reports open
+map data is not included; map availability was not independently established.
+No local dataset load or collision proxy was executed.
+
+\textbf{Exact results: CSV recomputation.}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Split & Stop/deceleration & Turn/lane change & Neither & Total \\
+\midrule
+Dev counts & 60 & 45 & 195 & 300 \\
+Dev percentages & 20\% & 15\% & 65\% & 100\% \\
+Test counts & 200 & 150 & 650 & 1,000 \\
+Test percentages & 20\% & 15\% & 65\% & 100\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both flags are true for 0 rows. Each split has one unique clip ID per row;
+the dev/test intersection is 0. The requested 60/95/145 dev table would imply
+20\%/31.67\%/48.33\%, not 20\%/15\%/65\%. \textbf{The inspected CSV supports
+60/45/195.} Owen's supplied Table 2 was checked and indeed prints 60/95/145
+beside 20\%/15\%/65\%. This assembled table uses the CSV; neither the original
+DOCX nor the manifests were edited.
+
+The new local test run passed 31 tests. A known-answer ramp has planar errors
+$e_i=0.1i$ meters, $i=1,\ldots,64$. Thus
+\[
+\operatorname{ADE}_n=\frac{1}{n}\sum_{i=1}^{n}0.1i=0.05(n+1),
+\qquad \operatorname{FDE}_n=0.1n.
+\]
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Horizon & Expected and observed ADE (m) & Expected and observed FDE (m) \\
+\midrule
+1 s & 0.55 & 1.00 \\
+3 s & 1.55 & 3.00 \\
+6.4 s & 3.25 & 6.40 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The current test already asserts these numerical expectations. The earlier
+concern about an unspecified ADE answer is resolved for this inspected version,
+while Owen's report leaves the ramp's expected result as only \texttt{ADE}.
+The numerical values above fill that reporting gap using a new check. A constant $(3,4)$ meter
+offset is also tested against 5 meters at every horizon.
+
+\textbf{Code and provenance.}
+\bfile{eval/metrics.py}{eval/metrics.py},
+\bfile{eval/test_metrics.py}{eval/test_metrics.py},
+\bfile{configs/splits/dev.csv}{configs/splits/dev.csv},
+\bfile{configs/splits/test.csv}{configs/splits/test.csv}, and
+\bfile{configs/splits/distribution.csv}{configs/splits/distribution.csv},
+at source/artifact revision \path{0056ecf87407b4f119905b62d408ebfe6c1608fc}.
+That commit stores the CSVs; it does not establish which script generated
+their labels. New counts and numerical checks were produced by the local
+audit script, whose producing commit is missing because it is uncommitted.
+
+\textbf{Problems and handling.} Temporal-coverage validation, manual label
+review, membership in the actual dataset, and the split-generation script/run
+are missing. Owen explicitly marks coverage validation and manual review
+pending before freeze. His reported STOP rule includes already-stationary
+clips; D's inspected extractor returns MAINTAIN for such a clip. Frozen
+status is withheld until the owners reconcile this difference, validate real
+futures, and document any manifest changes.
+
+\subsection{Student C: Isaac R., Reasoning Parser (role/name confirmation pending)}
+\textbf{Work completed.} \missing: no Week 3 report, parser source, annotation
+guidelines, collected-text set, or test output was located. Isaac R. is the
+available Week 2 contributor attribution; the Student C ownership mapping
+requires team confirmation. No completed parser task is inferred.
+
+\textbf{Methods and required schema.} The instructor requires keys
+\texttt{long}, \texttt{lat}, \texttt{yield}, and \texttt{cause\_entities}.
+Longitudinal values are STOP, DECELERATE, MAINTAIN, ACCELERATE, or UNKNOWN.
+Lateral values are KEEP, LANE\_CHANGE\_LEFT, LANE\_CHANGE\_RIGHT,
+TURN\_LEFT, TURN\_RIGHT, or UNKNOWN. Fifty real reasoning texts, negation
+handling, and annotation guidelines are requirements, not verified results.
+
+\textbf{Exact results and provenance.} Collected-text count, parser accuracy,
+human-validation results, examples, GitHub file, and producing commit/PR:
+all missing. Paper examples must be labeled separately from model-generated
+texts. No demonstration examples are fabricated here.
+
+\textbf{Problems and handling.} Cross-checking C/D schema compatibility is
+limited by missing C code. D's inspected output keys differ from C's required
+keys, and D returns directionless LANE\_CHANGE. This must not be
+treated as compatible with left/right labels without an agreed mapping and
+coordinate convention. C1 remains a proposed human-validated parser contribution.
+
+\subsection{Student D: Adeniyi Onaolapo, Trajectory Intent Extraction}
+\textbf{Work completed.} The supplied report contains starter extractor code,
+five synthetic trajectory generators, three plots, and a candidate-label CSV
+writer~\cite{adeniyireport}. Its linked repository has extractor code in
+\path{README.md} and the writer at
+\path{scripts/scripts/create_ground_truth_intents.py}, pinned to the report's
+commit~\cite{adeniyicode}. The expected \path{selection/traj_intent.py} module
+and a real ground-truth label CSV are absent from that inspected tree.
+No completed dataset-processing run is established.
+
+\textbf{Methods, settings, and data.} The extractor accepts 64 future
+waypoints at 10 Hz plus current speed, prepends the current ego origin, and
+estimates speed from consecutive planar distances. STOP requires minimum
+speed $<0.5$ m/s and final-minus-current speed $<-1$ m/s. DECELERATE uses
+the latter test; ACCELERATE uses $>+1$ m/s; otherwise MAINTAIN. Heading is
+the signed difference between first and last four-step displacement vectors;
+an undefined stationary heading is set to zero. Turns use $>30^\circ$ left
+or $<-30^\circ$ right. Lane change uses inclusive absolute final lateral
+offset 2--5 m and absolute heading change $<20^\circ$; KEEP uses offset
+$<1$ m; otherwise UNKNOWN. The assumed frame is $x$ forward, $y$ left.
+These are implemented starting thresholds, without supplied calibration
+evidence or reasons for final changes.
+
+\textbf{Exact supplied results.} The trajectory figure shows five synthetic
+fixtures: straight, stop, left turn, right turn, and lane change. The two
+histograms contain the following counts, read from the embedded figures:
+\begin{center}\small
+\begin{tabular}{llr}
+\toprule
+Histogram & Class & Count \\
+\midrule
+Longitudinal & ACCELERATE / MAINTAIN / STOP & 1 / 1 / 4 \\
+Lateral & KEEP / LANE\_CHANGE / TURN\_LEFT / TURN\_RIGHT & 3 / 1 / 1 / 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each histogram totals six examples. Neither candidate-clip coverage nor
+linkage to the five plotted fixtures is established. Original figures are
+included in the appendix. Their producing plotting script, execution log,
+and producing revision are missing; the cited repository commit stores
+starter code, not evidence that it generated these images. The report's
+PASS/FAIL loop is source code, not a supplied execution transcript.
+
+\textbf{New coordinator contract probes.} Loading only definitions/imports
+from the pinned README, three synthetic probes confirm:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Probe & Longitudinal & Lateral \\
+\midrule
+Stationary future, current speed 0 & MAINTAIN & KEEP \\
+Smooth $+3.5$ m left shift, 10 m/s & MAINTAIN & LANE\_CHANGE \\
+Smooth $-3.5$ m right shift, 10 m/s & MAINTAIN & LANE\_CHANGE \\
+\bottomrule
+\end{tabular}
+\end{center}
+Returned keys are \texttt{longitudinal\_intent}, \texttt{lateral\_intent},
+and \texttt{diagnostics}, whereas C's required keys are \texttt{long},
+\texttt{lat}, \texttt{yield}, and \texttt{cause\_entities}. Direction is lost
+for lane changes. C's actual implementation remains unavailable, so direct
+C/D compatibility has not been demonstrated.
+
+\textbf{Code and provenance.}
+\url{https://github.com/AdeniyiOnaolapo/Trajectory-intent-extractor},
+source revision \path{5c90e492e15a06958f9c33b59c08c717c71cf3df}.
+The new probes use local \path{scripts/check_week3_schema.py}; its producing
+commit is missing because it is uncommitted. Source/script hashes and outputs
+are saved in \path{artifacts/week3/evidence/student_d_contract_check.json}.
+These probes are new checks of supplied code, not Student D's historical results.
+
+\textbf{Problems and handling.} The writer imports
+\texttt{your\_project\_loader} and the absent packaged extractor, so it is
+not runnable as supplied. No loader substitution was invented. Evidence of
+30 visual reviews, all-candidate histograms, final calibrated thresholds,
+real future labels, and handoff to Owen is missing. D returns MAINTAIN for
+an already-stationary clip while B's reported rule includes it as STOP.
+The owners must agree on stationary behavior, schema, coordinate signs, and
+threshold boundaries before freezing labels or splits.
+
+\subsection{Student E: Rohit Vummadi, Robustness and Report Coordination}
+\textbf{Work completed.} Local perturbation code, tests, a synthetic example
+grid, the 15-paper related-work comparison, paper introduction, and baseline
+availability review are included. This report assembles verified A/B branch
+evidence with Owen's and Adeniyi's supplied reports, and marks missing C
+material and unverified dataset results. It has not been sent or submitted.
+
+\textbf{Methods, settings, and data.} One condition and severity applies
+to every camera/frame in a clip. The mapping interface accepts ordered RGB
+arrays $(T,H,W,3)$, uint8 or normalized float32/float64; it preserves shape,
+dtype, order, and input pixels. Noise uses a local seeded PCG64 generator,
+with independent draws per pixel/channel/frame/camera; seed 4420 produced
+the grid. All outputs are clipped. JPEG uses an 8-bit intermediate and 4:4:4
+subsampling; blur is a normalized horizontal box with replicated edges.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Condition & Level 1 & Level 2 & Level 3 \\
+\midrule
+Gaussian noise $\sigma$ & 0.02 & 0.05 & 0.08 \\
+Darkening multiplier & 0.50 & 0.35 & 0.20 \\
+Brightening multiplier & 1.50 & 1.80 & 2.20 \\
+Motion-blur width & 5 & 9 & 15 \\
+Fog $\beta$ & 0.5 & 1.0 & 1.5 \\
+JPEG quality & 30 & 15 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Fog uses $I=Jt+A(1-t)$, $t=\exp(-\beta d)$, white atmospheric light
+$A=(1,1,1)$, and constant dimensionless depth $d=1$. It is an explicit
+uniform-haze approximation because no depth data is available here.
+
+\textbf{Exact results.} The new local run passed 78 tests; the script generated
+all 18 perturbation/severity panels plus clean references. The appendix
+shows the same grid rearranged for readable labels. The source is a synthetic
+road drawing, not a dataset frame. No robustness experiment was performed.
+
+\textbf{Code and provenance.} Local paths are \path{perturb/perturb.py},
+\path{perturb/test_perturb.py}, \path{scripts/perturb_grid.py}, and
+\path{eval/reports/week3/}. They are uncommitted; \textbf{producing commit/PR
+is missing}. Their intended repository is
+\url{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026}; no published
+blob link is asserted. File hashes and new execution logs bind the local
+results to the checked sources without misusing the current HEAD as producer.
+
+\textbf{Problems and handling.} The upstream camera tensor is channel-first
+$(C,T,3,H,W)$, whereas this component uses per-camera channel-last arrays.
+A loader-boundary adapter remains required; it must preserve camera indices
+and timestamps. No integrated perturbation/inference test is claimed. Noise
+may flicker temporally; constant-depth haze is not physical depth-aware fog.
+The related-work and baseline review follows.
+
+\input{baseline_availability}
+\clearpage
+
+\section{Answers to the Week 3 questions}
+\textbf{A(a): one reasoning text per trajectory?} At the inspected upstream
+revision, the VLM generates $K$ text sequences for $K$ requested trajectory
+samples; generated texts
+are reshaped to match the trajectory sample axes. For sets=1, the interface
+returns one sampled text entry per trajectory, not one text deliberately
+broadcast to all samples. Independent sampling need not yield distinct strings.
+This is code inspection, not a GPU validation~\cite{upstreammodel}.
+
+\textbf{A(b): fixed reasoning with multiple diffusion trajectories?}
+Not implemented in the team wrapper. The public routine multiplies diffusion
+batch size by trajectory sets while reshaping generated texts into sets$\times K$;
+no verified cache-repeat path establishes $K$ texts$\times J$ actions.
+A targeted experiment and potentially an API change are required.
+
+\textbf{A(c): reasoning token log probabilities?} The standard return path
+provides positions/rotations and optional extracted text, not token scores,
+despite a logprob mention in the docstring. The wrapper writes null. Internal
+logit generation alone does not establish score extraction or its definition.
+
+\textbf{A(d): sampling controls?} Temperature, top-$p$, top-$k$, and sample
+count are exposed. The wrapper seeds Python, NumPy, PyTorch, and CUDA before
+the measured call. Bitwise GPU reproducibility is not verified.
+
+\textbf{A(e): Alpamayo 1.5 public weights?} NVIDIA's official model card and
+pinned README describe the release as RL post-trained, not supervised-only.
+This is release documentation, not a team training result~\cite{alpa15card,upstreamreadme}.
+
+\textbf{B: what does a clip/loader provide, and are splits validated?}
+The inspected loader provides multi-camera frames, ego history, future
+positions/rotations, and timestamps. The dataset separately has autogenerated
+obstacle labels, but the loader does not return them. Map availability and
+real coverage are unverified. CSV counts and ID disjointness are checked.
+Owen explicitly says coverage/manual review are pending; B/D stationary
+rules conflict, so final frozen status is not established.
+
+\textbf{C: schema, keyword/negation handling, examples, guidelines?}
+The required schema is transcribed in Student C's section. Implementation,
+50-text provenance, guidelines, and 5--10 parsed examples are missing.
+
+\textbf{D: final thresholds, all-clip histogram, 30 visual checks, labels/handoff?}
+The supplied plots and code were inspected. Histograms total six examples,
+not demonstrated all-candidate coverage. Starting thresholds are implemented;
+calibration reasons, 30-example review, real labels, and handoff are missing.
+The linked writer retains the loader placeholder and imports an absent module.
+D's keys and directionless lane changes differ from C's required schema.
+A new stationary probe returns MAINTAIN, conflicting with B's reported STOP rule.
+
+\textbf{E: paper, baselines, perturbations, image grid?} Included. C1's topic
+is verified from the email; C2--C4 remain unassigned placeholders. Pinocchio's
+site announces forthcoming code; critic weights were not found. DriveVer
+code/weights were not found, without confirmed non-release. No learned
+reranker is implemented or evaluated. See the dated primary-source review above.
+\clearpage
+
+\section{Paper Draft}
+\input{paper_draft}
+\clearpage
+
+\section{Blockers and open questions}
+\textbf{Short missing-inputs checklist, grouped by teammate.}
+\begin{description}
+\item[Zach, Student A:] Week 3 report; access status; 10-clip JSONL and run
+manifest; $K$ runtime/memory table; 2--3 real plots; GPU-hour estimate; actual
+producing revisions; experimental checks of reasoning pairing and two-level sampling.
+\item[Owen, Student B:] Correct the supplied report's dev count table;
+generating script for splits/flags; dataset membership and temporal
+coverage checks; manual label audit; stationary-rule agreement with Adeniyi;
+validated freeze record and producing run/commit references.
+\item[Isaac, provisional Student C:] Confirm owner mapping; parser source,
+schema and lane-change signs; 50 texts with provenance; annotation/negation
+guidelines; examples, human-validation evidence, tests, and producing revision.
+\item[Adeniyi, Student D:] Package the README extractor at its imported path;
+replace the placeholder loader; resolve schema/lane direction; all-candidate
+histogram and producing script/run; 30 reviewed examples; final thresholds
+with reasons; real labels and B handoff evidence.
+\item[Rohit, Student E:] Add producing commit/PR for local code/report after
+review; integrate the real camera tensor adapter; replace synthetic figures
+when permitted frames arrive; obtain missing sections; confirm C2--C4 and
+the October 27 versus recurring-schedule conflict. Submission is not performed.
+\end{description}
+The current commit identifies repository state only. It is not substituted
+for missing historical execution evidence. No splits, thresholds, weights,
+or completed contribution claims are frozen by this draft.
+
+\section{Plan for next week}
+First, obtain A's report and C's material, and close the execution-evidence
+gaps in B's and D's supplied reports.
+Owen, Adeniyi, and Student C should agree on schema, coordinate signs, STOP
+semantics, and review real labeled futures before documenting fixed splits.
+Zach should complete the gated-access/GPU runs and preserve paired reasoning,
+trajectories, settings, timings, and source revisions. Rohit should connect
+the perturbation adapter and produce real-frame figures. Only after these
+checks should the team evaluate greedy, random-of-$K$, trajectory-only medoid,
+text-majority, and CoRS on dev. Freeze settings before test use. Learned
+rerankers remain conditional on verified releases and interface checks.
+\clearpage
+
+\section{Appendix}
+\subsection{Evidence inventory and producing-revision boundary}
+The starting checkout HEAD is
+\path{c62338a25a8e9b621a6ddb5b65df6fa4aba71b60}; it contains no Week 3
+sampling or metric implementation. The commit message alone, including
+``csv's,'' is not proof of file contents or execution. Student A and B
+branches were inspected read-only and were not merged into this checkout.
+
+\begin{longtable}{@{}p{0.19\linewidth}p{0.40\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Artifact & Available evidence & Missing evidence \\
+\midrule
+\endhead
+A code/tests & Source commit 08d4cc2; 3 new CPU tests passed & Earlier GPU run, 10-clip outputs, historical producer \\
+B metrics/tests & Source commit 0056ecf; 31 new tests passed & Earlier reported run provenance \\
+B split CSVs & Stored at 0056ecf; rows/flags/IDs recomputed & Label-generating script/run; coverage/manual audit \\
+C parser & No inspected Week 3 artifact & Report, code, texts, guidelines, tests, producing revision \\
+D extractor & Supplied report; README/writer at 5c90e49; 3 new synthetic probes & Packaged module/loader, plot producer, real labels, coverage, review, handoff \\
+E perturbations & Local source hashes; 78 new tests; regenerated synthetic grid & Producing commit/PR and model integration \\
+Paper/baselines & 15 distinct cited papers; dated release review & C2--C4 definitions; team empirical results \\
+\bottomrule
+\end{longtable}
+
+\textbf{Available reports inspected.} The checkout's \path{main.pdf} is the
+Week 2 review. Student A's branch README and Student E's local Week 3 sources
+are available. Owen's \path{Owen_VLA_Week3.docx} and Adeniyi's
+\path{Adeniyi_VLA_Week 3.docx} were read from Downloads on October 25.
+Extracted text and original embedded plots are preserved under
+\path{artifacts/week3/student_reports/}. The report DOCX SHA-256 hashes are:
+\begin{quote}\small
+Owen: \path{b89c1581899f2e0cf08fe759d261a00e31e00a558eb77ce4c9c1b3b09df93ae1}\\
+Adeniyi: \path{4c6a467c7960ce467987208cda913700cda67af3c3797e68eb9530685c867a11}
+\end{quote}
+A separate A report remains unavailable. The coordinator confirms no Student C
+material is available. Full names beyond verified attributions are not invented.
+
+\subsection{New execution commands and source snapshots}
+Run from the repository root:
+\begin{verbatim}
+python3 scripts/audit_week3_evidence.py
+python3 scripts/check_week3_schema.py
+\end{verbatim}
+This audit extracts the immutable A/B revisions listed above into
+\path{artifacts/week3/evidence/}, verifies the numerical ramp, recomputes
+CSV counts and ID overlap, and executes:
+\begin{verbatim}
+# cwd: artifacts/week3/evidence/student_a
+python3 -m unittest discover -s sampling -p 'test_*.py'
+# cwd: artifacts/week3/evidence/student_b
+python3 -m pytest eval/test_metrics.py -q
+# cwd: repository root
+python3 -m pytest perturb/test_perturb.py -q
+python3 -m scripts.perturb_grid --seed 4420 \
+  --output artifacts/perturb/example_grid.png
+\end{verbatim}
+\path{manifest.json} in that evidence directory records commands, exit codes,
+source revisions, SHA-256 hashes, counts, and known-answer results. Test logs
+record 3, 31, and 78 passing tests respectively, all with exit code 0.
+The new audit script is local and uncommitted, so its producing commit is
+explicitly missing; it is identified by content hash. These are new checks
+of pinned source, not reconstructed execution logs for an earlier report.
+The D probe script reads a SHA-256-checked snapshot of the cited README,
+loads only imports/function definitions, and asserts stationary and two signed
+lane-shift outcomes. Its JSON/log record the source commit and script hash.
+It neither imports the placeholder writer nor produces dataset labels.
+The environment is Python 3.14.7, NumPy 2.5.2, Pillow 12.3.0, pytest 9.1.1.
+
+\subsection{Configurations, GPU-hours, and revised material}
+No GPU job was executed during report assembly. \textbf{Team cumulative
+GPU-hours: missing}, not zero. When measured $K=16$ time $t_{16}$ seconds per
+clip becomes available, inference-only cost on one GPU is
+$1300t_{16}/3600$ GPU-hours. It already includes 16 samples per call; do not
+multiply by 16 again or sum the duplicated JSONL runtime field. Loading,
+warmup, retries, and additional experiments require separate accounting.
+
+The original split CSVs were not modified. The corrected dev count table
+uses the inspected CSV rather than changing labels to match the reported
+95/145 counts. The ramp test's numeric expectations are taken from current
+Owen code and independently checked against the incomplete report entry.
+Student C/D integration and validation issues remain unresolved;
+no substitute extractor, label set, or review log was invented.
+
+The report uses LaTeX, matching the existing PDF's toolchain. Tectonic 0.17.0
+was downloaded to a temporary directory for compilation. Build commands,
+source packaging, and final page-inspection results are recorded in
+\path{TEAM_BUILD.txt}. No teammate code, repository visibility, collaborators,
+or remote branch was changed.
+\clearpage
+
+\subsection{Student D's supplied figures}
+Original embedded images from Adeniyi's report, without altered data.
+These are reported demonstrations with missing generating-run provenance.
+The first plot shows five synthetic fixtures, not 30 reviewed real futures.
+\begin{center}
+\includegraphics[width=0.61\linewidth]{figures/adeniyi_trajectories.png}\par
+Five named synthetic trajectory examples.\par\medskip
+\includegraphics[width=0.48\linewidth]{figures/adeniyi_longitudinal.png}
+\hfill
+\includegraphics[width=0.48\linewidth]{figures/adeniyi_lateral.png}\par
+Each histogram totals six examples. These images do not establish coverage
+of all candidate clips, threshold calibration, or real ground-truth labeling.
+\end{center}
+\clearpage
+
+\subsection{Synthetic perturbation grid}
+Synthetic demonstration only, not dataset imagery. Each block reads clean,
+level 1, level 2, level 3 in row order. Pixels and labels match the generated grid.
+\begin{center}
+\includegraphics[width=0.86\linewidth]{figures/gaussian_noise.png}\par
+Gaussian noise: $\sigma=0.02,0.05,0.08$.\par\medskip
+\includegraphics[width=0.86\linewidth]{figures/darkening.png}\par
+Darkening: $\times0.5,\times0.35,\times0.2$.
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.86\linewidth]{figures/brightening.png}\par
+Synthetic demo, brightening: $\times1.5,\times1.8,\times2.2$.\par\medskip
+\includegraphics[width=0.86\linewidth]{figures/motion_blur.png}\par
+Synthetic demo, horizontal motion blur: widths 5, 9, 15.
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=0.86\linewidth]{figures/fog.png}\par
+Synthetic demo, constant-depth haze: $\beta=0.5,1.0,1.5$; $d=1$, $A=1$.\par\medskip
+\includegraphics[width=0.86\linewidth]{figures/jpeg.png}\par
+Synthetic demo, JPEG quality: 30, 15, 8.
+\end{center}
+\clearpage
+
+\subsection{Bibliography and primary-source links}
+\input{references}
+\end{document}
