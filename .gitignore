@@ -40,3 +40,10 @@ artifacts/
 __pycache__/
 .venv/
 venv/
+
+# Reviewed Student A submission evidence is intentionally versioned.
+local-results/
+!submission/student-a/**/*.csv
+!submission/student-a/**/*.jsonl
+
+.review-venv/

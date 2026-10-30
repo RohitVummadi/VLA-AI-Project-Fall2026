@@ -1,39 +1,46 @@
-# Week 2 CoRS
+# Student A · Alpamayo model and inference
 
-This repository organizes the Week 2 CoRS project work across sampling, parsing, selection, evaluation, and perturbation. It provides the project layout and team workflow; the model and CoRS pipeline are not implemented here.
+Zach Fogle’s Week 3 sampling and measurement handoff for the VLA/CoRS team. The branch contains the complete CPU-tested implementation and automated Slurm-result finalization. Actual GPU completion is recorded separately; source code alone does not establish experimental results.
 
-## Folders
+**[Latest submission status and report](submission/student-a/LATEST.md)** · [Run instructions](docs/student-a/RUNBOOK.md) · [Requirements and evidence](docs/student-a/REQUIREMENTS.md) · [API research / answers (a)–(e)](docs/student-a/research.md)
 
-- `sampling/`: sample selection and sampling notes.
-- `parsing/`: input and output parsing work.
-- `selection/`: selection methods and related notes.
-- `eval/`: evaluation scripts, metrics, and reports. Tune on the dev split only.
-- `perturb/`: perturbation methods and related notes.
-- `configs/`: run configurations and frozen hyperparameters.
-- `scripts/`: commands and scripts for repeatable runs.
+## Finish the already-submitted job
 
-## Team roles
+On your Mac, from this checkout using Python 3.12 with NumPy and Matplotlib:
 
-Fill in each name as the team assigns roles.
+```bash
+python3 -m venv .review-venv
+source .review-venv/bin/activate
+python -m pip install -r requirements-review.txt
+python -m unittest discover -s tests -v
+bash scripts/finish_submission.sh 18781566
+```
 
-| Role | Name |
-| --- | --- |
-| Sampling lead | |
-| Parsing lead | |
-| Selection lead | |
-| Evaluation lead | |
-| Perturbation lead | |
+Complete SSH/Duo privately when prompted, keep the Mac awake, and leave the watcher open. It waits for the existing job; it does not submit another GPU job. It downloads completed or failed evidence, validates raw benchmark/sample sidecars, creates three paired reasoning/trajectory examples, fills the report with measured values and the 1,300-clip GPU-hour estimate, makes a portable zip, and commits/pushes the handoff to **student-a-sampling** using your existing GitHub authentication. Never force-push. Publishing is explicitly authorized by Zach for this workflow. If authentication or a concurrent Git update prevents publishing, downloads and the isolated checkout remain intact.
 
-## Model outputs and run records
+A `READY` result requires successful Slurm exit, NVIDIA stock output, verified H100 environment/CPU tests, the same ten dev clips at K=1/4/8/16 with three complete repeats each, consistent raw summaries/provenance, 160 valid K=16 sample pairs, and generated figures. Otherwise the branch receives a **BLOCKED** report with exact missing evidence. Partial measurements are never filled with invented values.
 
-Store model outputs in the team’s shared Palmetto folder, not in this repository. Write one JSONL file per run. Each JSONL line represents one output and must include these fields:
+## Implementation
 
-`clip_id`, `sample_id`, `model`, `temperature`, `seed`, `reasoning_text`, `trajectory`, `log_prob` (when available), `runtime_s`, and `perturbation`.
+| Path | Purpose |
+|---|---|
+| `sampling/sample.py` | Official API adapter, per-clip seeds, SDPA, synchronized timing, VRAM, strict JSONL/sidecars |
+| `sampling/benchmark.py` | Fresh-process K sweep and completeness-checked CSV/JSON aggregation |
+| `sampling/audit.py` | Clip/sample count, pairing, schema and replay comparisons |
+| `sampling/plot_examples.py` | Three equal-scale trajectory figures and reasoning gallery |
+| `scripts/run_15.sbatch` | Stock 1.5 first, then required benchmark/samples/figures; graphs optional and last |
+| `scripts/finish_submission.sh` | Mac watcher, Slurm accounting and evidence download |
+| `scripts/finalize_submission.py` | Recompute/validate evidence, measured report, status and manifests |
+| `scripts/publish_submission.sh` | Isolated branch checkout, portable package, scoped commit and normal push |
+| `configs/ten_clips.txt` | Ten real dev IDs; source commit/selection in adjacent provenance JSON |
+| `tests/` | CPU contracts, fake-model adapters and incomplete/tampered-result rejection |
 
-Reuse cached outputs when the run configuration and inputs match. Use fixed seeds. Log every run’s configuration. Tune only on the dev split. Before running test evaluation, commit the frozen hyperparameters to `configs/` through a pull request.
+Python model environments and weights stay in Palmetto scratch. Approvals are needed for **Alpamayo-1.5-10B**, its **Cosmos-Reason2-8B** backbone and **PhysicalAI-Autonomous-Vehicles**. Authentication uses the same scratch `HF_HOME`; tokens never belong in source or chat.
 
-## Changes and reviews
+`runtime_s` is the duration of a whole K-sample call, repeated on each of its K rows. Use one metrics row per clip, never sum sample rows. Projection: `1300 * mean_K16_seconds_per_clip / 3600`, with no second multiplication by 16. Token `log_prob` is null because the public rollout wrapper does not expose it.
 
-Make changes on a branch and open a pull request targeting `main`. Merge only after at least one teammate approves the pull request. Do not commit project changes directly to `main`.
+## Team integration
 
-Repository maintainers should protect `main` with required pull requests and at least one approving review. Require approval from someone other than the pull request author and dismiss stale approvals when new commits are pushed.
+The other team components (`parsing`, `selection`, `eval`, `perturb`) and existing `main.pdf` are preserved. This Student A handoff is not a claim that those sections or the combined `Project5_Week3_Report.pdf` are complete. The broader assignment’s separate Alpamayo 1 comparison and GPU seed-replay experiments remain explicitly tracked. The report coordinator must integrate the measured section and figures with other students’ work.
+
+Previous Week 2 and initial sampler documentation are retained under `docs/history/`. Team review policy remains: work on branches, review through a pull request to main, and obtain a teammate approval before merging. This automation never merges to main.
