@@ -1,0 +1,42 @@
+{
+  "1": {
+    "samples": 10,
+    "equal_reasoning_texts": 10,
+    "max_abs_xyz_delta_m": 0.0,
+    "exact_xyz_replay": true,
+    "changed_settings": [
+      "cuda_graph"
+    ],
+    "same_recorded_settings": false
+  },
+  "4": {
+    "samples": 40,
+    "equal_reasoning_texts": 40,
+    "max_abs_xyz_delta_m": 0.0,
+    "exact_xyz_replay": true,
+    "changed_settings": [
+      "cuda_graph"
+    ],
+    "same_recorded_settings": false
+  },
+  "8": {
+    "samples": 80,
+    "equal_reasoning_texts": 80,
+    "max_abs_xyz_delta_m": 0.0,
+    "exact_xyz_replay": true,
+    "changed_settings": [
+      "cuda_graph"
+    ],
+    "same_recorded_settings": false
+  },
+  "16": {
+    "samples": 160,
+    "equal_reasoning_texts": 160,
+    "max_abs_xyz_delta_m": 0.0,
+    "exact_xyz_replay": true,
+    "changed_settings": [
+      "cuda_graph"
+    ],
+    "same_recorded_settings": false
+  }
+}

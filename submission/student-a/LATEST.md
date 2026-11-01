@@ -1,5 +1,14 @@
-# Student A submission status
+# Latest Student A handoff
 
-**WAITING FOR GPU EVIDENCE** — job 18781566 was submitted by Zach. Its current state is not verified in this checkout. The earlier job 18780949 failed because its Cosmos-Reason2-8B dependency was gated; its 35 CPU tests passed. Zach subsequently reported requesting/verifying that access and resubmitted.
+**Experimental results complete - Alpamayo 1.5 and original Alpamayo 1.**
 
-Run `bash scripts/finish_submission.sh 18781566` on your Mac. This page will link the resulting report, metrics, figures and manifest after evidence is downloaded and validated. No current benchmark values or real samples are supplied here.
+[Report](week3-final/Student_A_Week3_Section.pdf) | [Editable text](week3-final/Student_A_Week3_Section.md) | [Measurements](week3-final/runtime_memory.csv) | [Coordinator checklist](week3-final/README_FOR_STUDENT_E.md)
+
+- 16 audited model/K/graph configurations; all K=1/4/8/16, graphs off/on.
+- 320 final paired samples; 111 distinct reasoning strings; [50 unique texts](week3-final/handoff/reasoning_50_unique.jsonl) with provenance.
+- Both models pass same-seed replay tests. Original-model job 18889420 completed with every stage passing; 47 cluster CPU tests passed.
+- [Full Student A archive](week3-final/Student_A_Week3_Deliverables.zip) | [Student E handoff archive](week3-final/Student_E_Week3_Handoff.zip).
+
+The archived report/checklists were generated before publication was authorized and retain that historical status. Execution source fingerprints and exact per-model snapshots identify the code used before it had a team commit. Team-report integration and instructor repository access remain coordinator/owner tasks.
+
+No model weights, raw camera data or credentials are included. Older handoffs remain historical evidence and are superseded by this one.

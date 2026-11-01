@@ -1,0 +1,19 @@
+{
+  "samples": 4,
+  "clips": 1,
+  "k": 4,
+  "unique_reasoning_per_clip": {
+    "2a9706b0-eb3d-4bd7-a7c6-a02184e5f14c": 2
+  },
+  "comparison": {
+    "samples": 4,
+    "equal_reasoning_texts": 2,
+    "max_abs_xyz_delta_m": 7.435920715332031,
+    "exact_xyz_replay": false,
+    "changed_settings": [
+      "base_seed",
+      "seed"
+    ],
+    "same_recorded_settings": false
+  }
+}

@@ -1,46 +1,31 @@
-# Student A · Alpamayo model and inference
+# Student A - Alpamayo model and inference
 
-Zach Fogle’s Week 3 sampling and measurement handoff for the VLA/CoRS team. The branch contains the complete CPU-tested implementation and automated Slurm-result finalization. Actual GPU completion is recorded separately; source code alone does not establish experimental results.
+Zach Fogle's Week 3 model/inference implementation and verified results for the VLA/CoRS team.
 
-**[Latest submission status and report](submission/student-a/LATEST.md)** · [Run instructions](docs/student-a/RUNBOOK.md) · [Requirements and evidence](docs/student-a/REQUIREMENTS.md) · [API research / answers (a)–(e)](docs/student-a/research.md)
+**[Final Student A report and handoff](submission/student-a/LATEST.md)** | [Sampler usage](sampling/README.md) | [API research](docs/student-a/research.md)
 
-## Finish the already-submitted job
+## Completed experiments
 
-On your Mac, from this checkout using Python 3.12 with NumPy and Matplotlib:
+- Alpamayo 1.5 stock, ten-clip samples and K=1/4/8/16 benchmarks, graphs off/on: three repeats per configuration.
+- Original Alpamayo 1 stock, ten-clip samples and K=1/4/8/16 benchmarks, graphs off/on: one repeat per configuration.
+- Both models: 160 strictly validated final paired samples each, same/different-seed checks, and three real trajectory examples each.
+- All 16 benchmark configurations are audited; 320 final paired samples and 50 selected unique reasoning texts are delivered.
+- Original-model job 18889420 completed with all stages passing and 47 passing CPU tests. Raw job/source provenance is included in the handoff.
 
-```bash
-python3 -m venv .review-venv
-source .review-venv/bin/activate
-python -m pip install -r requirements-review.txt
-python -m unittest discover -s tests -v
-bash scripts/finish_submission.sh 18781566
-```
+The original K=8 failure is recovered only when K==8, without schema relaxation or resampling valid pairs. Original Alpamayo 1 receives per-call copies of its input dictionaries because the upstream wrapper consumes input_ids during warmup. Neither change patches NVIDIA source or checkpoints. Exact historical source snapshots preserve the code that produced each model's results.
 
-Complete SSH/Duo privately when prompted, keep the Mac awake, and leave the watcher open. It waits for the existing job; it does not submit another GPU job. It downloads completed or failed evidence, validates raw benchmark/sample sidecars, creates three paired reasoning/trajectory examples, fills the report with measured values and the 1,300-clip GPU-hour estimate, makes a portable zip, and commits/pushes the handoff to **student-a-sampling** using your existing GitHub authentication. Never force-push. Publishing is explicitly authorized by Zach for this workflow. If authentication or a concurrent Git update prevents publishing, downloads and the isolated checkout remain intact.
+## Download or inspect
 
-A `READY` result requires successful Slurm exit, NVIDIA stock output, verified H100 environment/CPU tests, the same ten dev clips at K=1/4/8/16 with three complete repeats each, consistent raw summaries/provenance, 160 valid K=16 sample pairs, and generated figures. Otherwise the branch receives a **BLOCKED** report with exact missing evidence. Partial measurements are never filled with invented values.
+See [submission/student-a/week3-final](submission/student-a/week3-final) for the PDF/editable report, runtime/memory CSV, figures, samples, tests/provenance, Student A archive and Student E coordinator archive. The completed experiments do not need rerunning to obtain these outputs. Prior status/watch scripts remain historical and must not be used to infer that results are still pending.
 
-## Implementation
+## Reproduce
 
-| Path | Purpose |
-|---|---|
-| `sampling/sample.py` | Official API adapter, per-clip seeds, SDPA, synchronized timing, VRAM, strict JSONL/sidecars |
-| `sampling/benchmark.py` | Fresh-process K sweep and completeness-checked CSV/JSON aggregation |
-| `sampling/audit.py` | Clip/sample count, pairing, schema and replay comparisons |
-| `sampling/plot_examples.py` | Three equal-scale trajectory figures and reasoning gallery |
-| `scripts/run_15.sbatch` | Stock 1.5 first, then required benchmark/samples/figures; graphs optional and last |
-| `scripts/finish_submission.sh` | Mac watcher, Slurm accounting and evidence download |
-| `scripts/finalize_submission.py` | Recompute/validate evidence, measured report, status and manifests |
-| `scripts/publish_submission.sh` | Isolated branch checkout, portable package, scoped commit and normal push |
-| `configs/ten_clips.txt` | Ten real dev IDs; source commit/selection in adjacent provenance JSON |
-| `tests/` | CPU contracts, fake-model adapters and incomplete/tampered-result rejection |
+Use the corresponding official Python 3.12 model environment and gated dataset/weights on an allocated compute-node GPU. `python -m sampling.sample --help` describes inputs. `python -m sampling.benchmark --output-dir FRESH_DIRECTORY --ks 1 4 8 16 --repeats 1 -- --model 1 --attention sdpa --clip-ids-file configs/ten_clips.txt` benchmarks the original model; use `--model 1.5` with its environment for 1.5. Add `--cuda-graph` to measure that mode. Preserve the documented seed/settings and a fresh output path.
 
-Python model environments and weights stay in Palmetto scratch. Approvals are needed for **Alpamayo-1.5-10B**, its **Cosmos-Reason2-8B** backbone and **PhysicalAI-Autonomous-Vehicles**. Authentication uses the same scratch `HF_HOME`; tokens never belong in source or chat.
-
-`runtime_s` is the duration of a whole K-sample call, repeated on each of its K rows. Use one metrics row per clip, never sum sample rows. Projection: `1300 * mean_K16_seconds_per_clip / 3600`, with no second multiplication by 16. Token `log_prob` is null because the public rollout wrapper does not expose it.
+`runtime_s` is whole-K latency repeated in each sample row; use one metric per clip. Project 1,300-clip GPU-hours as `1300 * mean_K16_seconds / 3600`, without multiplying by sixteen again. `log_prob` remains null because the public wrapper does not expose it. The report states exclusions and development-set limitations.
 
 ## Team integration
 
-The other team components (`parsing`, `selection`, `eval`, `perturb`) and existing `main.pdf` are preserved. This Student A handoff is not a claim that those sections or the combined `Project5_Week3_Report.pdf` are complete. The broader assignment’s separate Alpamayo 1 comparison and GPU seed-replay experiments remain explicitly tracked. The report coordinator must integrate the measured section and figures with other students’ work.
+Other team components and the existing main.pdf are preserved. Student E must integrate this section with Students B-D/E into the single Project5_Week3_Report.pdf. The package was assembled before publication was authorized and retains that historical validation state; it does not claim a team commit existed when experiments executed. Use exact source fingerprints and the published commit reference for reproducibility.
 
-Previous Week 2 and initial sampler documentation are retained under `docs/history/`. Team review policy remains: work on branches, review through a pull request to main, and obtain a teammate approval before merging. This automation never merges to main.
+Keep the team repository private as required by the assignment. Work on the Student A branch, review through a pull request, and obtain teammate approval before merging. This workflow does not merge to main, invite collaborators, or send the report.

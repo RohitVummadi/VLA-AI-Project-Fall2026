@@ -172,11 +172,15 @@ class Runner:
         # Keep asynchronous host-to-device work out of the inference-only timer.
         torch.cuda.synchronize()
         preparation_s = time.perf_counter() - started
-        def infer():
+        def infer(num_samples=None):
             with torch.inference_mode(), torch.autocast('cuda', dtype=torch.bfloat16):
                 return self.model.sample_trajectories_from_data_with_vlm_rollout(
-                    data=inputs, top_p=a.top_p, temperature=a.temperature,
-                    num_traj_samples=a.k, num_traj_sets=1,
+                    # R1 pops input_ids; preserve reusable inputs across warmup/retries.
+                    # Copy containers only; retain tensor storage and the 1.5 path.
+                    data=(dict(inputs, tokenized_data=dict(inputs['tokenized_data']))
+                          if a.model == '1' else inputs),
+                    top_p=a.top_p, temperature=a.temperature,
+                    num_traj_samples=a.k if num_samples is None else num_samples, num_traj_sets=1,
                     max_generation_length=a.max_generation_length, return_extra=True)
         warmup_started = time.perf_counter()
         for _ in range(warmup):
@@ -188,6 +192,11 @@ class Runner:
         torch.cuda.reset_peak_memory_stats()
         tick = time.perf_counter()
         xyz, rot, extra = infer()
+        if a.k == 8:
+            from sampling.k8_recovery import recover_k8
+            (xyz, rot, extra), retry_calls = recover_k8(
+                (xyz, rot, extra), a.k, lambda: infer(1),
+                self.record_malformed, clip, seed)
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - tick
         metrics = dict(clip_id=clip, k=a.k, seed=seed, inference_s=elapsed,
@@ -203,6 +212,8 @@ class Runner:
             raise ValueError('Reasoning shape does not match samples')
         if tuple(rot.shape) != (1, 1, a.k, 64, 3, 3):
             raise ValueError(f'Unexpected rotation shape {tuple(rot.shape)}')
+        if a.k == 8:
+            metrics['k8_retry_calls'] = retry_calls
         rows = []
         for i in range(a.k):
             rows.append(dict(clip_id=clip, sample_id=i, model=MODELS[a.model][2],
@@ -227,6 +238,8 @@ def main(argv=None):
         errors_path = output.with_suffix('.errors.jsonl')
         run_path = output.with_suffix('.run.json')
         paths = [output, metrics_path, errors_path, run_path]
+        if a.k == 8:
+            paths.append(output.with_suffix('.malformed.jsonl'))
         if any(path.exists() for path in paths):
             raise FileExistsError('A run artifact already exists; choose a new output path')
         # Reserve every path, including provenance, before expensive work.
@@ -242,7 +255,7 @@ def main(argv=None):
                 for path in created:
                     path.unlink()
                 raise
-            out, metrics, errors, run_file = handles
+            out, metrics, errors, run_file = handles[:4]
             record = dict(status='starting', started_utc=datetime.now(timezone.utc).isoformat(),
                 settings={k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()},
                 clip_ids=clips, clip_ids_sha256=hashlib.sha256(
@@ -261,6 +274,11 @@ def main(argv=None):
             try:
                 logging.info('Loading model %s; %d clips, K=%d, graph=%s', a.model, len(clips), a.k, a.cuda_graph)
                 runner = Runner(a)
+                if a.k == 8:
+                    def record_malformed(event):
+                        handles[4].write(json.dumps(event, allow_nan=False) + '\n')
+                        handles[4].flush()
+                    runner.record_malformed = record_malformed
                 record.update(model_load_s=runner.model_load_s, **runner.metadata)
                 record['status'] = 'running'
                 save_record()

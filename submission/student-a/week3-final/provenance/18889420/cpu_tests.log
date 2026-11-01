@@ -1,0 +1,300 @@
+test_both_models_input_contract_and_attention (test_adapter.AdapterTests.test_both_models_input_contract_and_attention) ... ok
+test_graph_configuration_and_bad_rotations (test_adapter.AdapterTests.test_graph_configuration_and_bad_rotations) ... ok
+test_login_host_rejected_before_model_import (test_adapter.HostGuardTests.test_login_host_rejected_before_model_import) ... ok
+test_full_list_preserved (test_batch_inputs.BatchInputTests.test_full_list_preserved) ... ok
+test_non_smoke_requires_ten (test_batch_inputs.BatchInputTests.test_non_smoke_requires_ten) ... ok
+test_smoke_accepts_one_clip (test_batch_inputs.BatchInputTests.test_smoke_accepts_one_clip) ... ok
+test_audit (test_cpu.RunTests.test_audit) ... ok
+test_sample_main_success_and_failure (test_cpu.RunTests.test_sample_main_success_and_failure) ... 2026-11-01 02:23:12,442 INFO Loading model 1.5; 3 clips, K=1, graph=False
+2026-11-01 02:23:12,442 INFO Preparing clip 1/3: a
+2026-11-01 02:23:12,442 INFO a: 1 samples in 2.000s
+2026-11-01 02:23:12,442 INFO Preparing clip 2/3: bad
+2026-11-01 02:23:12,442 ERROR Clip failed: bad
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 288, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/tests/test_cpu.py", line 103, in run_clip
+    if clip=='bad': raise ValueError('fixture error')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: fixture error
+2026-11-01 02:23:12,443 INFO Preparing clip 3/3: b
+2026-11-01 02:23:12,443 INFO b: 1 samples in 2.000s
+2026-11-01 02:23:12,444 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 244, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+ok
+test_aggregate (test_cpu.Tests.test_aggregate) ... ok
+test_bookkeeping (test_cpu.Tests.test_bookkeeping) ... ok
+test_cli (test_cpu.Tests.test_cli) ... usage: python -m unittest [-h] [--clip-ids CLIP_IDS [CLIP_IDS ...]]
+                          [--clip-ids-file CLIP_IDS_FILE]
+                          [--model {1.5,1,nvidia/Alpamayo-1.5-10B,nvidia/Alpamayo-R1-10B}]
+                          [--model-path MODEL_PATH]
+                          [--model-revision MODEL_REVISION]
+                          [--dataset-revision DATASET_REVISION]
+                          [--dataset-local-dir DATASET_LOCAL_DIR]
+                          [--cache-dir CACHE_DIR] [--no-stream] [--k K]
+                          [--temperature TEMPERATURE] [--top-p TOP_P]
+                          [--seed SEED] [--t0-us T0_US]
+                          [--max-generation-length MAX_GENERATION_LENGTH]
+                          --output OUTPUT [--cuda-graph]
+                          [--attention {sdpa,flash_attention_2}]
+                          [--strict-determinism] [--warmup WARMUP]
+                          [--continue-on-error]
+python -m unittest: error: argument --k/-K: must be positive
+ok
+test_files (test_cpu.Tests.test_files) ... ok
+test_json (test_cpu.Tests.test_json) ... ok
+test_plot (test_cpu.Tests.test_plot) ... ok
+test_seed (test_cpu.Tests.test_seed) ... ok
+test_auth_check_required_before_download (test_integrity.AccessTests.test_auth_check_required_before_download) ... ok
+test_oversized_and_unknown_files_never_downloaded (test_integrity.AccessTests.test_oversized_and_unknown_files_never_downloaded) ... ok
+test_changed_source_rejected (test_integrity.BenchmarkProvenanceTests.test_changed_source_rejected) ... ok
+test_existing_later_k_rejected_before_launch (test_integrity.BenchmarkProvenanceTests.test_existing_later_k_rejected_before_launch) ... ok
+test_changed_clip_set_rejected (test_integrity.BenchmarkTests.test_changed_clip_set_rejected) ... ok
+test_forwarded_control_cannot_override (test_integrity.BenchmarkTests.test_forwarded_control_cannot_override) ... usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+ok
+test_partial_metric_or_failed_run_rejected (test_integrity.BenchmarkTests.test_partial_metric_or_failed_run_rejected) ... ok
+test_existing_sidecars_preserved_without_empty_output (test_integrity.BookkeepingTests.test_existing_sidecars_preserved_without_empty_output) ... 2026-11-01 02:23:13,414 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 244, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+2026-11-01 02:23:13,415 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 244, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+2026-11-01 02:23:13,416 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 244, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+ok
+test_initialization_failure_gets_manifest (test_integrity.BookkeepingTests.test_initialization_failure_gets_manifest) ... 2026-11-01 02:23:13,420 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-11-01 02:23:13,421 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 276, in main
+    runner = Runner(a)
+             ^^^^^^^^^
+  File "/scratch/zjfogle/student-a-setup/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-setup/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-setup/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: fixture
+ok
+test_partial_and_interrupt_get_manifest (test_integrity.BookkeepingTests.test_partial_and_interrupt_get_manifest) ... 2026-11-01 02:23:13,426 INFO Loading model 1.5; 2 clips, K=1, graph=False
+2026-11-01 02:23:13,426 INFO Preparing clip 1/2: a
+2026-11-01 02:23:13,427 INFO a: 1 samples in 2.000s
+2026-11-01 02:23:13,427 INFO Preparing clip 2/2: bad
+2026-11-01 02:23:13,427 ERROR Clip failed: bad
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 288, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/tests/test_integrity.py", line 96, in run_clip
+    if clip == 'bad': raise RuntimeError('fixture')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: fixture
+2026-11-01 02:23:13,427 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 288, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/tests/test_integrity.py", line 96, in run_clip
+    if clip == 'bad': raise RuntimeError('fixture')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: fixture
+2026-11-01 02:23:13,431 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-11-01 02:23:13,432 INFO Preparing clip 1/1: interrupt
+ok
+test_wrong_k_never_written (test_integrity.BookkeepingTests.test_wrong_k_never_written) ... 2026-11-01 02:23:13,436 INFO Loading model 1.5; 1 clips, K=4, graph=False
+2026-11-01 02:23:13,436 INFO Preparing clip 1/1: a
+2026-11-01 02:23:13,436 ERROR Clip failed: a
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 290, in main
+    raise ValueError('Runner did not return exactly K aligned samples')
+ValueError: Runner did not return exactly K aligned samples
+2026-11-01 02:23:13,437 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 290, in main
+    raise ValueError('Runner did not return exactly K aligned samples')
+ValueError: Runner did not return exactly K aligned samples
+ok
+test_cli_invalid_seed_and_output (test_integrity.ContractTests.test_cli_invalid_seed_and_output) ... ok
+test_compare_changed_seed_is_reported (test_integrity.ContractTests.test_compare_changed_seed_is_reported) ... ok
+test_mixed_settings_and_expected_ids (test_integrity.ContractTests.test_mixed_settings_and_expected_ids) ... ok
+test_reject_invalid_fields (test_integrity.ContractTests.test_reject_invalid_fields) ... ok
+test_summary_invalid_metrics (test_integrity.ContractTests.test_summary_invalid_metrics) ... ok
+test_exhausted_clip_persists_events_and_fails_honestly (test_k8_recovery.RecoveryTests.test_exhausted_clip_persists_events_and_fails_honestly) ... 2026-11-01 02:23:13,454 INFO Loading model 1.5; 1 clips, K=8, graph=False
+2026-11-01 02:23:13,454 INFO Preparing clip 1/1: fixture
+2026-11-01 02:23:13,454 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,454 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,454 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 2, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,454 ERROR Clip failed: fixture
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 288, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 197, in run_clip
+    (xyz, rot, extra), retry_calls = recover_k8(
+                                     ^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/k8_recovery.py", line 58, in recover_k8
+    raise ValueError(f'K=8 recovery exhausted two retries for slots {exhausted}; '
+ValueError: K=8 recovery exhausted two retries for slots [0]; see malformed sidecar; clip remains incomplete
+2026-11-01 02:23:13,455 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 288, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 197, in run_clip
+    (xyz, rot, extra), retry_calls = recover_k8(
+                                     ^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/k8_recovery.py", line 58, in recover_k8
+    raise ValueError(f'K=8 recovery exhausted two retries for slots {exhausted}; '
+ValueError: K=8 recovery exhausted two retries for slots [0]; see malformed sidecar; clip remains incomplete
+ok
+test_exhaustion_is_bounded_and_fully_recorded (test_k8_recovery.RecoveryTests.test_exhaustion_is_bounded_and_fully_recorded) ... 2026-11-01 02:23:13,456 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,456 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,456 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 2, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+ok
+test_other_k_values_are_untouched_even_with_empty_reasoning (test_k8_recovery.RecoveryTests.test_other_k_values_are_untouched_even_with_empty_reasoning) ... ok
+test_replaces_only_invalid_pair_without_string_truncation (test_k8_recovery.RecoveryTests.test_replaces_only_invalid_pair_without_string_truncation) ... 2026-11-01 02:23:13,456 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,456 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 5, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+ok
+test_runner_integration_and_sidecar (test_k8_recovery.RecoveryTests.test_runner_integration_and_sidecar) ... 2026-11-01 02:23:13,468 INFO Loading model 1.5; 1 clips, K=8, graph=False
+2026-11-01 02:23:13,468 INFO Preparing clip 1/1: fixture
+2026-11-01 02:23:13,468 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,471 INFO fixture: 8 samples in 0.000s
+ok
+test_runner_other_k_still_fails_empty_reasoning_without_retry (test_k8_recovery.RecoveryTests.test_runner_other_k_still_fails_empty_reasoning_without_retry) ... 2026-11-01 02:23:13,487 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-11-01 02:23:13,487 INFO Preparing clip 1/1: fixture
+2026-11-01 02:23:13,488 ERROR Clip failed: fixture
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in main
+    encoded = ''.join(encode_row(r) for r in rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in <genexpr>
+    encoded = ''.join(encode_row(r) for r in rows)
+                      ^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 62, in encode_row
+    return json.dumps(validate_row(native(row)), allow_nan=False, ensure_ascii=False) + '\n'
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 56, in validate_row
+    raise ValueError('Reasoning text must be nonempty')
+ValueError: Reasoning text must be nonempty
+2026-11-01 02:23:13,488 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in main
+    encoded = ''.join(encode_row(r) for r in rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in <genexpr>
+    encoded = ''.join(encode_row(r) for r in rows)
+                      ^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 62, in encode_row
+    return json.dumps(validate_row(native(row)), allow_nan=False, ensure_ascii=False) + '\n'
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 56, in validate_row
+    raise ValueError('Reasoning text must be nonempty')
+ValueError: Reasoning text must be nonempty
+2026-11-01 02:23:13,501 INFO Loading model 1.5; 1 clips, K=4, graph=False
+2026-11-01 02:23:13,501 INFO Preparing clip 1/1: fixture
+2026-11-01 02:23:13,501 ERROR Clip failed: fixture
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in main
+    encoded = ''.join(encode_row(r) for r in rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in <genexpr>
+    encoded = ''.join(encode_row(r) for r in rows)
+                      ^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 62, in encode_row
+    return json.dumps(validate_row(native(row)), allow_nan=False, ensure_ascii=False) + '\n'
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 56, in validate_row
+    raise ValueError('Reasoning text must be nonempty')
+ValueError: Reasoning text must be nonempty
+2026-11-01 02:23:13,502 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in main
+    encoded = ''.join(encode_row(r) for r in rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in <genexpr>
+    encoded = ''.join(encode_row(r) for r in rows)
+                      ^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 62, in encode_row
+    return json.dumps(validate_row(native(row)), allow_nan=False, ensure_ascii=False) + '\n'
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 56, in validate_row
+    raise ValueError('Reasoning text must be nonempty')
+ValueError: Reasoning text must be nonempty
+2026-11-01 02:23:13,516 INFO Loading model 1.5; 1 clips, K=16, graph=False
+2026-11-01 02:23:13,517 INFO Preparing clip 1/1: fixture
+2026-11-01 02:23:13,517 ERROR Clip failed: fixture
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in main
+    encoded = ''.join(encode_row(r) for r in rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in <genexpr>
+    encoded = ''.join(encode_row(r) for r in rows)
+                      ^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 62, in encode_row
+    return json.dumps(validate_row(native(row)), allow_nan=False, ensure_ascii=False) + '\n'
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 56, in validate_row
+    raise ValueError('Reasoning text must be nonempty')
+ValueError: Reasoning text must be nonempty
+2026-11-01 02:23:13,517 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in main
+    encoded = ''.join(encode_row(r) for r in rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/sample.py", line 293, in <genexpr>
+    encoded = ''.join(encode_row(r) for r in rows)
+                      ^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 62, in encode_row
+    return json.dumps(validate_row(native(row)), allow_nan=False, ensure_ascii=False) + '\n'
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/zjfogle/student-a-r1-recovery/sampling/common.py", line 56, in validate_row
+    raise ValueError('Reasoning text must be nonempty')
+ValueError: Reasoning text must be nonempty
+ok
+test_schema_still_rejects_empty_reasoning (test_k8_recovery.RecoveryTests.test_schema_still_rejects_empty_reasoning) ... ok
+test_second_retry_recovers (test_k8_recovery.RecoveryTests.test_second_retry_recovers) ... 2026-11-01 02:23:13,518 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 3, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-01 02:23:13,518 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 3, 'seed': 42, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+ok
+test_unexpected_retry_shape_still_raises (test_k8_recovery.RecoveryTests.test_unexpected_retry_shape_still_raises) ... 2026-11-01 02:23:13,518 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+ok
+test_valid_k8_batch_is_untouched (test_k8_recovery.RecoveryTests.test_valid_k8_batch_is_untouched) ... ok
+test_15_input_dictionary_identity_unchanged (test_r1_inputs.R1InputTests.test_15_input_dictionary_identity_unchanged) ... ok
+test_r1_warmup_does_not_consume_measured_call_input (test_r1_inputs.R1InputTests.test_r1_warmup_does_not_consume_measured_call_input) ... ok
+test_compare_detects_changed_generation_limit_and_source (test_review.ReviewTests.test_compare_detects_changed_generation_limit_and_source) ... ok
+test_prior_clip_rows_released_before_next_inference (test_review.ReviewTests.test_prior_clip_rows_released_before_next_inference) ... 2026-11-01 02:23:13,541 INFO Loading model 1.5; 2 clips, K=1, graph=False
+2026-11-01 02:23:13,541 INFO Preparing clip 1/2: first
+2026-11-01 02:23:13,541 INFO first: 1 samples in 2.000s
+2026-11-01 02:23:13,541 INFO Preparing clip 2/2: second
+2026-11-01 02:23:13,542 INFO second: 1 samples in 2.000s
+ok
+test_seed_all_replays_host_rngs_and_requests_strict_algorithms (test_review.ReviewTests.test_seed_all_replays_host_rngs_and_requests_strict_algorithms) ... ok
+test_stock_copy_changes_only_backend_and_preserves_source (test_stock.StockTests.test_stock_copy_changes_only_backend_and_preserves_source) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 1.397s
+
+OK
