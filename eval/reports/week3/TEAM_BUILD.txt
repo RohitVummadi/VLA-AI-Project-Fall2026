@@ -48,9 +48,11 @@ and frozen=false. The split CSVs are unchanged from main.
 
 Report evidence and limits
 - Student A's supplied results, two paired examples, source SHA, and known job
-  allocations are documented. The exact team commit or PR behind the H100 runs
-  is not confirmed. The listed jobs total 1.671389 H100 GPU-hours; team total
-  is unknown.
+  allocations are documented. Zach identified aa329fa, associated with merged
+  PR #2 and now on main, as the handoff publication commit. The H100 handoff's
+  source fingerprints and historical snapshots identify the exact run code;
+  experiments predate publication. Listed jobs total 1.671389 H100 GPU-hours;
+  team total is unknown.
 - Student B's exported CSVs audit to the requested sizes and proportions. The
   supplied report and CSV disagree on dev turn count (95 versus 45); the PDF
   uses the CSV count and flags the discrepancy. Split-generation provenance,

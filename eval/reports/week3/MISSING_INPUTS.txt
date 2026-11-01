@@ -3,7 +3,7 @@ Updated November 1, 2026
 
 Student A
 - The report now includes the full K=1/4/8/16 runtime and memory sweep and two paired reasoning/trajectory examples from the handoff.
-- Confirm the exact team sampler commit or PR used by the Palmetto jobs. The handoff records a source hash, while the supplied section says result code was not committed or pushed.
+- Zach identified publication commit aa329fa, associated with merged PR #2 and now on main. The handoff's source fingerprints and historical source snapshots identify the code used for the Palmetto runs; the experiments predate publication.
 - Listed A job allocations total 1.671389 H100 GPU-hours. Team-wide total is unknown.
 
 Student B
