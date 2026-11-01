@@ -458,7 +458,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
  [2
 
 ]
-Underfull \hbox (badness 1231) in paragraph at lines 159--171
+Underfull \hbox (badness 1231) in paragraph at lines 161--173
 []\T1/lmr/m/n/10.95 The pinned up-stream loader re-turns cam-era ten-sors $\OT1
 /lmr/m/n/10.95 (\OML/lmm/m/it/10.95 C; T; \OT1/lmr/m/n/10.95 3\OML/lmm/m/it/10.
 95 ; H; W\OT1/lmr/m/n/10.95 )$\T1/lmr/m/n/10.95 , ego his-tory, fu-ture po-si-
@@ -466,9 +466,9 @@ Underfull \hbox (badness 1231) in paragraph at lines 159--171
 
 [3] (intent_examples [4])
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 254.
+(Font)              <10> on input line 256.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 254.
+(Font)              <7> on input line 256.
  [5] (baseline_availability [6]) [7] [8
 
 ] (paper_draft
@@ -529,4 +529,4 @@ File: figures/jpeg.png Graphic file (type bmp)
 Package rerunfilecheck Info: File `Project5_Week3_Report.out' has not changed.
 (rerunfilecheck)             Checksum: 4D4733160FCCBAF5380A02BBAFFF7833;6168.
  )
-Output written on Project5_Week3_Report.xdv (24 pages, 116044 bytes).
+Output written on Project5_Week3_Report.xdv (24 pages, 116348 bytes).
