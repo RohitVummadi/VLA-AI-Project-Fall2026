@@ -1,18 +1,9 @@
-# Student E: camera perturbations
+# Camera perturbations, Student E
 
-## Inspection and scope
-
-Inspected the root README, every tracked source path, and all 12 pages of
-`main.pdf` (the Week 2 literature review). No on-disk AGENTS.md exists in this
-checkout or its parent instruction locations; the AGENTS.md instructions supplied
-in chat apply. The checkout initially had no Python code, camera loader, camera
-schema, dataset frames, depth maps, model runner, or Week 3 report. The existing
-README specifies model-output JSONL fields, including `clip_id`, `seed`, and
-`perturbation`, but does not specify image inputs.
-
-The interface below is therefore a proposed local contract, not a verified
-dataset/model interface. No teammate code was changed. This component contains
-only perturbation code, its tests, dependency versions, and a visualization script.
+Six image perturbations at three severity levels, with component tests and an
+example-grid generator. The module is available alongside the sampler and
+evaluation code in `main`, but it is not connected to GPU inference. No paired
+clean/corrupt model results are established by these component tests.
 
 ## Camera interface and integration
 
@@ -43,13 +34,13 @@ Internal calculations use float64 normalized pixels. Results are clipped to
 Integer conversion therefore introduces expected quantization. One call applies
 one perturbation and severity to every camera frame; conditions are not combined.
 
-Before integration, the sampling owner needs to confirm camera names, RGB order,
-layout, dtype, range, and timestamps. No existing callers or exports need migration
-in this checkout. Pass `changed` to the model in place of `cameras`; keep clip IDs,
-timestamps, vehicle state, trajectories, and labels unchanged. This handoff has not
-been tested against a dataset or model.
+The merged sampler does not call this module. Before connecting it, confirm camera
+names, RGB order, layout, dtype, range, and timestamps at the loader boundary.
+Pass `changed` to the model in place of `cameras`; keep clip IDs, timestamps,
+vehicle state, trajectories, and labels unchanged. This interface has not been
+validated against the model loader.
 
-For future runs, retain all required root-README JSONL fields and record a
+For future runs, retain the [shared JSONL fields](../README.md#shared-output-contract) and record a
 `perturbation` value such as:
 
 ```json
@@ -111,7 +102,7 @@ t(x) = \exp\bigl(-\beta d(x)\bigr).
 Here, \(J\) is the normalized clean RGB image, \(I\) is the fogged image, and
 \(A=(1,1,1)\) is white atmospheric light. Beta takes the three specified levels.
 
-No real or estimated depth exists in this checkout. The implementation explicitly
+This module does not load or estimate depth. The implementation explicitly
 uses \(d(x)=1\) for every pixel, frame, and camera, a dimensionless constant-depth
 approximation. Transmission is approximately 0.6065, 0.3679, and 0.2231. This is a
 uniform haze blend derived from the scattering equation, not distance-aware fog,
@@ -119,14 +110,12 @@ metric visibility, or a reproduction of a cited paper's fog implementation.
 Replace it with aligned, calibrated per-frame depth before making physical fog
 claims. No depth-estimation model or undocumented synthetic geometry is used.
 
-## Dependencies and exact commands
+## Dependencies and commands
 
-Run from the repository root. Verified on Python 3.14.7 with NumPy 2.5.2,
-Pillow 12.3.0, and pytest 9.1.1. Those packages were already installed; no new
-runtime packages were needed for this component. The pinned file records this
-tested environment; other versions have not been checked.
-
-For a fresh environment:
+Run from the repository root. This component was tested with Python 3.14.7,
+NumPy 2.5.2, Pillow 12.3.0, and pytest 9.1.1. The packages are pinned in
+[requirements.txt](requirements.txt). Use a separate environment from the
+official Python 3.12 GPU model environments.
 
 ```sh
 python3 -m venv .venv
@@ -135,76 +124,33 @@ python3 -m venv .venv
 .venv/bin/python -m scripts.perturb_grid --seed 4420 --output artifacts/perturb/example_grid.png
 ```
 
-Commands actually run using the installed environment:
+The 78 component tests cover noise statistics, lighting, blur, fog, JPEG quality,
+clipping, repeatability, input validation, dtype preservation, multiple cameras
+and frames, and the example-grid script. These are image-component checks, not
+model-performance tests.
+
+Without `--image`, the grid uses a labeled synthetic road drawing. The script
+writes a 1920-by-1865 PNG and JSON metadata with the source, seed, settings,
+dependency versions, and approximation details. Generated artifacts remain local
+under the existing ignore rules.
+
+To use a supplied image:
 
 ```sh
-python3 -m pytest perturb/test_perturb.py -q
-python3 -m scripts.perturb_grid --seed 4420 --output artifacts/perturb/example_grid.png
-git diff --check
+.venv/bin/python -m scripts.perturb_grid --image /path/to/frame.jpg --seed 4420 --output artifacts/perturb/dataset_grid.png
 ```
 
-Result: 78 tests passed. Tests check actual noise statistics, lighting values,
-blur impulse responses, fog equations, JPEG encoder quality, clipping, seeded
-repeatability, global RNG preservation, input validation, unchanged source pixels,
-uint8 rounding, multiple cameras and frames, read-only/strided inputs, and the
-grid script with a supplied image. These are component checks, not model tests.
+The script records the supplied source; it does not verify dataset provenance.
 
-The generated grid was opened and visually inspected. It contains six rows and
-four columns: a clean reference followed by levels 1, 2, and 3 for each condition.
-The source is a deterministic synthetic road drawing, clearly labeled in the
-grid and metadata because no actual dataset frames were available. Grid display
-tiles fit within 480 by 270 pixels; perturbations run at the source resolution
-before display resizing.
+## Remaining integration work
 
-Outputs:
+Connect the RGB camera adapter to the sampler, choose matching clean and corrupt
+clips, and record perturbation settings in run metadata and cache keys. Evaluate
+aligned model trajectories with the [evaluation functions](../eval/metrics.py).
+Distinguish prediction changes from error against ground truth.
 
-- `artifacts/perturb/example_grid.png`: 1920 by 1865 pixel grid.
-- `artifacts/perturb/example_grid.json`: source, seed, settings, dimensions,
-  dependency versions, approximation, and explicit no-model-experiment flag.
-
-Generated artifacts stay local under the existing gitignore rule. To use a real
-frame later, supply its path without changing the script:
-
-```sh
-python3 -m scripts.perturb_grid --image /path/to/dataset/frame.jpg --seed 4420 --output artifacts/perturb/dataset_grid.png
-```
-
-The script labels this as a user-supplied image; it cannot verify dataset provenance.
-
-## Paper methods draft
-
-We implemented six camera-input perturbations, each at three fixed severity
-levels: Gaussian noise, darkening, brightening, horizontal motion blur, synthetic
-haze, and JPEG compression. Each condition applies uniformly in type and severity
-across every camera and frame in a clip. Gaussian realizations are independent
-across pixels and frames and are controlled by a logged seed. Camera order, frame
-order, resolution, and input dtype are preserved. Haze follows the atmospheric
-scattering equation above with white atmospheric light and a constant unit-depth
-approximation because depth data is unavailable. Component tests and a labeled
-synthetic example grid validate the implementation. No model inference,
-trajectory evaluation, or robustness comparison has yet been performed with
-this component; no robustness benefit or degradation is established.
-
-## Week 3 report contribution and handoff
-
-Student E completed the perturbation module, 78 passing component tests, a
-visually checked 18-condition demo grid, and the methods draft above. Existing
-Week 2 notes motivate studying prediction instability, but do not establish
-results for this implementation.
-
-Pending inputs for the coordinated Week 3 report:
-
-- Sampling owner: confirm the camera contract, supply a permitted dataset frame,
-  and provide clip IDs, split, and frame selection for paired clean/corrupt runs.
-- Model runner: record model/checkpoint, sampling settings, seeds, runtime, and
-  cached outputs for matching clean and perturbed clips.
-- Parsing/selection owners: provide implemented interfaces and validation status.
-- Evaluation owner: provide agreed metrics and paired results with sample counts.
-  Distinguish clean-versus-perturbed prediction deviation from error against
-  ground truth. Follow the root README's dev-only tuning and frozen-test rules.
-- Student E: replace the demo grid with verified dataset imagery when available,
-  assemble the supplied sections, and add measured results only after inference
-  and evaluation are complete.
-
-These are handoff requests, not completed integrations or messages sent to the
-team. Model integration, physical realism, and model robustness remain untested.
+The existing [Week 3 report](../output/pdf/Project5_Week3_Report.pdf) and
+[report sources](../eval/reports/week3/) preserve the earlier report state.
+Use [Student A's latest handoff](../submission/student-a/LATEST.md) for its later
+delivered sampling evidence. Older missing-input lists are dated snapshots, not
+a current inventory of this merged repository.

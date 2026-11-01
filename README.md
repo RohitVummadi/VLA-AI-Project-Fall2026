@@ -1,31 +1,56 @@
-# Student A - Alpamayo model and inference
+# VLA / CoRS, Fall 2026
 
-Zach Fogle's Week 3 model/inference implementation and verified results for the VLA/CoRS team.
+Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and camera perturbations. The merged code contains Students A, B, and E's components. The full CoRS pipeline is not yet connected: `parsing/` and `selection/` contain placeholders, and camera perturbations are not wired into the sampler.
 
-**[Final Student A report and handoff](submission/student-a/LATEST.md)** | [Sampler usage](sampling/README.md) | [API research](docs/student-a/research.md)
+## Where to start
 
-## Completed experiments
+| Component | Location | Current contents |
+| --- | --- | --- |
+| Sampling, Student A | [sampling/](sampling/README.md) | Alpamayo 1 and 1.5 sampling, runtime and GPU-memory benchmarks |
+| Splits and evaluation, Student B | [eval/metrics.py](eval/metrics.py), [configs/splits/](configs/splits/) | Dev/test CSVs, ADE/FDE, paired bootstrap confidence intervals |
+| Camera perturbations, Student E | [perturb/](perturb/README.md) | Six perturbations at three severity levels, tests, example-grid generator |
+| Parsing and selection | [parsing/](parsing/), [selection/](selection/) | Placeholders for team integration |
+| Run settings and tools | [configs/](configs/), [scripts/](scripts/) | Clip manifests, benchmark settings, cluster and evidence scripts |
 
-- Alpamayo 1.5 stock, ten-clip samples and K=1/4/8/16 benchmarks, graphs off/on: three repeats per configuration.
-- Original Alpamayo 1 stock, ten-clip samples and K=1/4/8/16 benchmarks, graphs off/on: one repeat per configuration.
-- Both models: 160 strictly validated final paired samples each, same/different-seed checks, and three real trajectory examples each.
-- All 16 benchmark configurations are audited; 320 final paired samples and 50 selected unique reasoning texts are delivered.
-- Original-model job 18889420 completed with all stages passing and 47 passing CPU tests. Raw job/source provenance is included in the handoff.
+## Reports and experimental evidence
 
-The original K=8 failure is recovered only when K==8, without schema relaxation or resampling valid pairs. Original Alpamayo 1 receives per-call copies of its input dictionaries because the upstream wrapper consumes input_ids during warmup. Neither change patches NVIDIA source or checkpoints. Exact historical source snapshots preserve the code that produced each model's results.
+- [Student A's latest handoff](submission/student-a/LATEST.md): reports, paired samples, runtime/memory tables, figures, archives, and exact source snapshots for Alpamayo 1 and 1.5.
+- [Week 3 team report PDF](output/pdf/Project5_Week3_Report.pdf) and [editable LaTeX sources](eval/reports/week3/Project5_Week3_Report.tex). This report and Student A's later handoff were assembled separately; their presence does not establish that the team PDF includes the latest handoff.
+- [Week 2 literature review](main.pdf).
 
-## Download or inspect
+Student A's published handoff contains 320 final paired samples across both models and 16 model/K/CUDA-graph configurations. Read its report for settings, repeat counts, and limitations. Perturbation tests and demo figures validate the image component; they do not establish model robustness results.
 
-See [submission/student-a/week3-final](submission/student-a/week3-final) for the PDF/editable report, runtime/memory CSV, figures, samples, tests/provenance, Student A archive and Student E coordinator archive. The completed experiments do not need rerunning to obtain these outputs. Prior status/watch scripts remain historical and must not be used to infer that results are still pending.
+Older status notes in [docs/history/](docs/history/), dated Student A validation/setup documents, and archived report checklists describe their original runs. They can say results or publication were pending. Use the latest handoff for Student A's delivered results. Preserve archived files and their checksums.
 
-## Reproduce
+## Local checks
 
-Use the corresponding official Python 3.12 model environment and gated dataset/weights on an allocated compute-node GPU. `python -m sampling.sample --help` describes inputs. `python -m sampling.benchmark --output-dir FRESH_DIRECTORY --ks 1 4 8 16 --repeats 1 -- --model 1 --attention sdpa --clip-ids-file configs/ten_clips.txt` benchmarks the original model; use `--model 1.5` with its environment for 1.5. Add `--cuda-graph` to measure that mode. Preserve the documented seed/settings and a fresh output path.
+Run these commands from the repository root in an environment with NumPy, Matplotlib, Pillow, and pytest:
 
-`runtime_s` is whole-K latency repeated in each sample row; use one metric per clip. Project 1,300-clip GPU-hours as `1300 * mean_K16_seconds / 3600`, without multiplying by sixteen again. `log_prob` remains null because the public wrapper does not expose it. The report states exclusions and development-set limitations.
+```sh
+python -m pip install -r requirements-review.txt -r perturb/requirements.txt
+python -m unittest discover -s tests -v
+python -m pytest -q eval/test_metrics.py perturb/test_perturb.py
+```
 
-## Team integration
+These are CPU component checks. They do not require model weights or a GPU. The pinned perturbation dependencies record its tested Python 3.14 environment; GPU inference uses separate official Python 3.12 model environments. See the [sampling guide](sampling/README.md) for GPU requirements and commands.
 
-Other team components and the existing main.pdf are preserved. Student E must integrate this section with Students B-D/E into the single Project5_Week3_Report.pdf. The package was assembled before publication was authorized and retains that historical validation state; it does not claim a team commit existed when experiments executed. Use exact source fingerprints and the published commit reference for reproducibility.
+## Shared output contract
 
-Keep the team repository private as required by the assignment. Work on the Student A branch, review through a pull request, and obtain teammate approval before merging. This workflow does not merge to main, invite collaborators, or send the report.
+Write one JSONL row per paired reasoning and trajectory sample. The [sampler validator](sampling/common.py) requires:
+
+`clip_id`, `sample_id`, `model`, `temperature`, `seed`, `reasoning_text`, `trajectory`, `log_prob`, `runtime_s`, and `perturbation`.
+
+- `trajectory` contains 64 finite xyz waypoints in the ego frame at 10 Hz, from 0.1 to 6.4 seconds after the prediction origin.
+- `reasoning_text` must be nonempty. `log_prob` is `null` when the model API does not expose it.
+- `runtime_s` is the whole-K inference latency repeated in each row. Use one timing measurement per clip; do not sum repeated row values.
+- The current sampler writes `perturbation: null`. Future corrupted-input runs must record the applied condition, severity, and perturbation seed.
+
+Keep full run outputs in shared Palmetto storage. Reviewed Student A handoff files under `submission/student-a/` are the tracked evidence exception. Keep credentials, model weights, raw datasets, and local run artifacts out of commits.
+
+## Evaluation and team workflow
+
+`trajectory_metrics` accepts matching arrays shaped `(N, 64, 2)` or `(N, 64, 3)` and evaluates x-y error in meters at 1, 3, and 6.4 seconds. Align predictions and ground truth by clip, time, and ego frame before calling it. `paired_bootstrap_ci` compares aligned per-clip scores using 1,000 resamples and a 95% interval by default.
+
+Tune only on the dev split. Freeze hyperparameters in `configs/` through a pull request before test evaluation. Reuse cached outputs only when inputs and run settings match, use fixed seeds, and retain run provenance.
+
+Keep the team repository private as required by the assignment. Create a branch from current `main`, open a pull request targeting `main`, and obtain at least one teammate approval before merging. See the component guides for their interfaces and remaining integration work.
