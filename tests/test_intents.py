@@ -34,6 +34,10 @@ class IntentTests(unittest.TestCase):
         self.assertEqual(extract_traj_intent(left, 10)["lat"], "LANE_CHANGE_LEFT")
         self.assertEqual(extract_traj_intent(right, 10)["lat"], "LANE_CHANGE_RIGHT")
 
+    def test_stationary_future_matches_d_starting_rule(self):
+        stopped = np.zeros((64, 2))
+        self.assertEqual(extract_traj_intent(stopped, 0)["long"], "MAINTAIN")
+
     def test_split_manifests_match_required_sizes_and_stay_unfrozen(self):
         result = audit()
         self.assertEqual((result["dev"]["rows"], result["test"]["rows"]), (300, 1000))

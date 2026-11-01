@@ -454,38 +454,43 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 8
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 89.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 89.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 89.
+(Font)              <5> on input line 92.
+ [2
 
-Underfull \hbox (badness 1231) in paragraph at lines 139--148
+]
+Underfull \hbox (badness 1231) in paragraph at lines 159--171
 []\T1/lmr/m/n/10.95 The pinned up-stream loader re-turns cam-era ten-sors $\OT1
 /lmr/m/n/10.95 (\OML/lmm/m/it/10.95 C; T; \OT1/lmr/m/n/10.95 3\OML/lmm/m/it/10.
 95 ; H; W\OT1/lmr/m/n/10.95 )$\T1/lmr/m/n/10.95 , ego his-tory, fu-ture po-si-
  []
 
-[2
+[3] (intent_examples [4])
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 254.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 254.
+ [5] (baseline_availability [6]) [7] [8
 
-] [3] [4] (baseline_availability
-Underfull \hbox (badness 1990) in paragraph at lines 53--59
-[]\T1/lmr/bx/n/10.95 Official repos-i-tory URL. \T1/lmr/m/n/10.95 Not found in 
-the checked pa-per record, full text, or GitHub
- []
+] (paper_draft
+[9
 
-[5]) [6] [7
+] [10] [11
 
-] (paper_draft [8
-
-] [9] [10
-
-]) [11
+]) [12
 
 
-] [12
+] [13
 
-] [13]
+] [14] (annotation_guidelines) [15
+
+]
+File: figures/alpamayo15_example_1.png Graphic file (type bmp)
+<figures/alpamayo15_example_1.png>
+File: figures/alpamayo15_example_3.png Graphic file (type bmp)
+<figures/alpamayo15_example_3.png>
+ [16
+
+]
 File: figures/intent_review_synthetic.png Graphic file (type bmp)
 <figures/intent_review_synthetic.png>
 File: figures/adeniyi_trajectories.png Graphic file (type bmp)
@@ -494,40 +499,34 @@ File: figures/adeniyi_longitudinal.png Graphic file (type bmp)
 <figures/adeniyi_longitudinal.png>
 File: figures/adeniyi_lateral.png Graphic file (type bmp)
 <figures/adeniyi_lateral.png>
- [14
+ [17
 
-] [15]
+] [18]
 File: figures/gaussian_noise.png Graphic file (type bmp)
 <figures/gaussian_noise.png>
 File: figures/darkening.png Graphic file (type bmp)
 <figures/darkening.png>
- [16
+
+[19
 
 ]
 File: figures/brightening.png Graphic file (type bmp)
 <figures/brightening.png>
 File: figures/motion_blur.png Graphic file (type bmp)
 <figures/motion_blur.png>
- [17
+ [20
 
 ]
 File: figures/fog.png Graphic file (type bmp)
 <figures/fog.png>
 File: figures/jpeg.png Graphic file (type bmp)
 <figures/jpeg.png>
+ [21
 
-[18
+] (references [22
 
-] (references
-Underfull \hbox (badness 1173) in paragraph at lines 44--48
-[]\T1/lmr/m/n/10.95 X. Wang, J. Wei, D. Schu-ur-mans, Q. Le, E. Chi, S. Narang,
- A. Chowd-h-ery, and D.
- []
-
-[19
-
-] [20]) [21] (Project5_Week3_Report.aux)
+] [23]) [24] (Project5_Week3_Report.aux)
 Package rerunfilecheck Info: File `Project5_Week3_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 37AA317043E49AAD7C61C1E3F1097986;5288.
+(rerunfilecheck)             Checksum: 4D4733160FCCBAF5380A02BBAFFF7833;6168.
  )
-Output written on Project5_Week3_Report.xdv (21 pages, 98956 bytes).
+Output written on Project5_Week3_Report.xdv (24 pages, 116044 bytes).

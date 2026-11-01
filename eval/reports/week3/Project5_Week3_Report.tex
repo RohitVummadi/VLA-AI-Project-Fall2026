@@ -31,10 +31,10 @@ Evidence review: November 1, 2026\par
 \section{Summary}
 The team repository now includes Student A's completed Alpamayo 1 and 1.5
 sampling results, Student B's metric code and split manifests, Student E's
-perturbation component, and this first-pass Student C parser and Student D
-trajectory extractor. The C labels and D examples in this update are provisional
-or synthetic. They do not establish human validation, real-future calibration,
-frozen splits, or CoRS performance.
+perturbation component, and first-pass Student C and D tools. The report gives
+Student A's full runtime sweep and paired examples. C labels and D examples are
+provisional or synthetic. They do not establish human validation, real-future
+calibration, frozen splits, or CoRS performance.
 
 \begin{center}
 \begin{tabular}{ll}
@@ -84,23 +84,40 @@ bfloat16, SDPA, temperature 0.6, top-p 0.98, base seed 42, t0=5.1 s, and a
 xyz ego-frame trajectory at 10 Hz. \texttt{log\_prob} is null because the public
 wrapper does not return token scores. \texttt{runtime\_s} is joint K-call latency
 repeated per row, so the per-clip measurement is counted once.
+For Alpamayo 1.5, means pool 30 clip measurements per configuration (10 clips
+times 3 repeats); for Alpamayo 1, they pool 10 clips from one pass. Peak memory
+is the maximum across those measurements.
 
-\begin{center}\small
+\begin{center}\scriptsize
 \begin{tabular}{llrrrr}
 \toprule
-Model & Graphs & K=16 s/clip & Peak allocated GiB & Peak reserved GiB & 1,300-clip GPU-h \\
+Model & K & Graphs & Mean s/clip & Peak allocated GiB & Peak reserved GiB \\
 \midrule
-Alpamayo 1.5 & off & 4.254835 & 34.976 & 37.521 & 1.536468 \\
-Alpamayo 1.5 & on & 4.331484 & 62.571 & 72.506 & 1.564147 \\
-Alpamayo 1 & off & 4.083216 & 34.606 & 37.455 & 1.474495 \\
-Alpamayo 1 & on & 4.147842 & 61.410 & 70.738 & 1.497832 \\
+Alpamayo 1.5 & 1 & off & 0.934258 & 21.630 & 22.059 \\
+Alpamayo 1.5 & 4 & off & 1.583212 & 24.351 & 25.523 \\
+Alpamayo 1.5 & 8 & off & 3.164635 & 28.062 & 30.045 \\
+Alpamayo 1.5 & 16 & off & 4.254835 & 34.976 & 37.521 \\
+Alpamayo 1.5 & 1 & on & 0.905396 & 23.470 & 24.445 \\
+Alpamayo 1.5 & 4 & on & 1.631524 & 31.349 & 34.242 \\
+Alpamayo 1.5 & 8 & on & 3.202738 & 38.981 & 43.525 \\
+Alpamayo 1.5 & 16 & on & 4.331484 & 62.571 & 72.506 \\
+Alpamayo 1 & 1 & off & 0.830211 & 21.545 & 21.977 \\
+Alpamayo 1 & 4 & off & 1.421748 & 24.209 & 25.457 \\
+Alpamayo 1 & 8 & off & 2.312511 & 27.674 & 29.947 \\
+Alpamayo 1 & 16 & off & 4.083216 & 34.606 & 37.455 \\
+Alpamayo 1 & 1 & on & 0.842581 & 23.337 & 24.229 \\
+Alpamayo 1 & 4 & on & 1.485280 & 31.005 & 33.566 \\
+Alpamayo 1 & 8 & on & 2.354636 & 41.138 & 46.641 \\
+Alpamayo 1 & 16 & on & 4.147842 & 61.410 & 70.738 \\
 \bottomrule
 \end{tabular}
 \end{center}
-The projection is 1300 times measured K=16 seconds divided by 3600; K=16
-already includes sixteen samples. Graphs were slightly slower at K=16 and used
-more peak memory for both measured models. Repeat counts differ, and the models
-ran on different nodes, so this is not a controlled model comparison.
+At K=16, inference-only projections for 1,300 clips are 1.536468 and 1.564147
+GPU-hours for Alpamayo 1.5 with graphs off/on, and 1.474495 and 1.497832 for
+Alpamayo 1 with graphs off/on. The calculation is 1,300 times measured K=16
+seconds divided by 3,600; it does not multiply by 16 again. Graphs were slightly
+slower at K=16 and used more peak memory for both models. Repeat counts differ,
+and the models ran on different nodes, so this is not a controlled comparison.
 
 The original K=8 empty-reasoning failure was recovered with paired retries,
 without relaxing schema validation. Original Alpamayo 1 uses fresh input
@@ -109,10 +126,13 @@ in the handoff; neither establishes universal determinism.
 
 \textbf{Code and provenance.} The \href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/tree/main/submission/student-a/week3-final}{latest Student A report and evidence}
 include the JSONL files, measurements, plots, audit records, and exact source
-snapshots. Team code was merged in PR \href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/2}{\#2};
-the sampled source is pinned to commit \href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/commit/4121c1c8ffa918a2e5a90c40fc6a267431dc8a84}{4121c1c}.
-The result-producing Palmetto jobs and source fingerprints are documented in
-the handoff. It supersedes earlier Student A status notes.
+snapshots. Team sampler code was merged in PR
+\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/2}{\#2}.
+The H100 handoff records the result-producing sampler's SHA-256 and pins the
+NVIDIA model source. The supplied Student A section also says its team result
+code was not committed or pushed~\cite{astudentsection}. Student A must confirm
+which team commit or PR contains the exact Palmetto sampler revision before
+submission.
 
 \subsection{Student B: Owen R., Data and Evaluation}
 \textbf{Work completed.} Owen's branch contains dev/test CSV manifests,
@@ -139,12 +159,15 @@ but the report says the quota is met using turns alone~\cite{owenreport}.
 The pinned upstream loader returns camera tensors $(C,T,3,H,W)$, ego history,
 future positions/rotations, and timestamps~\cite{upstreamloader}. Its defaults
 are four cameras, four image frames, 16 history steps, and 64 future steps.
-Agent boxes/map labels are not returned by that loader interface. NVIDIA's
-dataset card separately lists camera/radar/lidar, ego-motion, autogenerated
-obstacle labels, calibration, metadata, and Alpamayo-aligned partitions~\cite{datasetcard}.
-Autogenerated obstacle labels are not human ground truth. Owen reports open
-map data is not included; map availability was not independently established.
-No local dataset load or collision proxy was executed.
+The attached Owen report describes autogenerated 3D agent boxes with position,
+dimensions, orientation, class, timestamps, and track IDs. Those boxes could
+support a collision proxy, but the pinned loader does not retrieve them; no
+collision proxy was implemented or run. NVIDIA's dataset card separately lists
+camera/radar/lidar, ego-motion, autogenerated obstacle labels, calibration,
+metadata, and Alpamayo-aligned partitions~\cite{datasetcard,owenreport}.
+Autogenerated boxes are not human ground truth. Owen reports open map data is
+not included; map availability was not independently established. No local
+dataset load was executed.
 
 \textbf{Exact results: CSV recomputation.}
 \begin{center}
@@ -160,8 +183,11 @@ Test percentages & 20\% & 15\% & 65\% & 100\% \\
 \end{tabular}
 \end{center}
 Both flags are true for 0 rows. Each split has one unique clip ID per row;
-the dev/test intersection is 0. The CSV totals 60/45/195 for dev and 200/150/650 for test. Each flag column meets
-its stated percentage target. These are manifest values, not verified ground truth.
+the dev/test intersection is 0. The CSV totals 60/45/195 for dev and
+200/150/650 for test. Each flag column meets its stated percentage target.
+Owen's attached DOCX lists 95 dev turns beside 15\%, but 15\% of 300 is 45
+and the exported CSV contains 45. This report uses the CSV values. These are
+manifest values, not verified ground truth.
 
 The metric tests pass 31 cases. The new split audit independently checks required columns, unique IDs, 5.1-second prediction origins, true/false flags, counts, and dev/test overlap. A known-answer ramp has planar errors
 $e_i=0.1i$ meters, $i=1,\ldots,64$. Thus
@@ -219,22 +245,34 @@ conflicting or unsupported actions by returning UNKNOWN. These are rule-based
 suggestions only. The 50 rows still need your review and corrections before
 they can be described as human-validated. No accuracy rate is claimed.
 
-\textbf{Checks and provenance.} Six focused tests cover schema, negation,
+\textbf{Examples from the real-text set.} These parser outputs are provisional;
+full clip IDs and blank review fields remain in the CSV.
+\input{intent_examples}
+Example 5 exposes a likely subject error: the lead vehicle turns, but the parser
+labels the ego intent as \texttt{TURN\_LEFT}. Reviewers should correct it if the
+text does not state an ego turn. The draft guidelines are in the appendix and
+\path{parsing/README.md}.
+
+\textbf{Checks and provenance.} Seven focused tests cover schema, negation,
 directional lane changes, yield/entity terms, and invalid trajectory inputs.
 The provisional parser and extractor are in source commit
-\texttt{76e276a} on this branch. Student C ownership and C2--C4 wording remain open.
+\texttt{76e276a} and draft PR
+\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/6}{\#6}.
+Student C ownership and C2--C4 wording remain open.
 
 \subsection{Student D: Trajectory Intent Extraction}
 \textbf{Work completed.} \path{selection/traj\_intent.py} packages the supplied
 starting thresholds behind the required output keys. It accepts 64 future
 waypoints at 10 Hz in metres and current ego speed; x is forward and positive
-y is left. Longitudinal labels use speed change thresholds of $-1$ and $+1$
-m/s, with STOP also requiring minimum future speed below 0.5 m/s. Turns use
+y is left. STOP requires minimum future speed below 0.5 m/s and final-minus-
+current speed below $-1$ m/s, matching the supplied D starter code. DECELERATE
+uses a final-minus-current speed below $-1$ m/s; ACCELERATE uses above $+1$
+m/s. Turns use
 signed net heading changes above $30^\circ$; lane changes use signed 2--5 m
 lateral offset and heading change below $20^\circ$; offsets under 1 m are KEEP.
 
-\textbf{Synthetic checks and limitation.} Six tests cover straight, stop,
-acceleration, deceleration, signed lane shifts, and invalid input. Eight
+\textbf{Synthetic checks and limitation.} Focused tests cover straight, stop,
+acceleration, deceleration, stationary futures, signed lane shifts, and invalid input. Eight
 synthetic examples are plotted in \path{selection/review/synthetic\_examples.png};
 proposed labels and blank review columns are in its companion \path{synthetic\_examples.csv}. These
 fixtures demonstrate code behavior only. There are no dataset futures or ego
@@ -242,12 +280,15 @@ speeds in the repository, so real calibration, the 30-example review,
 all-candidate histograms, and ground-truth label handoff remain pending.
 
 The extractor returns MAINTAIN for an already stationary future at zero
-current speed. This conflicts with Student B's reported STOP rule. The split
+current speed. This matches the supplied D starter rule but conflicts with
+Student B's rule, which counts an already-stationary vehicle as STOP. The split
 files have not been changed or declared frozen. The extractor sets \texttt{yield}
 false and \texttt{cause\_entities} empty because geometry alone cannot infer them.
 
 \textbf{Code and provenance.} Implementation, audit, and focused tests are in
-source commit \texttt{76e276a}. The original D starting code was inspected at
+source commit \texttt{76e276a} and draft PR
+\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/6}{\#6}.
+The original D starting code was inspected at
 \href{https://github.com/AdeniyiOnaolapo/Trajectory-intent-extractor/tree/5c90e492e15a06958f9c33b59c08c717c71cf3df}{starting source at 5c90e492}.
 These new synthetic checks are not D's historical calibration results.
 
@@ -306,8 +347,9 @@ This is release documentation, not a team training result~\cite{alpa15card,upstr
 \textbf{B: what does a clip/loader provide, and are splits validated?}
 The inspected loader provides multi-camera frames, ego history, future
 positions/rotations, and timestamps. The dataset separately has autogenerated
-obstacle labels, but the loader does not return them. Map availability and
-real coverage are unverified. CSV counts and ID disjointness are checked.
+3D agent boxes, but the loader does not return them. The boxes could support a
+collision proxy, but none was built. Map availability and real coverage are
+unverified. CSV counts and ID disjointness are checked.
 Owen explicitly says coverage/manual review are pending; B/D stationary
 rules conflict, so final frozen status is not established.
 
@@ -376,7 +418,7 @@ code and split-audit code are in source commit \texttt{76e276a}; this report's f
 PDF records its own later revision. Existing split labels remain unverified
 against raw dataset futures and no splits are frozen.
 
-\begin{longtable}{@{}p{0.19\linewidth}p{0.40\linewidth}p{0.35\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
 \toprule
 Artifact & Available evidence & Missing evidence \\
 \midrule
@@ -384,7 +426,7 @@ Artifact & Available evidence & Missing evidence \\
 A code/tests & Source commit 08d4cc2; published GPU evidence and 3 CPU tests & Historical producer logs \\
 B metrics/tests & Source commit 0056ecf; 31 tests passed & Historical run provenance \\
 B split CSVs & Stored at 0056ecf; rows/flags/IDs recomputed & Label script/run; coverage/manual audit \\
-C parser & 50 source-attributed texts, parser, guide, 6 focused tests & Human annotation review and accuracy \\
+C parser & 50 source-attributed texts, parser, guide, 7 focused tests & Human annotation review and accuracy \\
 D extractor & Packaged module, 8 synthetic examples, focused tests & Real futures/speeds, calibration, review, labels \\
 E perturbations & Merged code, 78 passing tests, synthetic condition grid & Model robustness experiment \\
 Paper/baselines & 15 distinct cited papers; dated release review & C2--C4 definitions; team empirical results \\
@@ -438,7 +480,7 @@ Current supplemental checks for this report revision:
 python3 -m unittest tests.test_intents -v
 python3 scripts/audit_splits.py
 \end{verbatim}
-Six focused tests pass. The audit reports dev 300/test 1,000, 0 clip-ID overlap,
+Seven focused tests pass. The audit reports dev 300/test 1,000, 0 clip-ID overlap,
 20\% stop/deceleration and 15\% turn/lane flags in each split. It explicitly
 reports labels unverified and frozen=false. The current branch adds eight
 synthetic trajectory fixtures and 50 provisional reasoning annotations; their
@@ -447,16 +489,18 @@ review fields remain blank. The splits were not edited.
 The environment is Python 3.14.7, NumPy 2.5.2, Pillow 12.3.0, pytest 9.1.1.
 
 \subsection{Configurations, GPU-hours, and revised material}
-No GPU job was executed during report assembly. \textbf{Team cumulative
-GPU-hours: missing}, not zero. When measured $K=16$ time $t_{16}$ seconds per
-clip becomes available, inference-only cost on one GPU is
-$1300t_{16}/3600$ GPU-hours. It already includes 16 samples per call; do not
-multiply by 16 again or sum the duplicated JSONL runtime field. Loading,
-warmup, retries, and additional experiments require separate accounting.
+No new GPU job was executed during report assembly. Student A's listed H100
+allocations total 6,017 seconds, or 1.671389 GPU-hours, across the job IDs in
+the handoff. \textbf{Team cumulative GPU-hours remain unknown}, since complete
+allocation records from all students were not available. The inference-only
+projection for 1,300 clips is $1300t_{16}/3600$ GPU-hours using measured
+$K=16$ seconds per clip. It already includes 16 samples per call; do not
+multiply by 16 again or sum duplicated JSONL runtime fields. Loading, warmup,
+retries, and additional experiments require separate accounting.
 
 The original split CSVs were not modified. The corrected dev count table
-uses the inspected CSV rather than changing labels to match the reported
-95/145 counts. The ramp test's numeric expectations are taken from current
+uses the inspected CSV rather than the attached report's inconsistent 95/145
+turn/neither counts. The ramp test's numeric expectations are taken from current
 Owen code and independently checked against the incomplete report entry.
 Student C annotation review and D dataset validation remain pending;
 provisional labels and synthetic examples are clearly identified.
@@ -465,6 +509,29 @@ The report uses LaTeX, matching the existing PDF's toolchain. Tectonic 0.17.0
 was downloaded to a temporary directory for compilation. Build commands,
 source packaging, and final page-inspection results are recorded in
 \path{TEAM_BUILD.txt}. No email or submission was performed.
+\clearpage
+
+\input{annotation_guidelines}
+\clearpage
+
+\subsection{Student A paired reasoning and trajectory examples}
+These two Alpamayo 1.5 examples are paired model predictions, not ground truth.
+The plots show the sampled 6.4-second ego-frame trajectory. Their exact rows,
+settings, and remaining examples are in the linked Student A handoff.
+\begin{center}
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Example 1.} Alpamayo 1.5, clip prefix \texttt{2a9706b0}, sample 0.\par
+Reasoning: ``Adapt speed for the right curve since the lane bends right ahead.''\par
+\includegraphics[width=\linewidth]{figures/alpamayo15_example_1.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Example 2.} Alpamayo 1.5, clip prefix \texttt{7dd8740b}, sample 0.\par
+Reasoning: ``Keep distance to the lead vehicle since it is directly ahead in our lane.''\par
+\includegraphics[width=\linewidth]{figures/alpamayo15_example_3.png}
+\end{minipage}
+\end{center}
+These examples illustrate paired output formatting only. They do not establish
+trajectory accuracy or reasoning faithfulness.
 \clearpage
 
 \subsection{Student D's supplied figures}
