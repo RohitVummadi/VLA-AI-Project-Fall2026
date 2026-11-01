@@ -1,0 +1,73 @@
+\subsection{Student C annotation guidelines (draft for review)}
+These guidelines apply to the 50 source-attributed reasoning texts in
+\path{parsing/annotations_review.csv}. They define a provisional review
+protocol; they do not establish human validation or parser accuracy.
+
+\paragraph{Annotation unit and evidence.}
+Annotate one reasoning text per row, preserving its clip ID, sample ID, model,
+and seed. Read the complete text. Label the intended action of the ego vehicle
+from explicit language only. Do not infer intent from a lead vehicle's motion,
+road shape, trajectory geometry, ground truth, or whether the described action
+seems safe. Keep the rule parser's output in the proposed columns. Write a
+human correction only after checking the text, and record a short reason for
+ambiguous or changed labels.
+
+\paragraph{Longitudinal action.}
+Use \texttt{STOP} when the text explicitly says the ego vehicle will stop,
+come to a halt, or wait for a road user or control. Use \texttt{DECELERATE}
+for an explicit instruction to slow, brake, or reduce speed without a clear
+stop. Use \texttt{ACCELERATE} for an explicit instruction to accelerate, speed
+up, or increase speed. Use \texttt{MAINTAIN} when it explicitly says to
+continue, proceed, cruise, or maintain speed and gives no conflicting speed
+action. Vague language such as ``adapt speed'' does not identify a direction;
+use \texttt{UNKNOWN} unless the surrounding text clearly specifies it.
+
+The field holds one label even when a sentence describes several phases. If
+the immediate next speed action is clear, annotate that action. For ``slow
+down, then accelerate after merging,'' annotate the first action as the next
+one. If timing, order, or the primary action is unclear, use \texttt{UNKNOWN}
+and explain the issue in \texttt{review\_notes}. The current parser returns
+\texttt{UNKNOWN} when it finds multiple supported speed actions; a reviewer may
+correct this when the text clearly orders them.
+
+\paragraph{Lateral action.}
+Use \texttt{KEEP} for an explicit instruction to stay in the ego vehicle's
+lane or continue straight. Use \texttt{LANE\_CHANGE\_LEFT} or
+\texttt{LANE\_CHANGE\_RIGHT} only when the ego vehicle is explicitly changing
+or merging into the adjacent lane. Use \texttt{TURN\_LEFT} or
+\texttt{TURN\_RIGHT} for an explicit ego turn. A right-bending road does not
+by itself mean that the ego vehicle turns right. A sentence saying that a lead
+vehicle turns left describes that vehicle, not the ego vehicle; if the subject
+is unclear, use \texttt{UNKNOWN} and note it. Nudging around an obstacle is
+not automatically a lane change unless entering another lane is explicit.
+
+\paragraph{Yield and cause entities.}
+Set \texttt{yield=true} only when the text explicitly says the ego vehicle
+will yield, give way, or let another road user pass. Otherwise use
+\texttt{false}. Yield is independent of the other fields, so it can appear
+with \texttt{STOP} or a lateral maneuver. Record named entities only when the
+text identifies them as a reason for the ego action. The current parser's
+canonical vocabulary is \texttt{vehicle}, \texttt{pedestrian},
+\texttt{traffic\_light}, \texttt{intersection}, and \texttt{lane}. Remove
+duplicates. Do not mark a vehicle as a cause merely because the text says no
+vehicle is present. Do not infer entities that the text does not name.
+
+\paragraph{Negation and conflict.}
+Apply negation to the phrase it governs. ``No need to stop'' is not
+\texttt{STOP}; ``do not slow down'' is not \texttt{DECELERATE}. A statement
+that no lead vehicle is ahead does not create a lead-vehicle cause. When the
+scope of a negation is unclear, use \texttt{UNKNOWN} for that action and record
+the ambiguity. If two incompatible actions are stated without a clear order,
+use \texttt{UNKNOWN} rather than selecting whichever keyword appears last.
+
+\paragraph{Review record and limits.}
+Check all four fields against the full text. Correct unsupported parser
+suggestions, especially vague speed phrases, non-ego subjects, negation, and
+compound maneuvers. Keep \texttt{reviewed\_*} blank until a person checks the
+row. Do not use automated tests or parser agreement as a human label. The
+current 50-text sample does not contain examples of every schema class; for
+example, it does not establish performance on \texttt{STOP} or
+\texttt{DECELERATE}. Report the number reviewed, corrections, unresolved
+examples, and agreement only after those quantities are measured. One person's
+review does not establish inter-annotator agreement. Student E's review and
+team confirmation of Student C ownership are still pending.

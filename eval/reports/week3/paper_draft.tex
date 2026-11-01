@@ -53,6 +53,30 @@ not established by this paper draft.
 \item[C4.] \textbf{PLACEHOLDER: definition requires confirmation.}
 \end{description}
 
+\subsection{Method draft: proposed selector}
+For a clip, the proposed method samples $K$ paired reasoning texts and future
+trajectories from the same frozen driving model. A text parser maps each
+reasoning to the intent schema; a trajectory extractor maps each future to
+the corresponding motion intent. The two outputs are compared field by field
+where both provide an interpretable value. Unknown or unsupported fields are
+not treated as agreement. The exact agreement score and field weights remain
+to be specified and validated.
+
+The selector groups candidate pairs by their parsed intent and proposes the
+group with the strongest aggregate agreement as the clip's selected intent.
+Within that group, it proposes the trajectory medoid under a declared
+trajectory-distance metric. A confidence threshold and conservative fallback
+are planned, but their definitions are open. Parser review, trajectory
+calibration, tie handling, distance choice, and threshold selection must be
+settled on the development split before a test evaluation. No selector
+implementation or CoRS result is claimed in this draft.
+
+The planned comparisons are greedy decoding, random-of-$K$, trajectory-only
+medoid, text-majority selection, and oracle best-of-$K$. The oracle is an
+upper-bound reference using future ground truth. The comparison asks whether
+reasoning adds value over trajectory-only selection; it does not establish
+that language causes the selected action.
+
 \textbf{Completed locally versus proposed.}
 Student E's existing image-perturbation component supports six conditions at
 three levels, with 78 documented passing component tests and a labeled
