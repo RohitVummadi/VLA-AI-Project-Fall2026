@@ -1,39 +1,31 @@
-# Week 2 CoRS
+# Student A - Alpamayo model and inference
 
-This repository organizes the Week 2 CoRS project work across sampling, parsing, selection, evaluation, and perturbation. It provides the project layout and team workflow; the model and CoRS pipeline are not implemented here.
+Zach Fogle's Week 3 model/inference implementation and verified results for the VLA/CoRS team.
 
-## Folders
+**[Final Student A report and handoff](submission/student-a/LATEST.md)** | [Sampler usage](sampling/README.md) | [API research](docs/student-a/research.md)
 
-- `sampling/`: sample selection and sampling notes.
-- `parsing/`: input and output parsing work.
-- `selection/`: selection methods and related notes.
-- `eval/`: evaluation scripts, metrics, and reports. Tune on the dev split only.
-- `perturb/`: perturbation methods and related notes.
-- `configs/`: run configurations and frozen hyperparameters.
-- `scripts/`: commands and scripts for repeatable runs.
+## Completed experiments
 
-## Team roles
+- Alpamayo 1.5 stock, ten-clip samples and K=1/4/8/16 benchmarks, graphs off/on: three repeats per configuration.
+- Original Alpamayo 1 stock, ten-clip samples and K=1/4/8/16 benchmarks, graphs off/on: one repeat per configuration.
+- Both models: 160 strictly validated final paired samples each, same/different-seed checks, and three real trajectory examples each.
+- All 16 benchmark configurations are audited; 320 final paired samples and 50 selected unique reasoning texts are delivered.
+- Original-model job 18889420 completed with all stages passing and 47 passing CPU tests. Raw job/source provenance is included in the handoff.
 
-Fill in each name as the team assigns roles.
+The original K=8 failure is recovered only when K==8, without schema relaxation or resampling valid pairs. Original Alpamayo 1 receives per-call copies of its input dictionaries because the upstream wrapper consumes input_ids during warmup. Neither change patches NVIDIA source or checkpoints. Exact historical source snapshots preserve the code that produced each model's results.
 
-| Role | Name |
-| --- | --- |
-| Sampling lead | |
-| Parsing lead | |
-| Selection lead | |
-| Evaluation lead | |
-| Perturbation lead | |
+## Download or inspect
 
-## Model outputs and run records
+See [submission/student-a/week3-final](submission/student-a/week3-final) for the PDF/editable report, runtime/memory CSV, figures, samples, tests/provenance, Student A archive and Student E coordinator archive. The completed experiments do not need rerunning to obtain these outputs. Prior status/watch scripts remain historical and must not be used to infer that results are still pending.
 
-Store model outputs in the team’s shared Palmetto folder, not in this repository. Write one JSONL file per run. Each JSONL line represents one output and must include these fields:
+## Reproduce
 
-`clip_id`, `sample_id`, `model`, `temperature`, `seed`, `reasoning_text`, `trajectory`, `log_prob` (when available), `runtime_s`, and `perturbation`.
+Use the corresponding official Python 3.12 model environment and gated dataset/weights on an allocated compute-node GPU. `python -m sampling.sample --help` describes inputs. `python -m sampling.benchmark --output-dir FRESH_DIRECTORY --ks 1 4 8 16 --repeats 1 -- --model 1 --attention sdpa --clip-ids-file configs/ten_clips.txt` benchmarks the original model; use `--model 1.5` with its environment for 1.5. Add `--cuda-graph` to measure that mode. Preserve the documented seed/settings and a fresh output path.
 
-Reuse cached outputs when the run configuration and inputs match. Use fixed seeds. Log every run’s configuration. Tune only on the dev split. Before running test evaluation, commit the frozen hyperparameters to `configs/` through a pull request.
+`runtime_s` is whole-K latency repeated in each sample row; use one metric per clip. Project 1,300-clip GPU-hours as `1300 * mean_K16_seconds / 3600`, without multiplying by sixteen again. `log_prob` remains null because the public wrapper does not expose it. The report states exclusions and development-set limitations.
 
-## Changes and reviews
+## Team integration
 
-Make changes on a branch and open a pull request targeting `main`. Merge only after at least one teammate approves the pull request. Do not commit project changes directly to `main`.
+Other team components and the existing main.pdf are preserved. Student E must integrate this section with Students B-D/E into the single Project5_Week3_Report.pdf. The package was assembled before publication was authorized and retains that historical validation state; it does not claim a team commit existed when experiments executed. Use exact source fingerprints and the published commit reference for reproducibility.
 
-Repository maintainers should protect `main` with required pull requests and at least one approving review. Require approval from someone other than the pull request author and dismiss stale approvals when new commits are pushed.
+Keep the team repository private as required by the assignment. Work on the Student A branch, review through a pull request, and obtain teammate approval before merging. This workflow does not merge to main, invite collaborators, or send the report.

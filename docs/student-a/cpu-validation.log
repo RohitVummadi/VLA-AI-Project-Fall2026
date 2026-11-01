@@ -1,0 +1,165 @@
+test_both_models_input_contract_and_attention (test_adapter.AdapterTests.test_both_models_input_contract_and_attention) ... ok
+test_graph_configuration_and_bad_rotations (test_adapter.AdapterTests.test_graph_configuration_and_bad_rotations) ... ok
+test_login_host_rejected_before_model_import (test_adapter.HostGuardTests.test_login_host_rejected_before_model_import) ... ok
+test_full_list_preserved (test_batch_inputs.BatchInputTests.test_full_list_preserved) ... ok
+test_non_smoke_requires_ten (test_batch_inputs.BatchInputTests.test_non_smoke_requires_ten) ... ok
+test_smoke_accepts_one_clip (test_batch_inputs.BatchInputTests.test_smoke_accepts_one_clip) ... ok
+test_audit (test_cpu.RunTests.test_audit) ... ok
+test_sample_main_success_and_failure (test_cpu.RunTests.test_sample_main_success_and_failure) ... 2026-10-30 16:10:11,103 INFO Loading model 1.5; 3 clips, K=1, graph=False
+2026-10-30 16:10:11,103 INFO Preparing clip 1/3: a
+2026-10-30 16:10:11,103 INFO a: 1 samples in 2.000s
+2026-10-30 16:10:11,104 INFO Preparing clip 2/3: bad
+2026-10-30 16:10:11,104 ERROR Clip failed: bad
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 270, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/tests/test_cpu.py", line 103, in run_clip
+    if clip=='bad': raise ValueError('fixture error')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: fixture error
+2026-10-30 16:10:11,104 INFO Preparing clip 3/3: b
+2026-10-30 16:10:11,105 INFO b: 1 samples in 2.000s
+2026-10-30 16:10:11,106 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 231, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+ok
+test_aggregate (test_cpu.Tests.test_aggregate) ... ok
+test_bookkeeping (test_cpu.Tests.test_bookkeeping) ... ok
+test_cli (test_cpu.Tests.test_cli) ... usage: python -m unittest [-h] [--clip-ids CLIP_IDS [CLIP_IDS ...]]
+                          [--clip-ids-file CLIP_IDS_FILE]
+                          [--model {1.5,1,nvidia/Alpamayo-1.5-10B,nvidia/Alpamayo-R1-10B}]
+                          [--model-path MODEL_PATH]
+                          [--model-revision MODEL_REVISION]
+                          [--dataset-revision DATASET_REVISION]
+                          [--dataset-local-dir DATASET_LOCAL_DIR]
+                          [--cache-dir CACHE_DIR] [--no-stream] [--k K]
+                          [--temperature TEMPERATURE] [--top-p TOP_P]
+                          [--seed SEED] [--t0-us T0_US]
+                          [--max-generation-length MAX_GENERATION_LENGTH]
+                          --output OUTPUT [--cuda-graph]
+                          [--attention {sdpa,flash_attention_2}]
+                          [--strict-determinism] [--warmup WARMUP]
+                          [--continue-on-error]
+python -m unittest: error: argument --k/-K: must be positive
+ok
+test_files (test_cpu.Tests.test_files) ... ok
+test_json (test_cpu.Tests.test_json) ... ok
+test_plot (test_cpu.Tests.test_plot) ... ok
+test_seed (test_cpu.Tests.test_seed) ... ok
+test_auth_check_required_before_download (test_integrity.AccessTests.test_auth_check_required_before_download) ... ok
+test_oversized_and_unknown_files_never_downloaded (test_integrity.AccessTests.test_oversized_and_unknown_files_never_downloaded) ... ok
+test_changed_source_rejected (test_integrity.BenchmarkProvenanceTests.test_changed_source_rejected) ... ok
+test_existing_later_k_rejected_before_launch (test_integrity.BenchmarkProvenanceTests.test_existing_later_k_rejected_before_launch) ... ok
+test_changed_clip_set_rejected (test_integrity.BenchmarkTests.test_changed_clip_set_rejected) ... ok
+test_forwarded_control_cannot_override (test_integrity.BenchmarkTests.test_forwarded_control_cannot_override) ... usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
+                          [--repeats REPEATS] [--aggregate-only]
+python -m unittest: error: benchmark controls output, K and warmup
+ok
+test_partial_metric_or_failed_run_rejected (test_integrity.BenchmarkTests.test_partial_metric_or_failed_run_rejected) ... ok
+test_existing_sidecars_preserved_without_empty_output (test_integrity.BookkeepingTests.test_existing_sidecars_preserved_without_empty_output) ... 2026-10-30 16:10:11,471 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 231, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+2026-10-30 16:10:11,472 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 231, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+2026-10-30 16:10:11,472 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 231, in main
+    raise FileExistsError('A run artifact already exists; choose a new output path')
+FileExistsError: A run artifact already exists; choose a new output path
+ok
+test_initialization_failure_gets_manifest (test_integrity.BookkeepingTests.test_initialization_failure_gets_manifest) ... 2026-10-30 16:10:11,473 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-10-30 16:10:11,474 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 263, in main
+    runner = Runner(a)
+             ^^^^^^^^^
+  File "/Users/zach/Documents/Codex/2026-10-27/referenced-chatgpt-conversation-this-is-an-2/work/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zach/Documents/Codex/2026-10-27/referenced-chatgpt-conversation-this-is-an-2/work/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zach/Documents/Codex/2026-10-27/referenced-chatgpt-conversation-this-is-an-2/work/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: fixture
+ok
+test_partial_and_interrupt_get_manifest (test_integrity.BookkeepingTests.test_partial_and_interrupt_get_manifest) ... 2026-10-30 16:10:11,475 INFO Loading model 1.5; 2 clips, K=1, graph=False
+2026-10-30 16:10:11,475 INFO Preparing clip 1/2: a
+2026-10-30 16:10:11,476 INFO a: 1 samples in 2.000s
+2026-10-30 16:10:11,476 INFO Preparing clip 2/2: bad
+2026-10-30 16:10:11,476 ERROR Clip failed: bad
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 270, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/tests/test_integrity.py", line 96, in run_clip
+    if clip == 'bad': raise RuntimeError('fixture')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: fixture
+2026-10-30 16:10:11,476 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 270, in main
+    rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/tests/test_integrity.py", line 96, in run_clip
+    if clip == 'bad': raise RuntimeError('fixture')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: fixture
+2026-10-30 16:10:11,477 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-10-30 16:10:11,477 INFO Preparing clip 1/1: interrupt
+ok
+test_wrong_k_never_written (test_integrity.BookkeepingTests.test_wrong_k_never_written) ... 2026-10-30 16:10:11,479 INFO Loading model 1.5; 1 clips, K=4, graph=False
+2026-10-30 16:10:11,479 INFO Preparing clip 1/1: a
+2026-10-30 16:10:11,479 ERROR Clip failed: a
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 272, in main
+    raise ValueError('Runner did not return exactly K aligned samples')
+ValueError: Runner did not return exactly K aligned samples
+2026-10-30 16:10:11,480 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/Users/zach/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an/work/submission-repo/sampling/sample.py", line 272, in main
+    raise ValueError('Runner did not return exactly K aligned samples')
+ValueError: Runner did not return exactly K aligned samples
+ok
+test_cli_invalid_seed_and_output (test_integrity.ContractTests.test_cli_invalid_seed_and_output) ... ok
+test_compare_changed_seed_is_reported (test_integrity.ContractTests.test_compare_changed_seed_is_reported) ... ok
+test_mixed_settings_and_expected_ids (test_integrity.ContractTests.test_mixed_settings_and_expected_ids) ... ok
+test_reject_invalid_fields (test_integrity.ContractTests.test_reject_invalid_fields) ... ok
+test_summary_invalid_metrics (test_integrity.ContractTests.test_summary_invalid_metrics) ... ok
+test_nested_archive_credentials_block_upload (test_publish.PublishTests.test_nested_archive_credentials_block_upload) ... ok
+test_weights_and_symlinks_block_upload (test_publish.PublishTests.test_weights_and_symlinks_block_upload) ... ok
+test_compare_detects_changed_generation_limit_and_source (test_review.ReviewTests.test_compare_detects_changed_generation_limit_and_source) ... ok
+test_prior_clip_rows_released_before_next_inference (test_review.ReviewTests.test_prior_clip_rows_released_before_next_inference) ... 2026-10-30 16:10:11,484 INFO Loading model 1.5; 2 clips, K=1, graph=False
+2026-10-30 16:10:11,484 INFO Preparing clip 1/2: first
+2026-10-30 16:10:11,484 INFO first: 1 samples in 2.000s
+2026-10-30 16:10:11,484 INFO Preparing clip 2/2: second
+2026-10-30 16:10:11,484 INFO second: 1 samples in 2.000s
+ok
+test_seed_all_replays_host_rngs_and_requests_strict_algorithms (test_review.ReviewTests.test_seed_all_replays_host_rngs_and_requests_strict_algorithms) ... ok
+test_stock_copy_changes_only_backend_and_preserves_source (test_stock.StockTests.test_stock_copy_changes_only_backend_and_preserves_source) ... ok
+test_complete_handoff_generates_measured_report_and_three_examples (test_submission.SubmissionTests.test_complete_handoff_generates_measured_report_and_three_examples) ... ok
+test_exit_zero_cannot_hide_missing_results_or_failed_slurm (test_submission.SubmissionTests.test_exit_zero_cannot_hide_missing_results_or_failed_slurm) ... ok
+test_recomputes_evidence_and_does_not_multiply_k_again (test_submission.SubmissionTests.test_recomputes_evidence_and_does_not_multiply_k_again) ... ok
+test_tampered_summary_or_slurm_is_rejected (test_submission.SubmissionTests.test_tampered_summary_or_slurm_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 1.370s
+
+OK

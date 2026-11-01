@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-01T07:23:22.377953+00:00",
+  "python": "3.12.16",
+  "versions": {
+    "alpamayo_r1": "0.1.0",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "transformers": "4.57.1",
+    "physical-ai-av": "0.2.0",
+    "huggingface-hub": "0.36.2"
+  },
+  "upstream_commit": "11a0e01c13a5622377c45ee37d653351453ec43b",
+  "attention": "sdpa",
+  "intentional_uninstalled_dependencies": [
+    "flash-attn>=2.8.3"
+  ],
+  "problems": [],
+  "status": "verified",
+  "model_loaded": false,
+  "dataset_loaded": false,
+  "gpu_inference_run": false
+}

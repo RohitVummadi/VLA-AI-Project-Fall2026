@@ -1,0 +1,1 @@
+{"ks":[1,4,8,16],"repeats":3,"warmup_calls_per_process":1,"temperature":0.6,"top_p":0.98,"seed":42,"num_traj_sets":1,"t0_us":5100000,"max_generation_length":256,"projection_clips":1300,"projection_k":16,"gpus":1}
