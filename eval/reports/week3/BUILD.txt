@@ -1,0 +1,68 @@
+Student E Week 3 report sources
+Research date: 2026-10-25, America/New_York
+
+Files
+student_e_week3.tex: review wrapper, Student E scope, unresolved inputs.
+baseline_availability.tex: Pinocchio and DriveVer release and interface checks.
+paper_draft.tex: working title, introduction, C1-C4 placeholders, 15-paper table.
+references.tex: primary-paper bibliography and release/requirement references.
+research_notes.txt: evidence locations, search scope, and limitations.
+
+Format
+The existing main.pdf identifies its creator as LaTeX with hyperref and its
+producer as pdfTeX. Its original .tex source is not present. These files use
+LaTeX rather than replace that report or change teammates' material. The root
+README assigns reports to eval/, hence eval/reports/week3/.
+
+Build from the repository root with a TeX Live or MiKTeX installation:
+  cd eval/reports/week3
+  pdflatex -interaction=nonstopmode -halt-on-error student_e_week3.tex
+  pdflatex -interaction=nonstopmode -halt-on-error student_e_week3.tex
+
+Expected output:
+  eval/reports/week3/student_e_week3.pdf
+
+LaTeX packages: geometry, fontenc, lmodern, array, booktabs, longtable,
+pdflscape, xurl, hyperref. Bibliography is included directly; BibTeX is not
+required. No TeX compiler or chktex was installed in this environment, so
+these build commands have NOT been executed. Static checks do not establish
+compilation success or final layout quality. Review the landscape table and
+links in a rendered PDF before merging these sections into the team report.
+
+Integrating into the single team report
+Use baseline_availability.tex under Student E's task section. Use
+paper_draft.tex under the running Paper Draft section. Include the bibliography
+once, preserving keys or reconciling them with the team's bibliography. Keep
+these input files together, or adjust the input paths in the parent document.
+The parent preamble needs the packages listed above.
+
+The instructor requires this section order in Project5_Week3_Report.pdf:
+1. Summary, at most one page.
+2. Task sections for Students A-E, with owner names and reproducibility evidence.
+3. Answers to that week's specific questions.
+4. Paper Draft.
+5. Blockers and open questions.
+6. Plan for next week.
+7. Appendix with additional results and run settings.
+
+These Student E sources do not constitute the assembled team report. The
+existing perturbation grid remains at artifacts/perturb/example_grid.png,
+generated with:
+  python3 -m scripts.perturb_grid --seed 4420 --output artifacts/perturb/example_grid.png
+It is a labeled synthetic demo, not a dataset/model experiment. Embed it in
+Student E's robustness task section when assembling the complete report.
+
+Reproducibility references
+Inspected starting HEAD: c62338a25a8e9b621a6ddb5b65df6fa4aba71b60
+Repository: https://github.com/RohitVummadi/VLA-AI-Project-Fall2026
+Branch: student-e/robustness
+The report sources and preceding perturbation work are uncommitted locally.
+The starting HEAD is NOT a producing commit for these new files. Add their
+actual producing commit or PR reference after review, before submission.
+Nothing was committed, pushed, emailed, or submitted for this task.
+
+Required input
+Confirm C2-C4 and C1's final validated wording. Supply Student A-D sections
+and their evidence. Resolve the Oct 27 versus Thursday/Friday schedule
+conflict in the Week 3 email. Share any author-verified baseline release
+links the team already has; missing public links are not proof of non-release.

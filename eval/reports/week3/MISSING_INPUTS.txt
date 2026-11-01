@@ -1,0 +1,38 @@
+Week 3 missing inputs, grouped by teammate
+Draft reviewed October 25, 2026
+
+Zach, Student A
+- Week 3 report and Palmetto/access status.
+- Real 10-clip JSONL, run manifest, producing script revision, and 2-3 plots.
+- Measured runtime/memory for K=1,4,8,16 and a supported GPU-hour estimate.
+- GPU verification of text/trajectory pairing and two-level sampling.
+
+Owen, Student B
+- Correct the supplied report's dev table to match the inspected CSV.
+- Split/label generation script, producing revision, dataset membership,
+  temporal-coverage validation, and manual ground-truth review.
+- Agreement with Adeniyi on already-stationary STOP handling before freeze.
+
+Isaac, provisional Student C
+- Confirm Student C ownership and full preferred author attribution.
+- Parser source/revision, 50 texts with provenance, annotation/negation rules.
+- Directional lane-change schema, parsed examples, tests, and human validation.
+
+Adeniyi, Student D
+- Package the README extractor as selection/traj_intent.py and replace the
+  verified your_project_loader placeholder in the linked CSV writer.
+- Resolve mismatched output keys and directionless lane-change labels.
+- All-candidate histogram, 30 reviewed plots, final thresholds with reasons.
+- Real ground-truth labels and documented handoff to Owen.
+- Stationary STOP rule and schema/sign agreement with Students B and C.
+
+Rohit, Student E / coordinator
+- Producing commit or PR for local perturbation, audit, and report files.
+- Real camera-tensor adapter and dataset-frame figures when inputs arrive.
+- Team/instructor confirmation of C2-C4; C1 wording/results from Student C.
+- A's separate report, C's material, and missing B/D execution evidence.
+- Deadline clarification: October 27, 2026 is stated; recurring Thursday/
+  Friday instructions conflict. No replacement date is assumed.
+
+No report submission, email, collaborator invitation, visibility change, or
+push has been performed. Missing evidence is not a zero-valued result.

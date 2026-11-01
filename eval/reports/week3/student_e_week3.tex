@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array,booktabs,longtable}
+\usepackage{pdflscape}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+
+\title{Project 5, Week 3: Student E Report Sections\\
+\large Paper Draft and Baseline Availability}
+\author{Student E: Rohit Vummadi}
+\date{Research date: October 25, 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Integration copy, not the complete team report.}
+These sections belong in the single \texttt{Project5\_Week3\_Report.pdf}.
+Place the baseline review in Student E's task section and the paper text in
+the running Paper Draft section. Student A--D results remain outside this
+contribution. The instructor's Week 3 email replaces Overleaf with a running
+draft inside the weekly report~\cite{week3}.
+
+\section{Student E: baseline-availability review}
+\input{baseline_availability}
+
+\section{Paper Draft}
+\input{paper_draft}
+
+\section{Blockers and requested confirmations}
+\begin{enumerate}
+\item Confirm the definitions of C2--C4. C1 is identified in the Week 3 email
+as the human-validated parser; its final wording and completion evidence
+must come from Student C. No other contribution numbering was verified.
+\item Provide the current inference, dataset, parser, and selection sections,
+with script links and producing commit or PR references. This checkout has
+no model-run evidence supporting a CoRS performance claim.
+\item Confirm whether the team has author-provided critic or verifier artifacts
+not visible in the public sources reviewed here. Neither proposed learned
+reranking baseline is currently ready to run from verified public artifacts.
+\item Resolve the schedule: the email states October 27, 2026, which is a Tuesday,
+but also gives Thursday evening collection and Friday noon submission times.
+These are inconsistent; no replacement deadline is assumed~\cite{week3}.
+\end{enumerate}
+
+\section{Validation and handoff}
+The 15 paper identities were checked against primary arXiv records. The
+availability review used official project pages, author repositories, the
+Alpamayo model card, and public Hugging Face registry searches. Checked URLs,
+search scope, and access limitations are recorded in \texttt{research\_notes.txt}.
+The earlier local perturbation component and its documented 78 passing tests
+are separate from model robustness evaluation; no model experiment or learned
+reranker was implemented or evaluated for these sections.
+
+This source was checked for resolved citation keys, unique paper identifiers,
+required table columns, included files, and balanced LaTeX environments. No
+TeX compiler is installed here, so PDF compilation and visual layout checks
+remain pending. Build and integration instructions are in \texttt{BUILD.txt}.
+The final report still needs the producing commit or PR reference after review;
+the new sections are local, uncommitted work.
+
+\input{references}
+\end{document}

@@ -1,0 +1,182 @@
+\subsection{Working title}
+CoRS: Training-Free Selection of Driving Trajectories Using Reasoning--Action Agreement
+
+\subsection{Introduction draft}
+Vision-language-action driving models can produce a natural-language account
+of a decision together with a future trajectory. Alpamayo-R1 combines
+Chain-of-Causation reasoning with a diffusion-based trajectory
+decoder~\cite{alpamayo}. This paired output raises a practical question:
+can agreement between stated intent and predicted motion help select a
+trajectory from multiple samples of a frozen model?
+
+Existing evidence motivates this question without answering it for our
+system. Mayumu et al. report 48.3\% mean reasoning--action consistency in
+300 Alpamayo inferences across 100 scenarios~\cite{faithful}.
+Lost in Fog reports \emph{a 5.3$\times$ larger deviation between clean and
+perturbed predictions} when explanations change rather than remain
+unchanged~\cite[Section 4.1, Table 5]{fog}. Specifically, mean L2 deviation
+is 21.82\,m for changed explanations and 4.13\,m for unchanged explanations
+across 15,968 perturbed samples. The comparison concerns prediction
+instability, not a 5.3$\times$ increase in driving failures, collisions, or
+error against ground truth. VLADriveBench further distinguishes observed
+reasoning--action alignment from causal influence~\cite{vladb}.
+
+We propose to investigate Consistency-of-Reasoning Selection (CoRS), following
+the project specification~\cite{week2}. For each clip, the planned method
+samples $K$ reasoning--trajectory pairs, parses intent from language, extracts
+intent from motion, and scores their agreement. It then chooses an intent
+group by agreement-weighted voting and selects a trajectory medoid within
+that group. Confidence estimation and a conservative fallback are also
+proposed. The starting setting is $K=16$; it is not a measured optimum.
+The intended selector adds no model training or simulator rollouts.
+Whether the sampled trajectories have independent reasoning texts remains
+an inference-interface question assigned to Student A~\cite{week3}.
+
+The evaluation will compare CoRS with greedy decoding, random-of-$K$,
+trajectory-only medoid, unweighted text-majority selection, and oracle
+best-of-$K$. The trajectory-only comparison is essential to test whether
+language adds value. The oracle uses ground truth and is an upper bound,
+not a deployable selector. The specified protocol uses a 300-clip dev split
+and a 1,000-clip test split, dev-only tuning, frozen settings, and bootstrap
+intervals~\cite{week2,week3}. These are requirements, not completed dataset
+or evaluation results.
+
+\subsubsection*{Proposed contributions, pending confirmation and evidence}
+\begin{description}
+\item[C1.] \textbf{Confirmed topic, draft placeholder:} a human-validated
+text-to-driving-intent parser, explicitly identified as C1 in the Week 3
+email~\cite{week3}. Insert Student C's agreed wording, annotation protocol,
+validation sample size, and measured results when available. Completion is
+not established by this paper draft.
+\item[C2.] \textbf{PLACEHOLDER: definition requires confirmation.}
+\item[C3.] \textbf{PLACEHOLDER: definition requires confirmation.}
+\item[C4.] \textbf{PLACEHOLDER: definition requires confirmation.}
+\end{description}
+
+\textbf{Completed locally versus proposed.}
+Student E's existing image-perturbation component supports six conditions at
+three levels, with 78 documented passing component tests and a labeled
+synthetic example grid. That is implementation validation only. This
+checkout supplies no CoRS model outputs, learned-reranker implementation,
+trajectory evaluation, or evidence of improved robustness. C1--C4 must not
+be presented as completed empirical contributions at this stage.
+
+\subsection{Related work and comparison rules}
+\textbf{Uses reasoning?} Yes means an explicit language reasoning trace or
+textual plan is generated, assessed, or used for selection. Language
+conditioning, attention scores, and latent visual features alone do not
+qualify. ``Backbone-dependent'' means the added method does not itself
+require a reasoning trace.
+
+\textbf{Test-time?} Yes means the compared contribution changes run-time
+decision computation, for example through sampling, verification, adaptive
+reasoning, pruning, or refinement. Ordinary forward inference of a trained
+policy is not sufficient. Diagnostic studies are marked ``No: study'';
+they inspect inference behavior but do not introduce an executed selector.
+This column does not imply that the method avoids prior training.
+
+\textbf{Training-free?} Yes means the compared inference enhancement can be
+added to already available models without method-specific parameter fitting
+of the policy or an auxiliary scorer. A frozen general-purpose VLM may be
+used. A verifier trained for the method makes it No, even if the base
+policy remains frozen. For whole-model papers, the required model training
+is counted. Diagnostic studies are N/A. SEAL's Yes applies only to runtime
+steering after the reasoning policy exists; MG-Select's optional joint-training
+variant is explicitly separated within its single row.
+
+\textbf{Release notation.} C = runnable research code, W = method-specific
+weights; NF = not found in checked primary sources, not proof of non-release.
+``Pending'' means an author source explicitly announces a future release.
+N/A means the compared contribution introduces no checkpoint to release.
+A website, repository scaffold, or paper license does not establish a
+code or weight release. Availability was researched on October 25, 2026.
+
+Self-consistency provides the sampling-and-voting precedent~\cite{selfconsistency}.
+SEAL uses simulated action outcomes to align actions with a textual
+plan~\cite{seal}; RoboMonkey and RoVer instead introduce trained
+verification components~\cite{robomonkey,rover}. MG-Select offers a useful
+training-free selection comparison, but its joint-training variant must not
+be called training-free~\cite{mgselect}. AdaThinkDrive and CAR-VLA learn
+adaptive reasoning behaviors~\cite{adathink,carvla}, while ETA-VLA and
+FastDriveVLA address inference cost through token reduction rather than
+reasoning--trajectory agreement~\cite{etavla,fastdrive}. These distinctions
+motivate comparison; they do not establish CoRS novelty or performance.
+
+\textbf{Identity reconciliation.}
+Alpamayo-R1 and Alpamayo 1 denote the same renamed release in this row, not
+two papers~\cite{alparelease}. Pinocchio is the critic in
+arXiv:2607.04681, whose full title begins \emph{Do Vision-Language-Action
+Models Mean What They Say?}; the shortened reading-list title is not a second
+paper. SEAL is the method in \emph{Do What You Say}. MG-Select is the method
+in \emph{Verifier-free Test-Time Sampling}. RoVer here is arXiv:2510.10975,
+not a SLAM loop-closure paper. ETA-VLA is arXiv:2603.25766, not an unrelated
+method abbreviated ETA. FastDriveVLA is arXiv:2507.23318, not Fast-dDrive.
+
+\begin{landscape}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{longtable}{@{}L{4.0cm}L{3.0cm}L{2.6cm}L{3.1cm}L{1.4cm}L{6.0cm}@{}}
+\caption{Fifteen distinct papers, starting with the eight-paper project reading list.
+Short model names resolve to exact titles and identifiers in the bibliography.}
+\label{tab:related}\\
+\toprule
+Model/paper & Uses reasoning? & Test-time? & Training-free? & Driving? & Code/weights released? \\
+\midrule
+\endfirsthead
+\toprule
+Model/paper & Uses reasoning? & Test-time? & Training-free? & Driving? & Code/weights released? \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Alpamayo-R1 / Alpamayo 1~\cite{alpamayo}
+& Yes: CoC & No: base policy & No: policy training & Yes
+& C yes; W yes, public model card. Code Apache-2.0; W OpenMDW-1.1~\cite{alparelease}. \\
+Is VLA Reasoning Faithful?~\cite{faithful}
+& Yes: assesses CoC & No: study & N/A: diagnosis & Yes
+& C NF; W N/A for study. Base Alpamayo release is separate. \\
+Lost in Fog~\cite{fog}
+& Yes: compares CoC & No: study & N/A: diagnosis & Yes
+& C NF; W N/A for perturbation study. \\
+VLADriveBench~\cite{vladb}
+& Yes: assesses/intervenes on CoT & No: benchmark & N/A: evaluation & Yes
+& C NF; W N/A for benchmark. Evaluated model releases are separate. \\
+Do What You Say / SEAL~\cite{seal}
+& Yes: plan--outcome alignment & Yes: runtime selection & Yes: steering only & No
+& C yes: policy and LIBERO extensions; W pending per author page~\cite{sealrelease}. \\
+DriveVer~\cite{drivever}
+& No explicit language trace & Yes: verify/refine & No: trained verifier & Yes
+& C NF; W NF. Licenses and runnable API not located. See baseline review. \\
+Self-Consistency~\cite{selfconsistency}
+& Yes: sampled CoT & Yes: decoding/vote & Yes: decoding only & No
+& C NF in checked paper record; W N/A for decoding rule. \\
+Pinocchio faithfulness critic~\cite{pinocchio}
+& Yes: structured trace checks & No: critic-guided RL is core use & No: critic and policy fitting & Yes
+& C pending per official page; W NF. Website/slides are not critic code~\cite{pinrelease}. \\
+AdaThinkDrive~\cite{adathink}
+& Yes: adaptive CoT & Yes: reasoning-mode routing & No: SFT/RL & Yes
+& C pending; W pending in author checklist. Annotations are available~\cite{adarelease}. \\
+CAR-VLA~\cite{carvla}
+& Yes: risk-adaptive modes & Yes: adaptive reasoning & No: SFT/RL & Yes
+& C pending; W NF. Author repository explicitly contains release scaffold~\cite{carrelease}. \\
+RoboMonkey~\cite{robomonkey}
+& No required policy CoT; VLM action judge & Yes: sample/verify & No: verifier training & No
+& C yes; W yes: author-linked monkey-verifier-7b. Not executed here~\cite{monkeyrelease}. \\
+RoVer~\cite{rover}
+& No explicit language trace & Yes: reward-guided sampling & No: trained process reward model & No
+& C NF; W NF in checked paper and repository search. \\
+MG-Select~\cite{mgselect}
+& No explicit language trace & Yes: masked-distribution selection & Yes: base method; No: joint-training variant & No
+& C NF; W NF. Verified author repository is a project website~\cite{mgrelease}. \\
+ETA-VLA~\cite{etavla}
+& No explicit CoT output established & Yes: token sparsification & No: trained fusion/decoder & Yes
+& C NF; W NF in checked primary sources. \\
+FastDriveVLA~\cite{fastdrive}
+& Backbone-dependent; no trace requirement & Yes: token pruning & No: trained ReconPruner & Yes
+& C NF; W NF in checked paper and repository search. \\
+\end{longtable}
+\endgroup
+\end{landscape}
