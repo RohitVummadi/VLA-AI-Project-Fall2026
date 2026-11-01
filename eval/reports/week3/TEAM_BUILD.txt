@@ -97,3 +97,32 @@ recurring Thursday/Friday instructions flagged, without a replacement date.
 
 All work stays local. No commit, push, email, submission, visibility change,
 or collaborator invitation was performed. No GPU/model experiment occurred.
+
+Student E completion branch rebuild, November 1, 2026
+
+The updated team source compiled with Tectonic 0.17.0 for arm64 macOS. The
+compiler and its bundle were fetched from the official Tectonic release and
+stored under /private/tmp/vla-tectonic; they are not repository dependencies.
+The exact successful command from the repository root was:
+  env TECTONIC_CACHE_DIR=/private/tmp/vla-tectonic/cache \
+    /private/tmp/vla-tectonic/tectonic --only-cached --keep-logs \
+    --outdir output/pdf eval/reports/week3/Project5_Week3_Report.tex
+
+The rebuilt output is a 21-page letter PDF. All pages were rendered and
+inspected in a contact sheet, with the first page, Student C/D sections, the
+landscape paper table, supplied trajectory examples, and final references
+also checked at full size. There are no undefined citations or overfull boxes.
+Three underfull spacing warnings remain in paragraphs about the upstream loader,
+baseline availability, and references; visual review found no clipping or
+overlap. The log and PDF are in output/pdf/.
+
+Checks on this branch:
+  python3 -m unittest discover -s tests -v
+  python3 -m pytest -q eval/test_metrics.py perturb/test_perturb.py
+  python3 scripts/audit_splits.py
+  git diff --check
+Results: 59 unit tests and 109 metric/perturbation tests passed. Split audit:
+300 dev, 1,000 test, zero overlapping clip IDs, requested flag counts met,
+labels unverified, frozen=false. Split CSVs are unchanged. No GPU/model test,
+real-future calibration, or human review was performed. Student E's annotation
+and trajectory review is still pending.
