@@ -25,7 +25,6 @@ corpora/
 *.parquet
 *.arrow
 *.feather
-*.csv
 *.tsv
 
 # Generated model outputs and run artifacts
@@ -47,3 +46,5 @@ local-results/
 !submission/student-a/**/*.jsonl
 
 .review-venv/
+.tmp_validation/
+.pytest_cache/
