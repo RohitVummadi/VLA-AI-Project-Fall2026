@@ -1,30 +1,12 @@
-Week 3 follow-up status
-Updated November 1, 2026
+Week 3 remaining inputs after coordinator fixes, November 1, 2026
 
-Student A
-- The report includes the full K=1/4/8/16 runtime and memory sweep and paired reasoning/trajectory examples.
-- Zach identified aa329fa, associated with merged PR #2, as the handoff publication commit. Its run fingerprints and historical source snapshots identify the code used for the Palmetto runs.
-- Listed A job allocations total 1.671389 H100 GPU-hours. Team-wide total is unknown.
+Resolved: B policy precedence, stationary STOP conflict, sustained-stop and deceleration windows, parser's same-set label disagreements, incorrect 23/24 count, overwritten-review regeneration risk, fixed split membership hashes, deadline extension, and report inconsistencies.
 
-Student B
-- The generation notebook, loader, 3,141-candidate checkpoint, and validation files are in the repository. A file-level audit matched all 1,300 selected clip/timestamp/split rows. The full timestamped label audit reports 1,300 eligible clips and matching labels; the split log reports 1,300 passes.
-- Owen's manual review workbook covers 30 clips, 10 per stratum, and records agreement with the exported STOP/deceleration and turn flags for all 30. This sample does not validate all 1,300 clips.
-- The original dataset revision remains unknown. Ask whether Owen can recover it. The older label audit has 1,059 rows; the timestamped audit has all 1,300.
-- B's STOP definition includes already-stationary vehicles. Reconcile it with Student D before freezing labels or splits. Automated agreement does not establish semantic correctness.
-- Box annotations are available for 1,209 clips and absent for 91. No collision proxy exists, and box availability does not prove full temporal coverage.
+Still missing:
+1. An authenticated dataset runtime or raw futures/current speeds/orientations for D calibration, 30 real plotted reviews, and complete candidate-label handoff. Coordinator requested completion without that runtime.
+2. Per-row reviewer identity/date, independent parser checks, cause validation, and review of KEEP/NUDGE protocol assumptions. Never fill these retrospectively without evidence.
+3. The original B dataset acquisition revision. Current manifest hashes preserve current files without recovering historical provenance.
+4. Team-wide gated-access confirmation, instructor collaborator access, and final role/contribution wording approval. Repository privacy is verified.
+5. Team-wide total GPU-hours and delivery confirmation. A's enumerated jobs total 1.671389 H100 GPU-hours. No report was emailed by this workflow.
 
-Student C
-- Student C reports his work is in progress. Parser v1 and annotation guidance are now in the repository, with reviewer fields populated for all 50 reasoning texts.
-- A read-only replay finds 28 of 50 rows differ from the v1 parser in longitudinal or lateral intent. The guide claims 24 UNKNOWN-to-KEEP errors; the replay finds 23. Ask C to reconcile both issues.
-- The review sheet does not identify the reviewer per row. Rohit should inspect/correct the annotations before any human-validation claim.
-- Confirm C2-C4 wording as a team.
-
-Student D
-- The packaged extractor follows the supplied starter thresholds, but B's STOP definition includes already-stationary vehicles and D's does not.
-- B's loader can fetch 64-step futures and ego history with authorized dataset access. The current local environment lacks the dataset and PyTorch packages.
-- After the team provides a compatible authenticated runtime and B/D agree on the STOP rule, calibrate thresholds, generate the histogram and labels, review 30 real plotted trajectories, and hand labels to B.
-
-Student E / coordinator
-- Review the 50 parser annotations and synthetic trajectory examples. The report and source package are drafts, not submitted.
-- Confirm who will add the instructor to the private repository.
-- The October 27 deadline has passed, and the Thursday/Friday schedule has no confirmed replacement date. Confirm the current deadline before submission.
+CoRS accuracy and model robustness are not measured. They remain future work, not fabricated Week 3 results. C2-C4 have proposed wording, not completed contribution claims.

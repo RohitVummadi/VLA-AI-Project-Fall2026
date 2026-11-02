@@ -29,8 +29,8 @@ group by agreement-weighted voting and selects a trajectory medoid within
 that group. Confidence estimation and a conservative fallback are also
 proposed. The starting setting is $K=16$; it is not a measured optimum.
 The intended selector adds no model training or simulator rollouts.
-Whether the sampled trajectories have independent reasoning texts remains
-an inference-interface question assigned to Student A~\cite{week3}.
+Student A confirms aligned reasoning/trajectory sample axes; repeated text can occur.
+Fixed-reasoning two-level sampling is not supported by the tested wrapper~\cite{astudentsection}.
 
 The evaluation will compare CoRS with greedy decoding, random-of-$K$,
 trajectory-only medoid, unweighted text-majority selection, and oracle
@@ -41,18 +41,20 @@ and a 1,000-clip test split, dev-only tuning, frozen settings, and bootstrap
 intervals~\cite{week2,week3}. These are requirements, not completed dataset
 or evaluation results.
 
-\subsubsection*{Proposed contributions, pending confirmation and evidence}
+\subsubsection*{Proposed contributions, pending empirical evidence}
+C1 is the topic named in the Week 3 request. C2--C4 below are proposed working
+wording from the available project plan, not confirmed instructor assignments.
 \begin{description}
-\item[C1.] \textbf{Confirmed topic, draft placeholder:} a human-validated
-text-to-driving-intent parser, explicitly identified as C1 in the Week 3
-email~\cite{week3}. Insert Student C's agreed wording, annotation protocol,
-validation sample size, and measured results when available. Completion is
-not established by this paper draft.
-\item[C2.] \textbf{PLACEHOLDER: definition requires confirmation.}
-\item[C3.] \textbf{PLACEHOLDER: definition requires confirmation.}
-\item[C4.] \textbf{PLACEHOLDER: definition requires confirmation.}
+\item[C1.] Human-reviewed text-to-driving-intent parsing. Fifty supplied review
+texts support parser development; independent validation remains unfinished.
+\item[C2.] A common intent schema for language and geometric motion, with a
+trajectory extractor aligned to B's maneuver policy. Real-data calibration remains unfinished.
+\item[C3.] Training-free candidate selection using reasoning--trajectory
+agreement and trajectory diversity. Selector implementation and results are planned.
+\item[C4.] Reproducible evaluation of selection quality, compute cost, and
+image-perturbation sensitivity on fixed dev/test manifests. Component tests and
+inference timing are available; model-level comparisons remain planned.
 \end{description}
-
 \subsection{Method draft: proposed selector}
 For a clip, the proposed method samples $K$ paired reasoning texts and future
 trajectories from the same frozen driving model. A text parser maps each

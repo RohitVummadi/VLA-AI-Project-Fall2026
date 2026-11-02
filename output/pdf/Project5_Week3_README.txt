@@ -1,0 +1,1 @@
+Use Project5_Week3_Report.pdf as the single report. The ZIP contains editable report sources, exact code/evidence, and verification logs. It records incomplete requirements honestly. No report has been sent by this workflow. See report_source/MISSING_INPUTS.txt and TEAM_BUILD.txt for remaining evidence and build instructions.
