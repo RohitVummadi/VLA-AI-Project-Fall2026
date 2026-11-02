@@ -10,3 +10,5 @@ Still missing:
 5. Team-wide total GPU-hours and delivery confirmation. A's enumerated jobs total 1.671389 H100 GPU-hours. No report was emailed by this workflow.
 
 CoRS accuracy and model robustness are not measured. They remain future work, not fabricated Week 3 results. C2-C4 have proposed wording, not completed contribution claims.
+
+Coordinator communication statement, Rohit Vummadi: "I pinged Adeniyi Kehinde Onaolapo many times on Discord but he never responded." The report documents the team contributions and integration work separately.

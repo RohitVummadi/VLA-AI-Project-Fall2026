@@ -494,22 +494,22 @@ the checked pa-per record, full text, or GitHub
 
 
 ]
-Underfull \hbox (badness 3407) in paragraph at lines 489--490
+Underfull \hbox (badness 3407) in paragraph at lines 494--495
 []|\T1/lmr/m/n/10.95 Historical dataset re-vi-sion un-
  []
 
 
-Underfull \hbox (badness 1215) in paragraph at lines 490--490
+Underfull \hbox (badness 1215) in paragraph at lines 495--495
 []|\T1/lmr/m/n/10.95 Original 50 re-viewed texts; v2 same-set
  []
 
 
-Underfull \hbox (badness 5036) in paragraph at lines 490--491
+Underfull \hbox (badness 5036) in paragraph at lines 495--496
 []|\T1/lmr/m/n/10.95 Independent re-view, iden-ti-ties,
  []
 
 
-Underfull \hbox (badness 3417) in paragraph at lines 491--492
+Underfull \hbox (badness 3417) in paragraph at lines 496--497
 []|\T1/lmr/m/n/10.95 Raw-future cal-i-bra-tion and 30
  []
 
@@ -581,4 +581,4 @@ Underfull \hbox (badness 1173) in paragraph at lines 44--48
 Package rerunfilecheck Info: File `Project5_Week3_Report.out' has not changed.
 (rerunfilecheck)             Checksum: E98400AAAD48CEF00C5A095D8948C0D4;6166.
  )
-Output written on Project5_Week3_Report.xdv (27 pages, 126824 bytes).
+Output written on Project5_Week3_Report.xdv (27 pages, 127796 bytes).

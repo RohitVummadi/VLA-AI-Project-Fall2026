@@ -1,7 +1,7 @@
 Project 5 Week 3, final available-evidence report
 Client review date: November 1, 2026
 Base: 4eeab728d686f93bd93c2fff275b1722220660d5
-Tested local code commit: 7fc80dab510a50465347e57a6a67c8e51cfe273d
+Tested published code commit: 7fc80dab510a50465347e57a6a67c8e51cfe273d
 
 Outputs: output/pdf/Project5_Week3_Report.pdf and Project5_Week3_Report_source.zip
 The PDF is 27 pages. Summary is one page. Annotation guidelines occupy two pages.
@@ -40,5 +40,5 @@ Remaining: raw-future calibration and 30 real plotted reviews; independent parse
 validation and reviewer attribution; original acquisition revision; team-wide
 GPU total and gated access; instructor collaborator access; contribution/role
 confirmation. See MISSING_INPUTS.txt. No new GPU/dataset experiment was run.
-The repository is private. New local commits are not pushed. This report was
+The repository is private. Code commit 7fc80da and report assembly commit 2d62130 were pushed to main; this publication-note refresh is a follow-up commit. This report was
 not emailed by this workflow; historical delivery remains unconfirmed.
