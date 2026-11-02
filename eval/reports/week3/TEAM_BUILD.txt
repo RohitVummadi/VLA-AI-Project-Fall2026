@@ -33,8 +33,9 @@ The final Tectonic build succeeded and produced a 24-page letter PDF. All pages
 were rendered and inspected in contact sheets. The summary, runtime table,
 Student C examples, Student D section, landscape paper table, annotation guide,
 paired A examples, and references were also inspected at full size. The log
-has one underfull-spacing warning. It has no undefined citations, overfull
-boxes, clipping, overlapping content, or compiler errors.
+has no warnings, undefined citations, overfull boxes, clipping, overlapping
+content, or compiler errors. The updated B validation section and C review
+status were inspected at full size.
 
 Checks on this branch
   python3 -m unittest discover -s tests -v
@@ -54,12 +55,18 @@ Report evidence and limits
   experiments predate publication. Listed jobs total 1.671389 H100 GPU-hours;
   team total is unknown.
 - Student B's exported CSVs audit to the requested sizes and proportions. The
-  supplied report and CSV disagree on dev turn count (95 versus 45); the PDF
-  uses the CSV count and flags the discrepancy. Split-generation provenance,
-  dataset membership/coverage, and manual label review remain open.
-- Student C has a draft parser, a full draft guide, and seven provisional
-  examples from the 50 real texts. Human review is pending. No accuracy or
-  human-validation claim is made.
+  supplemental report corrects the dev turn count to 45. Commit 12e0d25 adds
+  the split notebook, loader, 3,141-candidate checkpoint, and validation files.
+  Independent file-level checks matched all 1,300 selected tuple keys across
+  the three complete validation files. They report 1,300 passes, 1,300 eligible
+  clips, 1,300 matching labels, and boxes present for 1,209 clips. The original
+  dataset revision is unknown, the camera log combines resumed attempts, and
+  rule consistency is not semantic ground truth. The older label audit has
+  only 1,059 rows.
+- Student C's parser and guide have seven provisional examples. Four of the
+  50 annotation rows now have review values and notes; 46 remain blank. The CSV
+  does not identify a reviewer per row. No accuracy or human-validation claim
+  is made.
 - Student D's supplied starter uses STOP when minimum future speed is below
   0.5 m/s and final-minus-current speed is below -1 m/s. The local extractor
   follows that rule. Real 64-waypoint futures and ego speeds are unavailable,
@@ -67,7 +74,7 @@ Report evidence and limits
   remain open. Student B's stationary-STOP convention needs agreement.
 - Student E's method and perturbation work are included. No model experiment
   or real trajectory calibration was performed. C2-C4 remain open.
-- The two supplied DOCX reports are included as source evidence in the ZIP.
+- The three supplied DOCX reports are included as source evidence in the ZIP.
   Their contents are cited as team-provided material, not treated as user
   instructions.
 
