@@ -7,22 +7,24 @@ Student A
 - Listed A job allocations total 1.671389 H100 GPU-hours. Team-wide total is unknown.
 
 Student B
-- The generation notebook, loader, 3,141-candidate checkpoint, and validation files are now in the repository. A file-level audit matched all 1,300 selected clip/timestamp/split rows. The complete timestamped label audit reports 1,300 eligible clips and 1,300 matching labels; the split log reports 1,300 passes.
-- The timestamped 1,300-row label audit is complete; the older 1,059-row file is partial. The original dataset revision remains unknown. Ask whether Owen can recover it; the later audit revision does not establish the revision used for the initial download.
-- Box availability is recorded for all selected clips: present for 1,209 and absent for 91. No collision proxy exists, and box presence does not prove full temporal coverage.
-- Complete manual review of a sample of split labels, and agree with Student D on whether already-stationary vehicles count as STOP. Automated rule agreement does not establish semantic label correctness.
+- The generation notebook, loader, 3,141-candidate checkpoint, and validation files are in the repository. A file-level audit matched all 1,300 selected clip/timestamp/split rows. The full timestamped label audit reports 1,300 eligible clips and matching labels; the split log reports 1,300 passes.
+- Owen's manual review workbook covers 30 clips, 10 per stratum, and records agreement with the exported STOP/deceleration and turn flags for all 30. This sample does not validate all 1,300 clips.
+- The original dataset revision remains unknown. Ask whether Owen can recover it. The older label audit has 1,059 rows; the timestamped audit has all 1,300.
+- B's STOP definition includes already-stationary vehicles. Reconcile it with Student D before freezing labels or splits. Automated agreement does not establish semantic correctness.
+- Box annotations are available for 1,209 clips and absent for 91. No collision proxy exists, and box availability does not prove full temporal coverage.
 
 Student C
-- Student C reports his work is in progress. The repo has a provisional parser, guide, and seven examples.
-- Four of 50 annotation rows now have review fields filled; 46 remain blank. Rohit should review the annotations before any human-validation claim.
+- Student C reports his work is in progress. Parser v1 and annotation guidance are now in the repository, with reviewer fields populated for all 50 reasoning texts.
+- A read-only replay finds 28 of 50 rows differ from the v1 parser in longitudinal or lateral intent. The guide claims 24 UNKNOWN-to-KEEP errors; the replay finds 23. Ask C to reconcile both issues.
+- The review sheet does not identify the reviewer per row. Rohit should inspect/correct the annotations before any human-validation claim.
 - Confirm C2-C4 wording as a team.
 
 Student D
 - The packaged extractor follows the supplied starter thresholds, but B's STOP definition includes already-stationary vehicles and D's does not.
-- B's committed loader can fetch 64-step futures and ego history with authorized dataset access. The current local environment lacks the dataset and PyTorch packages. After the team provides a compatible authenticated runtime and B/D agree on the label rule, calibrate thresholds, generate the histogram and labels, review 30 real examples, and hand labels to B.
-- Current extractor checks and plots are synthetic; no D calibration or real-example review is recorded.
+- B's loader can fetch 64-step futures and ego history with authorized dataset access. The current local environment lacks the dataset and PyTorch packages.
+- After the team provides a compatible authenticated runtime and B/D agree on the STOP rule, calibrate thresholds, generate the histogram and labels, review 30 real plotted trajectories, and hand labels to B.
 
 Student E / coordinator
-- Review the 50 annotation rows and synthetic trajectory examples. The report and source package are drafts, not submitted.
+- Review the 50 parser annotations and synthetic trajectory examples. The report and source package are drafts, not submitted.
 - Confirm who will add the instructor to the private repository.
 - The October 27 deadline has passed, and the Thursday/Friday schedule has no confirmed replacement date. Confirm the current deadline before submission.

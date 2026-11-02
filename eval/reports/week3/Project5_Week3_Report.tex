@@ -43,7 +43,7 @@ New local component checks & Verified result \\
 \midrule
 Student A published paired samples & 320 across both models \\
 Student B split audit & 300 dev; 1,000 test; 0 overlap \\
-Provisional C annotations & 4 review entries; 46 of 50 pending \\
+Student C parser v1 & 50 reviewed rows; 28 long/lat mismatches \\
 D extractor checks & 8 synthetic examples; dataset calibration pending \\
 Student E perturbation tests & 78 passed \\
 Split class flags, dev & 60 stop/deceleration; 45 turns \\
@@ -62,8 +62,9 @@ clips eligible and label-matched, 1,300/1,300 validation passes, and boxes
 available for 1,209/1,300 clips. This verifies the published records, not the
 semantic correctness of the maneuver rules. The original dataset revision is
 unknown; the validation log accumulated resumed attempts. Splits remain
-unchanged and unfrozen. Four of 50 parser annotations now have review fields
-filled; the other 46 remain pending. D's examples remain synthetic.
+unchanged and unfrozen. The original parser review sheet has four completed
+rows; the newer v1 sheet records reviewed labels for all 50, with 28 rows still
+differing in longitudinal or lateral intent. D's examples remain synthetic.
 Student A's published GPU results are reported below; no new GPU or robustness
 experiment was run for this update.
 
@@ -210,6 +211,14 @@ recomputed from B's rules. This does not validate the rules as human ground
 truth. The older \texttt{split\_label\_audit.csv} has 1,059 rows; the complete
 file is \texttt{split\_label\_audit\_20261101\_195624.csv}.
 
+The manual-review workbook records 30 clips, with 10 from each stratum and
+15 each from dev and test. All 30 clip IDs, timestamps, splits, and flags match
+the exported manifests. Reviewer Owen marked both maneuver flags as agreeing
+for every row. Two longitudinal and three lateral intent entries are marked
+\texttt{UNCERTAIN}. This is a sample audit of B's split labels; it is not D's
+required review of 30 plotted future trajectories.
+\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/blob/700818b5860b3651bd053d59f306316eba4bed8c/configs/splits/validation/manual_label_review_30.csv.xlsx}{Manual-review workbook}.
+
 The metric tests pass 31 cases. The new split audit independently checks required columns, unique IDs, 5.1-second prediction origins, true/false flags, counts, and dev/test overlap. A known-answer ramp has planar errors
 $e_i=0.1i$ meters, $i=1,\ldots,64$. Thus
 \[
@@ -255,36 +264,44 @@ splits unfrozen until B and D reconcile this difference and document any
 label changes.
 
 \subsection{Student C: Reasoning Parser (work in progress)}
-\textbf{Work completed.} A first-pass rule parser and annotation guide are
-included at \path{parsing/intent.py} and \path{parsing/README.md}. The source file
+\textbf{Work completed.} Parser v1 and its annotation guide are included at
+\path{parsing/intent.py} and \path{parsing/annotation_guidelines.md}. The source file
 \path{submission/student-a/week3-final/handoff/reasoning\_50\_unique.jsonl} supplies
 50 distinct real model-generated reasoning texts with clip, sample, model,
-and seed provenance. Provisional outputs and review fields are in
-\path{parsing/annotations\_review.csv}. Four rows now have review labels and
-notes populated in commit \texttt{2dab010}; 46 rows remain blank. Reviewer
-identity is not recorded per row.
+and seed provenance. Parser v1 outputs and reviewed fields for all 50 texts are
+in \path{parsing/annotations\_review_v1.csv}; reviewer identity is not recorded
+per row. The earlier \path{parsing/annotations\_review.csv} has only four
+completed review rows.
 
 \textbf{Schema and review status.} Each proposed annotation uses the required
 \texttt{long}, \texttt{lat}, \texttt{yield}, and \texttt{cause\_entities} values. Rules handle common explicit
-actions, directional lane changes, a short entity vocabulary, negation, and
-conflicting or unsupported actions by returning UNKNOWN. These are rule-based
-suggestions only. The 50 rows still need review and corrections before the set
-can be described as human-validated. No accuracy rate is claimed.
+actions, future-clause trimming, subject attribution, and an expanded cause
+vocabulary. A read-only replay of both parser versions against the v1 review
+sheet finds long/lat differences on 45/50 v0 rows and 28/50 v1 rows. In v1,
+6 long labels and 23 lat labels differ; yield matches all 50. These are
+parser-to-review-sheet disagreements, not an accuracy estimate. The sheet does
+not identify its reviewer per row. The guide says 24 UNKNOWN-to-KEEP lateral
+errors; replay finds 23. Ask Student C to reconcile that count. No human-
+validation or accuracy claim is made.
 
-\textbf{Examples from the real-text set.} These parser outputs are provisional;
-full clip IDs and review status remain in the CSV.
+\textbf{Examples from the real-text set.} These outputs remain provisional;
+the v1 sheet records proposed and reviewed labels for all 50 rows.
 \input{intent_examples}
 Example 5 exposes a likely subject error: the lead vehicle turns, but the parser
 labels the ego intent as \texttt{TURN\_LEFT}. Reviewers should correct it if the
 text does not state an ego turn. The draft guidelines are in the appendix and
-\path{parsing/README.md}.
+\path{parsing/annotation_guidelines.md}.
 
-\textbf{Checks and provenance.} Seven focused tests cover schema, negation,
-directional lane changes, yield/entity terms, and invalid trajectory inputs.
-The provisional parser and extractor are in source commit
-\texttt{76e276a} and draft PR
-\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/6}{\#6}.
-Student C reports that his work is in progress; C2--C4 wording remains open.
+\textbf{Checks and provenance.} Seven focused tests from the earlier parser
+cover schema, negation, directional lane changes, yield/entity terms, and
+invalid trajectory inputs. The latest parser change adds no tests; they were
+not rerun here. Parser v1 is in commit
+\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/commit/dba6bdddd0af0cfb37553b5f8c49eed7cdafe68a}{dba6bdd};
+the final guide and review sheet are in
+\href{https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/commit/06056efe9617fa295682b5064dcd69fcbdc1ac2c}{06056ef}.
+Student C reports work in progress;
+28 reviewed disagreements and the guide's 23/24 count mismatch remain open.
+C2--C4 wording remains open.
 
 \subsection{Student D: Trajectory Intent Extraction}
 \textbf{Work completed.} \path{selection/traj\_intent.py} packages the supplied
@@ -376,13 +393,15 @@ positions/rotations, and timestamps. The dataset separately has autogenerated
 3D agent boxes, but the loader does not return them. The boxes could support a
 collision proxy, but none was built. Map availability and real coverage are
 unverified. CSV counts and ID disjointness are checked.
-Owen explicitly says coverage/manual review are pending; B/D stationary
-rules conflict, so final frozen status is not established.
+Owen's 30-row manual split review confirms the exported flags for its sample.
+The original dataset revision remains unknown, and B/D stationary rules
+conflict, so final frozen status is not established.
 
 \textbf{C: schema, keyword/negation handling, examples, guidelines?}
-A provisional rule parser and guide cover the required schema. Fifty real
-texts have provenance and proposed labels, but human review is pending. No
-parser accuracy or validation result is claimed.
+Parser v1 has proposed and reviewed fields for all 50 real texts. It still
+differs from the review sheet on 28 rows in longitudinal or lateral intent.
+The sheet does not identify its reviewer per row, so no parser accuracy or
+human-validation claim is made.
 
 \textbf{D: thresholds, all-clip histogram, visual checks, labels/handoff?}
 A first-pass extractor packages the supplied thresholds and signed lane labels.
@@ -408,14 +427,13 @@ reranker is implemented or evaluated. See the dated primary-source review above.
 real plots, and source/job provenance are now in the published handoff. The
 team needs to confirm these are the accepted Week 3 results and retain the
 handoff references.
-\item[Student B:] Confirm whether the complete timestamped audit supersedes the
-older 1,059-row audit file, supply the original dataset revision if recoverable,
-and agree on stationary STOP semantics with Student D before freezing manifests.
-Current outputs report all 1,300 selected clips passing validation and matching
-B's rules; they do not establish semantic label correctness.
-\item[Student C:] Finish the parser/annotation handoff and report what remains.
-Four review rows are filled and 46 are blank. Rohit must review/correct the
-annotations before human validation can be claimed. Confirm C2--C4 wording as a team.
+\item[Student B:] Recover the original dataset revision if possible and agree
+on stationary STOP semantics with Student D before freezing manifests. The
+30-row manual sample agrees with the exported B flags; the automated audit
+does not establish semantic correctness for every clip.
+\item[Student C:] Reconcile the 28 v1 parser/review disagreements and the
+guide's 23-versus-24 lateral-error count. Rohit should review the 50 rows
+before any human-validation claim. Confirm C2--C4 wording as a team.
 \item[Student D:] Review the packaged extractor and signed lane convention;
 provide real futures and current speeds, calibrate thresholds, review 30 real
 examples, and supply labels/histogram and B handoff evidence.
@@ -453,8 +471,8 @@ Artifact & Available evidence & Missing evidence \\
 \endhead
 A code/tests & Source commit 08d4cc2; published GPU evidence and 3 CPU tests & Historical producer logs \\
 B metrics/tests & Source commit 0056ecf; 31 tests passed & Historical run provenance \\
-B split evidence & Notebook, loader, 3,141-candidate checkpoint, 1,300-row validation files & Original dataset revision; independent semantic review \\
-C parser & 50 source-attributed texts, parser, guide, 7 focused tests & Human annotation review and accuracy \\
+B split evidence & Notebook, loader, 3,141-candidate checkpoint, 1,300-row validation files, 30 manual checks & Original dataset revision; semantic review outside sampled clips \\
+C parser & 50 reviewed rows, parser v1, guide & 28 long/lat disagreements; reviewer identity and protocol \\
 D extractor & Packaged module, 8 synthetic examples, focused tests & Real futures/speeds, calibration, review, labels \\
 E perturbations & Merged code, 78 passing tests, synthetic condition grid & Model robustness experiment \\
 Paper/baselines & 15 distinct cited papers; dated release review & C2--C4 definitions; team empirical results \\
@@ -474,9 +492,10 @@ Adeniyi: \path{4c6a467c7960ce467987208cda913700cda67af3c3797e68eb9530685c867a11}
 Owen supplemental: \path{7cc704e3c255ebe161d67969a752fbaeca8f5d085927872481cc9450ceb25fe8}
 \end{quote}
 Student A\textquotesingle s later handoff is linked in the task section above.
-Student C reports his assigned work is in progress. The parser materials are a
-first-pass coordinator implementation; 4 review rows are filled and 46 remain
-blank. Full names beyond verified attributions are not invented.
+Student C reports his assigned work is in progress. Parser v1's review sheet
+contains 50 reviewed rows; 28 differ from parser output on long/lat. The sheet
+does not identify a reviewer per row. Full names beyond verified attributions
+are not invented.
 
 \subsection{New execution commands and source snapshots}
 Run from the repository root:
@@ -532,10 +551,11 @@ multiply by 16 again or sum duplicated JSONL runtime fields. Loading, warmup,
 retries, and additional experiments require separate accounting.
 
 The original split CSVs were not modified. The corrected dev count is 45 turns;
-the new supplemental B report agrees with the CSV. The older label audit has
-1,059 rows; the timestamped audit has all 1,300. Four annotation rows have
-review entries, while 46 remain blank. The B/D STOP conflict and real-example
-review remain open.
+the supplemental B report agrees with the CSV. Owen's manual-review workbook
+checks 30 clips, 10 per stratum; all 30 rows match their split flags. The older
+label audit has 1,059 rows; the timestamped audit has all 1,300. Parser v1 has
+review fields for all 50 texts, with 28 long/lat disagreements. The B/D STOP
+conflict and D's plotted real-example review remain open.
 
 The report uses LaTeX, matching the existing PDF's toolchain. Tectonic 0.17.0
 was downloaded to a temporary directory for compilation. Build commands,
