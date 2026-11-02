@@ -449,19 +449,19 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 9
-0.
+1.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 98.
+(Font)              <5> on input line 99.
  [2
 
-] [3] (intent_examples [4])
+] [3] [4] (intent_examples)
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 280.
+(Font)              <10> on input line 293.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 280.
+(Font)              <7> on input line 293.
  [5] (baseline_availability
 [6]) [7] [8
 
@@ -522,4 +522,4 @@ File: figures/jpeg.png Graphic file (type bmp)
 Package rerunfilecheck Info: File `Project5_Week3_Report.out' has not changed.
 (rerunfilecheck)             Checksum: 608862788F1CAAEFA18E2E4E31B4203E;6098.
  )
-Output written on Project5_Week3_Report.xdv (24 pages, 119584 bytes).
+Output written on Project5_Week3_Report.xdv (24 pages, 121612 bytes).
