@@ -1,39 +1,56 @@
-# Week 2 CoRS
+# VLA / CoRS, Fall 2026
 
-This repository organizes the Week 2 CoRS project work across sampling, parsing, selection, evaluation, and perturbation. It provides the project layout and team workflow; the model and CoRS pipeline are not implemented here.
+Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and camera perturbations. The merged code contains Students A, B, and E's components. The full CoRS pipeline is not yet connected: `parsing/` and `selection/` contain placeholders, and camera perturbations are not wired into the sampler.
 
-## Folders
+## Where to start
 
-- `sampling/`: sample selection and sampling notes.
-- `parsing/`: input and output parsing work.
-- `selection/`: selection methods and related notes.
-- `eval/`: evaluation scripts, metrics, and reports. Tune on the dev split only.
-- `perturb/`: perturbation methods and related notes.
-- `configs/`: run configurations and frozen hyperparameters.
-- `scripts/`: commands and scripts for repeatable runs.
+| Component | Location | Current contents |
+| --- | --- | --- |
+| Sampling, Student A | [sampling/](sampling/README.md) | Alpamayo 1 and 1.5 sampling, runtime and GPU-memory benchmarks |
+| Splits and evaluation, Student B | [eval/metrics.py](eval/metrics.py), [configs/splits/](configs/splits/) | Dev/test CSVs, ADE/FDE, paired bootstrap confidence intervals |
+| Camera perturbations, Student E | [perturb/](perturb/README.md) | Six perturbations at three severity levels, tests, example-grid generator |
+| Parsing and selection | [parsing/](parsing/), [selection/](selection/) | Placeholders for team integration |
+| Run settings and tools | [configs/](configs/), [scripts/](scripts/) | Clip manifests, benchmark settings, cluster and evidence scripts |
 
-## Team roles
+## Reports and experimental evidence
 
-Fill in each name as the team assigns roles.
+- [Student A's latest handoff](submission/student-a/LATEST.md): reports, paired samples, runtime/memory tables, figures, archives, and exact source snapshots for Alpamayo 1 and 1.5.
+- [Week 3 team report PDF](output/pdf/Project5_Week3_Report.pdf) and [editable LaTeX sources](eval/reports/week3/Project5_Week3_Report.tex). This report and Student A's later handoff were assembled separately; their presence does not establish that the team PDF includes the latest handoff.
+- [Week 2 literature review](main.pdf).
 
-| Role | Name |
-| --- | --- |
-| Sampling lead | |
-| Parsing lead | |
-| Selection lead | |
-| Evaluation lead | |
-| Perturbation lead | |
+Student A's published handoff contains 320 final paired samples across both models and 16 model/K/CUDA-graph configurations. Read its report for settings, repeat counts, and limitations. Perturbation tests and demo figures validate the image component; they do not establish model robustness results.
 
-## Model outputs and run records
+Older status notes in [docs/history/](docs/history/), dated Student A validation/setup documents, and archived report checklists describe their original runs. They can say results or publication were pending. Use the latest handoff for Student A's delivered results. Preserve archived files and their checksums.
 
-Store model outputs in the team’s shared Palmetto folder, not in this repository. Write one JSONL file per run. Each JSONL line represents one output and must include these fields:
+## Local checks
 
-`clip_id`, `sample_id`, `model`, `temperature`, `seed`, `reasoning_text`, `trajectory`, `log_prob` (when available), `runtime_s`, and `perturbation`.
+Run these commands from the repository root in an environment with NumPy, Matplotlib, Pillow, and pytest:
 
-Reuse cached outputs when the run configuration and inputs match. Use fixed seeds. Log every run’s configuration. Tune only on the dev split. Before running test evaluation, commit the frozen hyperparameters to `configs/` through a pull request.
+```sh
+python -m pip install -r requirements-review.txt -r perturb/requirements.txt
+python -m unittest discover -s tests -v
+python -m pytest -q eval/test_metrics.py perturb/test_perturb.py
+```
 
-## Changes and reviews
+These are CPU component checks. They do not require model weights or a GPU. The pinned perturbation dependencies record its tested Python 3.14 environment; GPU inference uses separate official Python 3.12 model environments. See the [sampling guide](sampling/README.md) for GPU requirements and commands.
 
-Make changes on a branch and open a pull request targeting `main`. Merge only after at least one teammate approves the pull request. Do not commit project changes directly to `main`.
+## Shared output contract
 
-Repository maintainers should protect `main` with required pull requests and at least one approving review. Require approval from someone other than the pull request author and dismiss stale approvals when new commits are pushed.
+Write one JSONL row per paired reasoning and trajectory sample. The [sampler validator](sampling/common.py) requires:
+
+`clip_id`, `sample_id`, `model`, `temperature`, `seed`, `reasoning_text`, `trajectory`, `log_prob`, `runtime_s`, and `perturbation`.
+
+- `trajectory` contains 64 finite xyz waypoints in the ego frame at 10 Hz, from 0.1 to 6.4 seconds after the prediction origin.
+- `reasoning_text` must be nonempty. `log_prob` is `null` when the model API does not expose it.
+- `runtime_s` is the whole-K inference latency repeated in each row. Use one timing measurement per clip; do not sum repeated row values.
+- The current sampler writes `perturbation: null`. Future corrupted-input runs must record the applied condition, severity, and perturbation seed.
+
+Keep full run outputs in shared Palmetto storage. Reviewed Student A handoff files under `submission/student-a/` are the tracked evidence exception. Keep credentials, model weights, raw datasets, and local run artifacts out of commits.
+
+## Evaluation and team workflow
+
+`trajectory_metrics` accepts matching arrays shaped `(N, 64, 2)` or `(N, 64, 3)` and evaluates x-y error in meters at 1, 3, and 6.4 seconds. Align predictions and ground truth by clip, time, and ego frame before calling it. `paired_bootstrap_ci` compares aligned per-clip scores using 1,000 resamples and a 95% interval by default.
+
+Tune only on the dev split. Freeze hyperparameters in `configs/` through a pull request before test evaluation. Reuse cached outputs only when inputs and run settings match, use fixed seeds, and retain run provenance.
+
+Keep the team repository private as required by the assignment. Create a branch from current `main`, open a pull request targeting `main`, and obtain at least one teammate approval before merging. See the component guides for their interfaces and remaining integration work.

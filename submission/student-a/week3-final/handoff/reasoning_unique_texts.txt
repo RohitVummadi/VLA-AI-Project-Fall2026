@@ -1,0 +1,36 @@
+Adapt speed for the right curve since the lane bends right ahead
+Keep lane since the lane is clear and no lead vehicle is ahead
+Keep lane since the lane is clear ahead
+Keep distance to the lead vehicle since it is directly ahead in our lane
+Change to the left and merge into our lane due to starting near the right shoulder with a clear left lane, then accelerate once centered for stable cruising at night.
+Change lanes to the left due to a clear adjacent left lane and the planned path crossing the left lane divider, then accelerate once the merge is complete since there are no slow or blocking vehicles ahead in either lane but nighttime visibility requires a cautious but timely merge
+Change lanes to the left and slow down due to preparing for a left-side exit/turn and ensuring clearance with vehicles already traveling in that lane; after completing the merge, increase speed because the left lane is clear and well-defined by markings, enabling a safe merge and acceleration.
+Change to the left lane due to planned routing and lane geometry, decelerating to create a safe gap for the merge in low visibility, then accelerating after completing it.
+Change lanes to the left due to a clear left lane and the planned path crossing the lane divider, then accelerate once established in the left lane since no vehicles block the merge.
+Lane change to the left due to slowing traffic ahead in our lane and a clear gap in the adjacent left lane, then accelerate after merging to match left-lane traffic speed under low-visibility night conditions and nearby roadside cones that require cautious positioning after the merge.
+Lane change to the left due to a clear adjacent left lane and planned route, with deceleration to execute the merge safely in low-visibility conditions; after completing it, accelerate as the path ahead is clear with only distant traffic, then continue with rightward acceleration.
+Change lane to the left due to a clear adjacent left lane and planned path crossing the center divider, then accelerate once the merge is complete because there are no nearby vehicles blocking the maneuver and the left lane is open for development/braking.
+Change lanes to the left and slow down due to taking a left exit/turn in low-visibility conditions, then accelerate once the lane change is completed with no conflicting traffic ahead or behind.
+Change lanes to the left and slow due to a clear left lane, a planned leftward path, and low nighttime visibility requiring a cautious merge and reduced speed after the lane change.
+Change lanes to the left due to route positioning and better alignment with the roadway, decelerating to execute the maneuver safely under low-visibility night conditions with no immediate lead vehicles constraining the maneuver; then accelerating once stabilized in the left lane.
+Change lane to the left due to a clear adjacent left lane and the planned path crossing the dashed lane boundary, then accelerate once the merge is complete since no slow lead vehicles or hazards are present ahead
+Change lanes to the left due to a clear adjacent left lane and lane geometry, slowing to execute a smooth merge and then accelerating once established in the new lane.
+Change lanes to the left due to a clear left lane and the planned path crossing the dashed divider, then accelerate once established in the new lane with no conflicting traffic ahead or behind.
+Keep distance to the lead vehicle since it is moving slowly ahead
+Keep distance to the lead vehicle since it is slowing ahead
+Adapt speed to maintain a safe distance from the lead vehicle since it is slowing ahead
+Adapt speed for the right curve since a curve warning sign indicates a bend ahead
+Adapt speed for the right curve since the road bends right ahead
+Nudge to the left to clear the roadwork barricade blocking the right side of our lane
+Nudge left to clear the roadside barricade blocking the right side of our lane
+Nudge to the left to clear the roadside barricade blocking the right side of our lane
+Nudge to the left to clear the construction barricade blocking the right side of the lane
+Yield due to a pedestrian walking into our lane ahead
+Nudge to the left to clear the construction barricade blocking the right side of our lane
+Nudge to the left to clear the parked vehicle blocking the right side of our lane
+Nudge to the left to clear the barricade blocking the right side of our lane
+Nudge to the left to clear the roadwork barricade blocking the right side of the lane
+Nudge left due to the barricade blocking the right side of our lane
+Nudge to the left to clear the construction barrier blocking the right side of our lane
+Turn left through the intersection since the left-turn traffic light is green
+Turn left at the intersection since the traffic light is green

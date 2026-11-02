@@ -1,0 +1,91 @@
+\textbf{Research date: October 25, 2026.}
+Neither requested baseline has a verified runnable public reranking interface
+available from the checked releases. This is an availability finding, not an
+implementation or evaluation result. A future frozen-critic baseline would
+still use a previously trained scorer and should be reported separately from
+a method requiring no additional learned scoring component.
+
+\subsection{Pinocchio critic, arXiv:2607.04681}
+\textbf{Identity.} Matthew Foutter et al., \emph{Do Vision-Language-Action
+Models Mean What They Say? On the Role of Faithfulness in Embodied Reasoning},
+2026~\cite{pinocchio}. Paper: \url{https://arxiv.org/abs/2607.04681}.
+
+\textbf{Official release locations.}
+Project: \url{https://mjf-su.github.io/pinocchio/}.
+The associated public repository is
+\url{https://github.com/mjf-su/pinocchio}; it hosts the project page and slides,
+not a verified critic implementation. Its root contains \texttt{index.html}
+and \texttt{slides.pptx}. The page labels code as forthcoming~\cite{pinrelease}.
+No separate official critic-code repository URL was found.
+
+\textbf{Weights URL and status.} No official critic checkpoint or model-card
+URL found. Public Hugging Face name-search results included unrelated models
+but no artifact linked to this paper or its authors. This is \emph{not found},
+not confirmation that no public or private release exists.
+
+\textbf{Code license.} No critic-code license found.
+\textbf{Weights license.} No critic-weights license or model card found.
+The paper's distribution license and website access do not grant permissions
+for a missing critic implementation or checkpoint.
+
+\textbf{Could the interface rerank $K$ trajectories?}
+No released callable critic interface was verified. At the paper level, the
+Qwen3-VL-4B-Instruct-based critic predicts consistency probabilities over five
+observation/reasoning/action relationships~\cite[Sections 5.2 and 6.1]{pinocchio}.
+\emph{Proposed adaptation:} score each candidate's structured trace and trajectory,
+then select using an agreed aggregate of those probabilities. This is a
+design inference, not a demonstrated reranker.
+
+\textbf{Blockers.} Missing critic code, checkpoint, license terms, inference
+environment, and executable preprocessing/prompt contract. Candidate reasoning
+must map to the paper's scene-description, justification, and meta-action
+structure; trajectory rendering, speed profiles, probability extraction, and
+score aggregation require verification. A generic base-model checkpoint is
+not a substitute for the trained critic. No dependency installation, GPU
+memory measurement, or end-to-end compatibility check was performed.
+
+\subsection{DriveVer, arXiv:2607.00399}
+\textbf{Identity.} Chong He, Yuechen Luo, Fang Li, Shaoqing Xu, and Fuxi Wen,
+\emph{DriveVer: Lightweight Trajectory Evaluator as Test-Time Verifier for
+Autonomous Driving}, 2026~\cite{drivever}.
+Paper: \url{https://arxiv.org/abs/2607.00399}.
+
+\textbf{Official repository URL.} Not found in the checked paper record,
+full text, or GitHub name/description searches. No author-verified implementation
+was identified; unrelated repositories with similar names were excluded.
+\textbf{Official weights URL.} Not found in the paper or public Hugging Face
+name search. Both findings mean \emph{not found}; neither is an author-confirmed
+statement that release has not occurred.
+
+\textbf{Code license.} Not found, since no official implementation was located.
+\textbf{Weights license.} Not found; no official checkpoint model card located.
+The arXiv distribution license is not a code or weights license.
+
+\textbf{Could the interface rerank $K$ trajectories?}
+No released inference interface was verified. The paper's model consumes
+multi-view images, ego state, navigation command, and a candidate trajectory.
+It predicts a refinement confidence and geometric correction. Crucially,
+larger confidence means greater need for refinement, not better trajectory
+quality~\cite[Sections III-C2 and III-D]{drivever}.
+\emph{Proposed adaptation:} score all $K$ unchanged candidates and select
+the lowest refinement confidence, subject to dev-set calibration. This
+would be a score-only variant of the paper, not its original refinement
+pipeline or a verified continuous ranking objective.
+
+\textbf{Blockers.} No official package manifest, checkpoint, licenses, camera
+preprocessing, or scoring API verified. The paper uses a DrivoR-derived
+DINOv2/LoRA image backbone~\cite[Section III-C]{drivever}.
+PhysicalAI-AV camera/state inputs, trajectory heading and horizon, coordinate
+conventions, and confidence calibration would need an adapter and checks.
+Runtime and memory for $K$ candidates are unknown. No reranker was built or tested.
+
+\subsection{Decision for the Week 3 report}
+Keep both entries as conditional baseline candidates. Pinocchio's official
+page announces future code; its weights were not located. DriveVer code and
+weights were not located, without an authoritative non-release statement.
+Do not report either as an available, implemented, or evaluated baseline.
+If the team obtains verified artifacts, check separate code and weight
+licenses, reproduce their scoring interface, and calibrate any adaptation
+on dev before the frozen test evaluation. Continue planning the specified
+greedy, random-of-$K$, trajectory-only medoid, text-majority, and oracle
+comparisons~\cite{week2}; their implementation status is not established here.

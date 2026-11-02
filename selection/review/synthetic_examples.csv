@@ -1,0 +1,9 @@
+example,source,proposed_long,proposed_lat,manual_long,manual_lat,review_notes
+Straight,synthetic fixture,MAINTAIN,KEEP,,,
+Stop,synthetic fixture,STOP,KEEP,,,
+Decel,synthetic fixture,DECELERATE,KEEP,,,
+Accel,synthetic fixture,ACCELERATE,KEEP,,,
+Left lane,synthetic fixture,MAINTAIN,LANE_CHANGE_LEFT,,,
+Right lane,synthetic fixture,MAINTAIN,LANE_CHANGE_RIGHT,,,
+Left turn,synthetic fixture,MAINTAIN,TURN_LEFT,,,
+Right turn,synthetic fixture,MAINTAIN,TURN_RIGHT,,,
