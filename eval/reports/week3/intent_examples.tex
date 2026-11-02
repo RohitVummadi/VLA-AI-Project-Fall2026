@@ -1,19 +1,69 @@
+\subsection{Student C intent examples}
+\label{sec:c1-examples}
+
+The rows below are drawn from \path{parsing/annotations_review_v1.csv}. They
+illustrate the schema in operation and the human corrections that distinguish
+the C1 human-validated labels from the parser's first-pass output. The left
+column shows the reasoning text with its source and clip; the middle column is
+what parser v1 returned; the right column is the human-reviewed label used for
+the C1 analysis. Bold marks fields where the two disagree.
+
 \small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
 \toprule
-Source and reasoning text & Provisional parser output \\
+Reasoning text & Parser (v1) & Human reviewed \\
 \midrule
 \endfirsthead
 \toprule
-Source and reasoning text & Provisional parser output \\
+Reasoning text & Parser (v1) & Human reviewed \\
 \midrule
 \endhead
-\textit{Alpamayo 1, clip 6b04353e, sample 0}\newline Keep lane to continue driving since the road ahead is clear. & \texttt{long=MAINTAIN, lat=KEEP, yield=false, cause\_entities=[lane]} \\
-\textit{Alpamayo 1.5, clip b5158fda, sample 14}\newline Turn left at the intersection since the traffic light is green & \texttt{long=UNKNOWN, lat=TURN\_LEFT, yield=false, cause\_entities=[traffic\_light, intersection]} \\
-\textit{Alpamayo 1.5, clip 1f4aecdb, sample 6}\newline Yield due to a pedestrian walking into our lane ahead & \texttt{long=UNKNOWN, lat=UNKNOWN, yield=true, cause\_entities=[pedestrian, lane]} \\
-\textit{Alpamayo 1.5, clip 6b04353e, sample 5}\newline Change lanes to the left due to a clear left lane and the planned path crossing the lane divider, then accelerate once established in the left lane since no vehicles block the merge. & \texttt{long=ACCELERATE, lat=LANE\_CHANGE\_LEFT, yield=false, cause\_entities=[lane]} \\
-\textit{Alpamayo 1, clip b5158fda, sample 0}\newline Keep distance to the lead vehicle since it is turning left ahead. & \texttt{long=UNKNOWN, lat=TURN\_LEFT, yield=false, cause\_entities=[vehicle]} \\
-\textit{Alpamayo 1.5, clip f2677e5a, sample 15}\newline Adapt speed for the right curve since the road bends right ahead & \texttt{long=UNKNOWN, lat=UNKNOWN, yield=false, cause\_entities=[]} \\
-\textit{Alpamayo 1, clip 6b04353e, sample 2}\newline Keep lane to continue driving since no critical agent is present. & \texttt{long=MAINTAIN, lat=KEEP, yield=false, cause\_entities=[lane]} \\
+
+\textit{Alpamayo 1.5, clip 2a9706b0, sample 4}\newline Keep lane since the lane is clear ahead. &
+long=MAINTAIN, lat=KEEP, yield=false &
+long=MAINTAIN, lat=KEEP, yield=false \\
+
+\textit{Alpamayo 1.5, clip b5158fda, sample 14}\newline Turn left at the intersection since the traffic light is green. &
+long=MAINTAIN, lat=TURN\_LEFT, yield=false &
+long=MAINTAIN, lat=TURN\_LEFT, yield=false \\
+
+\textit{Alpamayo 1.5, clip 1f4aecdb, sample 6}\newline Yield due to a pedestrian walking into our lane ahead. &
+long=DECELERATE, lat=\textbf{UNKNOWN}, yield=true &
+long=DECELERATE, lat=\textbf{KEEP}, yield=true \\
+
+\textit{Alpamayo 1.5, clip 6b04353e, sample 5}\newline Change lanes to the left due to a clear left lane and the planned path crossing the lane divider, then accelerate once established in the left lane. &
+long=MAINTAIN, lat=LANE\_CHANGE\_LEFT, yield=false &
+long=MAINTAIN, lat=LANE\_CHANGE\_LEFT, yield=false \\
+
+\textit{Alpamayo 1.5, clip 7dd8740b, sample 0}\newline Keep distance to the lead vehicle since it is directly ahead in our lane. &
+long=MAINTAIN, lat=KEEP, yield=false &
+long=MAINTAIN, lat=KEEP, yield=false \\
+
+\textit{Alpamayo 1, clip b5158fda, sample 0}\newline Keep distance to the lead vehicle since it is turning left ahead. &
+long=DECELERATE, lat=\textbf{UNKNOWN}, yield=false &
+long=DECELERATE, lat=\textbf{KEEP}, yield=false \\
+
+\textit{Alpamayo 1.5, clip 1f4aecdb, sample 0}\newline Nudge to the left to clear the roadwork barricade blocking the right side of our lane. &
+long=MAINTAIN, lat=LANE\_CHANGE\_LEFT, yield=false &
+long=MAINTAIN, lat=LANE\_CHANGE\_LEFT, yield=false \\
+
+\textit{Alpamayo 1.5, clip f2677e5a, sample 15}\newline Adapt speed for the right curve since the road bends right ahead. &
+long=DECELERATE, lat=\textbf{UNKNOWN}, yield=false &
+long=DECELERATE, lat=\textbf{KEEP}, yield=false \\
+
 \bottomrule
 \end{longtable}
+
+\noindent
+Tricky cases illustrated: (i)~\textbf{yield} is the only \texttt{yield=true}
+row in the set, and the human correction fixes \texttt{lat} from
+\texttt{UNKNOWN} to \texttt{KEEP} while preserving the boolean;
+(ii)~\textbf{``then accelerate''} is a future clause and does not become the
+current \texttt{long}, so the row is annotated \texttt{MAINTAIN}, not
+\texttt{ACCELERATE}; (iii)~\textbf{keep distance} is context-dependent---the
+``directly ahead'' row is \texttt{MAINTAIN} while the ``turning left ahead''
+row is \texttt{DECELERATE} because the lead vehicle's action (not the ego's)
+drives the label; (iv)~\textbf{``nudge''} is not a standard lane-change verb,
+and mapping it to \texttt{LANE\_CHANGE\_LEFT} is a rule explicitly added in
+v1; (v)~\textbf{``adapt speed''} with a curve is annotated \texttt{DECELERATE}
+even though the word ``decelerate'' does not appear in the text.
