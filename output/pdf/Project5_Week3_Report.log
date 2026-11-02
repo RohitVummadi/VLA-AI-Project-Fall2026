@@ -448,31 +448,24 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 [1
 
 ]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 8
-4.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 9
+0.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 92.
+(Font)              <5> on input line 98.
  [2
 
-]
-Underfull \hbox (badness 1231) in paragraph at lines 161--173
-[]\T1/lmr/m/n/10.95 The pinned up-stream loader re-turns cam-era ten-sors $\OT1
-/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 C; T; \OT1/lmr/m/n/10.95 3\OML/lmm/m/it/10.
-95 ; H; W\OT1/lmr/m/n/10.95 )$\T1/lmr/m/n/10.95 , ego his-tory, fu-ture po-si-
- []
-
-[3] (intent_examples [4])
+] [3] (intent_examples [4])
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 256.
+(Font)              <10> on input line 280.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 256.
- [5] (baseline_availability [6]) [7] [8
+(Font)              <7> on input line 280.
+ [5] (baseline_availability
+[6]) [7] [8
 
-] (paper_draft
-[9
+] (paper_draft [9
 
 ] [10] [11
 
@@ -506,8 +499,7 @@ File: figures/gaussian_noise.png Graphic file (type bmp)
 <figures/gaussian_noise.png>
 File: figures/darkening.png Graphic file (type bmp)
 <figures/darkening.png>
-
-[19
+ [19
 
 ]
 File: figures/brightening.png Graphic file (type bmp)
@@ -525,8 +517,9 @@ File: figures/jpeg.png Graphic file (type bmp)
 
 ] (references [22
 
-] [23]) [24] (Project5_Week3_Report.aux)
+] [23]) [24]
+(Project5_Week3_Report.aux)
 Package rerunfilecheck Info: File `Project5_Week3_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 4D4733160FCCBAF5380A02BBAFFF7833;6168.
+(rerunfilecheck)             Checksum: 608862788F1CAAEFA18E2E4E31B4203E;6098.
  )
-Output written on Project5_Week3_Report.xdv (24 pages, 116348 bytes).
+Output written on Project5_Week3_Report.xdv (24 pages, 119584 bytes).
