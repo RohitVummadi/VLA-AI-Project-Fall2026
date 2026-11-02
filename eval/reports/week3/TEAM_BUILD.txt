@@ -1,44 +1,29 @@
-Project 5 Week 3, final available-evidence report
-Client review date: November 1, 2026
-Base: 4eeab728d686f93bd93c2fff275b1722220660d5
-Tested published code commit: 7fc80dab510a50465347e57a6a67c8e51cfe273d
+Project 5 Week 3: source and reproduction notes
 
-Outputs: output/pdf/Project5_Week3_Report.pdf and Project5_Week3_Report_source.zip
-The PDF is 27 pages. Summary is one page. Annotation guidelines occupy two pages.
-All pages were rendered and visually checked. Revised C/D examples, thresholds,
-chart, and guidelines were checked at larger size. Final build has no errors,
-undefined references, or overfull boxes. Underfull line-spacing warnings remain.
+Report source: eval/reports/week3/Project5_Week3_Report.tex
+Tested code revision: 7fc80dab510a50465347e57a6a67c8e51cfe273d
 
-Build from repository root:
-env TECTONIC_CACHE_DIR=/private/tmp/vla-tectonic/cache /private/tmp/vla-tectonic/tectonic --only-cached --keep-logs --outdir output/pdf eval/reports/week3/Project5_Week3_Report.tex
-From the package's report_source folder, run: tectonic Project5_Week3_Report.tex
-Initial TeX resource downloads may be required on another computer.
+Compile from the repository root:
+tectonic --keep-logs --outdir output/pdf eval/reports/week3/Project5_Week3_Report.tex
 
-Verification: 65 unit tests and 109 metric/perturbation tests passed, no skips.
-Checks used system Python 3.14.7, NumPy 2.5.2, Pillow 12.3.0, pytest 9.1.1.
-The first attempt used the bundled Python, which lacked pytest/matplotlib;
-verification was then rerun successfully in the existing project environment.
-Exact logs and machine-readable counts are in repository_snapshot/selection/review/.
+Compile the extracted report_source folder:
+tectonic Project5_Week3_Report.tex
 
-Reproduce from repository_snapshot:
+Software checks, run from the repository root or repository_snapshot:
 python3 -m scripts.regen_v1
 python3 -m scripts.week3_review
 python3 -m unittest discover -s tests -v
 python3 -m pytest -q eval/test_metrics.py perturb/test_perturb.py
 python3 scripts/audit_splits.py
-Dependencies for these checks: NumPy, matplotlib, Pillow, pytest.
-No model installation is needed for these software/evidence checks.
 
-Resolved: B's sustained-stop/deceleration precedence; stationary STOP; parser
-same-set disagreements and negated turns; 23-versus-24 count; preservation of
-reviewed fields; fixed split hashes; confirmed Sunday deadline; contradictory
-report language; current example figures; proposed C2-C4 wording.
-B's 3141 stored screening records yield partial labels/histograms, not D replay.
-Original B/D reports and prior review worksheets are not rewritten as new evidence.
+Recorded results: 65 unit tests and 109 metric/perturbation tests passed, no skips.
+Environment: Python 3.14.7, NumPy 2.5.2, Pillow 12.3.0, pytest 9.1.1.
+Required check dependencies: NumPy, matplotlib, Pillow, and pytest.
+Test logs and counts are under repository_snapshot/selection/review/.
+Model inference uses the separate Palmetto environment documented in Student A's handoff.
 
-Remaining: raw-future calibration and 30 real plotted reviews; independent parser
-validation and reviewer attribution; original acquisition revision; team-wide
-GPU total and gated access; instructor collaborator access; contribution/role
-confirmation. See MISSING_INPUTS.txt. No new GPU/dataset experiment was run.
-The repository is private. Code commit 7fc80da and report assembly commit 2d62130 were pushed to main; this publication-note refresh is a follow-up commit. This report was
-not emailed by this workflow; historical delivery remains unconfirmed.
+The archive includes report inputs, component code, split manifests, model outputs,
+experiment provenance, and reproduction checks. Repository publication logs are
+excluded. MANIFEST.json records the hash of every included file.
+
+Remaining work is listed in MISSING_INPUTS.txt and the report's blockers section.

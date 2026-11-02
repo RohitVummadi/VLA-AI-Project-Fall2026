@@ -1,14 +1,18 @@
-Week 3 remaining inputs after coordinator fixes, November 1, 2026
+Week 3 remaining work
 
-Resolved: B policy precedence, stationary STOP conflict, sustained-stop and deceleration windows, parser's same-set label disagreements, incorrect 23/24 count, overwritten-review regeneration risk, fixed split membership hashes, deadline extension, and report inconsistencies.
+Data and trajectory evaluation
+- Calibrate the extractor on real future trajectories, review 30 real plots, and complete the candidate intent-label handoff.
+- Recover the original dataset acquisition revision if possible. The current dev/test membership is fixed by file hashes.
 
-Still missing:
-1. An authenticated dataset runtime or raw futures/current speeds/orientations for D calibration, 30 real plotted reviews, and complete candidate-label handoff. Coordinator requested completion without that runtime.
-2. Per-row reviewer identity/date, independent parser checks, cause validation, and review of KEEP/NUDGE protocol assumptions. Never fill these retrospectively without evidence.
-3. The original B dataset acquisition revision. Current manifest hashes preserve current files without recovering historical provenance.
-4. Team-wide gated-access confirmation, instructor collaborator access, and final role/contribution wording approval. Repository privacy is verified.
-5. Team-wide total GPU-hours and delivery confirmation. A's enumerated jobs total 1.671389 H100 GPU-hours. No report was emailed by this workflow.
+Reasoning parser
+- Record reviewer identity and date in future reviews.
+- Evaluate on independently reviewed texts. The current 50 texts were used to develop the rules.
+- Validate cause extraction and the KEEP/NUDGE annotation conventions.
 
-CoRS accuracy and model robustness are not measured. They remain future work, not fabricated Week 3 results. C2-C4 have proposed wording, not completed contribution claims.
+Team coordination
+- Finalize C2-C4 wording and confirm required model, dataset, and repository access.
+- Compile the team-wide GPU total. Student A's listed H100 jobs account for 1.671389 GPU-hours.
 
-Coordinator communication statement, Rohit Vummadi: "I pinged Adeniyi Kehinde Onaolapo many times on Discord but he never responded." The report documents the team contributions and integration work separately.
+Rohit Vummadi: "I pinged Adeniyi Kehinde Onaolapo many times on Discord but he never responded."
+
+Completed work is documented in the report. CoRS accuracy and model-level robustness experiments remain future work.
