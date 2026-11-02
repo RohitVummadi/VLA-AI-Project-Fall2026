@@ -1,5 +1,7 @@
 """Audit existing split manifests without editing them."""
 import csv
+import hashlib
+import json
 from pathlib import Path
 
 
@@ -31,10 +33,19 @@ def read_split(name):
 
 def audit():
     dev, test = read_split("dev"), read_split("test")
+    freeze_path = ROOT / "configs/splits/freeze.json"
+    frozen = False
+    if freeze_path.exists():
+        freeze = json.loads(freeze_path.read_text())
+        for name in ("dev.csv", "test.csv"):
+            digest = hashlib.sha256((ROOT / "configs/splits" / name).read_bytes()).hexdigest()
+            if freeze["sha256"].get(name) != digest:
+                raise ValueError(f"Frozen split changed: {name}")
+        frozen = True
     return {"dev": {k: v for k, v in dev.items() if k != "clip_ids"},
             "test": {k: v for k, v in test.items() if k != "clip_ids"},
             "overlap_clip_ids": len(dev["clip_ids"] & test["clip_ids"]),
-            "frozen": False, "label_source_verified": False}
+            "frozen": frozen, "label_source_verified": False}
 
 
 if __name__ == "__main__":

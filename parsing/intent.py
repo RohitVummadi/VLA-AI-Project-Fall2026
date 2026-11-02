@@ -1,4 +1,4 @@
-"""Rule-based parser for the Week 3 intent schema (v1).
+"""Rule-based parser for the Week 3 intent schema (v2).
 
 v1 vs v0:
 - first explicit action wins; no UNKNOWN on multi-action text
@@ -47,7 +47,7 @@ def parse_intent(reasoning_text):
     # ---- LONG: first explicit action wins ----
     actions = {
         "STOP": (r"stop", r"come to a halt", r"halt", r"wait for"),
-        "DECELERATE": (r"slow down", r"decelerate", r"reduce speed", r"brake",
+        "DECELERATE": (r"slow down", r"decelerat(?:e|es|ing|ion)", r"reduce speed", r"brake",
                        r"adapt speed", r"slow for"),
         "ACCELERATE": (r"accelerate", r"speed up", r"increase speed"),
         "MAINTAIN": (r"maintain speed", r"keep speed", r"continue", r"proceed",
@@ -68,7 +68,7 @@ def parse_intent(reasoning_text):
 
     if long is None and positive((r"keep distance",)):
         if _has(text, (r"slowing", r"moving slowly", r"braking", r"slows ahead",
-                       r"turning left", r"turning right")):
+                       r"turn(?:s|ing)? left", r"turn(?:s|ing)? right")):
             long = "DECELERATE"
         else:
             long = "MAINTAIN"
@@ -82,6 +82,9 @@ def parse_intent(reasoning_text):
         for pattern in patterns:
             for match in re.finditer(rf"\b{pattern}\b", immediate):
                 before = immediate[max(0, match.start() - 30):match.start()]
+                clause_before = immediate[:match.start()].rsplit(".", 1)[-1]
+                if re.search(r"(?:no need to|do not|does not|not|never)\s+(?:\w+\s+){0,3}$", clause_before):
+                    continue
                 if re.search(r"(?:lead vehicle|bus|car ahead|it is|truck ahead).*$", before):
                     continue
                 return True
@@ -108,10 +111,13 @@ def parse_intent(reasoning_text):
 
     # Default longitudinal = MAINTAIN when a lateral maneuver is underway
     # and the text states no explicit speed change.
-    if long is None and lat in ("LANE_CHANGE_LEFT", "LANE_CHANGE_RIGHT", "TURN_LEFT", "TURN_RIGHT"):
+    if long is None and lat in ("KEEP", "LANE_CHANGE_LEFT", "LANE_CHANGE_RIGHT", "TURN_LEFT", "TURN_RIGHT"):
         long = "MAINTAIN"
 
     long = long or "UNKNOWN"
+    # The supplied review protocol assumes lane keeping for speed-only instructions.
+    if lat == "UNKNOWN" and long != "UNKNOWN":
+        lat = "KEEP"
 
     # ---- cause_entities ----
     causes = [name for name, patterns in {
