@@ -1,6 +1,6 @@
 # VLA / CoRS, Fall 2026
 
-Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and camera perturbations. The merged code contains Students A, B, and E's components. The full CoRS pipeline is not yet connected: `parsing/` and `selection/` contain placeholders, and camera perturbations are not wired into the sampler.
+Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and camera perturbations. The full CoRS selector is not yet connected. Parser v2 and the trajectory-intent extractor are present but still need independent validation on real outputs. The sampler can now apply three camera perturbations; model-level use remains unverified until a GPU smoke test.
 
 ## Where to start
 
@@ -43,7 +43,7 @@ Write one JSONL row per paired reasoning and trajectory sample. The [sampler val
 - `trajectory` contains 64 finite xyz waypoints in the ego frame at 10 Hz, from 0.1 to 6.4 seconds after the prediction origin.
 - `reasoning_text` must be nonempty. `log_prob` is `null` when the model API does not expose it.
 - `runtime_s` is the whole-K inference latency repeated in each row. Use one timing measurement per clip; do not sum repeated row values.
-- The current sampler writes `perturbation: null`. Future corrupted-input runs must record the applied condition, severity, and perturbation seed.
+- Clean runs write `perturbation: null`. Corrupted-input runs record condition, severity, value, and a separate clip-specific perturbation seed.
 
 Keep full run outputs in shared Palmetto storage. Reviewed Student A handoff files under `submission/student-a/` are the tracked evidence exception. Keep credentials, model weights, raw datasets, and local run artifacts out of commits.
 
@@ -54,3 +54,5 @@ Keep full run outputs in shared Palmetto storage. Reviewed Student A handoff fil
 Tune only on the dev split. Freeze hyperparameters in `configs/` through a pull request before test evaluation. Reuse cached outputs only when inputs and run settings match, use fixed seeds, and retain run provenance.
 
 Keep the team repository private as required by the assignment. Create a branch from current `main`, open a pull request targeting `main`, and obtain at least one teammate approval before merging. See the component guides for their interfaces and remaining integration work.
+
+The [Week 4 run plan](docs/week4_plan.md) contains the 20-clip manifest, four run commands, comparison command, and remaining team inputs.
