@@ -10,6 +10,7 @@ except ImportError:
     np = None
 from sampling.sample import Runner, parser, validate_args
 from sampling.common import encode_row
+from sampling.common import clip_seed
 
 
 @unittest.skipIf(np is None, 'NumPy required for adapter contract tests')
@@ -123,6 +124,21 @@ class AdapterTests(unittest.TestCase):
                               {'cot':np.array(['r']*4).reshape(1,1,4)})):
             with self.assertRaisesRegex(ValueError,'rotation shape'):
                 runner.run_clip('fixture',123)
+
+    def test_corrupted_run_records_condition_and_uses_adapter(self):
+        runner = self.make_runner()
+        runner.a.perturbation = 'darkening'
+        runner.a.severity = 2
+        runner.a.perturb_seed = 4420
+        changed = SimpleNamespace(flatten=lambda *args: 'changed-frames')
+        with patch('sampling.perturb_adapter.perturb_image_frames', return_value=changed) as adapter:
+            rows, metrics = runner.run_clip('fixture', 123)
+        self.assertEqual(adapter.call_args.args[2:], ('darkening', 2, clip_seed(4420, 'fixture')))
+        self.assertEqual(rows[0]['perturbation']['value'], 0.35)
+        self.assertEqual(rows[0]['perturbation']['seed'], clip_seed(4420, 'fixture'))
+        self.assertEqual(metrics['perturbation'], rows[0]['perturbation'])
+        message = next(c for c in self.calls if c[0]=='message')
+        self.assertEqual(message[2]['frames'], 'changed-frames')
 
 
 class HostGuardTests(unittest.TestCase):
