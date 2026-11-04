@@ -1,0 +1,1 @@
+Project5_Week3_Report.pdf is the combined team report. The source archive contains editable LaTeX files, figures, component code, split manifests, and supporting results. See report_source/TEAM_BUILD.txt for reproduction commands and MISSING_INPUTS.txt for remaining work.

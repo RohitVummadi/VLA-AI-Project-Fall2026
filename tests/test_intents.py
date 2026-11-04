@@ -34,16 +34,97 @@ class IntentTests(unittest.TestCase):
         self.assertEqual(extract_traj_intent(left, 10)["lat"], "LANE_CHANGE_LEFT")
         self.assertEqual(extract_traj_intent(right, 10)["lat"], "LANE_CHANGE_RIGHT")
 
-    def test_stationary_future_matches_d_starting_rule(self):
+    def test_stationary_future_matches_b_stop_rule(self):
         stopped = np.zeros((64, 2))
-        self.assertEqual(extract_traj_intent(stopped, 0)["long"], "MAINTAIN")
+        self.assertEqual(extract_traj_intent(stopped, 0)["long"], "STOP")
 
-    def test_split_manifests_match_required_sizes_and_stay_unfrozen(self):
+    def test_split_manifests_match_required_sizes_and_freeze(self):
         result = audit()
         self.assertEqual((result["dev"]["rows"], result["test"]["rows"]), (300, 1000))
         self.assertEqual(result["overlap_clip_ids"], 0)
-        self.assertFalse(result["frozen"])
+        self.assertTrue(result["frozen"])
         self.assertFalse(result["label_source_verified"])
+
+    def test_parser_review_protocol_and_negated_turn(self):
+        examples = {
+            "Keep lane since the lane is clear": ("MAINTAIN", "KEEP"),
+            "Adapt speed for the right curve ahead": ("DECELERATE", "KEEP"),
+            "Change to the left lane, decelerating to create a gap, then accelerate":
+                ("DECELERATE", "LANE_CHANGE_LEFT"),
+            "Lane change to the left with deceleration; after merging accelerate":
+                ("DECELERATE", "LANE_CHANGE_LEFT"),
+            "Keep distance to the lead vehicle as it turns left at the intersection":
+                ("DECELERATE", "KEEP"),
+            "Do not turn left; continue straight": ("MAINTAIN", "KEEP"),
+            "The scene is unclear": ("UNKNOWN", "UNKNOWN"),
+        }
+        for text, expected in examples.items():
+            with self.subTest(text=text):
+                result = parse_intent(text)
+                self.assertEqual((result["long"], result["lat"]), expected)
+
+    def test_b_stop_duration_threshold_and_deceleration_windows(self):
+        def future(speeds):
+            return np.column_stack((np.cumsum(speeds) / 10, np.zeros(64)))
+        # Nine slow intervals are insufficient; ten consecutive intervals count.
+        for n, expected in [(9, "MAINTAIN"), (10, "STOP")]:
+            speeds = np.ones(64)
+            speeds[:n] = .25
+            self.assertEqual(extract_traj_intent(future(speeds), 1)["long"], expected)
+        self.assertEqual(extract_traj_intent(future(np.full(64, .5)), .5)["long"], "MAINTAIN")
+        speeds = np.r_[np.full(30, 10.), np.full(34, 7.)]
+        result = extract_traj_intent(future(speeds), 7)
+        self.assertEqual(result["long"], "DECELERATE")
+        self.assertAlmostEqual(result["diagnostics"]["max_speed_drop_mps"], 3)
+
+    def test_longitudinal_rules_match_b_notebook(self):
+        import ast
+        import json
+        from pathlib import Path
+        notebook = json.loads((Path(__file__).resolve().parents[1] / "configs/Week3.ipynb").read_text())
+        source = next("".join(cell["source"]) for cell in notebook["cells"]
+                      if "def classify_maneuver" in "".join(cell["source"]))
+        tree = ast.parse(source)
+        tree.body = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+        namespace = {"np": np}
+        exec(compile(tree, "B notebook classifier", "exec"), namespace)
+        for speeds in [np.zeros(64), np.full(64, .5), np.full(64, 10.),
+                       np.r_[np.full(30, 10.), np.full(34, 7.)]]:
+            xy = np.column_stack((np.cumsum(speeds) / 10, np.zeros(64)))
+            positions = np.column_stack((np.vstack(([0, 0], xy)), np.zeros(65)))
+            b = namespace["classify_maneuver"](positions, np.tile(np.eye(3), (65, 1, 1)))
+            d = extract_traj_intent(xy, float(speeds[0]))
+            self.assertEqual(d["long"] == "STOP", b["is_stop"])
+            self.assertEqual(d["long"] in ("STOP", "DECELERATE"), b["is_stop_or_deceleration"])
+
+    def test_regeneration_preserves_human_review_fields(self):
+        import csv
+        import tempfile
+        from pathlib import Path
+        from scripts.regen_v1 import regenerate
+        source = Path(__file__).resolve().parents[1] / "parsing/annotations_review_v1.csv"
+        with source.open(newline="") as stream:
+            original = list(csv.DictReader(stream))
+        with tempfile.TemporaryDirectory() as directory:
+            refreshed = regenerate(source, Path(directory) / "review.csv")
+        self.assertEqual(len(refreshed), 50)
+        for before, after in zip(original, refreshed):
+            self.assertEqual({k: v for k, v in before.items() if not k.startswith("proposed_")},
+                             {k: v for k, v in after.items() if not k.startswith("proposed_")})
+
+    def test_freeze_rejects_changed_split(self):
+        from unittest.mock import patch
+        import tempfile
+        import shutil
+        from pathlib import Path
+        from scripts import audit_splits
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(audit_splits.ROOT / "configs/splits", root / "configs/splits")
+            path = root / "configs/splits/dev.csv"
+            path.write_bytes(path.read_bytes() + b"\n")
+            with patch.object(audit_splits, "ROOT", root), self.assertRaisesRegex(ValueError, "Frozen split changed"):
+                audit_splits.audit()
 
     def test_extractor_rejects_invalid_input(self):
         with self.assertRaises(ValueError):

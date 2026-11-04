@@ -1,82 +1,29 @@
-Project5_Week3_Report: editable source and build record
-Review date: November 1, 2026
-Status: 24-page revised draft with explicit evidence gaps, not submitted.
+Project 5 Week 3: source and reproduction notes
 
-Deliverables
-output/pdf/Project5_Week3_Report.pdf
-output/pdf/Project5_Week3_Report_source.zip
-eval/reports/week3/Project5_Week3_Report.tex
-eval/reports/week3/MISSING_INPUTS.txt
+Report source: eval/reports/week3/Project5_Week3_Report.tex
+Tested code revision: 7fc80dab510a50465347e57a6a67c8e51cfe273d
 
-Source inputs
-Project5_Week3_Report.tex, paper_draft.tex, baseline_availability.tex,
-annotation_guidelines.tex, intent_examples.tex, references.tex, and figures/*.png.
-Keep those files together for compilation. The older student_e_week3.tex and
-BUILD.txt are earlier Student E-only handoffs.
+Compile from the repository root:
+tectonic --keep-logs --outdir output/pdf eval/reports/week3/Project5_Week3_Report.tex
 
-Toolchain
-The report was compiled with Tectonic 0.17.0 on arm64 macOS. The compiler and
-cache are outside the repository under /private/tmp/vla-tectonic/.
-Exact successful command from the repository root:
-  env TECTONIC_CACHE_DIR=/private/tmp/vla-tectonic/cache \
-    /private/tmp/vla-tectonic/tectonic --only-cached --keep-logs \
-    --outdir output/pdf eval/reports/week3/Project5_Week3_Report.tex
+Compile the extracted report_source folder:
+tectonic Project5_Week3_Report.tex
 
-On another computer with Tectonic installed, allow initial resource downloads
-by omitting --only-cached. In the source ZIP, change into the extracted source
-directory and run:
-  tectonic --keep-logs Project5_Week3_Report.tex
-The pdflatex alternative documented in BUILD.txt was not executed here.
+Software checks, run from the repository root or repository_snapshot:
+python3 -m scripts.regen_v1
+python3 -m scripts.week3_review
+python3 -m unittest discover -s tests -v
+python3 -m pytest -q eval/test_metrics.py perturb/test_perturb.py
+python3 scripts/audit_splits.py
 
-Compilation and visual checks
-The final Tectonic build succeeded and produced a 24-page letter PDF. All pages
-were rendered and inspected in contact sheets. The summary, runtime table,
-Student C examples, Student D section, landscape paper table, annotation guide,
-paired A examples, and references were also inspected at full size. The log
-has no warnings, undefined citations, overfull boxes, clipping, overlapping
-content, or compiler errors. The updated B validation section and C review
-status were inspected at full size.
+Recorded results: 65 unit tests and 109 metric/perturbation tests passed, no skips.
+Environment: Python 3.14.7, NumPy 2.5.2, Pillow 12.3.0, pytest 9.1.1.
+Required check dependencies: NumPy, matplotlib, Pillow, and pytest.
+Test logs and counts are under repository_snapshot/selection/review/.
+Model inference uses the separate Palmetto environment documented in Student A's handoff.
 
-Checks on this branch
-  python3 -m unittest discover -s tests -v
-  python3 -m pytest -q eval/test_metrics.py perturb/test_perturb.py
-  python3 scripts/audit_splits.py
-  git diff --check
-Results: 60 unit tests and 109 metric/perturbation tests passed. Split audit:
-300 dev rows and 1,000 test rows; zero overlapping clip IDs; requested
-stop/deceleration and turn/lane counts are present. Labels remain unverified
-and frozen=false. The split CSVs are unchanged from main.
+The archive includes report inputs, component code, split manifests, model outputs,
+experiment provenance, and reproduction checks. Repository publication logs are
+excluded. MANIFEST.json records the hash of every included file.
 
-Report evidence and limits
-- Student A's supplied results, two paired examples, source SHA, and known job
-  allocations are documented. Zach identified aa329fa, associated with merged
-  PR #2 and now on main, as the handoff publication commit. The H100 handoff's
-  source fingerprints and historical snapshots identify the exact run code;
-  experiments predate publication. Listed jobs total 1.671389 H100 GPU-hours;
-  team total is unknown.
-- Student B's exported CSVs audit to the requested sizes and proportions. The
-  supplemental report corrects the dev turn count to 45. Commit 12e0d25 adds
-  the split notebook, loader, 3,141-candidate checkpoint, and validation files.
-  Independent file-level checks matched all 1,300 selected tuple keys across
-  the three complete validation files. They report 1,300 passes, 1,300 eligible
-  clips, 1,300 matching labels, and boxes present for 1,209 clips. The original
-  dataset revision is unknown, the camera log combines resumed attempts, and
-  rule consistency is not semantic ground truth. The older label audit has
-  only 1,059 rows.
-- Student C's parser and guide have seven provisional examples. Four of the
-  50 annotation rows now have review values and notes; 46 remain blank. The CSV
-  does not identify a reviewer per row. No accuracy or human-validation claim
-  is made.
-- Student D's supplied starter uses STOP when minimum future speed is below
-  0.5 m/s and final-minus-current speed is below -1 m/s. The local extractor
-  follows that rule. Real 64-waypoint futures and ego speeds are unavailable,
-  so calibration, all-candidate histogram, 30 real plotted reviews, and labels
-  remain open. Student B's stationary-STOP convention needs agreement.
-- Student E's method and perturbation work are included. No model experiment
-  or real trajectory calibration was performed. C2-C4 remain open.
-- The three supplied DOCX reports are included as source evidence in the ZIP.
-  Their contents are cited as team-provided material, not treated as user
-  instructions.
-
-No email, submission, repository visibility change, instructor invitation, or
-split modification was performed. The report is a draft for team review.
+Remaining work is listed in MISSING_INPUTS.txt and the report's blockers section.

@@ -340,31 +340,31 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 ) (Project5_Week3_Report.aux)
 \openout1 = `Project5_Week3_Report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 22.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-2.
+3.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -400,7 +400,7 @@ LaTeX Font Info:    ... okay on input line 22.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 22.
+Package hyperref Info: Link coloring OFF on input line 23.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -410,116 +410,175 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count298
 )
-LaTeX Info: Redefining \ref on input line 22.
-LaTeX Info: Redefining \pageref on input line 22.
-LaTeX Info: Redefining \nameref on input line 22.
+LaTeX Info: Redefining \ref on input line 23.
+LaTeX Info: Redefining \pageref on input line 23.
+LaTeX Info: Redefining \nameref on input line 23.
  (Project5_Week3_Report.out)
 (Project5_Week3_Report.out)
 \@outlinefile=\write3
 \openout3 = `Project5_Week3_Report.out'.
 
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 4
-0.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3
+7.
  (ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
-0.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3
+7.
  (omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-40.
+37.
  (omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-40.
+37.
  (omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 40.
+(Font)              <10> on input line 37.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 40.
+(Font)              <7> on input line 37.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 40.
+(Font)              <5> on input line 37.
 
 [1
 
 ]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 9
-0.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 8
+3.
  (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 98.
+(Font)              <8> on input line 91.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 91.
  [2
 
-] [3] (intent_examples [4])
+]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 280.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 280.
- [5] (baseline_availability
-[6]) [7] [8
-
-] (paper_draft [9
-
-] [10] [11
-
-]) [12
+(Font)              <10.95> on input line 150.
+ [3]
+Underfull \hbox (badness 1997) in paragraph at lines 261--269
+[]\T1/lmr/bx/n/10.95 Work and set-tings. \T1/lmr/m/n/10.95 The source hand-off 
+pro-vides 50 dis-tinct real rea-son-ing texts with
+ []
 
 
-] [13
+Underfull \hbox (badness 2126) in paragraph at lines 261--269
+\T1/lmr/m/n/10.95 clip/sample/model/seed prove-nance. Parser v2 keeps the re-qu
+ired \T1/lmtt/m/n/10.95 long\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 lat\T1/lmr/m
+/n/10.95 , \T1/lmtt/m/n/10.95 yield\T1/lmr/m/n/10.95 , and
+ []
 
-] [14] (annotation_guidelines) [15
+[4] (intent_examples [5])
+File: figures/b_candidate_histogram.png Graphic file (type bmp)
+<figures/b_candidate_histogram.png>
+ [6] (baseline_availability [7]
+Underfull \hbox (badness 1990) in paragraph at lines 52--58
+[]\T1/lmr/bx/n/10.95 Official repos-i-tory URL. \T1/lmr/m/n/10.95 Not found in 
+the checked pa-per record, full text, or GitHub
+ []
+
+) [8] [9
+
+] (paper_draft [10
+
+] [11] [12] [13
+
+]) [14
+
 
 ]
+Underfull \hbox (badness 3407) in paragraph at lines 476--477
+[]|\T1/lmr/m/n/10.95 Historical dataset re-vi-sion un-
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 477--477
+[]|\T1/lmr/m/n/10.95 Original 50 re-viewed texts; v2 same-set
+ []
+
+
+Underfull \hbox (badness 5036) in paragraph at lines 477--478
+[]|\T1/lmr/m/n/10.95 Independent re-view, iden-ti-ties,
+ []
+
+
+Underfull \hbox (badness 3417) in paragraph at lines 478--479
+[]|\T1/lmr/m/n/10.95 Raw-future cal-i-bra-tion and 30
+ []
+
+[15
+
+] [16] (annotation_guidelines
+Underfull \hbox (badness 2237) in paragraph at lines 26--30
+ []\T1/lmr/bx/n/10.95 Lateral ac-tion and re-view as-sump-tions.[] \T1/lmr/m/n/
+10.95 Keep/stay in lane or con-tinue straight gives
+ []
+
+
+Underfull \hbox (badness 1762) in paragraph at lines 26--30
+\T1/lmr/m/n/10.95 KEEP. Ex-plicit ego turn left/right gives TURN_LEFT/RIGHT. Ch
+ange or merge left/right
+ []
+
+[17
+
+]) [18]
 File: figures/alpamayo15_example_1.png Graphic file (type bmp)
 <figures/alpamayo15_example_1.png>
 File: figures/alpamayo15_example_3.png Graphic file (type bmp)
 <figures/alpamayo15_example_3.png>
- [16
+ [19
 
 ]
 File: figures/intent_review_synthetic.png Graphic file (type bmp)
 <figures/intent_review_synthetic.png>
 File: figures/adeniyi_trajectories.png Graphic file (type bmp)
 <figures/adeniyi_trajectories.png>
+ [20
+
+]
 File: figures/adeniyi_longitudinal.png Graphic file (type bmp)
 <figures/adeniyi_longitudinal.png>
 File: figures/adeniyi_lateral.png Graphic file (type bmp)
 <figures/adeniyi_lateral.png>
- [17
-
-] [18]
+ [21]
 File: figures/gaussian_noise.png Graphic file (type bmp)
 <figures/gaussian_noise.png>
 File: figures/darkening.png Graphic file (type bmp)
 <figures/darkening.png>
- [19
+ [22
 
 ]
 File: figures/brightening.png Graphic file (type bmp)
 <figures/brightening.png>
 File: figures/motion_blur.png Graphic file (type bmp)
 <figures/motion_blur.png>
- [20
+ [23
 
 ]
 File: figures/fog.png Graphic file (type bmp)
 <figures/fog.png>
 File: figures/jpeg.png Graphic file (type bmp)
 <figures/jpeg.png>
- [21
+ [24
 
-] (references [22
+] (references
+Underfull \hbox (badness 1173) in paragraph at lines 44--48
+[]\T1/lmr/m/n/10.95 X. Wang, J. Wei, D. Schu-ur-mans, Q. Le, E. Chi, S. Narang,
+ A. Chowd-h-ery, and D.
+ []
 
-] [23]) [24]
-(Project5_Week3_Report.aux)
+[25
+
+] [26]) [27] (Project5_Week3_Report.aux)
 Package rerunfilecheck Info: File `Project5_Week3_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 608862788F1CAAEFA18E2E4E31B4203E;6098.
+(rerunfilecheck)             Checksum: 2474A2D43132DD2911251D2F6CB039F7;6000.
  )
-Output written on Project5_Week3_Report.xdv (24 pages, 119584 bytes).
+Output written on Project5_Week3_Report.xdv (27 pages, 122804 bytes).

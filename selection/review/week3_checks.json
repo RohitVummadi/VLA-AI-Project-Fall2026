@@ -1,0 +1,76 @@
+{
+  "scope": "Checks of supplied records, not fresh dataset or GPU experiments",
+  "splits": {
+    "dev": {
+      "rows": 300,
+      "stop_or_deceleration": 60,
+      "stop_percent": 20.0,
+      "turn_or_lane_change": 45,
+      "turn_percent": 15.0,
+      "both": 0
+    },
+    "test": {
+      "rows": 1000,
+      "stop_or_deceleration": 200,
+      "stop_percent": 20.0,
+      "turn_or_lane_change": 150,
+      "turn_percent": 15.0,
+      "both": 0
+    },
+    "overlap_clip_ids": 0,
+    "frozen": true,
+    "label_source_verified": false
+  },
+  "parser": {
+    "v0": {
+      "long": 44,
+      "lat": 37,
+      "yield": 0,
+      "any_long_lat": 45
+    },
+    "v2": {
+      "long": 0,
+      "lat": 0,
+      "yield": 0,
+      "any_long_lat": 0
+    },
+    "v1_stored": {
+      "long": 6,
+      "lat": 23,
+      "yield": 0,
+      "any_long_lat": 28
+    },
+    "v1_unknown_to_keep": 23,
+    "limitations": "Rules adjusted on these same 50 texts; no held-out accuracy or reviewer attribution. Cause phrases not scored."
+  },
+  "source_sha256": {
+    "parsing/intent.py": "197004a6871832f1ee7c32f3dd251aa646d7446144b55edd5587a2e042d3f11a",
+    "selection/traj_intent.py": "61daa978ac18de8d9cb4baa8b3150110c63f43e917aeaeaae0fe4eac0bc4061d",
+    "scripts/week3_review.py": "f889d119d24297c0d8f89df3a5a2ca11489bf2e2267abf6aa12c1a619c6140f5",
+    "configs/Week3.ipynb": "e438dab294b7a8b65a2552e6972260f5084c66b4be76fa508fcba5a733ce4ad4"
+  },
+  "published_validation": {
+    "split_label_audit_20261101_195624.csv": {
+      "True": 1300
+    },
+    "split_validation.csv": {
+      "passed": 1300
+    },
+    "box_availability.csv": {
+      "True": 1209,
+      "False": 91
+    }
+  },
+  "candidate_labels": {
+    "long": {
+      "UNKNOWN": 2103,
+      "DECELERATE": 534,
+      "STOP": 504
+    },
+    "lat": {
+      "UNKNOWN": 2587,
+      "TURN_RIGHT": 291,
+      "TURN_LEFT": 263
+    }
+  }
+}

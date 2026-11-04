@@ -1,19 +1,27 @@
+\subsection{Student C intent examples}
+\label{sec:c1-examples}
+Eight real source-attributed texts and v2 outputs. Long/lat/yield match the
+supplied review on these rows after same-set rule revision. Cause categories
+are parser outputs, not independently validated human cause labels.
 \small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\begin{longtable}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
 \toprule
-Source and reasoning text & Provisional parser output \\
-\midrule
-\endfirsthead
-\toprule
-Source and reasoning text & Provisional parser output \\
-\midrule
-\endhead
-\textit{Alpamayo 1, clip 6b04353e, sample 0}\newline Keep lane to continue driving since the road ahead is clear. & \texttt{long=MAINTAIN, lat=KEEP, yield=false, cause\_entities=[lane]} \\
-\textit{Alpamayo 1.5, clip b5158fda, sample 14}\newline Turn left at the intersection since the traffic light is green & \texttt{long=UNKNOWN, lat=TURN\_LEFT, yield=false, cause\_entities=[traffic\_light, intersection]} \\
-\textit{Alpamayo 1.5, clip 1f4aecdb, sample 6}\newline Yield due to a pedestrian walking into our lane ahead & \texttt{long=UNKNOWN, lat=UNKNOWN, yield=true, cause\_entities=[pedestrian, lane]} \\
-\textit{Alpamayo 1.5, clip 6b04353e, sample 5}\newline Change lanes to the left due to a clear left lane and the planned path crossing the lane divider, then accelerate once established in the left lane since no vehicles block the merge. & \texttt{long=ACCELERATE, lat=LANE\_CHANGE\_LEFT, yield=false, cause\_entities=[lane]} \\
-\textit{Alpamayo 1, clip b5158fda, sample 0}\newline Keep distance to the lead vehicle since it is turning left ahead. & \texttt{long=UNKNOWN, lat=TURN\_LEFT, yield=false, cause\_entities=[vehicle]} \\
-\textit{Alpamayo 1.5, clip f2677e5a, sample 15}\newline Adapt speed for the right curve since the road bends right ahead & \texttt{long=UNKNOWN, lat=UNKNOWN, yield=false, cause\_entities=[]} \\
-\textit{Alpamayo 1, clip 6b04353e, sample 2}\newline Keep lane to continue driving since no critical agent is present. & \texttt{long=MAINTAIN, lat=KEEP, yield=false, cause\_entities=[lane]} \\
-\bottomrule
-\end{longtable}
+Source and reasoning text & V2 parsed intent \\
+\midrule\endhead
+nvidia/Alpamayo-1.5-10B, clip f2677e5a, sample 4, seed 3717949692.\newline Keep lane since the lane is clear ahead & long=MAINTAIN\newline lat=KEEP\newline yield=false\newline cause\_entities=[lane] \\
+
+nvidia/Alpamayo-1.5-10B, clip 1f4aecdb, sample 0, seed 1752403305.\newline Nudge to the left to clear the roadwork barricade blocking the right side of our lane & long=MAINTAIN\newline lat=LANE\_CHANGE\_LEFT\newline yield=false\newline cause\_entities=[lane, barricade, obstruction] \\
+
+nvidia/Alpamayo-1.5-10B, clip 1f4aecdb, sample 6, seed 1752403305.\newline Yield due to a pedestrian walking into our lane ahead & long=DECELERATE\newline lat=KEEP\newline yield=true\newline cause\_entities=[pedestrian, lane] \\
+
+nvidia/Alpamayo-1.5-10B, clip 1f4aecdb, sample 2, seed 1752403305.\newline Nudge to the left to clear the roadside barricade blocking the right side of our lane & long=MAINTAIN\newline lat=LANE\_CHANGE\_LEFT\newline yield=false\newline cause\_entities=[lane, barricade, obstruction] \\
+
+nvidia/Alpamayo-1.5-10B, clip 6b04353e, sample 0, seed 2006036958.\newline Change to the left and merge into our lane due to starting near the right shoulder with a clear left lane, then accelerate once centered for stable cruising at night. & long=MAINTAIN\newline lat=LANE\_CHANGE\_LEFT\newline yield=false\newline cause\_entities=[lane] \\
+
+nvidia/Alpamayo-R1-10B, clip b5158fda, sample 0, seed 90198794.\newline Keep distance to the lead vehicle since it is turning left ahead. & long=DECELERATE\newline lat=KEEP\newline yield=false\newline cause\_entities=[vehicle] \\
+
+nvidia/Alpamayo-1.5-10B, clip 6b04353e, sample 6, seed 2006036958.\newline Lane change to the left due to slowing traffic ahead in our lane and a clear gap in the adjacent left lane, then accelerate after merging to match left-lane traffic speed under low-visibility night conditions and nearby roadside cones that require cautious positioning after the merge. & long=MAINTAIN\newline lat=LANE\_CHANGE\_LEFT\newline yield=false\newline cause\_entities=[lane, cones] \\
+
+nvidia/Alpamayo-1.5-10B, clip 2a9706b0, sample 0, seed 3589167270.\newline Adapt speed for the right curve since the lane bends right ahead & long=DECELERATE\newline lat=KEEP\newline yield=false\newline cause\_entities=[lane, curve] \\
+
+\bottomrule\end{longtable}\normalsize

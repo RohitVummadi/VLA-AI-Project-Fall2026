@@ -1,0 +1,17 @@
+{
+  "frozen_on": "2026-11-01",
+  "base_commit": "4eeab728d686f93bd93c2fff275b1722220660d5",
+  "scope": "Fixed clip membership, timestamps, and B maneuver flags; no split bytes changed.",
+  "label_policy": "Student B rules take precedence by coordinator instruction.",
+  "original_dataset_revision": null,
+  "validation": "1300 matching published eligibility/label/coverage records; 30-row supplied manual split review.",
+  "limitations": [
+    "Original dataset revision unknown.",
+    "Published records were checked; gated dataset was not rerun.",
+    "No independent parser validation or D real-future calibration."
+  ],
+  "sha256": {
+    "dev.csv": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+    "test.csv": "18b7798acc2ec35613521d3dfde53409213c983c9c6b594a83973a86260dbdd5"
+  }
+}

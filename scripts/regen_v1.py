@@ -1,24 +1,32 @@
-import csv, sys
-sys.path.insert(0, ".")
+"""Refresh parser suggestions while preserving every supplied reviewed field."""
+import csv
+from pathlib import Path
+
 from parsing.intent import parse_intent
 
-src = "parsing/annotations_review.csv"
-dst = "parsing/annotations_review_v1.csv"
+ROOT = Path(__file__).resolve().parents[1]
 
-rows = list(csv.DictReader(open(src, newline="")))
-fields = rows[0].keys()
 
-out = []
-for r in rows:
-    p = parse_intent(r["reasoning_text"])
-    r2 = dict(r)
-    r2["proposed_long"] = p["long"]
-    r2["proposed_lat"] = p["lat"]
-    r2["proposed_yield"] = str(p["yield"]).lower()
-    r2["proposed_cause_entities"] = ";".join(p["cause_entities"])
-    out.append(r2)
+def regenerate(source, destination):
+    with Path(source).open(newline="") as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames
+        rows = list(reader)
+    if not rows:
+        raise ValueError("The review sheet is empty")
+    for row in rows:
+        prediction = parse_intent(row["reasoning_text"])
+        for key, value in prediction.items():
+            row["proposed_" + key] = (";".join(value) if isinstance(value, list)
+                                      else str(value).lower() if isinstance(value, bool) else value)
+    with Path(destination).open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
 
-w = csv.DictWriter(open(dst, "w", newline=""), fieldnames=fields)
-w.writeheader()
-w.writerows(out)
-print(f"wrote {dst} with {len(out)} rows")
+
+if __name__ == "__main__":
+    rows = regenerate(ROOT / "parsing/annotations_review_v1.csv",
+                      ROOT / "parsing/annotations_review_v2.csv")
+    print(f"Refreshed {len(rows)} suggestions; supplied review labels preserved")

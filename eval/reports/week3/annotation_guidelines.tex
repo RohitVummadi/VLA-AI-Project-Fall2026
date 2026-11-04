@@ -1,73 +1,74 @@
-\subsection{Student C annotation guidelines (draft for review)}
-These guidelines apply to the 50 source-attributed reasoning texts in
-\path{parsing/annotations_review.csv}. They define a provisional review
-protocol; they do not establish human validation or parser accuracy.
+\subsection{Student C annotation guidelines}
+\label{sec:c1-guidelines}
+\textbf{Unit and schema.} Annotate one complete reasoning text, retaining clip,
+sample, model, and seed. The four keys are \texttt{long}, \texttt{lat},
+\texttt{yield}, and \texttt{cause\_entities}. Longitudinal values are STOP,
+DECELERATE, MAINTAIN, ACCELERATE, UNKNOWN. Lateral values are KEEP,
+LANE\_CHANGE\_LEFT, LANE\_CHANGE\_RIGHT, TURN\_LEFT, TURN\_RIGHT, UNKNOWN.
+Yield is Boolean; causes are a list. UNKNOWN records insufficient information,
+not an observed action. This protocol documents the supplied review conventions.
 
-\paragraph{Annotation unit and evidence.}
-Annotate one reasoning text per row, preserving its clip ID, sample ID, model,
-and seed. Read the complete text. Label the intended action of the ego vehicle
-from explicit language only. Do not infer intent from a lead vehicle's motion,
-road shape, trajectory geometry, ground truth, or whether the described action
-seems safe. Keep the rule parser's output in the proposed columns. Write a
-human correction only after checking the text, and record a short reason for
-ambiguous or changed labels.
+\paragraph{Keyword list and current action.}
+STOP matches stop, halt, come to a halt, or wait for. DECELERATE matches slow
+down, decelerate, decelerating, deceleration, brake, reduce speed, adapt speed,
+or slow for. ACCELERATE matches accelerate, speed up, or increase speed.
+MAINTAIN matches continue, proceed, cruise, maintain speed, keep speed, maintain
+a safe gap, or maintain safe following. Keep lane without a stated speed
+change also defaults to MAINTAIN under the supplied protocol.
 
-\paragraph{Longitudinal action.}
-Use \texttt{STOP} when the text explicitly says the ego vehicle will stop,
-come to a halt, or wait for a road user or control. Use \texttt{DECELERATE}
-for an explicit instruction to slow, brake, or reduce speed without a clear
-stop. Use \texttt{ACCELERATE} for an explicit instruction to accelerate, speed
-up, or increase speed. Use \texttt{MAINTAIN} when it explicitly says to
-continue, proceed, cruise, or maintain speed and gives no conflicting speed
-action. Vague language such as ``adapt speed'' does not identify a direction;
-use \texttt{UNKNOWN} unless the surrounding text clearly specifies it.
+Label the immediate ego action. Later clauses introduced by then, after,
+once, or next do not determine the current action. ``Slow down, then
+accelerate after merging'' gives DECELERATE. If incompatible actions have no
+clear order, record UNKNOWN and a note. Parser phrase matching cannot resolve
+arbitrary language or every scope ambiguity.
 
-The field holds one label even when a sentence describes several phases. If
-the immediate next speed action is clear, annotate that action. For ``slow
-down, then accelerate after merging,'' annotate the first action as the next
-one. If timing, order, or the primary action is unclear, use \texttt{UNKNOWN}
-and explain the issue in \texttt{review\_notes}. The current parser returns
-\texttt{UNKNOWN} when it finds multiple supported speed actions; a reviewer may
-correct this when the text clearly orders them.
+\paragraph{Lateral action and review assumptions.}
+Keep/stay in lane or continue straight gives KEEP. Explicit ego turn left/right
+gives TURN\_LEFT/RIGHT. Change or merge left/right gives
+LANE\_CHANGE\_LEFT/RIGHT, including ``change to the left'' without ``lane.''
+A lead vehicle's turn is not the ego's turn. A road curve alone is not an ego turn.
 
-\paragraph{Lateral action.}
-Use \texttt{KEEP} for an explicit instruction to stay in the ego vehicle's
-lane or continue straight. Use \texttt{LANE\_CHANGE\_LEFT} or
-\texttt{LANE\_CHANGE\_RIGHT} only when the ego vehicle is explicitly changing
-or merging into the adjacent lane. Use \texttt{TURN\_LEFT} or
-\texttt{TURN\_RIGHT} for an explicit ego turn. A right-bending road does not
-by itself mean that the ego vehicle turns right. A sentence saying that a lead
-vehicle turns left describes that vehicle, not the ego vehicle; if the subject
-is unclear, use \texttt{UNKNOWN} and note it. Nudging around an obstacle is
-not automatically a lane change unless entering another lane is explicit.
+The supplied review assumes KEEP when a recognized longitudinal instruction
+has no lateral maneuver. V2 follows that convention; it is not proof of an
+explicit lane-keeping statement. The supplied review maps nudge left/right
+to lane change because the schema has no NUDGE value. That can disagree with
+D's 2--5 m lane-change threshold. Both assumptions require independent review;
+they must not be presented as verified motion or language grounding.
 
-\paragraph{Yield and cause entities.}
-Set \texttt{yield=true} only when the text explicitly says the ego vehicle
-will yield, give way, or let another road user pass. Otherwise use
-\texttt{false}. Yield is independent of the other fields, so it can appear
-with \texttt{STOP} or a lateral maneuver. Record named entities only when the
-text identifies them as a reason for the ego action. The current parser's
-canonical vocabulary is \texttt{vehicle}, \texttt{pedestrian},
-\texttt{traffic\_light}, \texttt{intersection}, and \texttt{lane}. Remove
-duplicates. Do not mark a vehicle as a cause merely because the text says no
-vehicle is present. Do not infer entities that the text does not name.
+\paragraph{Context-based longitudinal choices.}
+The supplied review maps ``adapt speed'' to DECELERATE, including curve and
+speed-limit contexts. ``Keep distance'' maps to MAINTAIN for an ordinary lead
+vehicle and DECELERATE when it slows, brakes, or turns. These are protocol
+choices. They do not establish that every such phrase entails a speed decrease.
+A turn through a green light defaults to MAINTAIN unless speed change is stated.
 
-\paragraph{Negation and conflict.}
-Apply negation to the phrase it governs. ``No need to stop'' is not
-\texttt{STOP}; ``do not slow down'' is not \texttt{DECELERATE}. A statement
-that no lead vehicle is ahead does not create a lead-vehicle cause. When the
-scope of a negation is unclear, use \texttt{UNKNOWN} for that action and record
-the ambiguity. If two incompatible actions are stated without a clear order,
-use \texttt{UNKNOWN} rather than selecting whichever keyword appears last.
+\paragraph{Yield and negation.}
+Yield, give way, let pass, or allow to pass sets yield=true. The review maps
+yield alone to DECELERATE, while wait for maps to STOP. Yield need not mean a
+stop. ``No need to stop'' and ``do not stop'' must not produce STOP; ``do not
+turn left'' must not produce TURN\_LEFT. The parser checks a short local
+negation window. Human review must handle longer scope and unclear subjects.
 
-\paragraph{Review record and limits.}
-Check all four fields against the full text. Correct unsupported parser
-suggestions, especially vague speed phrases, non-ego subjects, negation, and
-compound maneuvers. Keep \texttt{reviewed\_*} blank until a person checks the
-row. Do not use automated tests or parser agreement as a human label. The
-current 50-text sample does not contain examples of every schema class; for
-example, it does not establish performance on \texttt{STOP} or
-\texttt{DECELERATE}. Report the number reviewed, corrections, unresolved
-examples, and agreement only after those quantities are measured. One person's
-review does not establish inter-annotator agreement. Student E's review and
-team confirmation of Student C ownership are still pending.
+\paragraph{Cause entities.}
+Current parser categories are vehicle, pedestrian, cyclist, traffic\_light,
+intersection, lane, barricade, curve, sign, cones, and obstruction. Record named
+causes only; do not infer a cause from an absent object. Keyword mention alone
+may not establish causality, and negated entity extraction remains a limitation.
+The supplied reviewers use free-form noun phrases. Preserve those phrases and
+the canonical parser categories separately; exact-string mismatch is not an
+entity-accuracy measure. Cause extraction has not been independently validated.
+
+\paragraph{Review procedure and evidence limits.}
+Keep proposed outputs separate from reviewed labels. Read the entire source
+text and record reasons for changed or uncertain labels. Future reviews should
+record reviewer name, date, and protocol revision; do not retroactively fill
+these fields without evidence. The v1 worksheet contains reviewed labels for
+all 50 real texts but no per-row reviewer identity. V2 preserves all those
+reviewed fields and notes. Original worksheets and v0 code remain intact.
+
+V0 differs in long/lat on 45/50 supplied rows; v1 on 28/50; v2 on 0/50. V1's
+UNKNOWN-to-KEEP count is 23, or 82.14\% of 28 differing rows. V2 was adjusted on
+these same texts, so agreement is a development-set fit check. Yield matches
+all 50, but class coverage is limited. No held-out accuracy, inter-annotator
+agreement, or complete C1 human-validation result is claimed. Obtain an
+independent review before using these labels to establish the contribution.
