@@ -10,20 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-
-def read_samples(path):
-    samples = {}
-    for line in Path(path).read_text().splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
-        key = (row["clip_id"], row["sample_id"])
-        if key in samples:
-            raise ValueError(f"Duplicate sample: {key}")
-        samples[key] = row
-    if not samples:
-        raise ValueError(f"No samples in {path}")
-    return samples
+from sampling.audit import audit
 
 
 def majority(rows, parser):
@@ -37,14 +24,11 @@ def majority(rows, parser):
 
 
 def compare(clean_path, corrupt_path, clip_ids, *, condition, parser_spec=None):
-    clean, corrupt = read_samples(clean_path), read_samples(corrupt_path)
     expected = set(clip_ids)
     if len(expected) != len(clip_ids) or not expected:
         raise ValueError("Clip manifest must contain distinct IDs")
-    if set(clean) != set(corrupt):
-        raise ValueError("Clean and corrupted runs must have the same clip/sample IDs")
-    if {key[0] for key in clean} != expected:
-        raise ValueError("Runs must contain exactly the manifest clips")
+    clean = audit(clean_path, 8, len(clip_ids), clip_ids)
+    corrupt = audit(corrupt_path, 8, len(clip_ids), clip_ids)
     parser = None
     parser_hash = None
     if parser_spec:
@@ -67,8 +51,12 @@ def compare(clean_path, corrupt_path, clip_ids, *, condition, parser_spec=None):
                     or y["perturbation"].get("type") != condition
                     or y["perturbation"].get("severity") != 2):
                 raise ValueError(f"{clip}: wrong clean/corrupt condition")
-            if x["seed"] != y["seed"] or x["model"] != y["model"]:
-                raise ValueError(f"{clip}: model or sampling seed differs")
+            if any(x.get(field) != y.get(field) for field in (
+                    "seed", "model", "temperature", "top_p", "base_seed",
+                    "frame", "time_step_s", "t0_us", "max_generation_length",
+                    "attention", "cuda_graph", "model_revision_resolved",
+                    "dataset_revision", "software_versions", "upstream_python_source_sha256")):
+                raise ValueError(f"{clip}: model, sampling settings, or data provenance differs")
         xyz_a = np.asarray([row["trajectory"] for row in a], dtype=np.float64)
         xyz_b = np.asarray([row["trajectory"] for row in b], dtype=np.float64)
         if xyz_a.shape != (8, 64, 3) or xyz_b.shape != (8, 64, 3):
@@ -89,6 +77,8 @@ def compare(clean_path, corrupt_path, clip_ids, *, condition, parser_spec=None):
             total_seconds[label] += float(rows[0]["runtime_s"])
     summary = {
         "condition": condition, "clips": len(clip_ids), "k": 8,
+        "input_sha256": {"clean": hashlib.sha256(Path(clean_path).read_bytes()).hexdigest(),
+                         "corrupt": hashlib.sha256(Path(corrupt_path).read_bytes()).hexdigest()},
         "mean_xy_deviation_m": float(np.mean([r["mean_xy_deviation_m"] for r in per_clip])),
         "inference_gpu_hours": {key: value / 3600 for key, value in total_seconds.items()},
         "parser": parser_spec, "parser_sha256": parser_hash, "per_clip": per_clip,
@@ -115,7 +105,8 @@ def main():
     clips = [line.strip() for line in a.clips.read_text().splitlines() if line.strip()]
     result = compare(a.clean, a.corrupt, clips, condition=a.condition, parser_spec=a.parser)
     a.output.parent.mkdir(parents=True, exist_ok=True)
-    a.output.write_text(json.dumps(result, indent=2) + "\n")
+    with a.output.open("x") as output:
+        output.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

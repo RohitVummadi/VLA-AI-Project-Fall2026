@@ -9,8 +9,12 @@ Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and 
 | Sampling, Student A | [sampling/](sampling/README.md) | Alpamayo 1 and 1.5 sampling, runtime and GPU-memory benchmarks |
 | Splits and evaluation, Student B | [eval/metrics.py](eval/metrics.py), [configs/splits/](configs/splits/) | Dev/test CSVs, ADE/FDE, paired bootstrap confidence intervals |
 | Camera perturbations, Student E | [perturb/](perturb/README.md) | Six perturbations at three severity levels, tests, example-grid generator |
-| Parsing and selection | [parsing/](parsing/), [selection/](selection/) | Placeholders for team integration |
+| Parsing and selection | [parsing/](parsing/), [selection/](selection/) | Parser v3, provisional motion extractor, V0/V1/V2 selector and agreement |
 | Run settings and tools | [configs/](configs/), [scripts/](scripts/) | Clip manifests, benchmark settings, cluster and evidence scripts |
+
+## Week 4
+
+See [the execution plan](docs/week4_plan.md) and [current status](docs/week4_status.txt). Human annotation scoring requires two independently completed reviewer sheets, adjudicated labels and an explicit parser hash. The new tools have synthetic tests; stored Week 3 diagnostics are not the 300-clip Week 4 sweep.
 
 ## Reports and experimental evidence
 

@@ -43,7 +43,9 @@ def parser():
     p.add_argument('--model', choices=list(MODELS) + [v[2] for v in MODELS.values()], default='1.5')
     p.add_argument('--model-path', help='Local HF checkpoint directory, overrides official ID')
     p.add_argument('--model-revision', help='HF model commit or tag')
-    p.add_argument('--dataset-revision', help='HF dataset commit or tag')
+    p.add_argument('--dataset-revision', default=(Path(__file__).resolve().parents[1] /
+                   'configs/dataset_revision.txt').read_text().strip(),
+                   help='HF dataset revision; defaults to the team pin')
     p.add_argument('--dataset-local-dir', type=Path)
     p.add_argument('--cache-dir', type=Path)
     p.add_argument('--no-stream', action='store_true', help='Download requested feature packs instead of streaming')

@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from parsing.intent import parse_intent
-from selection.traj_intent import extract_traj_intent
+from parsing.intent_v2 import parse_intent
+from selection.traj_intent_v2 import extract_traj_intent
 from scripts.audit_splits import audit
 
 

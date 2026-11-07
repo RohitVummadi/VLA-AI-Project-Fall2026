@@ -19,6 +19,7 @@ class Week4ComparisonTests(unittest.TestCase):
                         rows.append({
                             "clip_id": clip, "sample_id": sample_id,
                             "seed": 42, "model": "Alpamayo1.5",
+                            "temperature": 0.8, "log_prob": None,
                             "trajectory": [[3 if shifted else 0, 4 if shifted else 0, 0]] * 64,
                             "perturbation": (
                                 {"type": "fog", "severity": 2, "seed": 7} if shifted else None),
@@ -33,9 +34,13 @@ class Week4ComparisonTests(unittest.TestCase):
     def test_reject_misaligned_runs(self):
         with tempfile.TemporaryDirectory() as directory:
             clean, fog = Path(directory) / "clean.jsonl", Path(directory) / "fog.jsonl"
-            clean.write_text('{"clip_id":"a","sample_id":0}\n')
-            fog.write_text('{"clip_id":"b","sample_id":0}\n')
-            with self.assertRaisesRegex(ValueError, "same clip/sample IDs"):
+            row = dict(clip_id='a', sample_id=0, seed=42, model='test', temperature=.8,
+                       log_prob=None, trajectory=[[0, 0, 0]] * 64, reasoning_text='test',
+                       runtime_s=1, perturbation=None)
+            clean.write_text(''.join(json.dumps(dict(row, sample_id=i)) + '\n' for i in range(8)))
+            row['clip_id'] = 'b'
+            fog.write_text(''.join(json.dumps(dict(row, sample_id=i)) + '\n' for i in range(8)))
+            with self.assertRaisesRegex(ValueError, "Output clip IDs"):
                 compare(clean, fog, ["a"], condition="fog")
 
 

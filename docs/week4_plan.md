@@ -37,3 +37,17 @@ Repeat for `darkening` and `fog`. Inspect ties in the K=8 majority: the script e
 - Owen and Adeniyi: real-data extractor calibration, agreement and says-stop-but-moves results, evaluation results, GPU-hours, and source links.
 
 Pinocchio and DriveVer release notes in the Week 3 report were checked on October 25. Recheck official author sources before claiming Week 4 availability.
+
+## Prepared offline workflow
+
+The new modules are tested with synthetic fixtures. Human validation, real dataset export and new GPU runs remain separate required steps.
+
+1. Verify the source manifest for the 150-text annotation batch. Give the two blank sheets to independent human annotators. Record the parser and guideline hashes in `configs/parser_v3_candidate.json` as the agreed freeze before scoring. After adjudication run `python -m scripts.score_annotations --help`; the command requires both original sheets, final labels and the expected parser hash.
+2. In the official Alpamayo 1.5 environment, run `python -m scripts.extract_gt_intents --output-dir /scratch/$USER/week4-gt-NEW`. A complete status and exactly 1,300 rows are required. This exports labels/futures only; visual calibration, camera grids, split-flag comparisons and collision alignment still need real-data work.
+3. On an allocated GPU node, use `python -m scripts.run_week4_sweep --model 1.5 --output-dir /scratch/$USER/week4-sweep15-NEW`. In the original model's separate environment repeat with `--model 1` and a separate output directory. The script uses the 300 dev IDs, explicit dataset pin, requested temperatures, seed42, top-p0.98 and graphs off. It stops on failed or incomplete sampler sidecars. Check Slurm allocation accounting for actual GPU-hours.
+4. Run `python -m sampling.diversity INPUT.jsonl --parser parsing.intent:parse_intent --output NEW.json` only after freezing/validating the parser for reported intent diversity. Omitting `--parser` computes text and trajectory diagnostics without intent results.
+5. Run `python -m eval.headroom --samples K16.jsonl --default K1.jsonl --ground-truth ground_truth.jsonl --output NEW.json`. This filters the all-split ground-truth export to the fixed dev manifest and requires all 300 dev clips in both model runs. Repeat for each model/temperature. It records both a minADE@6.4-selected oracle and independently minimized per-metric bounds. Collision rates are not computed.
+6. Run `python -m selection.label_trajectories --help` to make predicted intent labels from saved outputs and recorded current speeds. `python -m selection.cors --help` exposes V0/V1/V2, with V2 requiring those matching labels. The current q uses stability one and has no failure calibration.
+7. Perform the one-clip perturbation smoke test and the four 20-clip runs above. Sampler defaults now read the team dataset pin. Use the revised parser for reported majority changes only after validation. Preserve run sidecars and account for clean GPU-hours once.
+
+Week 4 paper source is `eval/reports/week4/paper_draft.tex`. Historical ten-clip diagnostics in that directory describe saved Week 3 outputs, not the requested full dev sweep. The baseline-watch note records a successful DriveVer paper recheck and an unsuccessful Pinocchio page recheck.
