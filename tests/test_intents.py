@@ -130,6 +130,23 @@ class IntentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             extract_traj_intent(np.zeros((63, 2)), 0)
 
+    def test_nudge_labels(self):
+        t = np.arange(1, 65) / 10
+        x = 10 * t
+        bump = np.sin(np.pi * t / 6.4)  # leaves the lane centre and comes back
+        cases = {
+            "returns to centre, left": (1.5 * bump, "NUDGE_LEFT"),
+            "returns to centre, right": (-1.5 * bump, "NUDGE_RIGHT"),
+            "one-way drift left": (np.linspace(0, 1.5, 64), "NUDGE_LEFT"),
+            "one-way drift right": (np.linspace(0, -1.5, 64), "NUDGE_RIGHT"),
+            "small wobble": (0.5 * bump, "KEEP"),
+            "lane change left": (np.linspace(0, 3.5, 64), "LANE_CHANGE_LEFT"),
+        }
+        for name, (y, expected) in cases.items():
+            with self.subTest(name=name):
+                result = extract_traj_intent(np.column_stack((x, y)), 10)
+                self.assertEqual(result["lat"], expected)
+
 
 if __name__ == "__main__":
     unittest.main()
