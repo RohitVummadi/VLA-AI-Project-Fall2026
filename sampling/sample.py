@@ -48,6 +48,7 @@ def parser():
                    help='HF dataset revision; defaults to the team pin')
     p.add_argument('--dataset-local-dir', type=Path)
     p.add_argument('--cache-dir', type=Path)
+    p.add_argument('--decoded-cache-dir',type=Path,help='Reuse validated clean CPU inputs before image perturbation')
     p.add_argument('--no-stream', action='store_true', help='Download requested feature packs instead of streaming')
     p.add_argument('--k', '-K', type=positive, default=1)
     p.add_argument('--temperature', type=float, default=0.6)
@@ -175,7 +176,12 @@ class Runner:
     def run_clip(self, clip, seed, warmup=0):
         a, torch = self.a, self.torch
         started = time.perf_counter()
-        data = self.loader(clip, t0_us=a.t0_us, avdi=self.avdi, maybe_stream=not a.no_stream)
+        from sampling.decoded_cache import load_or_decode
+        identity=dict(dataset_revision=self.avdi.revision,
+                      upstream_source_sha256=self.metadata.get('upstream_python_source_sha256'),
+                      software_versions=self.metadata.get('software_versions'))
+        data,cache_key,cache_hit=load_or_decode(self.loader,clip,a.t0_us,self.avdi,not a.no_stream,
+                                              getattr(a,'decoded_cache_dir',None),identity)
         perturbation = None
         if a.perturbation:
             from perturb.perturb import SEVERITIES
@@ -229,6 +235,7 @@ class Runner:
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - tick
         metrics = dict(clip_id=clip, k=a.k, seed=seed, inference_s=elapsed,
+            decoded_cache_key=cache_key,decoded_cache_hit=cache_hit,
             perturbation=perturbation,
             preparation_s=preparation_s, warmup_s=warmup_s, warmup_calls=warmup,
             end_to_end_s=preparation_s + elapsed,

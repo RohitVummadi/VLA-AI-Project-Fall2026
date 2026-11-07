@@ -1,0 +1,198 @@
+"""Render one combined draft from measured evidence; pending fields stay pending.
+
+Run in the bundled PDF environment (ReportLab and Matplotlib), separately from
+the official model environments. This renderer does not run model inference.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+
+def build(evidence, output):
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, PageBreak
+    evidence,output=Path(evidence),Path(output)
+    if output.exists():raise FileExistsError('Choose a fresh report output')
+    styles=getSampleStyleSheet();styles['BodyText'].fontSize=10;styles['BodyText'].leading=14
+    for name in ('Heading1','Heading2','Title'):styles[name].keepWithNext=True
+    story=[];sources={}
+    assets=output.parent/(output.stem+'-assets')
+    assets.mkdir(parents=True,exist_ok=True)
+    def read(path):
+        path=Path(path)
+        if not path.exists():return None
+        sources[str(path.relative_to(evidence))]=hashlib.sha256(path.read_bytes()).hexdigest()
+        return json.loads(path.read_text())
+    def para(text,style='BodyText'):
+        story.append(Paragraph(escape(str(text)),styles[style]))
+        gap=Spacer(1,7);gap.keepWithNext=style.startswith('Heading') or style=='Title';story.append(gap)
+    def table(rows,widths=None):
+        cells=[[Paragraph(escape(str(value)),styles['BodyText']) for value in row] for row in rows]
+        item=Table(cells,colWidths=widths,repeatRows=1,hAlign='LEFT')
+        item.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e7edf4')),
+            ('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.3,colors.lightgrey),
+            ('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),
+            ('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+        story.append(item);story.append(Spacer(1,10))
+    def image(path,width=480):
+        path=Path(path)
+        if path.exists():
+            from PIL import Image as PILImage
+            with PILImage.open(path) as source:w,h=source.size
+            story.append(Image(str(path),width=width,height=width*h/w));story.append(Spacer(1,8))
+            sources[str(path.relative_to(evidence))]=hashlib.sha256(path.read_bytes()).hexdigest()
+    def fmt(value):return 'Pending' if value is None else f'{value:.4f}'
+    execution=read(evidence/'execution_status.json') or {}
+    gate=read(evidence/'go_nogo.json') or {}
+    annotation=read(evidence/'annotation_score.json')
+    calibration=read(evidence/'calibration/summary.json')
+    gt=read(evidence/'gt_status.json')
+    probe=read(evidence/'input-probe/input_check.json')
+    para('Project 5: Week 4 Combined Report','Title')
+    para('DRAFT: human validation and any unfinished experiments remain pending.','Heading2')
+    para('Key numbers','Heading2')
+    checks=[['Check','Requirement','Measured status']]
+    for key,label,threshold in [('check_a','(a) Oracle headroom','At least 20% lower ADE@6.4s'),
+                                ('check_b','(b) Intent diversity','At least 15% of clips have 2+ intents'),
+                                ('check_c','(c) Held-out parser','At least 85% accuracy in each field')]:
+        result=gate.get(key)
+        checks.append([label,threshold,'Pending' if result is None else json.dumps(result,sort_keys=True)])
+    table(checks,[110,170,220])
+    used=sum(j.get('elapsed_seconds',0)*j.get('allocated_gpus',0) for j in execution.get('gpu_jobs',[]))/3600
+    para(f'Tracked Week 4 GPU allocation: {used:.4f} GPU-hours. Hard task budget: 6 GPU-hours. Other team usage must be supplied before treating this as the team-wide total.')
+    para('Evaluation uses the fixed 300-clip dev split. The 1,000-clip test split is reserved for frozen settings; ground-truth extraction for extractor calibration follows the assignment.')
+    if probe:
+        para('Verified setup evidence: real CPU uint8 camera inputs, matching official/egomotion-only futures, and real image perturbations before model preprocessing. The first H100 clean/noisy K=8 smoke stages passed; the full sweep is separate.')
+    para('Limitations: a final go/no-go decision requires complete experiments and independent human validation.')
+    story.append(PageBreak())
+    para('Student A: sampling and diversity','Heading1')
+    para('Both models use top-p 0.98, base seed 42 and graphs off. Required runs are K=1 at T=0.6 and K=16 at T=0.6, 0.8 and 1.0 for both models, plus K=32 at T=1.0 for Alpamayo 1.5.')
+    diversity_rows=[['Model / T / K','Clips','Mean unique text','Mean unique intent','Pairwise ADE (m)']]
+    for path in sorted(evidence.glob('diversity_*.json')):
+        result=read(path);config=result['configuration'];stats=result['statistics']
+        if result['clips']!=300:raise ValueError('Do not mix historical ten-clip diagnostics into full-dev results')
+        diversity_rows.append([f"{config['model'].split('/')[-1]} / {config['temperature']} / {result['k']}",
+            result['clips'],fmt(stats['distinct_reasoning_strings']['mean']),
+            fmt(stats.get('distinct_parsed_intents',{}).get('mean')),fmt(stats['mean_pairwise_ade_m']['mean'])])
+    if len(diversity_rows)==1:diversity_rows.append(['Requested sweep','Pending','Pending','Pending','Pending'])
+    table(diversity_rows,[190,40,85,90,95])
+    para('Limitations: parsed-intent statistics remain provisional until parser validation is complete.')
+    para('Student B: headroom, collision and failure definition','Heading1')
+    for path in sorted(evidence.glob('selection_*.json')):
+        result=read(path)
+        if result['clips']!=300:raise ValueError('Selection results must cover all 300 dev clips')
+        config=result['headroom']['candidate_configuration']
+        para(f"{config['model']}, temperature {config['temperature']}, K={result['headroom']['candidate_k']}",'Heading2')
+        rows=[['Method','ADE@1s','ADE@3s','ADE@6.4s','FDE@6.4s']]
+        full=result['headroom']['curves'][-1]['strata']['all']['methods']
+        metrics=dict(full,**result['selection_metrics'])
+        for method,values in metrics.items():rows.append([method,*[fmt(values.get(k)) for k in ['ade_1s','ade_3s','ade_6.4s','fde_6.4s']]])
+        table(rows,[180,80,80,80,80])
+        para('Collision diagnostic: '+json.dumps({k:v for k,v in result['collisions'].items() if k!='per_clip'},sort_keys=True))
+        para('Default-sample field agreement: '+fmt(result['default_mean_field_agreement']))
+        para('Default says-stop-but-not-extracted-stop: '+json.dumps(result['default_says_stop_but_not_extracted_stop']))
+        para('Failure-threshold proposal: '+json.dumps(result['headroom']['failure_threshold'],sort_keys=True))
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig,axes=plt.subplots(1,2,figsize=(10,3.3))
+        for method in ('default_single_sample','random_of_k_10_draws','oracle_best_of_k'):
+            axes[0].plot([r['k'] for r in result['headroom']['curves']],
+                [r['strata']['all']['methods'][method]['ade_6.4s'] for r in result['headroom']['curves']],label=method)
+        axes[0].set(xlabel='K',ylabel='ADE@6.4s (m)');axes[0].legend(fontsize=6);axes[0].grid()
+        curve=result['confidence']['curve']
+        usable=[r for r in curve if r['selected_failure_risk'] is not None]
+        axes[1].plot([r['coverage'] for r in usable],[r['selected_failure_risk'] for r in usable],label='Retained selection risk')
+        axes[1].plot([r['coverage'] for r in curve],[r['fallback_failure_rate'] for r in curve],label='K=1 fallback policy risk')
+        axes[1].set(xlabel='Coverage',ylabel='Failure fraction',xlim=(0,1),ylim=(0,1));axes[1].legend(fontsize=6);axes[1].grid()
+        fig.tight_layout();chart=assets/(path.stem+'.png');fig.savefig(chart,dpi=160);plt.close(fig)
+        story.append(Image(str(chart),width=500,height=165));story.append(Spacer(1,8))
+    if not list(evidence.glob('selection_*.json')):para('Full-dev trajectory evaluation is pending complete aligned model outputs and ground truth.')
+    para('Limitations: collision rates require temporal coverage and a satisfactory ground-truth sanity check; the proxy uses autogenerated logged, non-reactive boxes.')
+    para('Student C: parser and held-out validation','Heading1')
+    para('Parser v3 uses UNSPECIFIED for omitted dimensions, explicit KEEP and separate NUDGE classes. Agreement excludes UNSPECIFIED/UNKNOWN text fields, awards the required partial credit, and is neutral at 0.5 when neither field is specified.')
+    if annotation:
+        for field in ('long','lat'):
+            para(field+': accuracy '+fmt(annotation['parser_accuracy'][field]['accuracy'])+
+                 ', kappa '+fmt(annotation['inter_annotator'][field]['kappa']))
+            matrix=annotation['parser_accuracy'][field]['confusion_matrix'];labels=list(matrix)
+            abbreviations={'STOP':'S','DECELERATE':'D','MAINTAIN':'M','ACCELERATE':'A','UNSPECIFIED':'U','UNKNOWN':'?',
+                           'KEEP':'K','NUDGE_LEFT':'NL','NUDGE_RIGHT':'NR','LANE_CHANGE_LEFT':'LCL',
+                           'LANE_CHANGE_RIGHT':'LCR','TURN_LEFT':'TL','TURN_RIGHT':'TR'}
+            table([['Human / parser',*[abbreviations[x] for x in labels]]]+
+                  [[label,*[matrix[label][x] for x in labels]] for label in labels],[130]+[370/len(labels)]*len(labels))
+            para('Columns: '+', '.join(f'{abbreviations[x]}={x}' for x in labels))
+            para('Common errors: '+json.dumps(annotation['parser_accuracy'][field]['common_error_pairs']))
+    else:para('Two independent human sheets, adjudication, kappa and held-out accuracy are pending. No model-generated labels substitute for those reviews.')
+    para('Limitations: batch eligibility, independence and freeze timing need protocol evidence in addition to source hashes.')
+    para('Student D: real-future extractor calibration','Heading1')
+    para('Ground-truth export: '+('Pending' if gt is None else f"{gt['successful_clips']} / {gt['requested_clips']} clips; status {gt['status']}"))
+    if calibration:
+        para('Longitudinal histogram: '+json.dumps(calibration['long_histogram'],sort_keys=True))
+        para('Lateral histogram: '+json.dumps(calibration['lat_histogram'],sort_keys=True))
+        para('Joint agreement with split flags: '+fmt(calibration['split_joint_agreement']))
+        para(f"Review examples: {calibration['review_examples']}; status {calibration['status']}")
+    para('Limitations: provisional geometric labels require two independent human reviews and documented threshold decisions.')
+    para('Student E: sensor perturbations and coordination','Heading1')
+    image(evidence/'input-probe/model_boundary_grid.png')
+    para('Real front-wide input near t0. Conditions are clean, Gaussian noise L2, darkening L2, and constant-depth fog L2. Images are captured at the loader/model boundary.')
+    if probe:para(f"Clip {probe['clip_id']}; camera {probe['grid_camera_index']}; actual frame timestamp {probe['grid_frame_timestamp_us']} microseconds; prediction origin 5,100,000 microseconds.")
+    rows=[['Condition','Clips','Mean prediction deviation (m)','Majority-intent change']]
+    for name in ('gaussian_noise','darkening','fog'):
+        result=read(evidence/(name+'_summary.json'))
+        if result and result['clips']!=20:raise ValueError('Perturbation report requires all 20 selected dev clips')
+        rows.append([name,'Pending' if result is None else result['clips'],
+                     'Pending' if result is None else fmt(result['mean_xy_deviation_m']),
+                     'Pending' if result is None else fmt(result.get('majority_change_rate'))])
+    table(rows,[120,55,175,150])
+    para('Limitations: deviation compares clean and corrupted predictions; it does not measure error against ground truth. Majority ties are excluded and their denominator must be reported.')
+    story.append(PageBreak())
+    para('Paper draft: confirmed contributions and method','Heading1')
+    contributions=[
+      'C1: A reasoning-action agreement metric: a text-to-intent parser and a trajectory-to-intent extractor sharing one schema, validated on a human-labeled set that we release.',
+      'C2: CoRS, a training-free test-time selector that uses agreement-weighted intent consensus and medoid selection among K samples of a frozen driving VLA.',
+      'C3: A CoRS confidence score that predicts trajectory failures, evaluated with risk-coverage curves and a conservative fallback.',
+      'C4: Analysis on two models (supervised-only Alpamayo 1 vs. RL-trained Alpamayo 1.5): scaling with K, the gap to the oracle, a collision proxy, and robustness under sensor perturbations.']
+    for text in contributions:para(text)
+    para('These are the confirmed research contributions being tested, not a declaration that their empirical validation is complete.')
+    para('V0 uses all trajectories, V1 uses the largest parsed-intent group, and V2 uses agreement-weighted votes. Deterministic ties use the lowest sample ID. Specified text fields F exclude UNSPECIFIED and UNKNOWN; empty F receives neutral agreement 0.5. Exact field matches receive 1. STOP/DECELERATE, same-direction NUDGE/LANE_CHANGE, and LANE_CHANGE/TURN receive 0.5; other mismatches receive 0.')
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    equations=[r'$a(r_i,\tau_i)=\frac{1}{|F_i|}\sum_{f\in F_i}m(p_i^f,e_i^f)$',
+               r'$s_z=\frac{1}{K}\sum_{i\in G_z}a(r_i,\tau_i),\quad z^*=\mathrm{argmax}_z\ s_z$',
+               r'$d(\tau_i,\tau_j)=\frac{1}{64}\sum_{t=1}^{64}\|\tau_i^{xy}(t)-\tau_j^{xy}(t)\|_2$',
+               r'$i^*=\mathrm{argmin}_{i\in G_{z^*}}\frac{1}{|G_{z^*}|}\sum_{j\in G_{z^*}}d(\tau_i,\tau_j)$',
+               r'$q=s_{z^*}\,u,\qquad u=1\ \mathrm{initially}$']
+    for i,equation in enumerate(equations):
+        fig=plt.figure(figsize=(9,.65));fig.text(.01,.4,equation,fontsize=14);fig.canvas.draw()
+        path=assets/f'equation{i}.png';fig.savefig(path,dpi=170,bbox_inches='tight',pad_inches=.05);plt.close(fig)
+        from PIL import Image as PILImage
+        with PILImage.open(path) as picture:w,h=picture.size
+        width=min(460,w*72/170)
+        story.append(Image(str(path),width=width,height=width*h/w));story.append(Spacer(1,5))
+    para('Low-confidence fallback uses the saved K=1 prediction and is evaluated empirically. Confidence operating thresholds remain dev proposals until frozen.')
+    para('Experimental setup: 300 dev and 1,000 test clips; pinned PhysicalAI-AV; supervised-only Alpamayo 1 and RL post-trained Alpamayo 1.5; the requested K/temperature sweep; ADE/FDE, paired bootstrap intervals, diversity, collision proxy and sensor perturbation comparisons.')
+    para('Limitations: confidence operating points and model settings require dev freezing before test evaluation; the fallback has no safety guarantee.')
+    para('Blockers and remaining work','Heading1')
+    para('Complete any unfinished runs within the remaining allocation budget. Obtain independent text labels and trajectory reviews, verify collision sanity, finalize the selected temperature and failure definition, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
+    para('Baseline watch: DriveVer author paper checked November 7; no runnable release link located there. Pinocchio author page remained inaccessible through the reader, so current availability is unresolved.')
+    para('Sources and execution records','Heading1')
+    para('Dataset pin: 71c92e95a7b02b4febfd8c87dd38989bbec757ef. Requirements: instructor email, VLA Project - Week 4, November 4, 2026. Team code: https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11. Baseline records: https://arxiv.org/abs/2607.00399 and https://mjf-su.github.io/pinocchio/.')
+    for name,digest in sorted(sources.items()):para(f'{name}: SHA256 {digest}')
+    output.parent.mkdir(parents=True,exist_ok=True)
+    def footer(canvas,doc):
+        canvas.setFont('Helvetica',8);canvas.drawString(48,30,'Project 5 | Week 4 | Draft evidence report')
+        canvas.drawRightString(564,30,str(doc.page))
+    SimpleDocTemplate(str(output),pagesize=letter,leftMargin=48,rightMargin=48,topMargin=48,bottomMargin=48).build(story,onFirstPage=footer,onLaterPages=footer)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--evidence-dir',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args();build(args.evidence_dir,args.output)

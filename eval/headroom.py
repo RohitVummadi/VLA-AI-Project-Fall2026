@@ -46,6 +46,23 @@ def flag(value):
     raise ValueError(f'Invalid split flag: {value!r}')
 
 
+def relative_improvement_ci(baseline, oracle, seed=42):
+    baseline, oracle = np.asarray(baseline, dtype=float), np.asarray(oracle, dtype=float)
+    if (baseline.ndim!=1 or baseline.shape!=oracle.shape or len(baseline)<2
+            or not np.isfinite(baseline).all() or not np.isfinite(oracle).all()
+            or np.any(baseline<0) or np.any(oracle<0)):
+        raise ValueError('Expected matching nonnegative paired error arrays')
+    mean=float(baseline.mean())
+    if mean==0:return dict(relative_improvement=None,ci_lower=None,ci_upper=None,note='Zero baseline mean')
+    indices=np.random.default_rng(seed).integers(len(baseline),size=(1000,len(baseline)))
+    base=baseline[indices].mean(axis=1);bound=oracle[indices].mean(axis=1)
+    result=dict(relative_improvement=float(1-oracle.mean()/mean))
+    if np.any(base==0):
+        return dict(result,ci_lower=None,ci_upper=None,note='Zero baseline mean in a bootstrap replicate')
+    lo,hi=np.quantile(1-bound/base,[.025,.975])
+    return dict(result,ci_lower=float(lo),ci_upper=float(hi),resamples=1000,confidence=.95)
+
+
 def evaluate(candidates, defaults, ground_truth, manifest, seed=42):
     """Small fixtures may call this function; the CLI enforces all 300 dev IDs."""
     candidates, defaults = group_samples(candidates), group_samples(defaults)
@@ -136,10 +153,17 @@ def evaluate(candidates, defaults, ground_truth, manifest, seed=42):
                 paired_bootstrap_ci(oracle_metrics['ade_6.4s'][mask],
                                     random_metrics['ade_6.4s'][mask], seed=seed)
                 if count >= 2 else None)
+            strata_results[name]['oracle_minus_default_ade_6.4s_95ci'] = (
+                paired_bootstrap_ci(oracle_metrics['ade_6.4s'][mask],default_metrics['ade_6.4s'][mask],seed=seed)
+                if count>=2 else None)
+            strata_results[name]['oracle_relative_improvement_over_default_95ci'] = (
+                relative_improvement_ci(default_metrics['ade_6.4s'][mask],oracle_metrics['ade_6.4s'][mask],seed=seed)
+                if count>=2 else None)
         curves.append({'k': k, 'strata': strata_results})
         for index, clip in enumerate(clip_ids):
             per_clip.append({'clip_id': clip, 'k': k,
                              'oracle_sample_id': int(oracle[index]),
+                             'random_sample_ids': indices[:, index].tolist(),
                              'methods': {method: {name: float(values[index])
                                                  for name, values in metrics.items()}
                                          for method, metrics in methods.items()}})

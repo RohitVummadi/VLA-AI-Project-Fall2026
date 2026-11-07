@@ -55,6 +55,9 @@ def main():
         parser = getattr(importlib.import_module(module), function)
     groups = read_samples(a.input)
     result = summarize([row for rows in groups.values() for row in rows], parser)
+    if parser:
+        result['fraction_clips_with_two_or_more_parsed_intents'] = float(np.mean([
+            r['distinct_parsed_intents'] >= 2 for r in result['per_clip']]))
     result['parser'] = a.parser
     result['parser_source_sha256'] = (
         hashlib.sha256(Path(inspect.getfile(parser)).read_bytes()).hexdigest()

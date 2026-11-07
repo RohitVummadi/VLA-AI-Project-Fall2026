@@ -1,0 +1,86 @@
+{
+  "checked_utc": "2026-11-07T06:09:01.111070+00:00",
+  "repositories": [
+    {
+      "repo_id": "nvidia/Cosmos-Reason2-8B",
+      "repo_type": "model",
+      "filename": "config.json",
+      "status": "accepted",
+      "revision": "a9fae2cf89dc64db96b12860417f0eb403013bb9",
+      "bytes": 1474
+    },
+    {
+      "repo_id": "nvidia/Alpamayo-1.5-10B",
+      "repo_type": "model",
+      "filename": "config.json",
+      "status": "accepted",
+      "revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "bytes": 3058
+    },
+    {
+      "repo_id": "nvidia/Alpamayo-R1-10B",
+      "repo_type": "model",
+      "filename": "config.json",
+      "status": "accepted",
+      "revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "bytes": 2947
+    },
+    {
+      "repo_id": "nvidia/PhysicalAI-Autonomous-Vehicles",
+      "repo_type": "dataset",
+      "filename": "README.md",
+      "status": "accepted",
+      "revision": "2ac2e9c056e0c8426face5bfad64b0961a295b28",
+      "bytes": 35275
+    }
+  ],
+  "max_file_bytes": 2097152,
+  "weights_downloaded": false,
+  "execution_snapshot": {
+    "gpu_budget_seconds": 21600,
+    "gpu_jobs": [
+      {
+        "job_id": "19668122",
+        "state": "CANCELLED",
+        "allocated_gpus": 1,
+        "elapsed_seconds": 309,
+        "reason": "Stopped after smoke success to eliminate repeated decoding"
+      },
+      {
+        "job_id": "19668632",
+        "state": "CANCELLED_WHILE_PENDING",
+        "allocated_gpus": 0,
+        "elapsed_seconds": 0
+      },
+      {
+        "job_id": "19669108",
+        "state": "RUNNING",
+        "allocated_gpus": 1,
+        "elapsed_seconds": 622,
+        "time_limit_seconds": 21240,
+        "gpu": "A100 80GB"
+      }
+    ],
+    "max_next_allocation_seconds": 21240,
+    "consumed_gpu_seconds": 931,
+    "access": {
+      "palmetto_user": "rvummad",
+      "gpu_test": "accepted",
+      "model_and_dataset_access": "verified",
+      "models_cached": true,
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef"
+    },
+    "cpu_jobs": {
+      "dependencies": "19667269",
+      "model_cache": "19667271",
+      "input_probe": "19667282",
+      "ground_truth": "19668124",
+      "calibration": "19668125",
+      "obstacle_realignment": "19669424",
+      "evaluation": "19669588"
+    },
+    "maximum_total_gpu_seconds": 21549,
+    "accounting_note": "Running allocation is a snapshot, not final usage. No additional GPU job is authorized beyond the remaining six-hour cap.",
+    "checked_utc": "2026-11-07T06:54:58.106681+00:00"
+  }
+}

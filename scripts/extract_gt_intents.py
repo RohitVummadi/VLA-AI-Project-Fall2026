@@ -1,7 +1,7 @@
 """Export pinned real ground-truth intents/futures using the official CPU loader.
 
-No model inference occurs. The official loader still decodes cameras. Run in
-its Python 3.12 environment and choose a fresh output directory. A partial export
+No model inference or camera decoding occurs. Run in the official Python 3.12
+environment and choose a fresh output directory. A partial export
 has failed/interrupted status and must not be treated as the 1,300-clip result.
 """
 import argparse
@@ -18,6 +18,20 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from selection.traj_intent import extract_traj_intent
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_ground_truth(clip_id, t0_us, avdi):
+    """Use the official ego-frame transformation without decoding unused cameras."""
+    motion = avdi.get_clip_feature(clip_id, avdi.features.LABELS.EGOMOTION, maybe_stream=True)
+    history = motion(t0_us + np.arange(-15, 1, dtype=np.int64) * 100_000)
+    future = motion(t0_us + np.arange(1, 65, dtype=np.int64) * 100_000)
+    origin = np.asarray(history.pose.translation)[-1]
+    rotation = np.asarray(history.pose.rotation.as_matrix())[-1]
+    data = dict(clip_id=clip_id, t0_us=t0_us)
+    for name, state in [('history', history), ('future', future)]:
+        data[f'ego_{name}_xyz'] = ((np.asarray(state.pose.translation) - origin) @ rotation)[None, None]
+        data[f'ego_{name}_rot'] = np.einsum('ij,tjk->tik', rotation.T, state.pose.rotation.as_matrix())[None, None]
+    return data
 
 
 def read_clips(paths):
@@ -93,6 +107,15 @@ def export_ground_truth(clips, revision, output_dir, loader, avdi, manifest_path
                 try:
                     row = ground_truth_row(clip, t0, loader(clip, t0_us=t0, avdi=avdi))
                     row["dataset_revision"] = revision
+                    if hasattr(avdi,'get_clip_feature'):
+                        try:
+                            from eval.obstacles import align_obstacles
+                            raw=avdi.get_clip_feature(clip,'obstacle.offline',maybe_stream=True)
+                            if isinstance(raw,dict):raw=raw['obstacle.offline']
+                            motion=avdi.get_clip_feature(clip,avdi.features.LABELS.EGOMOTION,maybe_stream=True)
+                            row.update(align_obstacles(raw,motion,t0))
+                        except Exception as error:
+                            row.update(obstacle_status='unavailable',obstacle_error_type=type(error).__name__)
                     encoded = json.dumps(row, allow_nan=False) + "\n"
                     writer.writerow({name: row[name] for name in writer.fieldnames})
                     futures.write(encoded)
@@ -129,9 +152,8 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("configs/dataset_revision.txt must contain a commit hash")
     import physical_ai_av
-    from alpamayo1_5.load_physical_aiavdataset import load_physical_aiavdataset
     avdi = physical_ai_av.PhysicalAIAVDatasetInterface(revision=revision)
-    result = export_ground_truth(clips, revision, args.output_dir, load_physical_aiavdataset,
+    result = export_ground_truth(clips, revision, args.output_dir, load_ground_truth,
                                  avdi, [*manifests, revision_file])
     print(json.dumps(result, indent=2))
     return int(result["status"] != "complete")

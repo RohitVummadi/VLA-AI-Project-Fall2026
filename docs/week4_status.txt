@@ -1,29 +1,18 @@
-Week 4 status, November 6, 2026
+Week 4 status, November 7, 2026
 
-Completed software
-- Parser v3 candidate: UNSPECIFIED, explicit KEEP and NUDGE classes, with source/guideline hashes. Historical v2 and its report reproduction paths are preserved.
-- Required agreement score and V0/V1/V2 selectors with deterministic ties. q currently uses stability one.
-- Saved-output diversity and full-dev default/random/oracle evaluation tools, paired confidence intervals and a dev failure-threshold proposal.
-- Pinned all-split ground-truth export, predicted motion labeling and requested full-dev sweep runner.
-- Annotation scoring requiring two independent completed human sheets, adjudication and an explicit parser hash.
-- Sampler now defaults to the team dataset revision; perturbation audits accept clip-specific seeds and reject inconsistent per-clip metadata/runtime.
-- Week 4 paper source with confirmed C1-C4, agreement/group/medoid/confidence equations and experimental setup.
+Verified
+Palmetto login and gated access to Alpamayo R1, Alpamayo 1.5, Cosmos-Reason2-8B and PhysicalAI-AV passed. Official environments and pinned model weights are prepared. Dataset experiments remain pinned to 71c92e95a7b02b4febfd8c87dd38989bbec757ef; access-check metadata may show a newer repository revision.
+A real clip has CPU uint8 camera shape (4,4,3,1080,1920), cameras [0,1,2,6], chronological timestamps and ego-at-t0 futures. The egomotion-only future export matches the official loader. Cached decoded inputs match fresh inputs byte for byte and contain no future labels. Clean/noise K8 smoke tests passed on H100 and A100 80GB.
+155 repository tests pass. Separate metric/perturbation checks previously passed 109 tests. Synthetic checks do not establish experimental accuracy.
 
-Verification
-127 repository unit tests passed. 109 metric/perturbation tests passed. All new tests use synthetic fixtures. No new GPU or gated dataset run was performed.
+Running and queued
+GPU 19669108 runs the requested full-dev sweeps and then all four 20-clip conditions. Graphs are off. Initial canceled GPU allocation 19668122 used 309 seconds; canceled pending 19668632 used zero. The current job has one GPU and a 21,240-second limit. Combined maximum is 21,549 GPU-seconds, below six GPU-hours. Running usage in eval/reports/week4/access_and_execution_snapshot.json is a timestamped snapshot, not a final total.
+CPU 19668124 exports all 1,300 futures, provisional labels and obstacle coverage. CPU 19668125 prepares split diagnostics and 30 camera/trajectory review examples afterward. CPU 19669424 corrects rectangular-heading interpolation without changing saved trajectories or labels, preserving the original export. CPU 19669588 evaluates completed configurations after GPU termination and corrected alignment. Failed/incomplete configurations remain explicit; no smaller experiments replace them.
 
-Existing data inspected
-The supplied CSV contains 150 unique nonempty IDs/texts, with no completed human labels. No exact or normalized overlaps with the old 50-row development sheets were found. Source provenance, unusual fragments and near-matches need review. Independent blank sheets and a separate blank adjudication sheet were created locally. The CSV was not copied into the code repository.
-Historical ten-clip-per-model saved Week 3 outputs support only the explicitly named diagnostic JSON files here. They do not satisfy the new 300-dev sweep or demonstrate prediction accuracy.
+Software ready
+Collision overlap, frame/time alignment, confidence ties and saved-K1 fallback have tests. Full-dev analysis joins selected IDs, metrics, agreement, says-stop proxies, collision flags, paired intervals and driving strata. The default footprint is centered on the rig origin, 4.8m by 2.0m; ground-truth collision cases require investigation before the proxy is trusted. The 1% sanity diagnostic is an implementation assumption, not an instructor threshold.
+The original email supplied missing go/no-go numbers: oracle ADE improvement at least20%, clips with two or more parsed intents at least15%, and held-out longitudinal/lateral accuracy each at least85%. configs/week4_acceptance.json records the source. Complete matching Alpamayo1.5/K16/300-dev configurations at all three temperatures are required.
 
-Required remaining evidence
-1. Link each annotation text to raw dev outputs, model/clip/sample IDs and source revisions. Verify garbled fragments without silently rewriting hard examples.
-2. Two independent humans complete the sheets with names/dates. Compute kappa before adjudication, then score the frozen parser.
-3. Execute the pinned GT export; calibrate the extractor on real futures, compare split flags, and complete the independent 30-example camera/trajectory review.
-4. Run both official model environments on allocated GPUs for the 300-dev sweep and the 20-clip clean/noise/dark/fog experiment. Verify loader shape and model preprocessing first. Record actual Slurm GPU-hours separately from inference time.
-5. Implement/verify obstacle-frame and timestamp alignment plus collision.py and tests; demonstrate near-zero collision on ground truth before reporting the proxy.
-6. Complete real V0/V1/V2 evaluation, confidence risk-coverage/fallback calibration, baseline agreement and says-stop-but-moves rates.
-7. Assemble the combined report with actual key numbers and team GPU-hours. The pasted email omits criteria(a)/(b), and the Nov12 prototype target follows the Nov11 deadline; confirm these with the instructor.
-8. Retry the unavailable Pinocchio page. The baseline-watch note records the bounded DriveVer recheck.
-
-Use docs/week4_plan.md for commands. Keep test evaluation untouched until settings are frozen.
+Human gates
+The supplied 150-text file remains unchanged; its raw-output provenance is unverified. A replacement traceable stratified batch is generated only from complete real dev runs, excluding prior parser-development texts. Parser and guideline hashes are recorded before scoring. Two independent humans and adjudication are required. Two humans must review the 30 extractor examples and document threshold decisions before affected results are rerun. Teammate approval is required before merging PR11.
+No full-dev performance result, parser accuracy, completed experiment, safe fallback or go/no-go outcome is claimed while evidence remains pending.

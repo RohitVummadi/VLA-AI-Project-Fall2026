@@ -34,7 +34,7 @@ def check_execution_host():
         raise RuntimeError("Use an existing Slurm GPU compute allocation, not a login/local host")
 
 
-def run_sweep(model, output_dir, dev_csv, revision_file, runner=None):
+def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revision=None, decoded_cache_dir=None):
     configs = configurations(model)
     runner = subprocess.run if runner is None else runner
     dev_csv, revision_file = Path(dev_csv), Path(revision_file)
@@ -73,6 +73,10 @@ def run_sweep(model, output_dir, dev_csv, revision_file, runner=None):
                        "--k", str(k), "--temperature", str(temperature), "--top-p", "0.98",
                        "--seed", "42", "--warmup", "1", "--t0-us", str(next(iter(times))),
                        "--output", str(output)]
+            if model_revision:
+                command.extend(['--model-revision', model_revision])
+            if decoded_cache_dir:
+                command.extend(['--decoded-cache-dir',str(decoded_cache_dir)])
             record["active_configuration"] = name
             save()
             with (output_dir / (name + ".log")).open("x") as log:
@@ -99,6 +103,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=("1", "1.5"), required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument('--model-revision', help='Pin the already cached model checkpoint')
+    parser.add_argument('--decoded-cache-dir',type=Path)
     args = parser.parse_args()
     check_execution_host()
     if __package__ in (None, ""):
@@ -106,7 +112,8 @@ def main():
     from scripts.audit_splits import audit
     audit()
     result = run_sweep(args.model, args.output_dir, ROOT / "configs/splits/dev.csv",
-                       ROOT / "configs/dataset_revision.txt")
+                       ROOT / "configs/dataset_revision.txt", model_revision=args.model_revision,
+                       decoded_cache_dir=args.decoded_cache_dir)
     print(json.dumps(result, indent=2))
     return 0
 

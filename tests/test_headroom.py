@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from eval.headroom import dev_ground_truth, evaluate, read_dev_manifest
+from eval.headroom import dev_ground_truth, evaluate, read_dev_manifest, relative_improvement_ci
 
 
 def fixture():
@@ -25,6 +25,12 @@ def fixture():
 
 
 class HeadroomTests(unittest.TestCase):
+    def test_relative_headroom_ci_uses_ratio_of_paired_means(self):
+        result=relative_improvement_ci([2,4],[1,2])
+        self.assertEqual(result['relative_improvement'],.5)
+        self.assertEqual(result['ci_lower'],.5)
+        self.assertEqual(result['ci_upper'],.5)
+        self.assertIsNone(relative_improvement_ci([0,0],[0,0])['relative_improvement'])
     def test_oracle_uses_ade_at_full_horizon_for_every_metric(self):
         result = evaluate(*fixture())
         k1, k2 = result['curves']
