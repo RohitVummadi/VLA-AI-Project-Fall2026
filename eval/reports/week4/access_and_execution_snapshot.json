@@ -41,37 +41,50 @@
     "gpu_jobs": [
       {
         "job_id": "19668122",
-        "state": "CANCELLED",
+        "state": "CANCELLED by 491756",
         "allocated_gpus": 1,
-        "elapsed_seconds": 309,
-        "reason": "Stopped after smoke success to eliminate repeated decoding"
+        "elapsed_seconds": 309
       },
       {
         "job_id": "19668632",
-        "state": "CANCELLED_WHILE_PENDING",
+        "state": "CANCELLED by 491756",
         "allocated_gpus": 0,
         "elapsed_seconds": 0
       },
       {
         "job_id": "19669108",
-        "state": "RUNNING",
+        "state": "FAILED",
         "allocated_gpus": 1,
-        "elapsed_seconds": 622,
-        "time_limit_seconds": 21240,
-        "gpu": "A100 80GB"
+        "elapsed_seconds": 2063
       },
       {
         "job_id": "19669740",
-        "state": "PENDING_DEPENDENCY",
+        "state": "FAILED",
+        "allocated_gpus": 1,
+        "elapsed_seconds": 382
+      },
+      {
+        "job_id": "19751610",
+        "state": "CANCELLED by 491756",
         "allocated_gpus": 0,
-        "elapsed_seconds": 0,
-        "time_limit_seconds": 14400,
-        "requested_gpus": 1,
-        "depends_on": "19669108"
+        "elapsed_seconds": 0
+      },
+      {
+        "job_id": "19751719",
+        "state": "COMPLETED",
+        "allocated_gpus": 1,
+        "elapsed_seconds": 100
+      },
+      {
+        "job_id": "19752142",
+        "state": "RUNNING",
+        "allocated_gpus": 1,
+        "elapsed_seconds": 500,
+        "time_limit_seconds": 32700,
+        "maximum_gpus": 1
       }
     ],
-    "max_next_allocation_seconds": 14400,
-    "consumed_gpu_seconds": 931,
+    "consumed_gpu_seconds": 3354,
     "access": {
       "palmetto_user": "rvummad",
       "gpu_test": "accepted",
@@ -86,10 +99,14 @@
       "ground_truth": "19668124",
       "calibration": "19668125",
       "obstacle_realignment": "19669424",
-      "evaluation": "19669742"
+      "evaluation": "19752415",
+      "calibration_v2": "19751723",
+      "collision_review": "19751870"
     },
-    "maximum_total_gpu_seconds": 35949,
-    "accounting_note": "User approved ten GPU-hours. Running extension denied by Palmetto job-modification policy. Four-hour sequential continuation queued; final actual usage remains pending.",
-    "checked_utc": "2026-11-07T06:54:58.106681+00:00"
+    "maximum_total_gpu_seconds": 35554,
+    "accounting_note": "Includes failures and retries. Recovery32700s plus actual prior2854s caps total at35554s, below ten GPU-hours.",
+    "checked_utc": "2026-11-07T23:33:38.577289+00:00",
+    "actual_gpu_hours_final": false,
+    "gpu_failure_note": "Earlier full-dev attempts failed at clip201 due to malformed model output. A256/512-token diagnostic produced the same170-token premature answer termination; the limit remains256. Recovery19752142 continues recording failures and has advanced beyond that clip. No complete full-dev performance result is claimed."
   }
 }

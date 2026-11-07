@@ -10,6 +10,22 @@ from scripts.run_week4_sweep import configurations, check_execution_host, run_sw
 
 
 class SweepTests(unittest.TestCase):
+    def test_continue_accounts_for_every_clip_without_marking_failure_complete(self):
+        calls=[]
+        def runner(command,**kwargs):
+            calls.append(command)
+            output=Path(command[command.index('--output')+1])
+            output.with_suffix('.run.json').write_text(json.dumps(dict(status='failed',requested_clips=300,
+                successful_clips=299,failures=1)))
+            raise subprocess.CalledProcessError(1,command)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);dev,pin=self.inputs(root)
+            result=run_sweep('1',root/'new',dev,pin,runner,max_generation_length=512,continue_on_error=True)
+            self.assertEqual(result['status'],'incomplete');self.assertEqual(result['completed'],[])
+            self.assertEqual(len(result['failed']),4);self.assertEqual(len(calls),4)
+            self.assertTrue(all('--continue-on-error' in c for c in calls))
+            self.assertTrue(all(c[c.index('--max-generation-length')+1]=='512' for c in calls))
+
     def test_reuse_checks_completion_settings_and_preserves_originals(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);old=root/'old.jsonl';new=root/'new.jsonl'

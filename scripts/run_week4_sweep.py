@@ -55,7 +55,9 @@ def reuse_complete(previous, output, clip_ids, settings, revision, model_revisio
     return True
 
 
-def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revision=None, decoded_cache_dir=None, previous_dir=None):
+def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revision=None, decoded_cache_dir=None, previous_dir=None, max_generation_length=256, continue_on_error=False):
+    if type(max_generation_length) is not int or max_generation_length<=0:
+        raise ValueError('Generation length must be a positive integer')
     configs = configurations(model)
     runner = subprocess.run if runner is None else runner
     dev_csv, revision_file = Path(dev_csv), Path(revision_file)
@@ -90,7 +92,7 @@ def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revi
         for name, k, temperature in configs:
             output = output_dir / (name + ".jsonl")
             if previous_dir and reuse_complete(Path(previous_dir)/(name+'.jsonl'),output,ids,
-                    dict(model=model,k=k,temperature=temperature,top_p=.98,seed=42,
+                    dict(model=model,k=k,temperature=temperature,top_p=.98,seed=42,max_generation_length=max_generation_length,
                          t0_us=next(iter(times)),cuda_graph=False,perturbation=None),revision,model_revision):
                 record.setdefault('reused',[]).append(dict(configuration=name,source=str(Path(previous_dir)/(name+'.jsonl'))))
                 record['completed'].append(name);save();continue
@@ -98,22 +100,34 @@ def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revi
                        "--clip-ids-file", str(manifest), "--dataset-revision", revision,
                        "--k", str(k), "--temperature", str(temperature), "--top-p", "0.98",
                        "--seed", "42", "--warmup", "1", "--t0-us", str(next(iter(times))),
+                       "--max-generation-length",str(max_generation_length),
                        "--output", str(output)]
+            if continue_on_error:command.append('--continue-on-error')
             if model_revision:
                 command.extend(['--model-revision', model_revision])
             if decoded_cache_dir:
                 command.extend(['--decoded-cache-dir',str(decoded_cache_dir)])
             record["active_configuration"] = name
             save()
-            with (output_dir / (name + ".log")).open("x") as log:
-                runner(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+            try:
+                with (output_dir / (name + ".log")).open("x") as log:
+                    runner(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+            except subprocess.CalledProcessError:
+                if not continue_on_error:raise
+                sidecar=json.loads(output.with_suffix('.run.json').read_text())
+                if (sidecar.get('status')!='failed' or sidecar.get('requested_clips')!=300
+                        or sidecar.get('successful_clips',0)+sidecar.get('failures',0)!=300):
+                    raise ValueError('Interrupted run does not account for all300 clips')
+                record.setdefault('failed',[]).append(dict(configuration=name,successful_clips=sidecar['successful_clips'],
+                                                          failures=sidecar['failures']))
+                save();continue
             sidecar = json.loads(output.with_suffix(".run.json").read_text())
             if (sidecar.get("status") != "complete" or sidecar.get("successful_clips") != 300
                     or sidecar.get("requested_clips") != 300 or sidecar.get("failures") != 0):
                 raise ValueError("Sampler did not record a complete 300-clip run")
             record["completed"].append(name)
             save()
-        record["status"] = "complete"
+        record["status"] = "incomplete" if record.get('failed') else "complete"
     except BaseException as exc:
         record.update(status="interrupted" if isinstance(exc, (KeyboardInterrupt, SystemExit)) else "failed",
                       error=dict(configuration=name, type=type(exc).__name__,
@@ -132,6 +146,8 @@ def main():
     parser.add_argument('--model-revision', help='Pin the already cached model checkpoint')
     parser.add_argument('--decoded-cache-dir',type=Path)
     parser.add_argument('--previous-dir',type=Path,help='Reuse only verified complete runs from this prior attempt')
+    parser.add_argument('--max-generation-length',type=int,default=256)
+    parser.add_argument('--continue-on-error',action='store_true',help='Attempt every clip/configuration while preserving failures')
     args = parser.parse_args()
     check_execution_host()
     if __package__ in (None, ""):
@@ -140,9 +156,10 @@ def main():
     audit()
     result = run_sweep(args.model, args.output_dir, ROOT / "configs/splits/dev.csv",
                        ROOT / "configs/dataset_revision.txt", model_revision=args.model_revision,
-                       decoded_cache_dir=args.decoded_cache_dir,previous_dir=args.previous_dir)
+                       decoded_cache_dir=args.decoded_cache_dir,previous_dir=args.previous_dir,
+                       max_generation_length=args.max_generation_length,continue_on_error=args.continue_on_error)
     print(json.dumps(result, indent=2))
-    return 0
+    return int(result['status']!='complete')
 
 
 if __name__ == "__main__":

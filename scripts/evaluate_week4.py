@@ -22,8 +22,12 @@ def complete(path, k, clips):
 def analyze(run_dir, ground_truth, output):
     run_dir,ground_truth,output=map(Path,(run_dir,ground_truth,output))
     output.mkdir(parents=True,exist_ok=False)
-    status=dict(status='running',completed=[],unavailable=[],errors=[],
+    status=dict(status='running',completed=[],diversity_completed=[],run_records={},unavailable=[],errors=[],
                 run_directory=str(run_dir),ground_truth=str(ground_truth))
+    from sampling.sample import source_digest
+    status['analysis_source_sha256']={name:source_digest(Path(name)) for name in ('eval','selection','parsing')}
+    status['analysis_source_sha256'].update({name:hashlib.sha256(Path(name).read_bytes()).hexdigest()
+        for name in ('scripts/evaluate_week4.py','scripts/build_annotation_batch.py')})
     freeze=json.loads(Path('configs/parser_v3_candidate.json').read_text())
     if hashlib.sha256(Path('parsing/intent.py').read_bytes()).hexdigest()!=freeze['parser_sha256']:
         raise ValueError('Parser changed after candidate freeze')
@@ -32,6 +36,12 @@ def analyze(run_dir, ground_truth, output):
         with (output/(name+'.log')).open('x') as log:
             subprocess.run([sys.executable,'-m',module,*map(str,args)],stdout=log,
                            stderr=subprocess.STDOUT,check=True)
+    for path in sorted(run_dir.glob('**/*.run.json')):
+        record=json.loads(path.read_text())
+        status['run_records'][str(path.relative_to(run_dir))]={key:record.get(key) for key in
+            ('status','requested_clips','successful_clips','failures','model_revision_resolved','dataset_revision',
+             'sampling_python_source_sha256','upstream_python_source_sha256','gpu','slurm_job_id')}
+        status['run_records'][str(path.relative_to(run_dir))]['record_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
     save()
     try:
         run('gt_collision_sanity','scripts.check_gt_collisions','--ground-truth',ground_truth,
@@ -45,13 +55,18 @@ def analyze(run_dir, ground_truth, output):
             if k==1:continue
             label=prefix+'_'+name;samples=run_dir/prefix/(name+'.jsonl')
             try:
-                complete(baseline,1,300);complete(samples,k,300)
+                complete(samples,k,300)
             except Exception as error:
                 status['unavailable'].append(dict(configuration=label,error_type=type(error).__name__))
                 save();continue
             try:
                 run('diversity_'+label,'sampling.diversity',samples,'--parser',freeze['parser'],
                     '--output',output/('diversity_'+label+'.json'))
+                status['diversity_completed'].append(label)
+                try:complete(baseline,1,300)
+                except Exception as error:
+                    status['unavailable'].append(dict(configuration=label,stage='default_baseline',error_type=type(error).__name__))
+                    save();continue
                 headroom=output/('headroom_'+label+'.json')
                 run('headroom_'+label,'eval.headroom','--samples',samples,'--default',baseline,
                     '--ground-truth',ground_truth,'--output',headroom)

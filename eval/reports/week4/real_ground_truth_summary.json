@@ -1,0 +1,1487 @@
+{
+  "export": {
+    "status": "complete",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "requested_clips": 1300,
+    "successful_clips": 1300,
+    "failures": 0,
+    "source_sha256": {
+      "/home/rvummad/vla-week4/scripts/extract_gt_intents.py": "1fd6d678a66ac530b7ce0ccdbd86e7d021c0be1b6203bf4038c06d13b21c667e",
+      "/home/rvummad/vla-week4/selection/traj_intent.py": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+      "/home/rvummad/vla-week4/configs/splits/dev.csv": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+      "/home/rvummad/vla-week4/configs/splits/test.csv": "18b7798acc2ec35613521d3dfde53409213c983c9c6b594a83973a86260dbdd5",
+      "/home/rvummad/vla-week4/configs/dataset_revision.txt": "b563cef9a808b6c91d0047783043c0f5aa4b191c716f283d58c2f909ce4a979a"
+    }
+  },
+  "alignment": {
+    "status": "complete",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "clips": 1300,
+    "obstacle_status_counts": {
+      "complete": 1080,
+      "partial_temporal_coverage": 129,
+      "unavailable": 91
+    },
+    "input_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
+    "source_sha256": {
+      "/home/rvummad/week4-alignment-fix/scripts/realign_obstacles.py": "2932a6ee0bbff6867608e7ed13add2c3073600d7cf0005a65d6d90f6161869f2",
+      "/home/rvummad/week4-alignment-fix/eval/obstacles.py": "8d8e4f740c0f29fbcdc64b37e2913b9f9c725767a2ade8e7efce51e5b44a94d8",
+      "/home/rvummad/week4-alignment-fix/eval/collision.py": "e5fef09fda614d26e9e3f3014b5dde1abc0c9f31b30be0341c87439a8b9ebeee"
+    }
+  },
+  "calibration": {
+    "clips": 1300,
+    "long_histogram": {
+      "ACCELERATE": 421,
+      "STOP": 128,
+      "MAINTAIN": 619,
+      "DECELERATE": 132
+    },
+    "lat_histogram": {
+      "NUDGE_RIGHT": 166,
+      "NUDGE_LEFT": 140,
+      "UNKNOWN": 267,
+      "LANE_CHANGE_LEFT": 70,
+      "KEEP": 383,
+      "LANE_CHANGE_RIGHT": 85,
+      "TURN_RIGHT": 90,
+      "TURN_LEFT": 99
+    },
+    "split_joint_agreement": 0.87,
+    "disagreements": 169,
+    "review_examples": 30,
+    "missing_review_examples": {},
+    "split_flag_mapping": {
+      "stop": "STOP or DECELERATE",
+      "turn": "TURN or LANE_CHANGE; NUDGE excluded"
+    },
+    "turn_only_joint_agreement": 0.9892307692307692,
+    "turn_only_disagreements": 14,
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "source_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
+    "status": "AWAITING_TWO_HUMAN_REVIEWS"
+  },
+  "collision_sanity": {
+    "clips": 1300,
+    "coverage": {
+      "complete": 1080,
+      "partial_temporal_coverage": 129,
+      "unavailable": 91
+    },
+    "covered_clips": 1080,
+    "gt_collision_clips": 30,
+    "gt_collision_rate": 0.027777777777777776,
+    "cases": [
+      {
+        "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+        "timestamp_us": 10800000,
+        "future_step": 57,
+        "ego_box": [
+          62.952644437048846,
+          0.644086372530146,
+          0.020343838664998892,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            69.30788374723203,
+            -1.7422210943365257,
+            -0.017169603728050414,
+            8.06145191192627,
+            2.793997287750244
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+        "timestamp_us": 8000000,
+        "future_step": 29,
+        "ego_box": [
+          0.8132384498645284,
+          0.0003617670947944178,
+          0.0010824169370363364,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            6.447880494644342,
+            0.04970285040118692,
+            -3.097552045866882,
+            6.732295989990234,
+            2.5619943141937256
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          1.1884651676759426,
+          6.218819526145698e-05,
+          -0.00024253919990340189,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            2.5913747302416454,
+            0.004082872433611766,
+            -0.012046634163755864,
+            4.70630407333374,
+            1.9850724935531616
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+        "timestamp_us": 11500000,
+        "future_step": 64,
+        "ego_box": [
+          11.804648023376348,
+          23.109789278049476,
+          1.571366006109586,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            11.718612274290548,
+            24.34566334383014,
+            1.5524236812725138,
+            4.671541690826416,
+            1.9693869352340698
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+        "timestamp_us": 7300000,
+        "future_step": 22,
+        "ego_box": [
+          31.366542157514,
+          -0.004315156035597468,
+          -0.004975186730199438,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            32.84756643955567,
+            0.03390124709811004,
+            0.05078820832608665,
+            4.783907890319824,
+            1.9904870986938477
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "142029f4-266a-4fd9-9484-dfa8955fe8d7",
+        "timestamp_us": 8600000,
+        "future_step": 35,
+        "ego_box": [
+          48.68243106953243,
+          -0.45826549479980955,
+          -0.013606322741303514,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            49.899124260967845,
+            -0.4162523806137704,
+            -0.05449866356892164,
+            4.529101371765137,
+            1.9694514274597168
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "1f3f0223-145a-42a1-81df-596d95b57e18",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.08909759813027161,
+          0.00010689718155560547,
+          0.002105766970637122,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            -0.9731855754908681,
+            -0.018206523205600754,
+            -1.2227939947407318,
+            0.7390337586402893,
+            0.7592223286628723
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "24010cab-f06b-40fd-9bdb-1b21f26bab2e",
+        "timestamp_us": 6300000,
+        "future_step": 12,
+        "ego_box": [
+          2.8237005630416068,
+          -0.3009506522395536,
+          -0.23786934629345274,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            0.9952945381756878,
+            1.7029840131104184,
+            -1.074666824429289,
+            0.750114917755127,
+            0.772673487663269
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "299f6538-d5f3-4336-a4ed-07f0f1c5885d",
+        "timestamp_us": 6500000,
+        "future_step": 14,
+        "ego_box": [
+          22.447073639159303,
+          0.04585455288766051,
+          0.004689729955992567,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            23.925837929221576,
+            0.05866638206947052,
+            -0.013835668182927375,
+            4.636232376098633,
+            1.9648008346557617
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "2a97a2f6-b39f-4854-83ee-0ba5c64ed4ac",
+        "timestamp_us": 10700000,
+        "future_step": 56,
+        "ego_box": [
+          25.97611962529083,
+          -0.4188319755068326,
+          -0.05249746353682329,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            27.206128339413265,
+            -0.4578006664397392,
+            -0.05766057653930596,
+            4.377081871032715,
+            1.907415747642517
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "2b423034-fab7-420d-95a2-01ed3c038547",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.03676282778576215,
+          1.6340232385967777e-06,
+          9.780897645154555e-05,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            1.4474995273157825,
+            0.09825773304395695,
+            -0.006088361226734926,
+            4.873132705688477,
+            2.0467212200164795
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "32ad1a3a-c407-4cd3-afd8-243315e5f37a",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          3.2996174158657896e-124,
+          1.7493714401671576e-125,
+          1.124179700235911e-07,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            1.4387673954304065,
+            0.02952715864379124,
+            -0.02583985701757908,
+            4.506519317626953,
+            2.008007287979126
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "560c2850-c28f-4724-bf2a-5a2163108b7e",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.7563576832300727,
+          0.0002086017344264678,
+          6.168744449813765e-05,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            2.077865509290093,
+            0.051786863234934,
+            -0.003007345148240842,
+            4.318943023681641,
+            1.9215641021728516
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "5943272a-d6b2-4f2c-9c7d-9aaeb538c0bb",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.2703316140226961,
+          -0.0003694692236911736,
+          0.001064286906674612,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            1.5682583320879058,
+            0.06336408208641517,
+            -0.013708161472752502,
+            4.396742820739746,
+            1.9321037530899048
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "6fdd865e-d609-4625-9a9d-82905950bf26",
+        "timestamp_us": 11300000,
+        "future_step": 62,
+        "ego_box": [
+          12.306174223388451,
+          -2.8235293352458513,
+          -1.31194776246067,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            12.514930340268645,
+            -3.7186692791408467,
+            -1.6922408788545753,
+            4.531855583190918,
+            1.7932496070861816
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "790c6d7e-9e75-4066-9d83-41e5a23eb01a",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.023334330279697793,
+          2.7146229866228263e-06,
+          6.508188467778208e-06,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            1.3925283360103515,
+            0.07610219372949426,
+            -0.03958589723520499,
+            4.45988130569458,
+            1.9406991004943848
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "84415b52-dd50-49d9-b79e-4c18dd111186",
+        "timestamp_us": 11000000,
+        "future_step": 59,
+        "ego_box": [
+          30.335356500233747,
+          1.557095479107321,
+          0.02615666742621558,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            31.78000338160502,
+            1.6381040827938858,
+            0.052107382666313734,
+            4.631701469421387,
+            1.944413423538208
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "850fbb51-7a48-420a-95ee-e65905ca776f",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.347639970888926,
+          0.0016185513110564922,
+          0.008684531710243353,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            1.3756750304543197,
+            0.10147973888296272,
+            0.0569309724847704,
+            4.6521100997924805,
+            2.012143611907959
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "9b22e70a-2ce5-4d86-8083-407c3d330f3f",
+        "timestamp_us": 11200000,
+        "future_step": 61,
+        "ego_box": [
+          54.994396076677184,
+          -0.38249141527329095,
+          -0.013733824542030853,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            56.055905920114355,
+            -0.28377103171849627,
+            -0.0190615983187974,
+            4.7656755447387695,
+            2.007075786590576
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "a6935712-518e-4482-ab5b-834e2a15df4d",
+        "timestamp_us": 7300000,
+        "future_step": 22,
+        "ego_box": [
+          14.194067858960157,
+          -1.8795652841210957,
+          -0.1282275307038959,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            15.424194562362716,
+            -1.9781030392849832,
+            -0.1288625430977286,
+            4.593295574188232,
+            1.9252893924713135
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "ae26f7ba-8a4c-45f4-8486-dd16201133f0",
+        "timestamp_us": 6200000,
+        "future_step": 11,
+        "ego_box": [
+          1.3686768328565515,
+          -0.00011533202649857167,
+          6.0481445076698837e-05,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            4.74914763705889,
+            -0.12722256041722166,
+            3.1192766639432916,
+            8.978523254394531,
+            2.8070783615112305
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "b5e60fff-aa75-4647-982a-44a79e111822",
+        "timestamp_us": 9200000,
+        "future_step": 41,
+        "ego_box": [
+          -2.549899967036253,
+          -0.00017965106285607721,
+          -9.661783691828327e-05,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            -1.6304946185765876,
+            0.06715768271245141,
+            3.0665930030611626,
+            4.62032413482666,
+            1.9154664278030396
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "b7357112-2404-4c7e-ae28-0c6b93b8c40f",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          -0.02773085723016579,
+          -9.583347190807333e-07,
+          5.049907715595691e-05,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            1.0201040455398196,
+            0.09925789650512236,
+            -3.1007414625912735,
+            4.59962797164917,
+            1.9484072923660278
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "c50d5a0c-ee98-443e-b2c3-40cb68225f75",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          -8.642980185168046e-162,
+          -1.6387614742871722e-166,
+          2.5288707417336083e-08,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            -3.075832552288001,
+            0.21386708007653335,
+            -0.017417874041389614,
+            1.935333490371704,
+            0.8920827507972717
+          ],
+          [
+            -2.653186411210985,
+            0.1726774728942633,
+            -0.05578497003303856,
+            1.0082675218582153,
+            0.726972222328186
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "cc5c0ada-5aca-4c7a-a89f-de4ac98c2579",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.9440741281009385,
+          -0.002197470824124902,
+          0.0001492445109805126,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            2.186786644297968,
+            0.1085269795660605,
+            -0.020754934636610038,
+            4.731789588928223,
+            2.0043013095855713
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "e4e6a9d2-2876-43f3-9718-8762ff099244",
+        "timestamp_us": 9200000,
+        "future_step": 41,
+        "ego_box": [
+          67.9723116814067,
+          1.5436398250692023,
+          0.15031438217707177,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            69.09843377119495,
+            1.7611907566045666,
+            0.19649339143260408,
+            4.664257049560547,
+            1.9101719856262207
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "e63c9037-5f72-49dd-8a82-6944d9b48717",
+        "timestamp_us": 9800000,
+        "future_step": 47,
+        "ego_box": [
+          11.090476817422767,
+          -0.06737433848248602,
+          -0.006811156205686775,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            17.25233423455723,
+            -1.4174693948399457,
+            3.0535677388004276,
+            7.900465488433838,
+            2.8430018424987793
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "e963650c-d76c-47ac-85cb-b2197ab6b321",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.033107989311878534,
+          1.1495416168496587e-06,
+          -4.231812051006448e-05,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            5.114884360856569,
+            0.1452141291269691,
+            -0.01947287297670805,
+            7.482390880584717,
+            2.6456384658813477
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "ea9eae61-37ec-4267-9d7f-ec0491c23b87",
+        "timestamp_us": 7200000,
+        "future_step": 21,
+        "ego_box": [
+          4.172411419979601,
+          0.01041750043857447,
+          0.043147169750203156,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            7.2974711097424585,
+            4.004890599171752,
+            -1.9795774722178547,
+            5.944421768188477,
+            2.2969765663146973
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      },
+      {
+        "clip_id": "ec373f6d-c93b-49e4-81d0-9d75077f5cae",
+        "timestamp_us": 5200000,
+        "future_step": 1,
+        "ego_box": [
+          0.26263507067337283,
+          -0.0007138048621085648,
+          -0.003981511479927454,
+          4.8,
+          2.0
+        ],
+        "overlapping_boxes": [
+          [
+            1.2288811859999336,
+            0.08414099601958833,
+            -0.015575890342293064,
+            4.744680404663086,
+            1.9696179628372192
+          ]
+        ],
+        "obstacle_sources": [
+          "scene:obstacles:autolabels:v2"
+        ]
+      }
+    ],
+    "status": "REQUIRES_CASE_REVIEW",
+    "assumptions": "Centered 4.8m x 2.0m footprint at rig origin; touching counts. Autolabels, logged non-reactive futures. Missing boxes are excluded, never free space.",
+    "ground_truth_sha256": "e5bc4d639867c2bc409acc7ec3472a2fa934bd2793ff90143b327e593f194189",
+    "cases_on_dev": 5
+  },
+  "limitations": "Provisional geometric labels; no independent review yet. Ground-truth overlap cases prevent treating the collision proxy as validated.",
+  "collision_case_review": {
+    "status": "INVESTIGATED_NOT_VALIDATED",
+    "cases": [
+      {
+        "clip_id": "cc5c0ada-5aca-4c7a-a89f-de4ac98c2579",
+        "first_step": 1,
+        "overlap_steps": 41,
+        "overlap_duration_s": 4.1000000000000005,
+        "maximum_sat_margin_m": 2.784043241650319,
+        "maximum_step": 27,
+        "ego_box": [
+          21.09301764962101,
+          -0.029837530746729707,
+          0.00042689628583666506,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          22.089003579202494,
+          0.08165087397617243,
+          0.8041581612182458,
+          4.731789588928223,
+          2.0043013095855713
+        ],
+        "figure": "cc5c0ada-5aca-4c7a-a89f-de4ac98c2579.png",
+        "camera_timestamp_us": 7782499,
+        "target_timestamp_us": 7800000
+      },
+      {
+        "clip_id": "ec373f6d-c93b-49e4-81d0-9d75077f5cae",
+        "first_step": 1,
+        "overlap_steps": 64,
+        "overlap_duration_s": 6.4,
+        "maximum_sat_margin_m": 2.64515931533618,
+        "maximum_step": 33,
+        "ego_box": [
+          8.15613383576206,
+          0.5466485995221851,
+          0.16072840610668215,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          9.074174421750717,
+          0.7200605891447254,
+          0.7409893504050904,
+          4.744680404663086,
+          1.9696179628372192
+        ],
+        "figure": "ec373f6d-c93b-49e4-81d0-9d75077f5cae.png",
+        "camera_timestamp_us": 8397167,
+        "target_timestamp_us": 8400000
+      },
+      {
+        "clip_id": "6fdd865e-d609-4625-9a9d-82905950bf26",
+        "first_step": 62,
+        "overlap_steps": 3,
+        "overlap_duration_s": 0.30000000000000004,
+        "maximum_sat_margin_m": 2.4003816584620816,
+        "maximum_step": 62,
+        "ego_box": [
+          12.306174223388451,
+          -2.8235293352458513,
+          -1.31194776246067,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          12.514930340268645,
+          -3.7186692791408467,
+          -1.6922408788545753,
+          4.531855583190918,
+          1.7932496070861816
+        ],
+        "figure": "6fdd865e-d609-4625-9a9d-82905950bf26.png",
+        "camera_timestamp_us": 11284139,
+        "target_timestamp_us": 11300000
+      },
+      {
+        "clip_id": "ae26f7ba-8a4c-45f4-8486-dd16201133f0",
+        "first_step": 11,
+        "overlap_steps": 14,
+        "overlap_duration_s": 1.4000000000000001,
+        "maximum_sat_margin_m": 2.3974697986814584,
+        "maximum_step": 12,
+        "ego_box": [
+          1.4183533325623305,
+          -0.0001150062000838145,
+          2.842150246439433e-05,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          4.607918805910682,
+          -0.10852316102240206,
+          3.118720554976783,
+          8.978523254394531,
+          2.8070783615112305
+        ]
+      },
+      {
+        "clip_id": "b7357112-2404-4c7e-ae28-0c6b93b8c40f",
+        "first_step": 1,
+        "overlap_steps": 64,
+        "overlap_duration_s": 6.4,
+        "maximum_sat_margin_m": 2.1405147181757824,
+        "maximum_step": 56,
+        "ego_box": [
+          -4.764997935176979,
+          -0.004881734541946315,
+          0.0057642337700691965,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          -4.0846522479223655,
+          0.07939201866507739,
+          -3.0257916611723688,
+          4.59962797164917,
+          1.9484072923660278
+        ]
+      },
+      {
+        "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+        "first_step": 22,
+        "overlap_steps": 1,
+        "overlap_duration_s": 0.1,
+        "maximum_sat_margin_m": 2.0814266515852484,
+        "maximum_step": 22,
+        "ego_box": [
+          31.366542157514,
+          -0.004315156035597468,
+          -0.004975186730199438,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          32.84756643955567,
+          0.03390124709811004,
+          0.05078820832608665,
+          4.783907890319824,
+          1.9904870986938477
+        ]
+      },
+      {
+        "clip_id": "850fbb51-7a48-420a-95ee-e65905ca776f",
+        "first_step": 1,
+        "overlap_steps": 64,
+        "overlap_duration_s": 6.4,
+        "maximum_sat_margin_m": 2.047104511395414,
+        "maximum_step": 20,
+        "ego_box": [
+          6.856990007981605,
+          0.4120469011064894,
+          0.09073432602205848,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          7.903587737368304,
+          0.5907133463436459,
+          -0.005078013799593816,
+          4.6521100997924805,
+          2.012143611907959
+        ]
+      },
+      {
+        "clip_id": "32ad1a3a-c407-4cd3-afd8-243315e5f37a",
+        "first_step": 1,
+        "overlap_steps": 51,
+        "overlap_duration_s": 5.1000000000000005,
+        "maximum_sat_margin_m": 2.044383470003866,
+        "maximum_step": 22,
+        "ego_box": [
+          0.001116307183638886,
+          4.152625890105629e-05,
+          -1.349910834782782e-05,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          1.4622762913000167,
+          -0.016484529900089778,
+          -0.025805179045723325,
+          4.506519317626953,
+          2.008007287979126
+        ]
+      },
+      {
+        "clip_id": "e4e6a9d2-2876-43f3-9718-8762ff099244",
+        "first_step": 41,
+        "overlap_steps": 1,
+        "overlap_duration_s": 0.1,
+        "maximum_sat_margin_m": 2.0152627182284526,
+        "maximum_step": 41,
+        "ego_box": [
+          67.9723116814067,
+          1.5436398250692023,
+          0.15031438217707177,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          69.09843377119495,
+          1.7611907566045666,
+          0.19649339143260408,
+          4.664257049560547,
+          1.9101719856262207
+        ]
+      },
+      {
+        "clip_id": "299f6538-d5f3-4336-a4ed-07f0f1c5885d",
+        "first_step": 14,
+        "overlap_steps": 12,
+        "overlap_duration_s": 1.2000000000000002,
+        "maximum_sat_margin_m": 2.007952235637778,
+        "maximum_step": 32,
+        "ego_box": [
+          51.94639424988639,
+          0.18906276177189085,
+          0.004217946548755348,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          53.4557362194476,
+          0.20792710747589238,
+          -0.014844549686681098,
+          4.71359395980835,
+          2.007307291030884
+        ]
+      },
+      {
+        "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+        "first_step": 1,
+        "overlap_steps": 64,
+        "overlap_duration_s": 6.4,
+        "maximum_sat_margin_m": 2.006900988496771,
+        "maximum_step": 37,
+        "ego_box": [
+          45.673070839168815,
+          0.22819067410524368,
+          0.014867842382484935,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          47.03398444628604,
+          0.24311939600651847,
+          0.006112085878076088,
+          4.70630407333374,
+          1.9850724935531616
+        ]
+      },
+      {
+        "clip_id": "b5e60fff-aa75-4647-982a-44a79e111822",
+        "first_step": 41,
+        "overlap_steps": 1,
+        "overlap_duration_s": 0.1,
+        "maximum_sat_margin_m": 1.998490031081836,
+        "maximum_step": 41,
+        "ego_box": [
+          -2.549899967036253,
+          -0.00017965106285607721,
+          -9.661783691828327e-05,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          -1.6304946185765876,
+          0.06715768271245141,
+          3.0665930030611626,
+          4.62032413482666,
+          1.9154664278030396
+        ]
+      },
+      {
+        "clip_id": "9b22e70a-2ce5-4d86-8083-407c3d330f3f",
+        "first_step": 61,
+        "overlap_steps": 4,
+        "overlap_duration_s": 0.4,
+        "maximum_sat_margin_m": 1.992626885003849,
+        "maximum_step": 64,
+        "ego_box": [
+          58.464972922609846,
+          -0.4399422654715369,
+          -0.014195480839378433,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          59.44376795699621,
+          -0.40132520854450093,
+          -0.04374562361740146,
+          4.7656755447387695,
+          2.007075786590576
+        ]
+      },
+      {
+        "clip_id": "560c2850-c28f-4724-bf2a-5a2163108b7e",
+        "first_step": 1,
+        "overlap_steps": 24,
+        "overlap_duration_s": 2.4000000000000004,
+        "maximum_sat_margin_m": 1.9903250379870936,
+        "maximum_step": 11,
+        "ego_box": [
+          8.37551872256659,
+          0.010495786493454545,
+          0.0027871978003696407,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          9.826232066226845,
+          0.024128551765204485,
+          0.024049591844573677,
+          4.318943023681641,
+          1.9215641021728516
+        ]
+      },
+      {
+        "clip_id": "5943272a-d6b2-4f2c-9c7d-9aaeb538c0bb",
+        "first_step": 1,
+        "overlap_steps": 18,
+        "overlap_duration_s": 1.8,
+        "maximum_sat_margin_m": 1.989438922178592,
+        "maximum_step": 8,
+        "ego_box": [
+          1.9232626600714118,
+          0.0032337620014121007,
+          0.0022565480242452422,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          3.34879693380588,
+          0.031172913354805595,
+          0.02424866754586118,
+          4.396742820739746,
+          1.9321037530899048
+        ]
+      },
+      {
+        "clip_id": "84415b52-dd50-49d9-b79e-4c18dd111186",
+        "first_step": 59,
+        "overlap_steps": 6,
+        "overlap_duration_s": 0.6000000000000001,
+        "maximum_sat_margin_m": 1.9887725526392837,
+        "maximum_step": 59,
+        "ego_box": [
+          30.335356500233747,
+          1.557095479107321,
+          0.02615666742621558,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          31.78000338160502,
+          1.6381040827938858,
+          0.052107382666313734,
+          4.631701469421387,
+          1.944413423538208
+        ]
+      },
+      {
+        "clip_id": "142029f4-266a-4fd9-9484-dfa8955fe8d7",
+        "first_step": 35,
+        "overlap_steps": 10,
+        "overlap_duration_s": 1.0,
+        "maximum_sat_margin_m": 1.9737779348829196,
+        "maximum_step": 35,
+        "ego_box": [
+          48.68243106953243,
+          -0.45826549479980955,
+          -0.013606322741303514,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          49.899124260967845,
+          -0.4162523806137704,
+          -0.05449866356892164,
+          4.529101371765137,
+          1.9694514274597168
+        ]
+      },
+      {
+        "clip_id": "790c6d7e-9e75-4066-9d83-41e5a23eb01a",
+        "first_step": 1,
+        "overlap_steps": 64,
+        "overlap_duration_s": 6.4,
+        "maximum_sat_margin_m": 1.9698185722012207,
+        "maximum_step": 59,
+        "ego_box": [
+          0.3583490755604895,
+          8.34332801981641e-05,
+          0.0006559318948361813,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          1.6541965182451488,
+          0.04161658133126568,
+          -0.03631169105254019,
+          4.45988130569458,
+          1.9406991004943848
+        ]
+      },
+      {
+        "clip_id": "2b423034-fab7-420d-95a2-01ed3c038547",
+        "first_step": 1,
+        "overlap_steps": 44,
+        "overlap_duration_s": 4.4,
+        "maximum_sat_margin_m": 1.9676633566680302,
+        "maximum_step": 31,
+        "ego_box": [
+          1.9719530404648513,
+          0.00795018553173553,
+          0.008331420352726581,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          3.420840719745945,
+          0.08352939440966967,
+          8.328505557382451e-05,
+          4.873132705688477,
+          2.0467212200164795
+        ]
+      },
+      {
+        "clip_id": "a6935712-518e-4482-ab5b-834e2a15df4d",
+        "first_step": 22,
+        "overlap_steps": 11,
+        "overlap_duration_s": 1.1,
+        "maximum_sat_margin_m": 1.9617372950292986,
+        "maximum_step": 28,
+        "ego_box": [
+          18.756945412416307,
+          -2.3852899022664755,
+          -0.0955060618472034,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          19.965183758712826,
+          -2.4602775939487653,
+          -0.13205039842253527,
+          4.595641136169434,
+          1.9189366102218628
+        ]
+      },
+      {
+        "clip_id": "2a97a2f6-b39f-4854-83ee-0ba5c64ed4ac",
+        "first_step": 56,
+        "overlap_steps": 9,
+        "overlap_duration_s": 0.9,
+        "maximum_sat_margin_m": 1.9419331032000544,
+        "maximum_step": 58,
+        "ego_box": [
+          26.363437604836836,
+          -0.4395575856619261,
+          -0.05338546167513999,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          27.612959149356783,
+          -0.4815303029057009,
+          -0.06473308533608492,
+          4.377081871032715,
+          1.907415747642517
+        ]
+      },
+      {
+        "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+        "first_step": 64,
+        "overlap_steps": 1,
+        "overlap_duration_s": 0.1,
+        "maximum_sat_margin_m": 1.9212467007692666,
+        "maximum_step": 64,
+        "ego_box": [
+          11.804648023376348,
+          23.109789278049476,
+          1.571366006109586,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          11.718612274290548,
+          24.34566334383014,
+          1.5524236812725138,
+          4.671541690826416,
+          1.9693869352340698
+        ]
+      },
+      {
+        "clip_id": "1f3f0223-145a-42a1-81df-596d95b57e18",
+        "first_step": 1,
+        "overlap_steps": 5,
+        "overlap_duration_s": 0.5,
+        "maximum_sat_margin_m": 1.4792748316277429,
+        "maximum_step": 5,
+        "ego_box": [
+          0.450166679379449,
+          0.0028953973957258983,
+          0.014538045957389991,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          -0.6108648444259623,
+          -0.008419811846643643,
+          -1.1789291112825455,
+          0.7390337586402893,
+          0.7592223286628723
+        ]
+      },
+      {
+        "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+        "first_step": 29,
+        "overlap_steps": 36,
+        "overlap_duration_s": 3.6,
+        "maximum_sat_margin_m": 1.1257222527565744,
+        "maximum_step": 61,
+        "ego_box": [
+          0.8646205781248915,
+          0.0004138367170008607,
+          0.0011647741823536404,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          5.531637274454166,
+          0.08076208295172828,
+          -3.164634270265688,
+          6.732295989990234,
+          2.5619943141937256
+        ]
+      },
+      {
+        "clip_id": "e963650c-d76c-47ac-85cb-b2197ab6b321",
+        "first_step": 1,
+        "overlap_steps": 14,
+        "overlap_duration_s": 1.4000000000000001,
+        "maximum_sat_margin_m": 1.0821863506861984,
+        "maximum_step": 1,
+        "ego_box": [
+          0.033107989311878534,
+          1.1495416168496587e-06,
+          -4.231812051006448e-05,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          5.114884360856569,
+          0.1452141291269691,
+          -0.01947287297670805,
+          7.482390880584717,
+          2.6456384658813477
+        ]
+      },
+      {
+        "clip_id": "e63c9037-5f72-49dd-8a82-6944d9b48717",
+        "first_step": 47,
+        "overlap_steps": 6,
+        "overlap_duration_s": 0.6000000000000001,
+        "maximum_sat_margin_m": 0.9275692943460996,
+        "maximum_step": 51,
+        "ego_box": [
+          11.090476810230536,
+          -0.0673743386410359,
+          -0.006779532092360448,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          16.492032419572027,
+          -1.377080219035609,
+          3.042391215975123,
+          7.900465488433838,
+          2.8430018424987793
+        ]
+      },
+      {
+        "clip_id": "c50d5a0c-ee98-443e-b2c3-40cb68225f75",
+        "first_step": 1,
+        "overlap_steps": 39,
+        "overlap_duration_s": 3.9000000000000004,
+        "maximum_sat_margin_m": 0.5121910675918944,
+        "maximum_step": 29,
+        "ego_box": [
+          0.005323728407648367,
+          1.918270635892043e-07,
+          5.3763401579947945e-05,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          -2.399576846600384,
+          0.13462385209654004,
+          -0.03651038930129192,
+          1.0082675218582153,
+          0.726972222328186
+        ]
+      },
+      {
+        "clip_id": "ea9eae61-37ec-4267-9d7f-ec0491c23b87",
+        "first_step": 21,
+        "overlap_steps": 22,
+        "overlap_duration_s": 2.2,
+        "maximum_sat_margin_m": 0.46596612795242276,
+        "maximum_step": 28,
+        "ego_box": [
+          5.17876953938877,
+          0.059203537125600544,
+          0.053713479611573266,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          7.168896391415301,
+          3.8786815608432055,
+          -1.9772060856544398,
+          5.944421768188477,
+          2.2969765663146973
+        ]
+      },
+      {
+        "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+        "first_step": 57,
+        "overlap_steps": 7,
+        "overlap_duration_s": 0.7000000000000001,
+        "maximum_sat_margin_m": 0.09220367380277672,
+        "maximum_step": 61,
+        "ego_box": [
+          67.27663939040592,
+          0.7190354698773432,
+          0.017997466771906938,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          69.47578209727939,
+          -1.6862715661645908,
+          -0.0168789876930632,
+          8.06145191192627,
+          2.793997287750244
+        ]
+      },
+      {
+        "clip_id": "24010cab-f06b-40fd-9bdb-1b21f26bab2e",
+        "first_step": 12,
+        "overlap_steps": 3,
+        "overlap_duration_s": 0.30000000000000004,
+        "maximum_sat_margin_m": 0.08557636414793635,
+        "maximum_step": 13,
+        "ego_box": [
+          3.1412351298610317,
+          -0.38113129271900537,
+          -0.2733839441896438,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          1.0594643787892273,
+          1.536494117952734,
+          -1.0766758537105587,
+          0.750114917755127,
+          0.772673487663269
+        ]
+      }
+    ],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "ground_truth_sha256": "e5bc4d639867c2bc409acc7ec3472a2fa934bd2793ff90143b327e593f194189",
+    "limitations": "Centered rig-origin footprint, autogenerated boxes, planar overlap and logged non-reactive futures. No threshold change or collision-rate correction made.",
+    "interpretation": "Three largest projected overlaps persist0.3 to6.4s and have SAT margins2.40 to2.78m. These are not solely boundary touches. Cause unresolved; do not trust the proxy as collision accuracy."
+  }
+}
