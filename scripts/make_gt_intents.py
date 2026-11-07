@@ -63,7 +63,7 @@ def main():
         assert len(clips) == 1300, f"expected 1300 clips, found {len(clips)}"
 
     avdi = physical_ai_av.PhysicalAIAVDatasetInterface(revision=a.dataset_revision)
-    team, diagnostics, failures = [], [], []
+    team, diagnostics, failures, saved = [], [], [], []
     for clip_id, t0_us, split in clips:
         try:
             future, speed = load_future_and_speed(avdi, clip_id, t0_us)
@@ -71,6 +71,7 @@ def main():
         except Exception as error:
             failures.append({"clip_id": clip_id, "error": repr(error)})
             continue
+        saved.append((clip_id, t0_us, future[:, :2], speed))
         team.append({"clip_id": clip_id, "long": result["long"], "lat": result["lat"]})
         diagnostics.append({"clip_id": clip_id, "t0_us": t0_us, "split": split,
                             "long": result["long"], "lat": result["lat"],
@@ -78,6 +79,13 @@ def main():
 
     write(ROOT / "configs/gt_intents.csv", team)
     write(ROOT / "selection/review/gt_intents_diagnostics.csv", diagnostics)
+    if saved:
+           np.savez_compressed(
+               ROOT / "selection/review/gt_trajectories.npz",
+               clip_ids=np.array([s[0] for s in saved]),
+               t0_us=np.array([s[1] for s in saved]),
+               trajectories=np.stack([s[2] for s in saved]),
+               speeds=np.array([s[3] for s in saved]))
     if failures:
         write(ROOT / "selection/review/gt_intents_failures.csv", failures)
     print(f"Wrote {len(team)} labels, {len(failures)} failures")
