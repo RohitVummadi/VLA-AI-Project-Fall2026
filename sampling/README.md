@@ -42,7 +42,7 @@ Add `--cuda-graph` to benchmark that mode. Preserve the desired settings and use
 
 ## Output and timing
 
-Each JSONL row follows the [shared output contract](../README.md#shared-output-contract), with one nonempty reasoning text paired to one finite 64-by-3 ego-frame trajectory. The current sampler produces clean-input outputs with `perturbation: null`; the [camera perturbation module](../perturb/README.md) still needs a loader/model adapter.
+Each JSONL row follows the [shared output contract](../README.md#shared-output-contract), with one nonempty reasoning text paired to one finite 64-by-3 ego-frame trajectory. Clean runs write `perturbation: null`. The [Week 4 run plan](../docs/week4_plan.md) shows the camera perturbation flags and comparison commands. The CPU adapter checks pass; validate one clip against the official loader and model on a GPU before full runs.
 
 For an output named `samples.jsonl`, the sampler writes `samples.metrics.jsonl`, `samples.errors.jsonl`, and `samples.run.json`. K=8 also writes `samples.malformed.jsonl`. These record per-clip measurements, failures, settings, and execution provenance.
 
