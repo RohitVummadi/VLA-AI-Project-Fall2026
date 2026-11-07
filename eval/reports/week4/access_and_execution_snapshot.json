@@ -37,7 +37,7 @@
   "max_file_bytes": 2097152,
   "weights_downloaded": false,
   "execution_snapshot": {
-    "gpu_budget_seconds": 21600,
+    "gpu_budget_seconds": 36000,
     "gpu_jobs": [
       {
         "job_id": "19668122",
@@ -59,9 +59,18 @@
         "elapsed_seconds": 622,
         "time_limit_seconds": 21240,
         "gpu": "A100 80GB"
+      },
+      {
+        "job_id": "19669740",
+        "state": "PENDING_DEPENDENCY",
+        "allocated_gpus": 0,
+        "elapsed_seconds": 0,
+        "time_limit_seconds": 14400,
+        "requested_gpus": 1,
+        "depends_on": "19669108"
       }
     ],
-    "max_next_allocation_seconds": 21240,
+    "max_next_allocation_seconds": 14400,
     "consumed_gpu_seconds": 931,
     "access": {
       "palmetto_user": "rvummad",
@@ -77,10 +86,10 @@
       "ground_truth": "19668124",
       "calibration": "19668125",
       "obstacle_realignment": "19669424",
-      "evaluation": "19669588"
+      "evaluation": "19669742"
     },
-    "maximum_total_gpu_seconds": 21549,
-    "accounting_note": "Running allocation is a snapshot, not final usage. No additional GPU job is authorized beyond the remaining six-hour cap.",
+    "maximum_total_gpu_seconds": 35949,
+    "accounting_note": "User approved ten GPU-hours. Running extension denied by Palmetto job-modification policy. Four-hour sequential continuation queued; final actual usage remains pending.",
     "checked_utc": "2026-11-07T06:54:58.106681+00:00"
   }
 }

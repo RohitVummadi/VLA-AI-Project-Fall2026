@@ -6,7 +6,7 @@ Access, real-loader checks and clean/noisy GPU smoke tests passed. See
 `docs/week4_status.txt` and the timestamped access/execution snapshot. The
 older instructions below describe the preparation sequence, not current
 completion evidence. Do not submit another GPU job while 19669108 is active.
-Its 05:54 limit plus the earlier 309 GPU-seconds caps this task below six hours.
+Its 05:54 limit plus the earlier 309 GPU-seconds caps the initial attempt below six hours. The user subsequently approved ten GPU-hours total. Follow-up19669740 uses scripts/week4_continue.sbatch for four hours after19669108 ends; total maximum35,949 GPU-seconds. Palmetto denied modification of the running allocation. Do not submit additional GPU jobs.
 
 The active job uses `scripts/week4_gpu.sbatch`. CPU follow-ups use these
 modules, from their recorded source snapshots and official environment:
@@ -14,7 +14,7 @@ modules, from their recorded source snapshots and official environment:
 ```sh
 python -m scripts.calibrate_extractor --ground-truth /scratch/rvummad/week4-ground-truth/ground_truth.jsonl --output-dir /scratch/rvummad/week4-calibration
 python -m scripts.realign_obstacles --ground-truth /scratch/rvummad/week4-ground-truth/ground_truth.jsonl --output-dir /scratch/rvummad/week4-aligned-ground-truth --revision 71c92e95a7b02b4febfd8c87dd38989bbec757ef
-python -m scripts.evaluate_week4 --run-dir /scratch/rvummad/week4-gpu/19669108 --ground-truth /scratch/rvummad/week4-aligned-ground-truth/ground_truth.jsonl --output-dir /scratch/rvummad/week4-evaluation
+python -m scripts.evaluate_week4 --run-dir /scratch/rvummad/week4-gpu/19669740 --ground-truth /scratch/rvummad/week4-aligned-ground-truth/ground_truth.jsonl --output-dir /scratch/rvummad/week4-evaluation
 ```
 
 These jobs are already queued. Commands require fresh output directories and

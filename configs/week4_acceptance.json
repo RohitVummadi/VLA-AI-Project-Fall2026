@@ -6,6 +6,6 @@
   "minimum_held_out_longitudinal_accuracy": 0.85,
   "minimum_held_out_lateral_accuracy": 0.85,
   "held_out_texts": 150,
-  "gpu_allocation_budget_hours": 6,
+  "gpu_allocation_budget_hours": 10,
   "fallback": "saved K=1 baseline; empirical evaluation required"
 }

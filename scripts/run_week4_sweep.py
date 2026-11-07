@@ -34,7 +34,28 @@ def check_execution_host():
         raise RuntimeError("Use an existing Slurm GPU compute allocation, not a login/local host")
 
 
-def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revision=None, decoded_cache_dir=None):
+def reuse_complete(previous, output, clip_ids, settings, revision, model_revision):
+    """Link only audited complete runs; partial attempts remain in their directory."""
+    previous,output=Path(previous),Path(output)
+    sidecar=previous.with_suffix('.run.json')
+    if not sidecar.exists():return False
+    record=json.loads(sidecar.read_text())
+    if record.get('status')!='complete':return False
+    from sampling.benchmark import load_observations
+    from sampling.sample import source_digest
+    record,_=load_observations(previous,settings['k'])
+    if (set(record['clip_ids'])!=set(clip_ids) or len(record['clip_ids'])!=len(clip_ids)
+            or any(record['settings'].get(key)!=value for key,value in settings.items())
+            or record.get('dataset_revision')!=revision
+            or record.get('model_revision_resolved')!=model_revision
+            or record.get('sampling_python_source_sha256')!=source_digest(ROOT/'sampling')):
+        raise ValueError('Completed prior run has incompatible settings or source revision')
+    for suffix in ('.jsonl','.run.json','.metrics.jsonl','.errors.jsonl'):
+        output.with_suffix(suffix).symlink_to(previous.with_suffix(suffix).resolve())
+    return True
+
+
+def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revision=None, decoded_cache_dir=None, previous_dir=None):
     configs = configurations(model)
     runner = subprocess.run if runner is None else runner
     dev_csv, revision_file = Path(dev_csv), Path(revision_file)
@@ -68,6 +89,11 @@ def run_sweep(model, output_dir, dev_csv, revision_file, runner=None, model_revi
     try:
         for name, k, temperature in configs:
             output = output_dir / (name + ".jsonl")
+            if previous_dir and reuse_complete(Path(previous_dir)/(name+'.jsonl'),output,ids,
+                    dict(model=model,k=k,temperature=temperature,top_p=.98,seed=42,
+                         t0_us=next(iter(times)),cuda_graph=False,perturbation=None),revision,model_revision):
+                record.setdefault('reused',[]).append(dict(configuration=name,source=str(Path(previous_dir)/(name+'.jsonl'))))
+                record['completed'].append(name);save();continue
             command = [sys.executable, "-m", "sampling.sample", "--model", model,
                        "--clip-ids-file", str(manifest), "--dataset-revision", revision,
                        "--k", str(k), "--temperature", str(temperature), "--top-p", "0.98",
@@ -105,6 +131,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument('--model-revision', help='Pin the already cached model checkpoint')
     parser.add_argument('--decoded-cache-dir',type=Path)
+    parser.add_argument('--previous-dir',type=Path,help='Reuse only verified complete runs from this prior attempt')
     args = parser.parse_args()
     check_execution_host()
     if __package__ in (None, ""):
@@ -113,7 +140,7 @@ def main():
     audit()
     result = run_sweep(args.model, args.output_dir, ROOT / "configs/splits/dev.csv",
                        ROOT / "configs/dataset_revision.txt", model_revision=args.model_revision,
-                       decoded_cache_dir=args.decoded_cache_dir)
+                       decoded_cache_dir=args.decoded_cache_dir,previous_dir=args.previous_dir)
     print(json.dumps(result, indent=2))
     return 0
 

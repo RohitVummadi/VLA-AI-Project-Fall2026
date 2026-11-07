@@ -63,7 +63,8 @@ def build(evidence, output):
         checks.append([label,threshold,'Pending' if result is None else json.dumps(result,sort_keys=True)])
     table(checks,[110,170,220])
     used=sum(j.get('elapsed_seconds',0)*j.get('allocated_gpus',0) for j in execution.get('gpu_jobs',[]))/3600
-    para(f'Tracked Week 4 GPU allocation: {used:.4f} GPU-hours. Hard task budget: 6 GPU-hours. Other team usage must be supplied before treating this as the team-wide total.')
+    budget=execution.get('gpu_budget_seconds',36000)/3600
+    para(f'Tracked Week 4 GPU allocation: {used:.4f} GPU-hours. Hard task budget: {budget:g} GPU-hours. Other team usage must be supplied before treating this as the team-wide total.')
     para('Evaluation uses the fixed 300-clip dev split. The 1,000-clip test split is reserved for frozen settings; ground-truth extraction for extractor calibration follows the assignment.')
     if probe:
         para('Verified setup evidence: real CPU uint8 camera inputs, matching official/egomotion-only futures, and real image perturbations before model preprocessing. The first H100 clean/noisy K=8 smoke stages passed; the full sweep is separate.')

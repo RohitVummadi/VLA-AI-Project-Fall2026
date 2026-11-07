@@ -6,10 +6,26 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-from scripts.run_week4_sweep import configurations, check_execution_host, run_sweep
+from scripts.run_week4_sweep import configurations, check_execution_host, run_sweep, reuse_complete
 
 
 class SweepTests(unittest.TestCase):
+    def test_reuse_checks_completion_settings_and_preserves_originals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);old=root/'old.jsonl';new=root/'new.jsonl'
+            self.assertFalse(reuse_complete(old,new,['clip'],dict(k=1),'pin','model'))
+            old.with_suffix('.run.json').write_text('{"status":"running"}')
+            self.assertFalse(reuse_complete(old,new,['clip'],dict(k=1),'pin','model'))
+            for suffix in ('.jsonl','.metrics.jsonl','.errors.jsonl'):old.with_suffix(suffix).write_text('')
+            old.with_suffix('.run.json').write_text('{"status":"complete"}')
+            record=dict(clip_ids=['clip'],settings=dict(k=1,temperature=.6),dataset_revision='pin',
+                        model_revision_resolved='model',sampling_python_source_sha256='hash')
+            with patch('sampling.benchmark.load_observations',return_value=(record,[])),patch('sampling.sample.source_digest',return_value='hash'):
+                with self.assertRaisesRegex(ValueError,'incompatible'):
+                    reuse_complete(old,new,['clip'],dict(k=1,temperature=.8),'pin','model')
+                self.assertFalse(new.exists())
+                self.assertTrue(reuse_complete(old,new,['clip'],dict(k=1,temperature=.6),'pin','model'))
+            self.assertTrue(new.is_symlink());self.assertEqual(new.resolve(),old.resolve())
     def inputs(self, root):
         dev, pin = root / "dev.csv", root / "revision.txt"
         dev.write_text("clip_id,t0_us\n" + "".join(f"clip-{i},5100000\n" for i in range(300)))
