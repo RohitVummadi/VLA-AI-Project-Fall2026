@@ -1,0 +1,16 @@
+{
+  "updated_utc": "2026-11-08T14:55:22.244945+00:00",
+  "primary_batch": "annotation/traceable_150_clean",
+  "state": "ready_pending_Isaac_parser_and_guidelines_confirmation",
+  "original_batch": "development; provenance unverified; do not score as held-out",
+  "previous_traceable_batch": "superseded;10 normalized overlaps with original development batch",
+  "new_batch_rows": 150,
+  "excluded_unique_texts": 339,
+  "overlap_with_known_prior_texts": 0,
+  "reviewers": [
+    "Isaac",
+    "Rohit"
+  ],
+  "human_labels_completed": 0,
+  "current_experiment_parser_changed": false
+}

@@ -35,21 +35,20 @@
     "scope": "Parser proposals are not human labels or a held-out accuracy score. No scoring or source substitution performed."
   },
   "reviewer_blinding": {
-    "status": "EXPOSURE_CONFIRMATION_REQUIRED",
-    "normalized_overlap_texts": 10,
-    "traceable_ids": [
-      "R016",
-      "R026",
-      "R036",
-      "R044",
-      "R057",
-      "R093",
-      "R098",
-      "R114",
-      "R131",
-      "R150"
-    ],
-    "reviewer": "Isaac",
-    "note": "Generating proposed outputs does not prove they were viewed. Confirm exposure before independent labeling. If exposed, use an independent unexposed human or agree a new untouched batch before scoring. No automatic parser or batch change."
+    "status": "REPLACEMENT_BATCH_PREPARED",
+    "new_packet_directory": "annotation/traceable_150_clean",
+    "known_prior_text_overlap": 0,
+    "excluded_unique_texts": 339,
+    "remaining_confirmation": "Isaac confirms parser snapshot, complete guidelines and any other unrecorded development texts before labeling"
+  },
+  "team_update": {
+    "source": "User-supplied Isaac messages",
+    "original_batch_used_for_development": true,
+    "approximate_fraction": 0.2,
+    "exact_development_ids": "not supplied; entire original150 excluded",
+    "intended_annotators": [
+      "Isaac",
+      "Rohit"
+    ]
   }
 }

@@ -289,11 +289,11 @@ def build(evidence, output):
     para('Source: parsing/intent.py, parsing/annotation_guidelines.md and scripts/score_annotations.py, PR11. Expected parser and guideline hashes are recorded in configs/parser_v3_candidate.json.')
     para('Parser v3 uses UNSPECIFIED for omitted dimensions, explicit KEEP and separate NUDGE classes. Agreement excludes UNSPECIFIED/UNKNOWN text fields, awards the required partial credit, and is neutral at 0.5 when neither field is specified.')
     if teammate_parser:
-        para('Isaac\'s new candidate parsing/intent_v3.py (e1bae94) passes 24 isolated tests. Current results use frozen parsing.intent:parse_intent. Main1fae4a2 adds proposals for the original unverified CSV; ten normalized texts overlap the traceable batch. Confirm reviewer exposure before labeling; replace an exposed reviewer or agree an untouched batch. No candidate adoption or held-out scoring occurred.')
+        para('Isaac confirms that about 20% of the original 150 texts were used for schema development. All original texts and the prior traceable batch are therefore excluded from the replacement. The annotation candidate is parsing.intent_v3:parse_intent, snapshotted from main before batch selection. Existing selection/diversity results still use frozen parsing.intent:parse_intent. No candidate adoption or held-out scoring has occurred.')
     if batch_protocol:
-        para('A traceable 150-text batch is ready: 75 texts per model, from the closed K16/T0.8 attempts. All selected texts match raw dev clip/sample IDs, with no normalized duplicates or overlap with the old development texts. Both independent reviewer sheets are blank; team freeze confirmation and human labels remain pending.')
+        para('A traceable 150-text batch is ready: 75 texts per model, from the closed K16/T0.8 attempts. All selected texts match raw dev clip/sample IDs, with no normalized duplicates or overlap with 339 known prior/development texts. Both independent reviewer sheets are blank; team freeze confirmation and human labels remain pending.')
         para('Language screening strata: '+json.dumps(batch_protocol['strata'],sort_keys=True)+'. Every five-text/model language target is met. These strata guide sampling and are not human intent labels.')
-        para('Frozen batch: '+batch_freeze['frozen_utc']+'. Give Isaac annotator1_packet.zip and Zach annotator2_packet.zip from submission/week4/annotation/traceable_150. Keep coordinator provenance out of the blind packets.')
+        para('Batch created: '+batch_freeze.get('frozen_utc',batch_freeze.get('created_utc'))+'. Give Isaac annotator1_packet.zip and Rohit annotator2_packet.zip from submission/week4/annotation/traceable_150_clean after confirming the parser and guidelines freeze. Compute kappa before adjudication; score the parser afterward. Keep coordinator provenance out of the blind packets.')
     if annotation:
         for field in ('long','lat'):
             para(field+': accuracy '+fmt(annotation['parser_accuracy'][field]['accuracy'])+
@@ -417,7 +417,8 @@ def build(evidence, output):
     if run_records:
         para('Sampling Python fingerprint: '+next(iter(run_records.values()))['sampling_python_source_sha256']+'.')
     if batch_freeze:
-        para('Frozen parser: '+batch_freeze['parser_freeze']['parser_sha256']+'. Guidelines: '+batch_freeze['parser_freeze']['guidelines_sha256']+'.')
+        para('Annotation candidate (team confirmation pending): '+batch_freeze['parser_freeze']['parser_sha256']+'. Guidelines: '+batch_freeze['parser_freeze']['guidelines_sha256']+'.')
+        if batch_freeze.get('existing_experiment_parser'):para('Unchanged experiment parser: '+batch_freeze['existing_experiment_parser']['parser_sha256']+'.')
     para('Code and result-input hashes follow. Full artifact and per-image hashes are preserved in submission/week4/MANIFEST.json.')
     small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9
     for name,digest in sorted(sources.items()):

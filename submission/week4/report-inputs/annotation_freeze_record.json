@@ -1,11 +1,49 @@
 {
-  "status": "TRACEABLE_BATCH_READY_HUMAN_CONFIRMATION_PENDING",
-  "frozen_utc": "2026-11-08T06:20:10.580407+00:00",
+  "status": "CLEAN_BATCH_READY_FREEZE_CONFIRMATION_PENDING",
+  "created_utc": "2026-11-08T14:53:53.046768+00:00",
   "rows": 150,
-  "human_labels_supplied": 0,
-  "team_freeze_confirmation": "pending",
-  "source_policy": "Complete sample pairs from fully accounted300-dev attempts, including explicitly failed runs. This batch does not establish full-dev model performance.",
+  "normalized_duplicate_texts": 0,
+  "excluded_unique_texts": 339,
+  "normalized_overlap_with_exclusions": 0,
+  "exclusions": [
+    {
+      "path": "parsing/annotations_review.csv",
+      "sha256": "93068094fd84882b6ed7c5fe6ac40edb871b7f909a36af1246eff4b46026bec9",
+      "rows": 50
+    },
+    {
+      "path": "parsing/annotations_review_v1.csv",
+      "sha256": "82cf85bd4288d1a17e660f36994bfc1de8e9b35142da70a16692e361256efeab",
+      "rows": 50
+    },
+    {
+      "path": "parsing/annotations_review_v2.csv",
+      "sha256": "3437690c024e899ff361aafb13f04ac7c9c11fdd4de3fefedd46666714712022",
+      "rows": 50
+    },
+    {
+      "path": "submission/week4/annotation/original_blind_annotation_150.csv",
+      "sha256": "cdb7a94735e7f1e35ae89b6ff3b84357e276cc253b70f80029d0971b99414d9c",
+      "rows": 150
+    },
+    {
+      "path": "submission/week4/annotation/traceable_150/blind_annotation_150.csv",
+      "sha256": "7c563a6692a3d02473da312112fbd43f3e6bcd3e6328a22f36ec866d71fd7eab",
+      "rows": 150
+    }
+  ],
   "parser_freeze": {
+    "status": "candidate_snapshot_human_confirmation_pending",
+    "prepared_utc": "2026-11-08T14:53:46.165401+00:00",
+    "parser": "parsing.intent_v3:parse_intent",
+    "parser_sha256": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656",
+    "guidelines_sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030",
+    "schema_sha256": "ea1298b32733323bd3128a386b83ee46c60c3ffcafe7c52e274336db31beb77f",
+    "source_revision": "1fae4a28f0ca7ab062898959fbf1d88d409f7f68",
+    "development_inputs": "User reports approximately20% of the original150 were used for schema development. Exclude the entire original150, every previously published traceable150 text and all historical review-development CSVs.",
+    "protocol": "Isaac must confirm this implementation and full human guidelines are frozen before annotation. No parser predictions or human labels are generated. Existing experiment parser/configuration remains unchanged."
+  },
+  "existing_experiment_parser": {
     "status": "candidate_for_held_out_validation_not_scored",
     "prepared_date": "2026-11-06",
     "parser": "parsing.intent:parse_intent",
@@ -14,18 +52,38 @@
     "development_inputs": "Instructor schema/examples and synthetic tests. Parser implementation agent did not read the 150-text batch.",
     "protocol": "Record team freeze before scoring. Do not change rules using the scored batch. Hashes do not prove human independence or source provenance."
   },
-  "script_sha256": "3a00d087b9bfa3896b2197476e06951b942ab00122ae607eaf66cd57507ea514",
+  "existing_experiment_parser_changed": false,
+  "human_annotations_completed": 0,
+  "intended_reviewers": [
+    "Isaac",
+    "Rohit"
+  ],
+  "strata": {
+    "decelerate": 25,
+    "other": 53,
+    "nudge": 38,
+    "stop": 14,
+    "turn": 10,
+    "lane_change": 10
+  },
+  "target_shortages": {
+    "nvidia/Alpamayo-1.5-10B": {},
+    "nvidia/Alpamayo-R1-10B": {}
+  },
+  "builder_sha256": "bbb72e8a171c7286ca835ecc97c070e9a8699ac99806e66e61c9403f965a500f",
+  "preparation_script_sha256": "4ab11a95a7d2b1eef8d3302caf5b576a9db6d3948dfe6a461b63317e57c17ea2",
   "file_sha256": {
-    "README.txt": "e42a4dd8d63b32617dae758f651d1be5e2078567e65c819254b2cd17804f9d0e",
-    "adjudicated_template.csv": "de23a801e71d057c3e6ab7a978aff89b6207ea38acc9d93311cb0fd6840aa639",
-    "annotator1.csv": "08151007bdb9461f6613b5c533187a1bac420f27f18afec5752bd3981083f9a0",
-    "annotator1_packet.zip": "fd8b2e5ab33ff1e41985a16a57f9e0d70fa1ac995d1d619d11ab822541bb21b5",
-    "annotator2.csv": "08151007bdb9461f6613b5c533187a1bac420f27f18afec5752bd3981083f9a0",
-    "annotator2_packet.zip": "fd8b2e5ab33ff1e41985a16a57f9e0d70fa1ac995d1d619d11ab822541bb21b5",
-    "annotator_instructions.txt": "729e2e89a40cea1736941e32a10b1da9fc187d6a9e897ccd6484e68137cca822",
-    "batch_protocol.json": "a906ca6c1672a7c6b3527b5970e73e4c7df1f5dab400fc9e2fe57eaf088de4e1",
-    "blind_annotation_150.csv": "7c563a6692a3d02473da312112fbd43f3e6bcd3e6328a22f36ec866d71fd7eab",
+    "README.txt": "ebd3a42e30802e9c073b54baf777f6d69041df3108a89663421cbd2294293270",
+    "adjudicated_template.csv": "4e06ab083ddf1750ae36015b59097bea65e1c0bea26671c47aa2cc8becd96707",
+    "annotator1.csv": "2789028f62eec4c34910a3cdc7848a04519f7f2338383c785f700386c2285781",
+    "annotator1_packet.zip": "ffa042d67de51c3db11137e1f6c37cdd12fb64c19cb9c77c3e9189ee3e588a4c",
+    "annotator2.csv": "2789028f62eec4c34910a3cdc7848a04519f7f2338383c785f700386c2285781",
+    "annotator2_packet.zip": "ffa042d67de51c3db11137e1f6c37cdd12fb64c19cb9c77c3e9189ee3e588a4c",
+    "batch_protocol.json": "355b6f99fa3f9364252c60d8422446d0693dd8a2f84e41d274b05d6ba9bdc014",
+    "blind_annotation_150.csv": "36120dcc24ec2b3d8c8ed9ac42e1aeb45653e549c7d6e7e1af2f7d330c93a8b0",
     "guidelines.md": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030",
-    "source_manifest.json": "bd6081e31d373326694bb8a8051d5d932faa0d3799f44f5e65b58d9bccc7a34d"
+    "parser_candidate_snapshot.py.txt": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656",
+    "schema_candidate_snapshot.md": "ea1298b32733323bd3128a386b83ee46c60c3ffcafe7c52e274336db31beb77f",
+    "source_manifest.json": "4a3e74868cb8270170493a0229b59c35fc29e5554ccd4cce7a4e6ca6e0b98484"
   }
 }

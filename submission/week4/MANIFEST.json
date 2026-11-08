@@ -45,18 +45,23 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 22919857,
-      "sha256": "0df336681b6c445c7a388ca48f2a8e168ee041ca8df3f1d9a3077540800f6654"
+      "bytes": 22920053,
+      "sha256": "6b8a8e364d76f811fece8aee69abc33a043cd8de29280d6d1a55acad28d8bde5"
     },
     {
       "path": "README.md",
-      "bytes": 14479,
-      "sha256": "faf217c8d91cc34e75c07a005b31e44e85bc653d75e13b868e5d15bf07af22c3"
+      "bytes": 14886,
+      "sha256": "38ec1fd11be82f21c755488fa7c4797c96622e570535beddf42e25513b8a274c"
+    },
+    {
+      "path": "annotation/BATCH_STATUS.json",
+      "bytes": 581,
+      "sha256": "6f06b0fba86362ba654de505f4e3c9651445edd43b97bd328f0dd8a490a69441"
     },
     {
       "path": "annotation/REVIEWER_BLINDING_NOTICE.txt",
-      "bytes": 587,
-      "sha256": "19bbfee4d1005839d4be2a83a2d084a003e9a562fa7fbef20463f1b58e34b407"
+      "bytes": 629,
+      "sha256": "337837687d979bab2fb6ae41e42faaa78be99bd431f9a4111105b76a3b2ce190"
     },
     {
       "path": "annotation/frozen_guidelines.md",
@@ -142,6 +147,71 @@
       "path": "annotation/traceable_150/source_manifest.json",
       "bytes": 109431,
       "sha256": "bd6081e31d373326694bb8a8051d5d932faa0d3799f44f5e65b58d9bccc7a34d"
+    },
+    {
+      "path": "annotation/traceable_150_clean/README.txt",
+      "bytes": 823,
+      "sha256": "ebd3a42e30802e9c073b54baf777f6d69041df3108a89663421cbd2294293270"
+    },
+    {
+      "path": "annotation/traceable_150_clean/adjudicated_template.csv",
+      "bytes": 13288,
+      "sha256": "4e06ab083ddf1750ae36015b59097bea65e1c0bea26671c47aa2cc8becd96707"
+    },
+    {
+      "path": "annotation/traceable_150_clean/annotator1.csv",
+      "bytes": 13117,
+      "sha256": "2789028f62eec4c34910a3cdc7848a04519f7f2338383c785f700386c2285781"
+    },
+    {
+      "path": "annotation/traceable_150_clean/annotator1_packet.zip",
+      "bytes": 5827,
+      "sha256": "ffa042d67de51c3db11137e1f6c37cdd12fb64c19cb9c77c3e9189ee3e588a4c"
+    },
+    {
+      "path": "annotation/traceable_150_clean/annotator2.csv",
+      "bytes": 13117,
+      "sha256": "2789028f62eec4c34910a3cdc7848a04519f7f2338383c785f700386c2285781"
+    },
+    {
+      "path": "annotation/traceable_150_clean/annotator2_packet.zip",
+      "bytes": 5827,
+      "sha256": "ffa042d67de51c3db11137e1f6c37cdd12fb64c19cb9c77c3e9189ee3e588a4c"
+    },
+    {
+      "path": "annotation/traceable_150_clean/batch_protocol.json",
+      "bytes": 1788,
+      "sha256": "355b6f99fa3f9364252c60d8422446d0693dd8a2f84e41d274b05d6ba9bdc014"
+    },
+    {
+      "path": "annotation/traceable_150_clean/blind_annotation_150.csv",
+      "bytes": 12477,
+      "sha256": "36120dcc24ec2b3d8c8ed9ac42e1aeb45653e549c7d6e7e1af2f7d330c93a8b0"
+    },
+    {
+      "path": "annotation/traceable_150_clean/freeze_record.json",
+      "bytes": 4525,
+      "sha256": "f3e592258a0e68062f440984c86beb007fb589c4c0a869e110fb8c3c1c30d53d"
+    },
+    {
+      "path": "annotation/traceable_150_clean/guidelines.md",
+      "bytes": 4585,
+      "sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030"
+    },
+    {
+      "path": "annotation/traceable_150_clean/parser_candidate_snapshot.py.txt",
+      "bytes": 8189,
+      "sha256": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656"
+    },
+    {
+      "path": "annotation/traceable_150_clean/schema_candidate_snapshot.md",
+      "bytes": 1074,
+      "sha256": "ea1298b32733323bd3128a386b83ee46c60c3ffcafe7c52e274336db31beb77f"
+    },
+    {
+      "path": "annotation/traceable_150_clean/source_manifest.json",
+      "bytes": 165569,
+      "sha256": "4a3e74868cb8270170493a0229b59c35fc29e5554ccd4cce7a4e6ca6e0b98484"
     },
     {
       "path": "annotation/traceable_150_validation.json",
@@ -252,6 +322,11 @@
       "path": "evaluation/source/freeze_annotation.py",
       "bytes": 3940,
       "sha256": "3a00d087b9bfa3896b2197476e06951b942ab00122ae607eaf66cd57507ea514"
+    },
+    {
+      "path": "evaluation/source/prepare_clean_annotation.py",
+      "bytes": 8350,
+      "sha256": "4ab11a95a7d2b1eef8d3302caf5b576a9db6d3948dfe6a461b63317e57c17ea2"
     },
     {
       "path": "evidence/aligned-ground-truth.tar.gz",
@@ -375,13 +450,13 @@
     },
     {
       "path": "report-inputs/annotation_batch_protocol.json",
-      "bytes": 1444,
-      "sha256": "a906ca6c1672a7c6b3527b5970e73e4c7df1f5dab400fc9e2fe57eaf088de4e1"
+      "bytes": 1788,
+      "sha256": "355b6f99fa3f9364252c60d8422446d0693dd8a2f84e41d274b05d6ba9bdc014"
     },
     {
       "path": "report-inputs/annotation_freeze_record.json",
-      "bytes": 2177,
-      "sha256": "edba3d0fd5256dda6bf021edd2b6149069546b5dc4426eb2d548c2bc2e242d7d"
+      "bytes": 4525,
+      "sha256": "f3e592258a0e68062f440984c86beb007fb589c4c0a869e110fb8c3c1c30d53d"
     },
     {
       "path": "report-inputs/box_metadata_diagnostic.json",
@@ -720,8 +795,8 @@
     },
     {
       "path": "report-inputs/teammate_parser_update.json",
-      "bytes": 2555,
-      "sha256": "f86b8a95750dabe81207a198e725599fc38350253ad58b6e92b89601677c1983"
+      "bytes": 2633,
+      "sha256": "b4fdf0670c02e8704e6a07a8331f869ef447400af732d92107af557029b917df"
     },
     {
       "path": "student-d/Adeniyi_Week4_Draft.docx",
@@ -761,12 +836,12 @@
     {
       "path": "validation/unit-tests.log",
       "bytes": 20593,
-      "sha256": "c468b5b711d65ef40d4d1dd82e85cacea09371af1c48c8a44326bf5b51f4ca38"
+      "sha256": "8110938ee1c9960379aedbf486b9c31fa22c9e06a6b259e16c64b3d5ca7fb80d"
     },
     {
       "path": "validation/validation.json",
-      "bytes": 5207,
-      "sha256": "d5c0a046fc5052bad107fce7c2225dde644634f3ba8d8da229e7c2de4657a48f"
+      "bytes": 5555,
+      "sha256": "fee0c97075d48ac3a89fb2395a4c67dea92ed21d45913c6b954e331005177023"
     }
   ],
   "exclusions": [
