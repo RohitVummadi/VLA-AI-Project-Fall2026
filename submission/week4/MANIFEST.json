@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9432,
-      "sha256": "2aa79e962602836b9503ff2dc85c16ea784fd80f821b54d4be716e9dc4511aa1"
+      "bytes": 11143,
+      "sha256": "dae7b141e19c5862405b980a45c2f9e40e28154c6064257b7e729ed2fb97ea0a"
     },
     {
       "path": "annotation/frozen_guidelines.md",
@@ -99,9 +99,74 @@
       "sha256": "8673be0f1ec46577a40795f787cb3966ecc820e9f8f4b7d374a8ebcd3daaba47"
     },
     {
+      "path": "evidence/recovery-model1-k1-complete.tar.gz",
+      "bytes": 940725,
+      "sha256": "f14df2503b30a5ffadde437d92bb874f1c545c04fe1b8557e28366f81a2da568"
+    },
+    {
       "path": "evidence/recovery-model15-remaining-closed-attempts.tar.gz",
       "bytes": 46311794,
       "sha256": "b0a7340c8571cb4f7f2a139f60b4951621a0964930290f6da70a69dcbfd5deef"
+    },
+    {
+      "path": "failure-investigation/README.md",
+      "bytes": 1897,
+      "sha256": "3788196a2aeb67a55759e5aeb73d302a6da97937995d54455167fa566b961be5"
+    },
+    {
+      "path": "failure-investigation/failed_cpu_probe_19772108.log",
+      "bytes": 1992,
+      "sha256": "efe9659b5410fef193d92641395958dce323c9b67782626524bb675eb7ef06d4"
+    },
+    {
+      "path": "failure-investigation/gpu-control/direct_api_trajectory.npz",
+      "bytes": 3570,
+      "sha256": "5e3081f389afa737364b8df8681ee980f15a8762296a50c1259b25812dd70d68"
+    },
+    {
+      "path": "failure-investigation/gpu-control/raw_wrapper_return.json",
+      "bytes": 24350,
+      "sha256": "8c48e927058d462993a39af8e8cf1856cc442f13a5ae0ac60a7953d64deb0e3b"
+    },
+    {
+      "path": "failure-investigation/gpu-control/result.json",
+      "bytes": 7233,
+      "sha256": "e2f02752e4239c2125c72b77d40d915fecfbcdc3812b7d5630a807e725011e95"
+    },
+    {
+      "path": "failure-investigation/input_check.json",
+      "bytes": 5955,
+      "sha256": "c1832e1952248e6027989653ea1838725db6de18c214c5c23431388f139656dd"
+    },
+    {
+      "path": "failure-investigation/prior_generation_results.json",
+      "bytes": 3832,
+      "sha256": "170a970288aaf67c3dba1e8875aceaaaeb7af87dd42ba66472c4e69bd285e5d4"
+    },
+    {
+      "path": "failure-investigation/source/check_failure_inputs.py",
+      "bytes": 4270,
+      "sha256": "741219ae30aabb5f1100b4810eeb373fe3ebe543a300207b4993e06c551b55fd"
+    },
+    {
+      "path": "failure-investigation/source/failed_probe_v1.py.txt",
+      "bytes": 4049,
+      "sha256": "5a888f87263705bf261a4bbb8c0a3eec7991813503f4df98dec984b4202b6a47"
+    },
+    {
+      "path": "failure-investigation/source/official_api_control.py",
+      "bytes": 6016,
+      "sha256": "f257cc95ca01dfc6991757cd03cf8b550143950e50ed743d949ac11c29aaf673"
+    },
+    {
+      "path": "failure-investigation/source/r1_baseline_only.py",
+      "bytes": 2505,
+      "sha256": "4f22d9ba74aef5c26c75b73af07f1f518515517dbb9b7adc93b803ea06cfdfe2"
+    },
+    {
+      "path": "failure-investigation/summary.json",
+      "bytes": 1750,
+      "sha256": "2d7ef5499188277fda44d38a95b084ae7212a71430fea4a9653b16e3a11e041a"
     },
     {
       "path": "human-review/Student_D_Review_Package.zip",
@@ -364,6 +429,11 @@
       "sha256": "0dc7559a48a2a2be7ec44cea99cc570bc2ab29ff9faec71624f2718361e8086f"
     },
     {
+      "path": "report-inputs/model1_k1_baseline_summary.json",
+      "bytes": 117996,
+      "sha256": "2249c1693fae5947a48e8eec8f03b53a30957baaeae176c751405d7932680c67"
+    },
+    {
       "path": "report-inputs/recovery_k16_t06_diagnostic.json",
       "bytes": 79697,
       "sha256": "e1e698adfb7a70068ce001d943edc8a591588e61b06cdaed36d4f0f75ddc39ef"
@@ -425,8 +495,8 @@
     },
     {
       "path": "validation/validation.json",
-      "bytes": 1591,
-      "sha256": "e3d2a08f02b68a40e3886825cbc417faa76b91cf76aa9f11db2cd798ca20e10e"
+      "bytes": 2155,
+      "sha256": "c78889ee7c63803e3a1fc5d2417848e987380c0836869b5978815e08f93821ad"
     }
   ],
   "exclusions": [

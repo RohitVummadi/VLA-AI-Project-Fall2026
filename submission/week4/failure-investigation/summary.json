@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-11-08T04:55:23.908233+00:00",
+  "status": "ONE_NATIVE_FAILURE_REPRODUCED_NO_WRAPPER_DEFECT_FOUND",
+  "cpu_passed_job": "19772112",
+  "cpu_failed_probe_job": "19772108",
+  "cpu_probe_failure": "Diagnostic-only outer-checkpoint tokenizer initialization; corrected to the official model tokenizer factory. Production runner was already correct.",
+  "gpu_control_job": "19773098",
+  "gpu_control_allocated_seconds": 91,
+  "canceled_pending_gpu_job": "19772115",
+  "canceled_pending_allocated_seconds": 0,
+  "maximum_total_gpu_seconds_with_recovery_cap": 35645,
+  "gpu_budget_seconds": 36000,
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "direct_api_and_wrapper_equal": [
+    "generated_tokens",
+    "official_cot",
+    "trajectory",
+    "trajectory_rotation"
+  ],
+  "raw_generated_tokens": 170,
+  "missing_markers": [
+    "cot_end",
+    "traj_future_start"
+  ],
+  "token_limit_retest": {
+    "limits": [
+      256,
+      512
+    ],
+    "same_generated_tokens": 170
+  },
+  "official_upstream_head": "36aeb4c5938cbc2eb2aed33b22434773da4ab639",
+  "upstream_main_checked_equal_installed": true,
+  "formal_sampling_source_unchanged": true,
+  "instructor_question": "docs/week4_instructor_failure_question.txt",
+  "message_sent": false,
+  "limits": [
+    "One failing dev clip tested on A10080GB atSDPA,bfloat16,T0.6,K1; not every failed sample was captured or reproduced.",
+    "Direct API control shares the same official model instance and explicit experimental attention settings with the wrapper; it does not compare attention backends, drivers or alternative checkpoint initialization.",
+    "No uniform rerun, format coercion, fabricated reasoning, accepted fallback trajectory or full300-clip performance result for Alpamayo1.5."
+  ]
+}

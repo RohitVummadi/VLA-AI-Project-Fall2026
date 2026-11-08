@@ -1,0 +1,18 @@
+Native output failure investigation
+
+Finding: one saved failure was reproduced through the direct official model API. Our wrapper did not change its generated tokens, extracted reasoning, trajectory or rotations. No production sampler change is justified by this comparison.
+
+Checks completed
+- Fresh official loader inputs equal the existing clean cache, field for field, for the failing dev clip and a successful control clip. Their processor outputs are tensor-identical. Camera order, timestamps, histories and shapes pass the existing real-input contract.
+- CPU tokenizer construction uses the official model factory. An initial diagnostic mistakenly used the outer checkpoint with AutoTokenizer and failed before inference. That probe was corrected; production already uses the official model tokenizer. Its failed source/log are preserved separately.
+- The installed official extractor returns an empty string when the closing reasoning delimiter is absent. It reproduces the saved native failure, and a correctly delimited synthetic control passes.
+- The earlier256/512-token checks both produced the same170-token answer without cot_end or traj_future_start. The controlled A100 comparison reproduced the same generated text.
+- Direct official API and wrapper calls on the same installed model instance, inputs, per-clip seed andSDPA/bfloat16 settings produced identical tokens and numeric outputs. Both failed our nonempty reasoning contract. The official model can still emit a numeric diffusion trajectory after a missing marker through its last-token fallback; that does not establish valid intended trajectory conditioning.
+- Installed official source has no tracked changes and its commit matches upstream main at the check. Our prompt, camera tags, chat-template continuation, processor factory, generated-output extraction and requested sampling arguments match the installed official path. The stock example's default attention backend is not what this controlled test compares; both control paths deliberately use the experiment's explicitSDPA setting.
+
+Scope and next action
+This establishes a native-format failure under the tested checkpoint, environment and settings; it does not explain why the model emitted the wrong delimiters or establish that all failed samples have the same cause. It is not evidence that the model is generally broken or that changing decoding settings would preserve the required experiment.
+
+Keep the formal sweep unchanged. Preserve incomplete counts and raw evidence. Do not fill missing reasoning, append markers, accept the fallback trajectory as verified, or selectively retry failed clips into a complete run. Obtain the instructor's evaluation rule before full300-clip comparisons or go/no-go. A future decoding/model change needs a separately versioned uniform protocol, not selective replacement.
+
+Evidence: submission/week4/failure-investigation, including the raw controlled return and its source; eval/reports/week4/failure_investigation_summary.json. CPU checks19772112 passed, isolated GPU control19773098 completed in91 allocatedGPU-seconds. Pending predecessor19772115 was canceled before allocation. With the recovery's existing cap, the combined maximum is35,645 GPU-seconds, below the approved36,000. No message was sent.
