@@ -23,6 +23,7 @@ def build(evidence, output):
     for name in ('Heading1','Heading2','Title'):styles[name].keepWithNext=True
     story=[];sources={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in
         [('scripts/build_week4_report.py',Path(__file__)),
+         ('eval/metrics.py',Path('eval/metrics.py')),
          ('eval/reports/week4/paper_draft.tex',Path('eval/reports/week4/paper_draft.tex'))]}
     assets=output.parent/(output.stem+'-assets')
     assets.mkdir(parents=True,exist_ok=True)
@@ -131,7 +132,7 @@ def build(evidence, output):
     if execution.get('checked_utc'):para('Allocation snapshot checked at '+execution['checked_utc']+'. Active jobs continue accruing time.')
     if baseline:
         scores=baseline['strata']['all']['metrics']
-        para(f"Alpamayo 1 K=1 baseline: 300/300 valid dev clips; ADE@6.4s {scores['ade_6.4s']:.4f} m; FDE@6.4s {scores['fde_6.4s']:.4f} m. Comparisons remain pending.")
+        para(f"Alpamayo 1 K=1 baseline: 300/300 valid dev clips; ADE@6.4s {scores['ade_6.4s']:.4f} m; FDE@6.4s {scores['fde_6.4s']:.4f} m. Cross-model comparisons remain pending.")
     if execution.get('gpu_failure_note'):para(execution['gpu_failure_note'])
     if calibration:
         agreement=calibration.get('turn_only_joint_agreement')
@@ -153,15 +154,36 @@ def build(evidence, output):
         para('Fresh official inputs and cached inputs produced identical preprocessing on two dev clips. On one known failing clip, a direct official API call and our wrapper produced identical 170-token output, extracted reasoning, trajectories and rotations. Both lacked the reasoning-end and trajectory-start markers; increasing the earlier token cap from 256 to 512 did not resolve that case.')
         para('Source: submission/week4/failure-investigation and scripts/diagnose_generation.py, PR11. The isolated control allocated 91 GPU-seconds. No production sampler or model source was changed. This reproduces one native failure under the recorded SDPA settings; other failure causes and attention backends remain untested. Instructor handling guidance is pending.')
     para('Both models use top-p 0.98, base seed 42 and graphs off. Required runs are K=1 at T=0.6 and K=16 at T=0.6, 0.8 and 1.0 for both models, plus K=32 at T=1.0 for Alpamayo 1.5.')
-    diversity_rows=[['Model / T / K','Clips','Mean unique text','Mean unique intent','Pairwise ADE (m)']]
+    diversity_rows=[['Model / T / K','Clips','Unique text mean / median','Unique intent mean / median','Pairwise ADE mean / median (m)']]
+    diversity_results=[]
     for path in sorted(evidence.glob('diversity_*.json')):
         result=read(path);config=result['configuration'];stats=result['statistics']
         if result['clips']!=300:raise ValueError('Do not mix historical ten-clip diagnostics into full-dev results')
-        diversity_rows.append([f"{config['model'].split('/')[-1]} / {config['temperature']} / {result['k']}",
-            result['clips'],fmt(stats['distinct_reasoning_strings']['mean']),
-            fmt(stats.get('distinct_parsed_intents',{}).get('mean')),fmt(stats['mean_pairwise_ade_m']['mean'])])
+        cells=[]
+        for field in ('distinct_reasoning_strings','distinct_parsed_intents','mean_pairwise_ade_m'):
+            stat=stats.get(field)
+            cells.append('Pending' if stat is None else f"{stat['mean']:.2f} / {stat['median']:.2f}")
+        diversity_rows.append([f"{config['model'].split('/')[-1]} / {config['temperature']} / {result['k']}",result['clips'],*cells])
+        diversity_results.append((path,result))
     if len(diversity_rows)==1:diversity_rows.append(['Requested sweep','n/a','Pending','Pending','Pending'])
     table(diversity_rows,[190,40,85,90,95])
+    for path,result in diversity_results:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig,axes=plt.subplots(1,3,figsize=(8.5,2.8))
+        for ax,field,label in zip(axes[:2],('distinct_reasoning_strings','distinct_parsed_intents'),('Distinct text strings','Distinct parsed intents')):
+            stat=result['statistics'].get(field)
+            if stat:
+                counts=stat['counts'];values=sorted(map(int,counts))
+                ax.bar(values,[counts[str(v)] for v in values]);ax.set(xlabel=label,ylabel='Dev clips')
+        axes[2].hist(result['statistics']['mean_pairwise_ade_m']['distribution'],bins=20)
+        axes[2].set(xlabel='Mean pairwise ADE (m)',ylabel='Dev clips')
+        fig.suptitle(f"{result['configuration']['model'].split('/')[-1]}: K={result['k']}, T={result['configuration']['temperature']}; 300 dev clips")
+        fig.tight_layout();chart=assets/(path.stem+'-distributions.png');fig.savefig(chart,dpi=160);plt.close(fig)
+        story.append(Image(str(chart),width=500,height=165));story.append(Spacer(1,8))
+        fraction=result.get('fraction_clips_with_two_or_more_parsed_intents')
+        if fraction is not None:para(f"Clips with at least two parsed intents: {100*fraction:.2f}%. Parser validation remains pending.")
     para('Limitations: parsed-intent statistics remain provisional until parser validation is complete.')
     para('Student B: Owen, headroom and collision','Heading1')
     para('Source: eval/headroom.py, eval/collision.py and scripts/review_gt_collisions.py, PR11. Collision case studies are diagnostics, not validated model collision rates.')
@@ -180,28 +202,73 @@ def build(evidence, output):
         para(f"{config['model']}, temperature {config['temperature']}, K={result['headroom']['candidate_k']}",'Heading2')
         rows=[['Method','ADE 1s','FDE 1s','ADE 3s','FDE 3s','ADE 6.4s','FDE 6.4s']]
         full=result['headroom']['curves'][-1]['strata']['all']['methods']
-        metrics=dict(full,**result['selection_metrics'])
-        for method,values in metrics.items():rows.append([method,*[fmt(values.get(k)) for k in ['ade_1s','fde_1s','ade_3s','fde_3s','ade_6.4s','fde_6.4s']]])
+        metrics={method:full[method] for method in ('default_single_sample','random_of_k_10_draws','oracle_best_of_k')}
+        metrics.update(result['selection_metrics'])
+        labels={'default_single_sample':'Default K=1','random_of_k_10_draws':'Random (10 draws)','oracle_best_of_k':'Oracle (ADE@6.4s)'}
+        for method,values in metrics.items():rows.append([labels.get(method,method),*[fmt(values.get(k)) for k in ['ade_1s','fde_1s','ade_3s','fde_3s','ade_6.4s','fde_6.4s']]])
         table(rows,[140,60,60,60,60,60,60])
-        para('Collision diagnostic: '+json.dumps({k:v for k,v in result['collisions'].items() if k!='per_clip'},sort_keys=True))
-        para('Default-sample field agreement: '+fmt(result['default_mean_field_agreement']))
-        para('Default says-stop-but-not-extracted-stop: '+json.dumps(result['default_says_stop_but_not_extracted_stop']))
+        para(result['headroom']['oracle_criterion'])
+        strata=result['headroom']['curves'][-1]['strata']
+        rows=[['Cohort / clips','Default','Random','Oracle','V0','V1','V2']]
+        for name,item in strata.items():
+            methods=item['methods'];selected=result['selection_strata'][name]['methods']
+            rows.append([name.replace('_',' ')+' / '+str(item['clips']),
+                *[fmt(methods[m]['ade_6.4s']) for m in ('default_single_sample','random_of_k_10_draws','oracle_best_of_k')],
+                *[fmt(selected[v]['metrics']['ade_6.4s']) for v in ('V0','V1','V2')]])
+        para('ADE@6.4s by cohort (m)','Heading2');table(rows,[170,55,55,55,55,55,55])
+        para(result['headroom']['strata_note'])
+        rows=[['Paired ADE@6.4s difference (m)','Mean','95% CI lower','95% CI upper']]
+        for label,key in [('Oracle minus default','oracle_minus_default_ade_6.4s_95ci'),
+                          ('Oracle minus random','oracle_minus_random_ade_6.4s_95ci')]:
+            ci=strata['all'][key]
+            rows.append([label,*[fmt(ci[k]) for k in ('mean_difference','ci_lower','ci_upper')]])
+        for variant in ('V0','V1','V2'):
+            ci=result['selection_strata']['all']['methods'][variant]['paired_minus_default_95ci']['ade_6.4s']
+            rows.append([variant+' minus default',*[fmt(ci[k]) for k in ('mean_difference','ci_lower','ci_upper')]])
+        from eval.metrics import paired_bootstrap_ci
+        ci=paired_bootstrap_ci([r['metrics']['V2']['ade_6.4s'] for r in result['per_clip']],
+                               [r['metrics']['V0']['ade_6.4s'] for r in result['per_clip']])
+        rows.append(['V2 minus trajectory-only V0',*[fmt(ci[k]) for k in ('mean_difference','ci_lower','ci_upper')]])
+        table(rows,[230,90,90,90])
+        relative=strata['all']['oracle_relative_improvement_over_default_95ci']
+        if all(relative.get(key) is not None for key in ('relative_improvement','ci_lower','ci_upper')):
+            para(f"Oracle relative ADE@6.4s improvement over saved K=1: {100*relative['relative_improvement']:.2f}% (paired 95% CI {100*relative['ci_lower']:.2f}% to {100*relative['ci_upper']:.2f}%).")
+        else:para('Relative improvement interval unavailable: '+relative.get('note','See source record.'))
+        para('Paired 95% intervals resample aligned dev clips; negative differences favor the first method. An interval containing zero does not establish a difference. Parser and extractor validation remain pending. '+result['headroom']['bootstrap_note'])
+        defaults=result['default_says_stop_but_not_extracted_stop']
+        rows=[['Selected sample','Field agreement','STOP texts','Non-STOP motion rate'],
+              ['Default',fmt(result['default_mean_field_agreement']),defaults['text_stop_clips'],
+               'n/a' if defaults['rate'] is None else fmt(defaults['rate'])]]
+        for variant,item in result['selection_strata']['all']['methods'].items():
+            rate=item['says_stop_but_not_extracted_stop_rate']
+            rows.append([variant,fmt(item['mean_field_agreement']),item['text_stop_clips'],
+                         'n/a' if rate is None else fmt(rate)])
+        table(rows,[120,110,90,180])
+        para('The last rate uses only selected STOP-text clips as its denominator; n/a means no STOP texts. Motion labels are provisional extractor outputs, not verified physical stopping judgments.')
+        collision=result['collisions']
+        gt_rate=collision.get('ground_truth_collision_rate')
+        para(f"Unvalidated collision proxy: {collision['covered_clips']}/{result['clips']} dev clips covered; ground-truth overlap rate {'n/a' if gt_rate is None else f'{100*gt_rate:.2f}%'}; status {collision['status']}.")
+        if collision.get('method_collision_rates'):
+            table([['Method','Unvalidated overlap rate']]+
+                  [[method,f'{100*rate:.2f}%'] for method,rate in collision['method_collision_rates'].items()],[300,200])
         para(threshold_text(result['headroom']['failure_threshold']))
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        fig,axes=plt.subplots(1,2,figsize=(10,3.3))
+        fig,axes=plt.subplots(1,2,figsize=(8.5,3.3))
         for method in ('default_single_sample','random_of_k_10_draws','oracle_best_of_k'):
             axes[0].plot([r['k'] for r in result['headroom']['curves']],
-                [r['strata']['all']['methods'][method]['ade_6.4s'] for r in result['headroom']['curves']],label=method)
-        axes[0].set(xlabel='K',ylabel='ADE@6.4s (m)');axes[0].legend(fontsize=6);axes[0].grid()
+                [r['strata']['all']['methods'][method]['ade_6.4s'] for r in result['headroom']['curves']],label=labels[method],marker='o',markersize=3)
+        axes[0].set_xticks([r['k'] for r in result['headroom']['curves']])
+        axes[0].set(xlabel='K',ylabel='ADE@6.4s (m)');axes[0].legend(fontsize=8);axes[0].grid()
         curve=result['confidence']['curve']
         usable=[r for r in curve if r['selected_failure_risk'] is not None]
-        axes[1].plot([r['coverage'] for r in usable],[r['selected_failure_risk'] for r in usable],label='Retained selection risk')
-        axes[1].plot([r['coverage'] for r in curve],[r['fallback_failure_rate'] for r in curve],label='K=1 fallback policy risk')
-        axes[1].set(xlabel='Coverage',ylabel='Failure fraction',xlim=(0,1),ylim=(0,1));axes[1].legend(fontsize=6);axes[1].grid()
+        axes[1].plot([r['coverage'] for r in usable],[r['selected_failure_risk'] for r in usable],label='Retained selection risk',marker='o',markersize=3)
+        axes[1].plot([r['coverage'] for r in curve],[r['fallback_failure_rate'] for r in curve],label='K=1 fallback policy risk',marker='o',markersize=3)
+        axes[1].set(xlabel='Coverage',ylabel='Failure fraction',xlim=(0,1),ylim=(0,1));axes[1].legend(fontsize=8);axes[1].grid()
         fig.tight_layout();chart=assets/(path.stem+'.png');fig.savefig(chart,dpi=160);plt.close(fig)
-        story.append(Image(str(chart),width=500,height=165));story.append(Spacer(1,8))
+        story.append(Image(str(chart),width=500,height=194));story.append(Spacer(1,8))
+        para('Confidence operating points retain whole tied-score groups. The fallback curve uses saved K=1 predictions for rejected clips; its behavior is empirical and no conservative or safety claim is made. The failure threshold remains a dev proposal until reviewed and frozen.')
     if not list(evidence.glob('selection_*.json')):para('Full-dev K>1 comparisons are pending complete matching candidate and baseline outputs. The standalone K=1 baseline above is a separate completed result.' if baseline else 'Full-dev trajectory evaluation is pending complete aligned model outputs and ground truth.')
     para('Limitations: collision rates require temporal coverage and a satisfactory ground-truth sanity check; the proxy uses autogenerated logged, non-reactive boxes.')
     if collision_sanity:
@@ -294,7 +361,7 @@ def build(evidence, output):
         with PILImage.open(path) as picture:w,h=picture.size
         width=min(460,w*72/170)
         story.append(Image(str(path),width=width,height=width*h/w));story.append(Spacer(1,5))
-    para('Low-confidence fallback uses the saved K=1 prediction; empirical evaluation is pending. Confidence operating thresholds remain dev proposals until frozen.')
+    para('Low-confidence fallback uses the saved K=1 prediction. Available complete configurations report empirical behavior above; remaining configurations are pending. Confidence operating thresholds remain dev proposals until frozen.')
     para('Experimental setup: 300 dev and 1,000 test clips; pinned PhysicalAI-AV; supervised-only Alpamayo 1 and RL post-trained Alpamayo 1.5; the requested K/temperature sweep; ADE/FDE, paired bootstrap intervals, diversity, collision proxy and sensor perturbation comparisons.')
     para('Limitations: confidence operating points and model settings require dev freezing before test evaluation; the fallback has no safety guarantee.')
     para('Related work carried forward','Heading1')
@@ -326,7 +393,7 @@ def build(evidence, output):
     para('Dataset pin: 71c92e95a7b02b4febfd8c87dd38989bbec757ef. Requirements: instructor email, VLA Project - Week 4, November 4, 2026. Team code: https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11. Baseline records: https://arxiv.org/abs/2607.00399 and https://mjf-su.github.io/pinocchio/.')
     small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9
     for name,digest in sorted(sources.items()):
-        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,3))
+        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,2))
     review_pages(review_appendix,'Appendix: 18 extractor review examples')
     output.parent.mkdir(parents=True,exist_ok=True)
     def footer(canvas,doc):

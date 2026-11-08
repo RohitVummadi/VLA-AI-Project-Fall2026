@@ -2,6 +2,12 @@
 
 This is the current work from PR11, published for team review. The repository remains private. The PDF is visibly marked DRAFT and is not the final November 11 submission. No independent human reviews or completed full-dev performance claim is implied.
 
+## Current snapshot, November 8
+
+The current25-page PDF includes complete original-model K1/T0.6 and K16/T0.6 results for300 dev clips, paired confidence intervals, diversity distributions and confidence/fallback diagnostics. The K16/T0.8 attempt is running and already has a recorded failure. Remaining configurations and the traceable two-model annotation batch are pending. The allocation snapshot is7.2714 GPU-hours at05:51:43UTC; the running allocation continues accruing time. All25 pages were rendered and visually checked, and160 CPU tests passed.
+
+Later sections retain dated investigation history. Statements there about an older PDF or pending baseline are superseded by this snapshot and the current report. Failed model1.5 attempts remain separate from full-dev results.
+
 ## Start here
 
 - Project5_Week4_Report.pdf: combined progress report with measured CPU results, failed model attempts, the paper draft, historical related work, open questions and12/18 main/appendix examples.
@@ -64,7 +70,7 @@ The three newly closed attempts are preserved in evidence/recovery-model15-remai
 
 ## Native output investigation and completed original-model baseline
 
-The reproduced Alpamayo1.5 failure was not caused by our cached inputs or by our wrapper discarding correctly delimited text. On two tested dev clips, fresh official inputs and cached inputs produced tensor-identical preprocessing. An isolated direct official API versus wrapper comparison onA10080GB reproduced identical170-token output, empty extracted reasoning and missing trajectory marker; trajectory and rotation tensors also matched exactly. This tests one failing clip under the recordedSDPA settings, not every failure or alternative backends. No production sampler or upstream model source was changed. See failure-investigation/README.md and summary.json. The instructor handling question remains a draft and has not been sent.
+The reproduced Alpamayo1.5 failure was not caused by our cached inputs or by our wrapper discarding correctly delimited text. On two tested dev clips, fresh official inputs and cached inputs produced tensor-identical preprocessing. An isolated direct official API versus wrapper comparison onA10080GB reproduced identical170-token output, empty extracted reasoning and missing trajectory marker; trajectory and rotation tensors also matched exactly. This tests one failing clip under the recordedSDPA settings, not every failure or alternative backends. No production sampler or upstream model source was changed. See failure-investigation/README.md and summary.json. Rohit sent the guidance question on November8; a reply is pending. The assistant has not sent any message.
 
 The original model's requestedK1/T0.6 baseline is now fully complete:300/300 valid dev clips, zero failures. MeanADE at6.4s is1.970494m and meanFDE at6.4s is5.948856m. report-inputs/model1_k1_baseline_summary.json contains1/3/6.4s metrics, per-clip values, strata, source hashes and a failure-threshold proposal requiring review. The source export contains1,300 records, but metrics evaluate only the300 dev IDs. evidence/recovery-model1-k1-complete.tar.gz preserves the raw successful attempt. This is a baseline-only result, not a completedK>1 comparison, collision validation or conservative-fallback claim. The older PDF has not been regenerated with this supplement.
 

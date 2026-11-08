@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-08T05:11:55.973151+00:00",
+  "checked_utc": "2026-11-08T05:51:43.303478+00:00",
   "gpu_budget_seconds": 36000,
   "gpu_jobs": [
     {
@@ -41,7 +41,7 @@
     {
       "job_id": "19752142",
       "state": "RUNNING",
-      "elapsed_seconds": 20844,
+      "elapsed_seconds": 23232,
       "allocated_gpus": 1
     },
     {
@@ -57,7 +57,7 @@
       "allocated_gpus": 1
     }
   ],
-  "consumed_gpu_seconds": 23789,
+  "consumed_gpu_seconds": 26177,
   "maximum_total_gpu_seconds": 35645,
-  "gpu_failure_note": "All five Alpamayo1.5 attempts accounted for300 dev clips but contain native empty-reasoning failures; the original-model K1 baseline is complete. Native API control reproduced one failure. Remaining original-model/perturbation runs continue within the existing allocation."
+  "gpu_failure_note": "Alpamayo1.5 attempts retain native format failures. Original-model K1 and K16/T0.6 are complete; later configurations and perturbations are still in progress. Failed configurations remain separate from full-dev comparisons."
 }

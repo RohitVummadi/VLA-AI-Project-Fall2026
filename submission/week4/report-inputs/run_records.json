@@ -52,5 +52,14 @@
     "model_revision_resolved": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
     "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
     "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
+  },
+  "model1/k16_t06.run.json": {
+    "status": "complete",
+    "requested_clips": 300,
+    "successful_clips": 300,
+    "failures": 0,
+    "model_revision_resolved": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
   }
 }

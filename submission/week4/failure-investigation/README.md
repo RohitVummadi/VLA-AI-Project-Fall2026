@@ -8,4 +8,4 @@ gpu-control/result.json records the direct API versus wrapper comparison, actual
 
 The isolated comparison allocated91 GPU-seconds. Its earlier queued A100-only request was canceled with0 allocated seconds before resubmission for either approved80GB type; the completed comparison actually ran onA10080GB. Both control calls used the same model instance, input tensors, seed and explicitSDPA configuration. Alternative attention backends and other failed clips remain untested. No response was substituted into the formal sweep.
 
-The instructor question is a draft in docs/week4_instructor_failure_question.txt at the repository root. It has not been sent.
+The instructor question is a draft in docs/week4_instructor_failure_question.txt at the repository root. Rohit subsequently sent the guidance question on November8; a reply is pending. The assistant has not sent any message.

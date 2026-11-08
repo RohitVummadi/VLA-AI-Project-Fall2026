@@ -1,12 +1,17 @@
 {
   "status": "review_snapshot_not_final",
-  "checked_date": "2026-11-07",
+  "checked_date": "2026-11-08",
   "source_pr": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11",
   "files": [
     {
       "path": "Project5_Week4_Report-assets/class_histogram.png",
       "bytes": 80195,
       "sha256": "10a167a0f53bef086316ffc9a1e189d255c1b529f19d5ad1e2643422847c73d9"
+    },
+    {
+      "path": "Project5_Week4_Report-assets/diversity_model1_k16_t06-distributions.png",
+      "bytes": 40603,
+      "sha256": "3e056a70b601e317dfb2ff40d19d9096f3329a76746c1d7a12cf17f74f4c96dd"
     },
     {
       "path": "Project5_Week4_Report-assets/equation0.png",
@@ -34,14 +39,19 @@
       "sha256": "ee37466e31c874489262a140805118c4bf31190adad9a21a468a05ba62335489"
     },
     {
+      "path": "Project5_Week4_Report-assets/selection_model1_k16_t06.png",
+      "bytes": 66648,
+      "sha256": "b0c84f35fea8fbe5d442535f2d07c060338aac56ed56390c63e210eb00bd20f5"
+    },
+    {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 22786097,
-      "sha256": "da7e37579150cdcbb0db159c17e563d03812b0e1d377888b6807eec842ad70cc"
+      "bytes": 22926775,
+      "sha256": "38f66891d47a4ee2d57264908d336b6c0d67c93a0584455021f714cfb31cb896"
     },
     {
       "path": "README.md",
-      "bytes": 11690,
-      "sha256": "ab5bd81cea1d0a7449b88cddb9c04d6514154afdc29235eec737a5d7207ba401"
+      "bytes": 12510,
+      "sha256": "00a86cadf735e48fb4c5987fa32b6c0362f9c992ff07ce1f29322f13c6d3c27d"
     },
     {
       "path": "annotation/frozen_guidelines.md",
@@ -74,6 +84,31 @@
       "sha256": "1ced79feea9b9d3f13f338ca6ce562eb79fbd48fac54a98bd5758bb726da9f00"
     },
     {
+      "path": "evaluation/model1_k16_t06/diversity.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evaluation/model1_k16_t06/headroom.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evaluation/model1_k16_t06/selection.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evaluation/model1_k16_t06/status.json",
+      "bytes": 1245,
+      "sha256": "10e847aeb7ef1c36239119389b9f2c00c9423120cde1994ec76adbe09b34344f"
+    },
+    {
+      "path": "evaluation/source/analyze_closed_model1.py",
+      "bytes": 2959,
+      "sha256": "f2d5735cf2f9e6e4c3952f8dc4a69bcfd13030cf8c170a6c68647f5959c226da"
+    },
+    {
       "path": "evidence/aligned-ground-truth.tar.gz",
       "bytes": 82343836,
       "sha256": "591d6d479003150c6a26a44ac4236ca8bdf7d1e2ff1d6a3f169e39e6d2194ee9"
@@ -104,14 +139,19 @@
       "sha256": "f14df2503b30a5ffadde437d92bb874f1c545c04fe1b8557e28366f81a2da568"
     },
     {
+      "path": "evidence/recovery-model1-k16-t06-complete.tar.gz",
+      "bytes": 13643059,
+      "sha256": "d29624f73814583a1f2fb39572b9b69fff55bddeacf8fb1ae29e347ae8704d24"
+    },
+    {
       "path": "evidence/recovery-model15-remaining-closed-attempts.tar.gz",
       "bytes": 46311794,
       "sha256": "b0a7340c8571cb4f7f2a139f60b4951621a0964930290f6da70a69dcbfd5deef"
     },
     {
       "path": "failure-investigation/README.md",
-      "bytes": 1897,
-      "sha256": "3788196a2aeb67a55759e5aeb73d302a6da97937995d54455167fa566b961be5"
+      "bytes": 1995,
+      "sha256": "25acfa4227f564b2c04ef3db907f29147a25b7b7b26a3e2f42c5984333dc77dd"
     },
     {
       "path": "failure-investigation/failed_cpu_probe_19772108.log",
@@ -389,9 +429,19 @@
       "sha256": "f480d14c205dcdb0e68e80d003c7acf2f12141dab4906c0b2b909d8146975d85"
     },
     {
+      "path": "report-inputs/coordination_status.json",
+      "bytes": 592,
+      "sha256": "db25c36f7a15331f6a776e58c384ee7a18fd9f695d3890a06e2a2112b1339357"
+    },
+    {
+      "path": "report-inputs/diversity_model1_k16_t06.json",
+      "bytes": 79560,
+      "sha256": "8116d199d66bf67c8251d6600ad592dbe75bdd12807b9eb037ad54670b26dd59"
+    },
+    {
       "path": "report-inputs/execution_status.json",
-      "bytes": 1629,
-      "sha256": "128668c700fd97f852b8144ed6f9dd19cb05f292d9c79b04c91a8cce61b791e9"
+      "bytes": 1580,
+      "sha256": "fa8cfc5cd465a90177a95020389085aa905f98c9a3cf5646a76423d183744b75"
     },
     {
       "path": "report-inputs/failure_investigation_summary.json",
@@ -407,6 +457,11 @@
       "path": "report-inputs/gt_status.json",
       "bytes": 816,
       "sha256": "54569ef090bba0075a4e21311bb9a86cdf7c69095cd2a3d97321056b5afcb19d"
+    },
+    {
+      "path": "report-inputs/headroom_model1_k16_t06.json",
+      "bytes": 2219897,
+      "sha256": "0d10c31959cc3960e5478572e48e88c708d4fbbfad5f3224b3369283d13e0e9a"
     },
     {
       "path": "report-inputs/input-probe/front_t0.png",
@@ -460,8 +515,13 @@
     },
     {
       "path": "report-inputs/run_records.json",
-      "bytes": 2309,
-      "sha256": "a2c3d8e848916fc1d69e374182e32cb2c7abe13fe323ac5288132abc5fdcb049"
+      "bytes": 2694,
+      "sha256": "fb4946a148f0103fcaa11778f863bf84ca6f78e8c0a3ca6a3bf9ab39ab9bc5cf"
+    },
+    {
+      "path": "report-inputs/selection_model1_k16_t06.json",
+      "bytes": 4017558,
+      "sha256": "1abc23de367a36312b3c2795d95b483ee3fa630c81e1fbbd4419aa996f43c0d0"
     },
     {
       "path": "student-d/Adeniyi_Week4_Draft.docx",
@@ -491,17 +551,17 @@
     {
       "path": "team_gpu_hours.csv",
       "bytes": 427,
-      "sha256": "72023d14429b6216f20b7a576cf9086b61f1c30aea57b5a7c94e51559d471bcf"
+      "sha256": "2c2ad51a3bcf667b2812197af006ee13eefd6978737760744b449a5dea57d5b8"
     },
     {
       "path": "validation/unit-tests.log",
       "bytes": 20593,
-      "sha256": "009defc9336a0c90385a6a07982f840b96f6c90d9ede57a95dffad515ea1a774"
+      "sha256": "5a7ba89bb076098c49e26cce32c090bee61ed1d815171df4a34c53ad548323e8"
     },
     {
       "path": "validation/validation.json",
-      "bytes": 2378,
-      "sha256": "fa201d4def913d9fcfdf6ebc920e3c41022c1bd421a96f487a5f30030999fe61"
+      "bytes": 2780,
+      "sha256": "9ef41267cd1f11bb2187569a8f2ccfc70a72354cbda47a34dd1b08f3d971ce73"
     }
   ],
   "exclusions": [

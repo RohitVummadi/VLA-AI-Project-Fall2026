@@ -18,3 +18,5 @@ Everyone: Send your actual GPU job IDs/hours, source revision, and short contrib
 Detailed requirements and evidence: docs/week4_remaining_work.md. The 150-text batch is not ready yet; the 30-example extractor review is ready now. No model-performance, parser-accuracy, or validated collision claim should be made until the required checks and reviews finish.
 
 Follow-up evidence: docs/week4_collision_review_findings.txt now identifies near-rig automobile tracks in the three largest overlap cases, with raw timestamps, track stability and pinned vehicle metadata. Their identity remains unconfirmed. Review those concrete cases before proposing any filtering or footprint-origin change. Branch cleanup recommendations are in docs/week4_branch_cleanup_review.txt; no branches have been deleted.
+
+Coordination update: Rohit's question to Pedram was found in the Week4 email thread at2026-11-08T05:01:58Z. Guidance on native failures and the conflicting dates remains pending. Do not send a duplicate automatically. No new PR11/PR12 review comments or teammate branch updates were found at this check.
