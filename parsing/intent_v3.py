@@ -38,9 +38,19 @@ def _strip_future(text):
     return text[:m.start()].strip() if m else text
 
 
+SPLIT_RE = re.compile(
+    r"\b(?:since|because|due to)\b"
+    r"|\bas(?=\s+(?:it|the|they|our|we|there|this|that)\b)"
+)
+
+
 def _split_main_reason(text):
-    """Split into (main clause, reason clause) at first since/because/due to."""
-    m = re.search(r"\b(?:since|because|due to)\b", text)
+    """Split into (main clause, reason clause).
+
+    Splits on since/because/due to, plus 'as' when followed by a subject
+    pronoun or determiner (e.g. 'as it turns left', 'as the lead slows').
+    """
+    m = SPLIT_RE.search(text)
     if m:
         return text[:m.start()].strip(), text[m.end():].strip()
     return text, ""
@@ -80,7 +90,8 @@ MAINTAIN_PATTERNS = [
 
 DECEL_REASONS = re.compile(
     r"\b(?:slowing|moving slowly|stopped|stopping|decelerating|brakes|braking|"
-    r"turning left|turning right|slows ahead|speed bump|speed limit|"
+    r"turning left|turning right|turns left|turns right|turn left|turn right|"
+    r"slows ahead|speed bump|speed limit|"
     r"red (?:light|signal)|stop sign|yield sign|curve|bend|roundabout|"
     r"construction|cones)\b"
 )
@@ -102,13 +113,15 @@ def _detect_long(main, reason, full):
         context = " ".join([main, reason, full])
         if re.search(r"\b(?:curve|bend|speed bump|roundabout|yield|red light|"
                      r"traffic light|stop sign|slowing|moving slowly|stopped|"
-                     r"decelerating)\b", context):
+                     r"decelerating|turning left|turning right|turns left|turns right|"
+                     r"turn left|turn right)\b", context):
             return "DECELERATE"
         if re.search(r"\b(?:maintain (?:a )?safe (?:distance|following)|"
                      r"safe gap|safe following|maintain distance|"
                      r"following distance)\b", context):
-            if re.search(r"\b(?:slowing|moving slowly|stopped|decelerating)\b",
-                         reason + " " + full):
+            if re.search(r"\b(?:slowing|moving slowly|stopped|decelerating|"
+                         r"turning left|turning right|turns left|turns right|"
+                         r"turn left|turn right)\b", reason + " " + full):
                 return "DECELERATE"
             return "MAINTAIN"
         return "UNKNOWN"
