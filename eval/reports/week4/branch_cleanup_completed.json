@@ -1,0 +1,66 @@
+{
+  "completed_utc": "2026-11-08T04:13:07.908960+00:00",
+  "authorization": "User approved cleanup after reviewing nine merged/duplicate candidates.",
+  "remote_deleted": [
+    {
+      "branch": "docs/restore-team-readmes",
+      "head_sha": "5c9dd1975f7a142743afd21b9afa79b741d99980"
+    },
+    {
+      "branch": "integrate-student-b-validation",
+      "head_sha": "a6f3a4d38f2470b1b611b1e44533b6dd4fb70cb5"
+    },
+    {
+      "branch": "refresh-week3-human-review",
+      "head_sha": "fe717132a5463c9225c4f13b8aacf4e84d4f0ca5"
+    },
+    {
+      "branch": "student-a-provenance-update",
+      "head_sha": "73429c990c9b7072eb42fff592274e90159c13ed"
+    },
+    {
+      "branch": "student-a-sampling",
+      "head_sha": "4121c1c8ffa918a2e5a90c40fc6a267431dc8a84"
+    },
+    {
+      "branch": "student-b-week3",
+      "head_sha": "0056ecf87407b4f119905b62d408ebfe6c1608fc"
+    },
+    {
+      "branch": "student-e-completion",
+      "head_sha": "144d848f1f93135cdd15cceb9991f645980a04b2"
+    },
+    {
+      "branch": "student-e/robustness",
+      "head_sha": "420298d69b84fbe9375cebaf64630258fce1f5c4"
+    },
+    {
+      "branch": "week4-b",
+      "head_sha": "0e5cdb4632d9815b99a1f114f6925e4e9b095792"
+    }
+  ],
+  "open_pr_branches_preserved": [
+    "traj-intent",
+    "week4-perturbation-runner-rohit",
+    "week4/offline-completion"
+  ],
+  "deletion_mode": "Atomic remote deletion with exact-head leases; all candidates reverified as ancestors of main and without open PRs.",
+  "local_deleted": [
+    {
+      "branch": "student-a-sampling",
+      "head_sha": "4121c1c8ffa918a2e5a90c40fc6a267431dc8a84"
+    },
+    {
+      "branch": "student-e/robustness",
+      "head_sha": "420298d69b84fbe9375cebaf64630258fce1f5c4"
+    }
+  ],
+  "remote_branches_remaining": [
+    "main",
+    "traj-intent",
+    "week4-perturbation-runner-rohit",
+    "week4/offline-completion"
+  ],
+  "remote_branch_count_before": 13,
+  "remote_branch_count_after": 4
+}

@@ -1,3 +1,7 @@
+Cleanup completed after user approval: nine merged/duplicate remote branches and two merged local copies were removed. Four remote branches remain: main, traj-intent, week4-perturbation-runner-rohit, and week4/offline-completion. Open PRs #10, #11 and #12 were preserved. See eval/reports/week4/branch_cleanup_completed.json for exact deleted heads and checks.
+
+The original pre-deletion review follows as historical evidence.
+
 Branch cleanup review
 
 Checked 2026-11-08T00:43:14.345645+00:00. All13 remote branches and all12 historical PRs were inspected. No branch deletion or PR closure was performed.

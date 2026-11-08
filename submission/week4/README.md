@@ -51,3 +51,7 @@ The original150-text CSV was compared with6,353 reasoning-bearing source records
 Three large-overlap cases were checked against raw automobile-box metadata and pinned vehicle calibration in CPU jobs19759474 and19759688. Their tracks lie close to the rig origin; the two longer tracks stay close over4.09s and6.29s. Possible self-labeling or a convention problem remains a hypothesis. No boxes were removed and collision scoring was not changed. See report-inputs/box_metadata_diagnostic.json, report-inputs/collision_track_followup.json, and ../../docs/week4_collision_review_findings.txt for specific review questions and source scripts.
 
 All13 remote branches and12 historical PRs were checked. Nine branches are cleanup candidates because they have no commits outside main. No branches were deleted and no PRs were closed. Review ../../docs/week4_branch_cleanup_review.txt and ../../eval/reports/week4/branch_cleanup_review.json before approving cleanup.
+
+## Approved branch cleanup completed
+
+Following user approval,9 merged/duplicate remote branches and2 merged local copies were removed. Four remote branches remain: main, week4/offline-completion (PR11), traj-intent (PR12), and week4-perturbation-runner-rohit (PR10). No open PR was closed or merged. The earlier audit above is historical. Exact deleted heads and verification are in ../../eval/reports/week4/branch_cleanup_completed.json. Experiment evidence was retained.

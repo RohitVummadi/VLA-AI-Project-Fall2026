@@ -63,4 +63,4 @@ Keep the team repository private as required by the assignment. Create a branch 
 
 The [Week 4 run plan](docs/week4_plan.md) contains the 20-clip manifest, four run commands, comparison command, and remaining team inputs.
 
-Branch cleanup candidates and retained work: [review](docs/week4_branch_cleanup_review.txt). No branches have been deleted.
+Branch cleanup candidates and retained work: [review](docs/week4_branch_cleanup_review.txt). Nine reviewed merged/duplicate remote branches were removed after approval; main and the three open-PR branches remain.
