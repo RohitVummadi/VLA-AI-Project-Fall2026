@@ -1,0 +1,788 @@
+{
+  "head": "f8bee36423116a7cbf8f209539e2a2024b347383",
+  "split_audit": {
+    "dev": {
+      "rows": 300,
+      "stop_or_deceleration": 60,
+      "stop_percent": 20.0,
+      "turn_or_lane_change": 45,
+      "turn_percent": 15.0,
+      "both": 0
+    },
+    "test": {
+      "rows": 1000,
+      "stop_or_deceleration": 200,
+      "stop_percent": 20.0,
+      "turn_or_lane_change": 150,
+      "turn_percent": 15.0,
+      "both": 0
+    },
+    "overlap_clip_ids": 0,
+    "frozen": true,
+    "label_source_verified": false
+  },
+  "runs": [
+    {
+      "archive": "recovery-k1-failed-attempt",
+      "stem": "k1_t06",
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "valid_clips": 299,
+      "failed_clips": 1,
+      "pairs": 299,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model15/dev_ids.txt",
+        "model": "1.5",
+        "model_path": null,
+        "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 1,
+        "temperature": 0.6,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model15/k1_t06.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {
+        "Reasoning text must be nonempty": 1
+      },
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 1.0,
+          "median": 1.0,
+          "counts": {
+            "1": 299
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "distinct_parsed_intents": {
+          "mean": 1.0,
+          "median": 1.0,
+          "counts": {
+            "1": 299
+          }
+        }
+      },
+      "fraction_2_intents": 0.0,
+      "input_sha256": "fa467ac304f58074c2129aa1da92c60454306cf1a3998fd4a141239b099a35f2"
+    },
+    {
+      "archive": "recovery-k16-t06-closed-attempt",
+      "stem": "k16_t06",
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "valid_clips": 297,
+      "failed_clips": 3,
+      "pairs": 4752,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model15/dev_ids.txt",
+        "model": "1.5",
+        "model_path": null,
+        "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 16,
+        "temperature": 0.6,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model15/k16_t06.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {
+        "Reasoning text must be nonempty": 3
+      },
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 5.966329966329966,
+          "median": 5.0,
+          "counts": {
+            "1": 36,
+            "2": 35,
+            "3": 34,
+            "4": 40,
+            "5": 28,
+            "6": 9,
+            "7": 19,
+            "8": 16,
+            "9": 18,
+            "10": 14,
+            "11": 9,
+            "12": 9,
+            "13": 6,
+            "14": 7,
+            "15": 8,
+            "16": 9
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 1.5306271386100503,
+          "median": 1.3412019448592243
+        },
+        "distinct_parsed_intents": {
+          "mean": 2.164983164983165,
+          "median": 2.0,
+          "counts": {
+            "1": 112,
+            "2": 103,
+            "3": 42,
+            "4": 20,
+            "5": 10,
+            "6": 5,
+            "7": 2,
+            "8": 2,
+            "9": 1
+          }
+        }
+      },
+      "fraction_2_intents": 0.622895622895623,
+      "input_sha256": "dcacde7eda34f788056193d68e7074ad32c76d93e93b06b3bb2a360a13c4dbc5"
+    },
+    {
+      "archive": "recovery-model15-remaining-closed-attempts",
+      "stem": "k16_t08",
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "valid_clips": 287,
+      "failed_clips": 13,
+      "pairs": 4592,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model15/dev_ids.txt",
+        "model": "1.5",
+        "model_path": null,
+        "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 16,
+        "temperature": 0.8,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model15/k16_t08.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {
+        "Reasoning text must be nonempty": 13
+      },
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 7.686411149825784,
+          "median": 7.0,
+          "counts": {
+            "1": 13,
+            "2": 16,
+            "3": 14,
+            "4": 30,
+            "5": 31,
+            "6": 29,
+            "7": 13,
+            "8": 23,
+            "9": 26,
+            "10": 16,
+            "11": 16,
+            "12": 18,
+            "13": 13,
+            "14": 7,
+            "15": 10,
+            "16": 12
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 1.4954970076476342,
+          "median": 1.321038047724419
+        },
+        "distinct_parsed_intents": {
+          "mean": 2.6132404181184667,
+          "median": 2.0,
+          "counts": {
+            "1": 69,
+            "2": 95,
+            "3": 63,
+            "4": 28,
+            "5": 13,
+            "6": 12,
+            "7": 5,
+            "8": 1,
+            "10": 1
+          }
+        }
+      },
+      "fraction_2_intents": 0.759581881533101,
+      "input_sha256": "e56e99c10e93274ce13d2a5f7eb16276b8259cfb53523abec74aefc47875ef86"
+    },
+    {
+      "archive": "recovery-model15-remaining-closed-attempts",
+      "stem": "k16_t10",
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "valid_clips": 254,
+      "failed_clips": 46,
+      "pairs": 4064,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model15/dev_ids.txt",
+        "model": "1.5",
+        "model_path": null,
+        "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 16,
+        "temperature": 1.0,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model15/k16_t10.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {
+        "Reasoning text must be nonempty": 46
+      },
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 9.346456692913385,
+          "median": 9.0,
+          "counts": {
+            "1": 3,
+            "2": 8,
+            "3": 8,
+            "4": 8,
+            "5": 20,
+            "6": 16,
+            "7": 25,
+            "8": 19,
+            "9": 26,
+            "10": 17,
+            "11": 26,
+            "12": 14,
+            "13": 14,
+            "14": 22,
+            "15": 20,
+            "16": 8
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 1.505114038994062,
+          "median": 1.336831461133339
+        },
+        "distinct_parsed_intents": {
+          "mean": 2.9606299212598426,
+          "median": 3.0,
+          "counts": {
+            "1": 29,
+            "2": 82,
+            "3": 74,
+            "4": 37,
+            "5": 18,
+            "6": 5,
+            "7": 4,
+            "8": 4,
+            "9": 1
+          }
+        }
+      },
+      "fraction_2_intents": 0.8858267716535433,
+      "input_sha256": "2bf52b369e4191e697fad3e6105061d11c5b67d5e5ab74015764fb142704e538"
+    },
+    {
+      "archive": "recovery-model15-remaining-closed-attempts",
+      "stem": "k32_t10",
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "valid_clips": 239,
+      "failed_clips": 61,
+      "pairs": 7648,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model15/dev_ids.txt",
+        "model": "1.5",
+        "model_path": null,
+        "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 32,
+        "temperature": 1.0,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model15/k32_t10.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {
+        "Reasoning text must be nonempty": 61
+      },
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 16.09205020920502,
+          "median": 16.0,
+          "counts": {
+            "1": 1,
+            "2": 5,
+            "3": 3,
+            "4": 4,
+            "5": 6,
+            "6": 7,
+            "7": 6,
+            "8": 9,
+            "9": 15,
+            "10": 8,
+            "11": 10,
+            "12": 7,
+            "13": 8,
+            "14": 14,
+            "15": 13,
+            "16": 12,
+            "17": 8,
+            "18": 11,
+            "19": 13,
+            "20": 6,
+            "21": 7,
+            "22": 11,
+            "23": 10,
+            "24": 12,
+            "25": 6,
+            "26": 3,
+            "27": 5,
+            "28": 8,
+            "29": 4,
+            "30": 2,
+            "31": 3,
+            "32": 2
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 1.4811535365670312,
+          "median": 1.3128071234079612
+        },
+        "distinct_parsed_intents": {
+          "mean": 3.506276150627615,
+          "median": 3.0,
+          "counts": {
+            "1": 14,
+            "2": 61,
+            "3": 66,
+            "4": 45,
+            "5": 25,
+            "6": 13,
+            "7": 8,
+            "8": 1,
+            "9": 4,
+            "10": 1,
+            "11": 1
+          }
+        }
+      },
+      "fraction_2_intents": 0.9414225941422594,
+      "input_sha256": "60f1888f5e9aadd6763fe18230ca8f5e83b4019045487e0da0122768259c91c4"
+    },
+    {
+      "archive": "recovery-model1-k1-complete",
+      "stem": "k1_t06",
+      "model": "nvidia/Alpamayo-R1-10B",
+      "valid_clips": 300,
+      "failed_clips": 0,
+      "pairs": 300,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model1/dev_ids.txt",
+        "model": "1",
+        "model_path": null,
+        "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 1,
+        "temperature": 0.6,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model1/k1_t06.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {},
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 1.0,
+          "median": 1.0,
+          "counts": {
+            "1": 300
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "distinct_parsed_intents": {
+          "mean": 1.0,
+          "median": 1.0,
+          "counts": {
+            "1": 300
+          }
+        }
+      },
+      "fraction_2_intents": 0.0,
+      "input_sha256": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07"
+    },
+    {
+      "archive": "recovery-model1-k16-t06-complete",
+      "stem": "k16_t06",
+      "model": "nvidia/Alpamayo-R1-10B",
+      "valid_clips": 300,
+      "failed_clips": 0,
+      "pairs": 4800,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model1/dev_ids.txt",
+        "model": "1",
+        "model_path": null,
+        "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 16,
+        "temperature": 0.6,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model1/k16_t06.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {},
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 8.763333333333334,
+          "median": 9.0,
+          "counts": {
+            "1": 2,
+            "2": 8,
+            "3": 11,
+            "4": 6,
+            "5": 18,
+            "6": 31,
+            "7": 36,
+            "8": 32,
+            "9": 34,
+            "10": 34,
+            "11": 21,
+            "12": 27,
+            "13": 16,
+            "14": 9,
+            "15": 5,
+            "16": 10
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 1.83770160356405,
+          "median": 1.7119058611781106
+        },
+        "distinct_parsed_intents": {
+          "mean": 1.7533333333333334,
+          "median": 1.0,
+          "counts": {
+            "1": 157,
+            "2": 89,
+            "3": 36,
+            "4": 12,
+            "5": 4,
+            "7": 1,
+            "8": 1
+          }
+        }
+      },
+      "fraction_2_intents": 0.4766666666666667,
+      "input_sha256": "4d4356848ccc76edc99ee4424b2a369f2b96a1636ad48d6c54ad0f5187a22a48"
+    },
+    {
+      "archive": "recovery-model1-k16-t08-closed-attempt",
+      "stem": "k16_t08",
+      "model": "nvidia/Alpamayo-R1-10B",
+      "valid_clips": 299,
+      "failed_clips": 1,
+      "pairs": 4784,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model1/dev_ids.txt",
+        "model": "1",
+        "model_path": null,
+        "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 16,
+        "temperature": 0.8,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model1/k16_t08.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {
+        "Reasoning text must be nonempty": 1
+      },
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 10.732441471571907,
+          "median": 11.0,
+          "counts": {
+            "2": 2,
+            "3": 9,
+            "4": 9,
+            "5": 5,
+            "6": 9,
+            "7": 11,
+            "8": 22,
+            "9": 27,
+            "10": 39,
+            "11": 36,
+            "12": 30,
+            "13": 31,
+            "14": 31,
+            "15": 24,
+            "16": 14
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 1.847963625620242,
+          "median": 1.7378230511444785
+        },
+        "distinct_parsed_intents": {
+          "mean": 2.157190635451505,
+          "median": 2.0,
+          "counts": {
+            "1": 100,
+            "2": 109,
+            "3": 56,
+            "4": 18,
+            "5": 12,
+            "6": 1,
+            "7": 3
+          }
+        }
+      },
+      "fraction_2_intents": 0.6655518394648829,
+      "input_sha256": "b08d90cebb334f989f714e341117cc410f26ba16f0f3d1a13aad26cc721e2ea9"
+    },
+    {
+      "archive": "recovery-final-closed-attempts",
+      "stem": "model1/k16_t10",
+      "model": "nvidia/Alpamayo-R1-10B",
+      "valid_clips": 299,
+      "failed_clips": 1,
+      "pairs": 4784,
+      "settings": {
+        "clip_ids": null,
+        "clip_ids_file": "/scratch/rvummad/week4-gpu/19752142/model1/dev_ids.txt",
+        "model": "1",
+        "model_path": null,
+        "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+        "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+        "dataset_local_dir": null,
+        "cache_dir": null,
+        "decoded_cache_dir": "/scratch/rvummad/week4-decoded-cache",
+        "no_stream": false,
+        "k": 16,
+        "temperature": 1.0,
+        "top_p": 0.98,
+        "seed": 42,
+        "t0_us": 5100000,
+        "max_generation_length": 256,
+        "output": "/scratch/rvummad/week4-gpu/19752142/model1/k16_t10.jsonl",
+        "cuda_graph": false,
+        "attention": "sdpa",
+        "strict_determinism": false,
+        "warmup": 1,
+        "perturbation": null,
+        "severity": null,
+        "perturb_seed": 4420,
+        "continue_on_error": true
+      },
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "model_revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "sampling_source": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "git_commit": null,
+      "job": "19752142",
+      "error_counts": {
+        "Reasoning text must be nonempty": 1
+      },
+      "test_overlap": 0,
+      "statistics": {
+        "distinct_reasoning_strings": {
+          "mean": 12.404682274247492,
+          "median": 13.0,
+          "counts": {
+            "3": 2,
+            "4": 8,
+            "5": 4,
+            "6": 5,
+            "7": 1,
+            "8": 8,
+            "9": 15,
+            "10": 17,
+            "11": 31,
+            "12": 36,
+            "13": 42,
+            "14": 56,
+            "15": 42,
+            "16": 32
+          }
+        },
+        "mean_pairwise_ade_m": {
+          "mean": 1.877744143628863,
+          "median": 1.6808933988666903
+        },
+        "distinct_parsed_intents": {
+          "mean": 2.511705685618729,
+          "median": 2.0,
+          "counts": {
+            "1": 71,
+            "2": 103,
+            "3": 65,
+            "4": 35,
+            "5": 14,
+            "6": 8,
+            "7": 3
+          }
+        }
+      },
+      "fraction_2_intents": 0.7625418060200669,
+      "input_sha256": "7e4261d5582d484654976c873bf624a7d64c90819efe18cf979c09ddf8904a8a"
+    }
+  ],
+  "manifest_bad_files": [],
+  "manifest_entries": 168
+}

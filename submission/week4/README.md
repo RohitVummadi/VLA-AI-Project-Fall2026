@@ -46,7 +46,7 @@ archive/Report_Draft_before_CPU_completion.pdf is an obsolete earlier snapshot, 
 
 ## Rebuilding the current report
 
-Use a separate report environment with reportlab,matplotlib,pillow andpypdf; do not alter the official model environments. From the repository root, copy report-inputs into a temporary evidence directory, extract human-review/Student_D_Review_Package.zip there, and copy the extracted package files into its calibration subdirectory. The compact report figures are already in report-inputs/calibration-report. Then run scripts.build_week4_report with --evidence-dir pointing to that prepared directory and a fresh --output path. The builder reads the repository paper/bibliography sources too. The live Palmetto job is19752142; CPU analysis19752415 follows it. Do not rerun scripts.week4_recovery or allocate another GPU merely to rebuild a report.
+Use a separate report environment with reportlab,matplotlib,pillow andpypdf; do not alter the official model environments. From the repository root, copy report-inputs into a temporary evidence directory, extract human-review/Student_D_Review_Package.zip there, and copy the extracted package files into its calibration subdirectory. The compact report figures are already in report-inputs/calibration-report. Then run scripts.build_week4_report with --evidence-dir pointing to that prepared directory and a fresh --output path. The builder reads the repository paper/bibliography sources too. Palmetto job19752142 and CPU analysis19752415 are closed; their records are preserved. Do not rerun scripts.week4_recovery or allocate another GPU merely to rebuild a report.
 
 ## Remaining gates
 
@@ -89,3 +89,7 @@ The controlled comparison consumed91 allocatedGPU-seconds; with the existing rec
 ## Revised combined draft
 
 The current22-page PDF now includes the verified300-dev original-model K1 baseline on page1 and by stratum, all six closed-attempt counts, the native API failure reproduction, and a dated allocated GPU-hour snapshot. All22 pages were rendered and visually checked. The report rejects incomplete/mismatched baseline inputs. Human scores, unfinished K>1 comparisons, and go/no-go remain pending; the savedK1 fallback is not described as conservative. The running sweep and planned annotation-source policy are unchanged.
+
+## Student A independent technical review handoff
+
+See [student-a-review/Student_A_Week4_PR11_Review.md](student-a-review/Student_A_Week4_PR11_Review.md) for the audit of head f8bee36423116a7cbf8f209539e2a2024b347383, exact nine-run matrix, passing CPU test log, and prioritized fixes. This is review evidence, not a GitHub approval or final readiness claim. Zach’s historical job19608687 is now recorded separately in team_gpu_hours.csv with its allocation-evidence qualification; see [the contribution note](student-a-review/Zach_contribution_and_gpu.md). No new inference or annotations were performed. The combined PDF remains the existing draft; its8.66-hour figure describes rvummad’s task, not the updated team ledger.

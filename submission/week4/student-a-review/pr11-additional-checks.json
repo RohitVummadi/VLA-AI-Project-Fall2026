@@ -1,0 +1,28 @@
+{
+  "sampling_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+  "annotation": {
+    "rows": 150,
+    "unique_exclusions": 339,
+    "overlap": 0,
+    "models": {
+      "nvidia/Alpamayo-1.5-10B": 75,
+      "nvidia/Alpamayo-R1-10B": 75
+    },
+    "raw_provenance_verified": true,
+    "both_sheets_blank": true,
+    "candidate_importable": false
+  },
+  "headroom": {
+    "baseline_ade": 1.9704942377286094,
+    "baseline_fde": 5.948855840109027,
+    "oracle_ade": 0.5875907076110259,
+    "relative_improvement": {
+      "relative_improvement": 0.7018054169555237,
+      "ci_lower": 0.6690559869648958,
+      "ci_upper": 0.731110809007389,
+      "resamples": 1000,
+      "confidence": 0.95
+    },
+    "evaluated_clips": 300
+  }
+}

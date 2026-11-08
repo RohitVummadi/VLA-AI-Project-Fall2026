@@ -1,0 +1,78 @@
+Job19608687: excerpts from the user-uploaded terminal transcript.
+Unrelated login/network details omitted. Source line numbers retained below.
+This is a transcript excerpt, not a fresh cluster query or the full Slurm log.
+
+Original transcript lines 21-33:
+[zjfogle\@vm-slurm-p-login01 \~]$ sacct -j 19608687 --format=JobID,State,Elapsed,ExitCode
+
+JobID             State    Elapsed ExitCode 
+
+\------------ ---------- ---------- -------- 
+
+19608687         FAILED   01:53:51      1:0 
+
+19608687.ba+     FAILED   01:53:51      1:0 
+
+19608687.ex+  COMPLETED   01:53:51      0:0 
+
+19608687.0       FAILED   01:53:48      1:0 
+
+Original transcript lines 231-267:
+  File "/scratch/zjfogle/student-a-review-20261030/student-a/sampling/sample.py", line 275, in \<genexpr>
+
+    encoded = ''.join(encode_row(r) for r in rows)
+
+                      ^^^^^^^^^^^^^
+
+  File "/scratch/zjfogle/student-a-review-20261030/student-a/sampling/common.py", line 62, in encode_row
+
+    return json.dumps(validate_row(native(row)), allow_nan=False, ensure_ascii=False) + '\n'
+
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/scratch/zjfogle/student-a-review-20261030/student-a/sampling/common.py", line 56, in validate_row
+
+    raise ValueError('Reasoning text must be nonempty')
+
+ValueError: Reasoning text must be nonempty
+
+srun: error: nodeai07: task 0: Exited with exit code 1
+
+srun: Terminating StepId=19608687.0
+
+sampler_exit=1
+
+NEW unique reasoning texts (excluding old runs and supplied original-50 file if available): 1561
+
+Selected: 150
+
+Distinct clips selected: 150
+
+Original parser-50 exclusion verified: False
+
+Blind CSV labels intentionally omitted; selection strata are NOT true labels.
+
+If original parser-50 exclusion is false, compare before treating these as held out.
+
+
+
+Original transcript lines 285-291:
+\>   -printf "%TY-%Tm-%Td %TH:%TM  %s bytes  %p\n" | sort -r | head -20
+
+2026-11-06 14:08  5580 bytes  /scratch/zjfogle/student-a-runs/week4_150_19608687/new_k16_t1.errors.jsonl
+
+2026-11-06 14:08  47202591 bytes  /scratch/zjfogle/student-a-runs/week4_150_19608687/new_k16_t1.jsonl
+
+2026-11-06 14:08  108054 bytes  /scratch/zjfogle/student-a-runs/week4_150_19608687/new_k16_t1.metrics.jsonl
+
+Locally supplied submission script requests (not proof of actual allocation):
+#!/usr/bin/env bash
+#SBATCH --job-name=alp15-w4-k16-t1
+#SBATCH --partition=work1
+#SBATCH --gpus=h100:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --time=04:00:00
+#SBATCH --output=week4-generate150-%j.log
+
+Submission script SHA256: a70b06b835a0c0b1c700b448db692c0d21794d05ca5e6763771eeaeaa23e5236

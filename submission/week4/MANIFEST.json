@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14886,
-      "sha256": "38ec1fd11be82f21c755488fa7c4797c96622e570535beddf42e25513b8a274c"
+      "bytes": 15637,
+      "sha256": "ab1e8eceb2e127e5499e299efb3de12b7b679917e003252e214c162c97a07a79"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -799,6 +799,46 @@
       "sha256": "b4fdf0670c02e8704e6a07a8331f869ef447400af732d92107af557029b917df"
     },
     {
+      "path": "student-a-review/Feedback_for_Rohit.md",
+      "bytes": 1843,
+      "sha256": "9bd3a7b0604bb6b48c35409ae9127039833f352165161e8112951e545185561d"
+    },
+    {
+      "path": "student-a-review/Student_A_Week4_PR11_Review.md",
+      "bytes": 18583,
+      "sha256": "f68b2b671372b8cb7975b5beea49210de42b11a3be181443a34a5d6fcda19ce0"
+    },
+    {
+      "path": "student-a-review/Zach_contribution_and_gpu.md",
+      "bytes": 1790,
+      "sha256": "3730c5aa95cd38c6eb6c17c639fbbe2e907cfdc5f390fe972e479cd4f845a23b"
+    },
+    {
+      "path": "student-a-review/job19608687_evidence.txt",
+      "bytes": 2668,
+      "sha256": "3ddce5331d6e936585a8c463e8bb80ca37bae635606a3eb5ce37a732c1f44855"
+    },
+    {
+      "path": "student-a-review/pr11-additional-checks.json",
+      "bytes": 761,
+      "sha256": "027182e4c6f6b3a825a573af85bc9d5707483755ebaa268a7b83f02dfd94b99e"
+    },
+    {
+      "path": "student-a-review/pr11-audit-data.json",
+      "bytes": 23436,
+      "sha256": "874dda8f2d4adfddcb61f4716934ddb5db9e6ee5c8dde3da8f54a4f229d13bef"
+    },
+    {
+      "path": "student-a-review/pr11-cpu-tests.log",
+      "bytes": 42424,
+      "sha256": "d9a3a8f507176c5e1155cdc5c4a0ce965874b4815cc3be954f8e84a0d7659e24"
+    },
+    {
+      "path": "student-a-review/pr11-run-matrix.csv",
+      "bytes": 1757,
+      "sha256": "0295a26001483cdf3dbc80ddfa217980714324a4df65e3523392a96759f3e8f7"
+    },
+    {
       "path": "student-d/Adeniyi_Week4_Draft.docx",
       "bytes": 19576,
       "sha256": "cac2064bf244a24089f77496f8679d300bec42bd7abc5f599c674d6d8be13fff"
@@ -825,8 +865,8 @@
     },
     {
       "path": "team_gpu_hours.csv",
-      "bytes": 445,
-      "sha256": "d05664368ddbedf28b51596d9016822213437421876d3254c3bc2f5fd28ca543"
+      "bytes": 569,
+      "sha256": "dda9d3eef820a4cad0d28ac413ea5e9f730f8426d46a516aa34d0593bf0f9702"
     },
     {
       "path": "validation/new-main-parser-tests.log",
@@ -853,5 +893,7 @@
   ],
   "active_gpu_job": "19752142",
   "pending_cpu_analysis": "19752415",
-  "all_files_below_100MB": true
+  "all_files_below_100MB": true,
+  "student_a_reviewed_head": "f8bee36423116a7cbf8f209539e2a2024b347383",
+  "student_a_review_status": "technical handoff; no GitHub approval; historical allocation qualified"
 }
