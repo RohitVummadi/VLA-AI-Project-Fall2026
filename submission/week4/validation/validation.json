@@ -10,5 +10,7 @@
   "repository_visibility": "private",
   "report_builder_sha256": "9bf663d5f1e467e7ca51134289802807114da69b0b0654a8eb9fbe0a4be808dc",
   "npz_real_data_selfcheck": "Reproduced and compared every array;1300 IDs, timestamps, shape, finite values, dataset pin and source hash verified",
-  "closed_k16_diagnostic": "CPU19759119 passed audited300-attempt accounting and real-data assertions;297 valid groups,3 failures. Local archive SHA/CRC,4,752 rows,input/run/source hashes and failed IDs verified."
+  "closed_k16_diagnostic": "CPU19759119 passed audited300-attempt accounting and real-data assertions;297 valid groups,3 failures. Local archive SHA/CRC,4,752 rows,input/run/source hashes and failed IDs verified.",
+  "collision_followup": "CPU19759474 and19759688 completed;3 raw-metadata cases and3 track-stability records. Local script hashes, case counts, rig frames and timestamps verified. No collision correction or human validation.",
+  "branch_cleanup": "13 branch heads and12 PRs checked;9 candidates,0 deletions."
 }

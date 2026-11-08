@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6149,
-      "sha256": "942d80d55e3bebf996154b55545390c366b59358591f5b60852b669448f50722"
+      "bytes": 7720,
+      "sha256": "7aaad00212d460e5214ebbfc047762ea7e89e925c73804154b1b6d51cb351e9f"
     },
     {
       "path": "annotation/frozen_guidelines.md",
@@ -50,8 +50,8 @@
     },
     {
       "path": "annotation/original_batch_status.json",
-      "bytes": 343,
-      "sha256": "c22c7f1d437b9f81563817af97a95c4e9d2fcfa34f8153ad2466a173ddaea64e"
+      "bytes": 731,
+      "sha256": "40c69a6f7645cfaa88ab316afa50a8bddb003a7ab22302bebef7cf69a76bc812"
     },
     {
       "path": "annotation/original_blind_annotation_150.csv",
@@ -62,6 +62,11 @@
       "path": "annotation/parser_freeze.json",
       "bytes": 610,
       "sha256": "80bc29115155bb1ab51fd5b462b2bbbdeec61978fb926da7431669711aa266bd"
+    },
+    {
+      "path": "annotation/provenance_recheck.json",
+      "bytes": 216084,
+      "sha256": "6e724046f4ce7d169d8e02ee65dd13ce8df209f9589305cf33371d9203415aab"
     },
     {
       "path": "archive/Report_Draft_before_CPU_completion.pdf",
@@ -102,6 +107,11 @@
       "path": "human-review/handoff_readiness.json",
       "bytes": 755,
       "sha256": "d28ed013cdf3daafdd0bf6342877e9c94be5c54b21cd9c234db409af532fea52"
+    },
+    {
+      "path": "report-inputs/box_metadata_diagnostic.json",
+      "bytes": 13422,
+      "sha256": "0bc338749a25e6c31b3c5d77772e2a0175bf04b3cd4a4f4e077610083257bbdc"
     },
     {
       "path": "report-inputs/calibration/reviewer1.csv",
@@ -304,6 +314,11 @@
       "sha256": "b197d4eb9197f6dba488393d7b874a94d39fedadad4cc747fb47d37961be2f07"
     },
     {
+      "path": "report-inputs/collision_track_followup.json",
+      "bytes": 4013,
+      "sha256": "f480d14c205dcdb0e68e80d003c7acf2f12141dab4906c0b2b909d8146975d85"
+    },
+    {
       "path": "report-inputs/execution_status.json",
       "bytes": 2174,
       "sha256": "248738f1706018b418d737639d55bd58c04986758a68696cd8a92ca1784e979b"
@@ -380,8 +395,8 @@
     },
     {
       "path": "validation/validation.json",
-      "bytes": 972,
-      "sha256": "6145efbf0977cd51f7bf81cfbca6916623a401ce536764fe8de38daf440d0a65"
+      "bytes": 1282,
+      "sha256": "7717a96aa37851f7cdff347056bff265e812d5bcb334fab428c2230746717730"
     }
   ],
   "exclusions": [

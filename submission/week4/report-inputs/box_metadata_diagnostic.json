@@ -1,0 +1,400 @@
+{
+  "status": "RAW_METADATA_DIAGNOSTIC_NOT_A_CORRECTION",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "case_count": 3,
+  "source_review_sha256": "b197d4eb9197f6dba488393d7b874a94d39fedadad4cc747fb47d37961be2f07",
+  "script_sha256": "b7f9507e6ba68f859afe71eb896fadadc5d019da7cdcfd897a9ff62fe43f15ad",
+  "cases": [
+    {
+      "clip_id": "cc5c0ada-5aca-4c7a-a89f-de4ac98c2579",
+      "target_timestamp_us": 7800000,
+      "saved_overlap": {
+        "clip_id": "cc5c0ada-5aca-4c7a-a89f-de4ac98c2579",
+        "first_step": 1,
+        "overlap_steps": 41,
+        "overlap_duration_s": 4.1000000000000005,
+        "maximum_sat_margin_m": 2.784043241650319,
+        "maximum_step": 27,
+        "ego_box": [
+          21.09301764962101,
+          -0.029837530746729707,
+          0.00042689628583666506,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          22.089003579202494,
+          0.08165087397617243,
+          0.8041581612182458,
+          4.731789588928223,
+          2.0043013095855713
+        ],
+        "figure": "cc5c0ada-5aca-4c7a-a89f-de4ac98c2579.png",
+        "camera_timestamp_us": 7782499,
+        "target_timestamp_us": 7800000
+      },
+      "columns": [
+        "timestamp_us",
+        "source",
+        "track_id",
+        "center_x",
+        "center_y",
+        "center_z",
+        "size_x",
+        "size_y",
+        "size_z",
+        "orientation_x",
+        "orientation_y",
+        "orientation_z",
+        "orientation_w",
+        "label_class",
+        "reference_frame",
+        "reference_frame_timestamp_us"
+      ],
+      "candidate_raw_boxes": [
+        {
+          "raw_row": {
+            "timestamp_us": 7857129,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "171",
+            "center_x": 1.0114593505859375,
+            "center_y": 0.10690823197364807,
+            "center_z": 0.8188517093658447,
+            "size_x": 4.731789588928223,
+            "size_y": 2.0043013095855713,
+            "size_z": 1.6321861743927002,
+            "orientation_x": -0.00031798064135226165,
+            "orientation_y": -0.0008595109611528829,
+            "orientation_z": 0.41058114416852803,
+            "orientation_w": 0.9118236036550501,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 7857129
+          },
+          "center_ego_t0": [
+            22.43377388953682,
+            0.08293467316673718,
+            0.9048131332574594
+          ],
+          "xy_distance_to_saved_overlap_m": 0.3447727005265774,
+          "time_delta_us": 57129
+        },
+        {
+          "raw_row": {
+            "timestamp_us": 7889885,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "139",
+            "center_x": 1.4858169555664062,
+            "center_y": -3.375518560409546,
+            "center_z": 0.6537209749221802,
+            "size_x": 4.341529846191406,
+            "size_y": 1.876633882522583,
+            "size_z": 1.4911417961120605,
+            "orientation_x": 0.000599560688520551,
+            "orientation_y": -0.002018417409248052,
+            "orientation_z": -0.003097142962815701,
+            "orientation_w": 0.9999929870872148,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 7889885
+          },
+          "center_ego_t0": [
+            23.094031804000682,
+            -3.4008260463236413,
+            0.7647131447892274
+          ],
+          "xy_distance_to_saved_overlap_m": 3.624600285971113,
+          "time_delta_us": 89885
+        },
+        {
+          "raw_row": {
+            "timestamp_us": 7838130,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "112",
+            "center_x": -1.1455764770507812,
+            "center_y": 6.4443135261535645,
+            "center_z": 0.36107343435287476,
+            "size_x": 4.383768558502197,
+            "size_y": 1.8075333833694458,
+            "size_z": 1.4793932437896729,
+            "orientation_x": -0.0017173129055325887,
+            "orientation_y": -0.0003113441513316903,
+            "orientation_z": 0.9999028127778696,
+            "orientation_w": 0.013831807550304994,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 7838130
+          },
+          "center_ego_t0": [
+            20.165010798810233,
+            6.41639127075681,
+            0.4046397915455202
+          ],
+          "xy_distance_to_saved_overlap_m": 6.62047461392354,
+          "time_delta_us": 38130
+        }
+      ]
+    },
+    {
+      "clip_id": "ec373f6d-c93b-49e4-81d0-9d75077f5cae",
+      "target_timestamp_us": 8400000,
+      "saved_overlap": {
+        "clip_id": "ec373f6d-c93b-49e4-81d0-9d75077f5cae",
+        "first_step": 1,
+        "overlap_steps": 64,
+        "overlap_duration_s": 6.4,
+        "maximum_sat_margin_m": 2.64515931533618,
+        "maximum_step": 33,
+        "ego_box": [
+          8.15613383576206,
+          0.5466485995221851,
+          0.16072840610668215,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          9.074174421750717,
+          0.7200605891447254,
+          0.7409893504050904,
+          4.744680404663086,
+          1.9696179628372192
+        ],
+        "figure": "ec373f6d-c93b-49e4-81d0-9d75077f5cae.png",
+        "camera_timestamp_us": 8397167,
+        "target_timestamp_us": 8400000
+      },
+      "columns": [
+        "timestamp_us",
+        "source",
+        "track_id",
+        "center_x",
+        "center_y",
+        "center_z",
+        "size_x",
+        "size_y",
+        "size_z",
+        "orientation_x",
+        "orientation_y",
+        "orientation_z",
+        "orientation_w",
+        "label_class",
+        "reference_frame",
+        "reference_frame_timestamp_us"
+      ],
+      "candidate_raw_boxes": [
+        {
+          "raw_row": {
+            "timestamp_us": 8420765,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "16",
+            "center_x": 0.9391517639160156,
+            "center_y": 0.03179430961608887,
+            "center_z": 0.8095427751541138,
+            "size_x": 4.744680404663086,
+            "size_y": 1.9696179628372192,
+            "size_z": 1.60964035987854,
+            "orientation_x": 0.0,
+            "orientation_y": -4.193867786826813e-09,
+            "orientation_z": 0.2878785525026196,
+            "orientation_w": 0.9576669248799378,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 8420765
+          },
+          "center_ego_t0": [
+            9.120236658921899,
+            0.7272956816343169,
+            0.8741182354701235
+          ],
+          "xy_distance_to_saved_overlap_m": 0.046626990644337216,
+          "time_delta_us": 20765
+        },
+        {
+          "raw_row": {
+            "timestamp_us": 8450715,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "1",
+            "center_x": 6.538150787353516,
+            "center_y": -2.41990327835083,
+            "center_z": 0.565491795539856,
+            "size_x": 3.825589179992676,
+            "size_y": 1.7590336799621582,
+            "size_z": 1.3243657350540161,
+            "orientation_x": 0.002231008799253319,
+            "orientation_y": 0.00027264109899181584,
+            "orientation_z": 0.013128005593232812,
+            "orientation_w": 0.9999112979338282,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 8450715
+          },
+          "center_ego_t0": [
+            15.103601283145768,
+            -0.7883799831668445,
+            0.6399774597624472
+          ],
+          "xy_distance_to_saved_overlap_m": 6.2152539157389075,
+          "time_delta_us": 50715
+        },
+        {
+          "raw_row": {
+            "timestamp_us": 8439542,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "7",
+            "center_x": 7.57347297668457,
+            "center_y": 2.4571235179901123,
+            "center_z": 0.8830556273460388,
+            "size_x": 4.242528915405273,
+            "size_y": 2.0136842727661133,
+            "size_z": 1.7064008712768555,
+            "orientation_x": 0.0021670771919826415,
+            "orientation_y": 0.00012281150486902206,
+            "orientation_z": 0.023479411457273273,
+            "orientation_w": 0.9997219643137777,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 8439542
+          },
+          "center_ego_t0": [
+            15.32246811741455,
+            4.185328356331997,
+            1.0037152958623612
+          ],
+          "xy_distance_to_saved_overlap_m": 7.144876122479624,
+          "time_delta_us": 39542
+        }
+      ]
+    },
+    {
+      "clip_id": "6fdd865e-d609-4625-9a9d-82905950bf26",
+      "target_timestamp_us": 11300000,
+      "saved_overlap": {
+        "clip_id": "6fdd865e-d609-4625-9a9d-82905950bf26",
+        "first_step": 62,
+        "overlap_steps": 3,
+        "overlap_duration_s": 0.30000000000000004,
+        "maximum_sat_margin_m": 2.4003816584620816,
+        "maximum_step": 62,
+        "ego_box": [
+          12.306174223388451,
+          -2.8235293352458513,
+          -1.31194776246067,
+          4.8,
+          2.0
+        ],
+        "obstacle_box": [
+          12.514930340268645,
+          -3.7186692791408467,
+          -1.6922408788545753,
+          4.531855583190918,
+          1.7932496070861816
+        ],
+        "figure": "6fdd865e-d609-4625-9a9d-82905950bf26.png",
+        "camera_timestamp_us": 11284139,
+        "target_timestamp_us": 11300000
+      },
+      "columns": [
+        "timestamp_us",
+        "source",
+        "track_id",
+        "center_x",
+        "center_y",
+        "center_z",
+        "size_x",
+        "size_y",
+        "size_z",
+        "orientation_x",
+        "orientation_y",
+        "orientation_z",
+        "orientation_w",
+        "label_class",
+        "reference_frame",
+        "reference_frame_timestamp_us"
+      ],
+      "candidate_raw_boxes": [
+        {
+          "raw_row": {
+            "timestamp_us": 11374945,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "3",
+            "center_x": 0.8951606750488281,
+            "center_y": -0.04683494567871094,
+            "center_z": 0.8160503506660461,
+            "size_x": 4.531855583190918,
+            "size_y": 1.7932496070861816,
+            "size_z": 1.5438804626464844,
+            "orientation_x": 0.0015497447114851026,
+            "orientation_y": 0.00026307067410261093,
+            "orientation_z": -0.18042094291697722,
+            "orientation_w": 0.983588233175905,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 11374945
+          },
+          "center_ego_t0": [
+            12.509016644341749,
+            -3.800967549311731,
+            0.6808784522784396
+          ],
+          "xy_distance_to_saved_overlap_m": 0.08251046644296522,
+          "time_delta_us": 74945
+        },
+        {
+          "raw_row": {
+            "timestamp_us": 11388334,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "0",
+            "center_x": 5.336251258850098,
+            "center_y": -4.555988311767578,
+            "center_z": 0.724493145942688,
+            "size_x": 4.678204536437988,
+            "size_y": 1.8059604167938232,
+            "size_z": 1.4946742057800293,
+            "orientation_x": -0.0005371840895676965,
+            "orientation_y": 0.000778937388093124,
+            "orientation_z": -0.20506607936174748,
+            "orientation_w": 0.9787476731951913,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 11388334
+          },
+          "center_ego_t0": [
+            9.174779604943685,
+            -9.198272770846224,
+            0.6451451856791224
+          ],
+          "xy_distance_to_saved_overlap_m": 6.417371842195341,
+          "time_delta_us": 88334
+        },
+        {
+          "raw_row": {
+            "timestamp_us": 11374047,
+            "source": "scene:obstacles:autolabels:v2",
+            "track_id": "1",
+            "center_x": 7.479419708251953,
+            "center_y": 0.022985458374023438,
+            "center_z": 0.7516657114028931,
+            "size_x": 4.585600852966309,
+            "size_y": 1.8081780672073364,
+            "size_z": 1.4960912466049194,
+            "orientation_x": -0.0005476664899522251,
+            "orientation_y": 0.0007783314083195509,
+            "orientation_z": -0.22591855592113153,
+            "orientation_w": 0.9741457284986396,
+            "label_class": "automobile",
+            "reference_frame": "rig",
+            "reference_frame_timestamp_us": 11374047
+          },
+          "center_ego_t0": [
+            14.149437700286216,
+            -10.17677335056511,
+            0.6199183209626326
+          ],
+          "xy_distance_to_saved_overlap_m": 6.661735697796653,
+          "time_delta_us": 74047
+        }
+      ]
+    }
+  ],
+  "limitations": "Nearest raw boxes are diagnostic candidates. Interpolation, object identity and footprint origin still require review. No filtering or collision-rate adjustment."
+}

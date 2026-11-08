@@ -1,0 +1,30 @@
+{
+  "checked_utc": "2026-11-08T00:51:22.936276+00:00",
+  "gpu_budget_seconds": 36000,
+  "prior_allocated_gpu_seconds": 2854,
+  "recovery_job_id": "19752142",
+  "recovery_elapsed_seconds_at_check": 5187,
+  "allocated_gpu_seconds_at_check": 8041,
+  "allocated_gpu_hours_at_check": 2.233611111111111,
+  "recovery_time_limit_seconds": 32700,
+  "maximum_combined_allocated_gpu_seconds": 35554,
+  "maximum_combined_allocated_gpu_hours": 9.876111111111111,
+  "running_configuration": "model15/k16_t08",
+  "last_observed_clip_preparing": 108,
+  "requested_dev_clips": 300,
+  "closed_attempts": [
+    {
+      "configuration": "model15/k1_t06",
+      "successful_clips": 299,
+      "failed_clips": 1
+    },
+    {
+      "configuration": "model15/k16_t06",
+      "successful_clips": 297,
+      "failed_clips": 3
+    }
+  ],
+  "cpu_evaluation_job": "19752415",
+  "cpu_evaluation_dependency": "afterany:19752142",
+  "note": "Point-in-time snapshot, not final allocation or completed experiment. No additional GPU jobs were queued at this check. CPU investigations do not consume GPU allocation."
+}
