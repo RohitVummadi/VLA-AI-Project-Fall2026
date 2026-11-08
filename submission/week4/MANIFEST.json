@@ -45,13 +45,13 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 22926775,
-      "sha256": "38f66891d47a4ee2d57264908d336b6c0d67c93a0584455021f714cfb31cb896"
+      "bytes": 22927569,
+      "sha256": "18a765437ec8ec5b9f9d900762809e6ab1363b54280e1f4e6e33432d2cd050ef"
     },
     {
       "path": "README.md",
-      "bytes": 12510,
-      "sha256": "00a86cadf735e48fb4c5987fa32b6c0362f9c992ff07ce1f29322f13c6d3c27d"
+      "bytes": 13104,
+      "sha256": "74174d0bafc5f0b966f3c9713cd3297d9cf4b7e4c2f1a7f78d1cc33254aa7af5"
     },
     {
       "path": "annotation/frozen_guidelines.md",
@@ -77,6 +77,71 @@
       "path": "annotation/provenance_recheck.json",
       "bytes": 216084,
       "sha256": "6e724046f4ce7d169d8e02ee65dd13ce8df209f9589305cf33371d9203415aab"
+    },
+    {
+      "path": "annotation/traceable_150/README.txt",
+      "bytes": 620,
+      "sha256": "e42a4dd8d63b32617dae758f651d1be5e2078567e65c819254b2cd17804f9d0e"
+    },
+    {
+      "path": "annotation/traceable_150/adjudicated_template.csv",
+      "bytes": 13216,
+      "sha256": "de23a801e71d057c3e6ab7a978aff89b6207ea38acc9d93311cb0fd6840aa639"
+    },
+    {
+      "path": "annotation/traceable_150/annotator1.csv",
+      "bytes": 13045,
+      "sha256": "08151007bdb9461f6613b5c533187a1bac420f27f18afec5752bd3981083f9a0"
+    },
+    {
+      "path": "annotation/traceable_150/annotator1_packet.zip",
+      "bytes": 5708,
+      "sha256": "fd8b2e5ab33ff1e41985a16a57f9e0d70fa1ac995d1d619d11ab822541bb21b5"
+    },
+    {
+      "path": "annotation/traceable_150/annotator2.csv",
+      "bytes": 13045,
+      "sha256": "08151007bdb9461f6613b5c533187a1bac420f27f18afec5752bd3981083f9a0"
+    },
+    {
+      "path": "annotation/traceable_150/annotator2_packet.zip",
+      "bytes": 5708,
+      "sha256": "fd8b2e5ab33ff1e41985a16a57f9e0d70fa1ac995d1d619d11ab822541bb21b5"
+    },
+    {
+      "path": "annotation/traceable_150/annotator_instructions.txt",
+      "bytes": 363,
+      "sha256": "729e2e89a40cea1736941e32a10b1da9fc187d6a9e897ccd6484e68137cca822"
+    },
+    {
+      "path": "annotation/traceable_150/batch_protocol.json",
+      "bytes": 1444,
+      "sha256": "a906ca6c1672a7c6b3527b5970e73e4c7df1f5dab400fc9e2fe57eaf088de4e1"
+    },
+    {
+      "path": "annotation/traceable_150/blind_annotation_150.csv",
+      "bytes": 12405,
+      "sha256": "7c563a6692a3d02473da312112fbd43f3e6bcd3e6328a22f36ec866d71fd7eab"
+    },
+    {
+      "path": "annotation/traceable_150/freeze_record.json",
+      "bytes": 2177,
+      "sha256": "edba3d0fd5256dda6bf021edd2b6149069546b5dc4426eb2d548c2bc2e242d7d"
+    },
+    {
+      "path": "annotation/traceable_150/guidelines.md",
+      "bytes": 4585,
+      "sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030"
+    },
+    {
+      "path": "annotation/traceable_150/source_manifest.json",
+      "bytes": 109431,
+      "sha256": "bd6081e31d373326694bb8a8051d5d932faa0d3799f44f5e65b58d9bccc7a34d"
+    },
+    {
+      "path": "annotation/traceable_150_validation.json",
+      "bytes": 1384,
+      "sha256": "96bec36e4b25f41130cfaffcd35dd7397414f88d0704c245805479378b4b855a"
     },
     {
       "path": "archive/Report_Draft_before_CPU_completion.pdf",
@@ -107,6 +172,11 @@
       "path": "evaluation/source/analyze_closed_model1.py",
       "bytes": 2959,
       "sha256": "f2d5735cf2f9e6e4c3952f8dc4a69bcfd13030cf8c170a6c68647f5959c226da"
+    },
+    {
+      "path": "evaluation/source/freeze_annotation.py",
+      "bytes": 3940,
+      "sha256": "3a00d087b9bfa3896b2197476e06951b942ab00122ae607eaf66cd57507ea514"
     },
     {
       "path": "evidence/aligned-ground-truth.tar.gz",
@@ -142,6 +212,11 @@
       "path": "evidence/recovery-model1-k16-t06-complete.tar.gz",
       "bytes": 13643059,
       "sha256": "d29624f73814583a1f2fb39572b9b69fff55bddeacf8fb1ae29e347ae8704d24"
+    },
+    {
+      "path": "evidence/recovery-model1-k16-t08-closed-attempt.tar.gz",
+      "bytes": 13736097,
+      "sha256": "4b9c28ca9e74ce21bad604159592b2fcabd9f23bd537f8ccba1a1423bdbe4871"
     },
     {
       "path": "evidence/recovery-model15-remaining-closed-attempts.tar.gz",
@@ -217,6 +292,16 @@
       "path": "human-review/handoff_readiness.json",
       "bytes": 755,
       "sha256": "d28ed013cdf3daafdd0bf6342877e9c94be5c54b21cd9c234db409af532fea52"
+    },
+    {
+      "path": "report-inputs/annotation_batch_protocol.json",
+      "bytes": 1444,
+      "sha256": "a906ca6c1672a7c6b3527b5970e73e4c7df1f5dab400fc9e2fe57eaf088de4e1"
+    },
+    {
+      "path": "report-inputs/annotation_freeze_record.json",
+      "bytes": 2177,
+      "sha256": "edba3d0fd5256dda6bf021edd2b6149069546b5dc4426eb2d548c2bc2e242d7d"
     },
     {
       "path": "report-inputs/box_metadata_diagnostic.json",
@@ -440,8 +525,8 @@
     },
     {
       "path": "report-inputs/execution_status.json",
-      "bytes": 1580,
-      "sha256": "fa8cfc5cd465a90177a95020389085aa905f98c9a3cf5646a76423d183744b75"
+      "bytes": 1640,
+      "sha256": "fe7c5fad7fd5f9034a7387089d5a0eb328db8f5a537340581b8eb0624f3743bf"
     },
     {
       "path": "report-inputs/failure_investigation_summary.json",
@@ -514,9 +599,14 @@
       "sha256": "907fda7d6a146debf589ae29805beda30b0ff8a29509c7cee083a25f34315feb"
     },
     {
+      "path": "report-inputs/recovery_model1_k16_t08_diagnostic.json",
+      "bytes": 80286,
+      "sha256": "c90545c959b19dbc17984db5f2589cd2141780d9ab838449c6f7caefaa08dc0f"
+    },
+    {
       "path": "report-inputs/run_records.json",
-      "bytes": 2694,
-      "sha256": "fb4946a148f0103fcaa11778f863bf84ca6f78e8c0a3ca6a3bf9ab39ab9bc5cf"
+      "bytes": 3339,
+      "sha256": "16150fed01783ed46925366dff3909bb22359f150f0a4ef57b100da98e0d44f0"
     },
     {
       "path": "report-inputs/selection_model1_k16_t06.json",
@@ -550,18 +640,18 @@
     },
     {
       "path": "team_gpu_hours.csv",
-      "bytes": 427,
-      "sha256": "2c2ad51a3bcf667b2812197af006ee13eefd6978737760744b449a5dea57d5b8"
+      "bytes": 433,
+      "sha256": "84341c35135082d1d7849c5bd9e031cdd21083e7f97a93405087af479483cef6"
     },
     {
       "path": "validation/unit-tests.log",
       "bytes": 20593,
-      "sha256": "5a7ba89bb076098c49e26cce32c090bee61ed1d815171df4a34c53ad548323e8"
+      "sha256": "9aeaf4267ee032cb8234666c06fed8fab489d2c629654debb164d564b32e8e8a"
     },
     {
       "path": "validation/validation.json",
-      "bytes": 2780,
-      "sha256": "9ef41267cd1f11bb2187569a8f2ccfc70a72354cbda47a34dd1b08f3d971ce73"
+      "bytes": 3559,
+      "sha256": "0336e73b7301d24110ff0d7da560f5fcf0d9c8e13ab0916bf39185759440bf2e"
     }
   ],
   "exclusions": [

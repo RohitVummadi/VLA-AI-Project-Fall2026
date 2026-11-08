@@ -1,0 +1,31 @@
+{
+  "status": "TRACEABLE_BATCH_READY_HUMAN_CONFIRMATION_PENDING",
+  "frozen_utc": "2026-11-08T06:20:10.580407+00:00",
+  "rows": 150,
+  "human_labels_supplied": 0,
+  "team_freeze_confirmation": "pending",
+  "source_policy": "Complete sample pairs from fully accounted300-dev attempts, including explicitly failed runs. This batch does not establish full-dev model performance.",
+  "parser_freeze": {
+    "status": "candidate_for_held_out_validation_not_scored",
+    "prepared_date": "2026-11-06",
+    "parser": "parsing.intent:parse_intent",
+    "parser_sha256": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
+    "guidelines_sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030",
+    "development_inputs": "Instructor schema/examples and synthetic tests. Parser implementation agent did not read the 150-text batch.",
+    "protocol": "Record team freeze before scoring. Do not change rules using the scored batch. Hashes do not prove human independence or source provenance."
+  },
+  "script_sha256": "3a00d087b9bfa3896b2197476e06951b942ab00122ae607eaf66cd57507ea514",
+  "file_sha256": {
+    "README.txt": "e42a4dd8d63b32617dae758f651d1be5e2078567e65c819254b2cd17804f9d0e",
+    "adjudicated_template.csv": "de23a801e71d057c3e6ab7a978aff89b6207ea38acc9d93311cb0fd6840aa639",
+    "annotator1.csv": "08151007bdb9461f6613b5c533187a1bac420f27f18afec5752bd3981083f9a0",
+    "annotator1_packet.zip": "fd8b2e5ab33ff1e41985a16a57f9e0d70fa1ac995d1d619d11ab822541bb21b5",
+    "annotator2.csv": "08151007bdb9461f6613b5c533187a1bac420f27f18afec5752bd3981083f9a0",
+    "annotator2_packet.zip": "fd8b2e5ab33ff1e41985a16a57f9e0d70fa1ac995d1d619d11ab822541bb21b5",
+    "annotator_instructions.txt": "729e2e89a40cea1736941e32a10b1da9fc187d6a9e897ccd6484e68137cca822",
+    "batch_protocol.json": "a906ca6c1672a7c6b3527b5970e73e4c7df1f5dab400fc9e2fe57eaf088de4e1",
+    "blind_annotation_150.csv": "7c563a6692a3d02473da312112fbd43f3e6bcd3e6328a22f36ec866d71fd7eab",
+    "guidelines.md": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030",
+    "source_manifest.json": "bd6081e31d373326694bb8a8051d5d932faa0d3799f44f5e65b58d9bccc7a34d"
+  }
+}

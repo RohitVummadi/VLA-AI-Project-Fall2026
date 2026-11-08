@@ -2,13 +2,13 @@
   "unit_tests": 160,
   "scope": "CPU repository tests; not model performance validation",
   "pdf_pages": 25,
-  "pdf_qa": "All25 pages rendered and visually inspected; new complete-configuration tables and plots legible; no blank source-only page.",
+  "pdf_qa": "Rendered revised report; inspected all25 pages including new annotation protocol, updated counts and source appendix; no blank source-only page.",
   "data_checks": "1300 label/future IDs, source hashes, archive CRCs and dataset pin verified",
   "original_csv_sha256": "cdb7a94735e7f1e35ae89b6ff3b84357e276cc253b70f80029d0971b99414d9c",
   "human_reviews_completed": 0,
   "model_performance_complete": false,
   "repository_visibility": "private",
-  "report_builder_sha256": "e92417685050039dfbc3a11edb79e777755cbd3accaf595d3efacde9b3f4e536",
+  "report_builder_sha256": "eb4d54c889305f85880b4456e6f3f5bb06a1bc169be7406a1747c6aad85427d1",
   "npz_real_data_selfcheck": "Reproduced and compared every array;1300 IDs, timestamps, shape, finite values, dataset pin and source hash verified",
   "closed_k16_diagnostic": "CPU19759119 passed audited300-attempt accounting and real-data assertions;297 valid groups,3 failures. Local archive SHA/CRC,4,752 rows,input/run/source hashes and failed IDs verified.",
   "collision_followup": "CPU19759474 and19759688 completed;3 raw-metadata cases and3 track-stability records. Local script hashes, case counts, rig frames and timestamps verified. No collision correction or human validation.",
@@ -22,5 +22,8 @@
     "k1_t06",
     "k16_t06"
   ],
-  "complete_model15_configurations": []
+  "complete_model15_configurations": [],
+  "traceable_annotation": "CPU19777204/19777205 passed. Locally audited9376 complete valid source pairs across fully accounted300-clip failed attempts;150 exact clip/sample/text matches,75/model,no normalized duplicates/development overlap,all five language targets/model,blank human sheets,freeze hashes and ZIP CRCs verified. Original CSV unchanged; team freeze confirmation/human labels pending.",
+  "annotation_report_guard": "Rejected149-row protocol before PDF creation; accepted real150-row frozen protocol.",
+  "model1_k16_t08": "299 valid/1 failed fully accounted300-dev attempt. Raw archive transport SHA,five members,revisions,timestamps,metrics,error evidence and conditional diagnostic verified. Excluded from full-dev performance comparisons."
 }

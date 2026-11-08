@@ -4,9 +4,11 @@ This is the current work from PR11, published for team review. The repository re
 
 ## Current snapshot, November 8
 
-The current25-page PDF includes complete original-model K1/T0.6 and K16/T0.6 results for300 dev clips, paired confidence intervals, diversity distributions and confidence/fallback diagnostics. The K16/T0.8 attempt is running and already has a recorded failure. Remaining configurations and the traceable two-model annotation batch are pending. The allocation snapshot is7.2714 GPU-hours at05:51:43UTC; the running allocation continues accruing time. All25 pages were rendered and visually checked, and160 CPU tests passed.
+The current PDF includes complete original-model K1/T0.6 and K16/T0.6 results for 300 dev clips, paired confidence intervals, diversity distributions and confidence/fallback diagnostics. K16/T0.8 closed with 299 valid clips and one failed clip. Its conditional diagnostic is separate from full-dev comparisons. T1.0 and perturbation runs remain in progress.
 
-Later sections retain dated investigation history. Statements there about an older PDF or pending baseline are superseded by this snapshot and the current report. Failed model1.5 attempts remain separate from full-dev results.
+The traceable 150-text batch is ready in annotation/traceable_150. Give Isaac annotator1_packet.zip and Zach annotator2_packet.zip. Each packet contains only its blank sheet, guidelines and instructions. Both humans must confirm the freeze and work independently before adjudication. Keep source_manifest.json and batch_protocol.json with the coordinator. The batch has 75 texts per model, every language target is met, and all 150 texts match raw dev clip/sample records. Duplicate and old-development exclusions pass. annotation/traceable_150_validation.json records the source audits. No human labels or scores have been supplied.
+
+The allocation snapshot is 7.8108 GPU-hours at 06:24:05 UTC; the existing allocation continues accruing time. Earlier sections below retain dated investigation history. Statements there about an older PDF or pending baseline/batch are superseded by this snapshot and the current report. Failed model1.5 attempts remain separate from full-dev results.
 
 ## Start here
 

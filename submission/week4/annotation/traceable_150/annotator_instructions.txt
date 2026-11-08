@@ -1,0 +1,1 @@
+Complete annotation.csv independently using guidelines.md. Keep IDs and text unchanged. Fill long,lat,your name and date on every row. Do not view the other annotator sheet, parser predictions, or coordinator source_manifest.json. Return your completed CSV before discussing labels. Disagreements are adjudicated only after both independent sheets are preserved.

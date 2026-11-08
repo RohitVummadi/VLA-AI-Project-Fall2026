@@ -1,0 +1,44 @@
+{
+  "rows": 150,
+  "strata": {
+    "stop": 15,
+    "decelerate": 20,
+    "other": 65,
+    "nudge": 29,
+    "turn": 10,
+    "lane_change": 11
+  },
+  "strata_by_model": {
+    "nvidia/Alpamayo-1.5-10B": {
+      "stop": 9,
+      "other": 31,
+      "decelerate": 8,
+      "nudge": 16,
+      "turn": 5,
+      "lane_change": 6
+    },
+    "nvidia/Alpamayo-R1-10B": {
+      "decelerate": 12,
+      "other": 34,
+      "nudge": 13,
+      "turn": 5,
+      "lane_change": 5,
+      "stop": 6
+    }
+  },
+  "target_per_model_per_stratum": 5,
+  "target_shortages": {
+    "nvidia/Alpamayo-1.5-10B": {},
+    "nvidia/Alpamayo-R1-10B": {}
+  },
+  "source_policy": "Complete sample pairs from fully accounted300-dev attempts, including explicitly failed runs. This batch does not establish full-dev model performance.",
+  "parser_freeze": {
+    "status": "candidate_for_held_out_validation_not_scored",
+    "prepared_date": "2026-11-06",
+    "parser": "parsing.intent:parse_intent",
+    "parser_sha256": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
+    "guidelines_sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030",
+    "development_inputs": "Instructor schema/examples and synthetic tests. Parser implementation agent did not read the 150-text batch.",
+    "protocol": "Record team freeze before scoring. Do not change rules using the scored batch. Hashes do not prove human independence or source provenance."
+  }
+}

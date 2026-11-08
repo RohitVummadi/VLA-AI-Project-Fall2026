@@ -60,6 +60,10 @@ def build(evidence, output):
     run_records=read(evidence/'run_records.json') or {}
     gate=read(evidence/'go_nogo.json') or {}
     annotation=read(evidence/'annotation_score.json')
+    batch_protocol=read(evidence/'annotation_batch_protocol.json')
+    batch_freeze=read(evidence/'annotation_freeze_record.json')
+    if batch_protocol and (batch_protocol.get('rows')!=150 or not batch_freeze or batch_freeze.get('rows')!=150):
+        raise ValueError('Traceable annotation batch requires150 frozen rows')
     calibration=read(evidence/'calibration/summary.json')
     gt=read(evidence/'gt_status.json')
     probe=read(evidence/'input-probe/input_check.json')
@@ -281,6 +285,10 @@ def build(evidence, output):
     para('Student C: Isaac, parser validation','Heading1')
     para('Source: parsing/intent.py, parsing/annotation_guidelines.md and scripts/score_annotations.py, PR11. Expected parser and guideline hashes are recorded in configs/parser_v3_candidate.json.')
     para('Parser v3 uses UNSPECIFIED for omitted dimensions, explicit KEEP and separate NUDGE classes. Agreement excludes UNSPECIFIED/UNKNOWN text fields, awards the required partial credit, and is neutral at 0.5 when neither field is specified.')
+    if batch_protocol:
+        para('A traceable 150-text batch is ready: 75 texts per model, from the closed K16/T0.8 attempts. All selected texts match raw dev clip/sample IDs, with no normalized duplicates or overlap with the old development texts. Both independent reviewer sheets are blank; team freeze confirmation and human labels remain pending.')
+        para('Language screening strata: '+json.dumps(batch_protocol['strata'],sort_keys=True)+'. Every five-text/model language target is met. These strata guide sampling and are not human intent labels.')
+        para('Frozen batch: '+batch_freeze['frozen_utc']+'. Give Isaac annotator1_packet.zip and Zach annotator2_packet.zip from submission/week4/annotation/traceable_150. Keep coordinator provenance out of the blind packets.')
     if annotation:
         for field in ('long','lat'):
             para(field+': accuracy '+fmt(annotation['parser_accuracy'][field]['accuracy'])+
@@ -393,7 +401,7 @@ def build(evidence, output):
     para('Dataset pin: 71c92e95a7b02b4febfd8c87dd38989bbec757ef. Requirements: instructor email, VLA Project - Week 4, November 4, 2026. Team code: https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11. Baseline records: https://arxiv.org/abs/2607.00399 and https://mjf-su.github.io/pinocchio/.')
     small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9
     for name,digest in sorted(sources.items()):
-        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,2))
+        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,1))
     review_pages(review_appendix,'Appendix: 18 extractor review examples')
     output.parent.mkdir(parents=True,exist_ok=True)
     def footer(canvas,doc):
