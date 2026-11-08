@@ -1,0 +1,2 @@
+submission/week4/**/*.csv -text -whitespace
+submission/week4/**/*.pdf binary

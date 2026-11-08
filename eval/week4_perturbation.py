@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from sampling.audit import audit
+from sampling.benchmark import load_observations
 
 
 def majority(rows, parser):
@@ -102,6 +103,12 @@ def main():
     p.add_argument("--parser", help="Explicit parser module:function; omit until frozen/validated")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
+    for path in (a.clean,a.corrupt):
+        _,measurements=load_observations(path,8)
+        malformed=path.with_suffix('.malformed.jsonl')
+        if (any(row.get('k8_retry_calls',0)>0 for row in measurements)
+                or malformed.exists() and malformed.read_text().strip()):
+            raise ValueError('Recovered K8 slots are not untouched paired draws; preserve them as conditional diagnostics, not the requested paired result')
     clips = [line.strip() for line in a.clips.read_text().splitlines() if line.strip()]
     result = compare(a.clean, a.corrupt, clips, condition=a.condition, parser_spec=a.parser)
     a.output.parent.mkdir(parents=True, exist_ok=True)

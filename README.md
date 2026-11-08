@@ -1,6 +1,6 @@
 # VLA / CoRS, Fall 2026
 
-Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and camera perturbations. The full CoRS selector is not yet connected. Parser v2 and the trajectory-intent extractor are present but still need independent validation on real outputs. The sampler can now apply three camera perturbations; model-level use remains unverified until a GPU smoke test.
+Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and camera perturbations. Parser v3, agreement, V0/V1/V2 selection and evaluation tools are implemented. All 1,300 pinned futures and provisional labels are exported. Real clean/noisy GPU smoke tests passed; the full dev sweep is running with model-format failures preserved. Independent human validation and complete model-performance results remain pending.
 
 ## Where to start
 
@@ -13,6 +13,8 @@ Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and 
 | Run settings and tools | [configs/](configs/), [scripts/](scripts/) | Clip manifests, benchmark settings, cluster and evidence scripts |
 
 ## Week 4
+
+Start with [the published Week 4 snapshot](submission/week4/README.md), [the combined draft PDF](submission/week4/Project5_Week4_Report.pdf), [remaining work from the emails](docs/week4_remaining_work.md), and [the audit of all 13 branches](docs/week4_branch_audit.md).
 
 See [the execution plan](docs/week4_plan.md) and [current status](docs/week4_status.txt). Human annotation scoring requires two independently completed reviewer sheets, adjudicated labels and an explicit parser hash. The new tools have synthetic tests; stored Week 3 diagnostics are not the 300-clip Week 4 sweep.
 

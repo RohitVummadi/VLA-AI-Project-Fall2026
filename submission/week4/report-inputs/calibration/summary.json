@@ -1,0 +1,32 @@
+{
+  "clips": 1300,
+  "long_histogram": {
+    "ACCELERATE": 421,
+    "STOP": 128,
+    "MAINTAIN": 619,
+    "DECELERATE": 132
+  },
+  "lat_histogram": {
+    "NUDGE_RIGHT": 166,
+    "NUDGE_LEFT": 140,
+    "UNKNOWN": 267,
+    "LANE_CHANGE_LEFT": 70,
+    "KEEP": 383,
+    "LANE_CHANGE_RIGHT": 85,
+    "TURN_RIGHT": 90,
+    "TURN_LEFT": 99
+  },
+  "split_joint_agreement": 0.87,
+  "disagreements": 169,
+  "review_examples": 30,
+  "missing_review_examples": {},
+  "split_flag_mapping": {
+    "stop": "STOP or DECELERATE",
+    "turn": "TURN or LANE_CHANGE; NUDGE excluded"
+  },
+  "turn_only_joint_agreement": 0.9892307692307692,
+  "turn_only_disagreements": 14,
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "source_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
+  "status": "AWAITING_TWO_HUMAN_REVIEWS"
+}

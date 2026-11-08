@@ -1,0 +1,7 @@
+{
+  "status": "provenance_unverified_not_scored",
+  "sha256": "cdb7a94735e7f1e35ae89b6ff3b84357e276cc253b70f80029d0971b99414d9c",
+  "rows": 150,
+  "human_labels": "not supplied",
+  "rule": "Do not report held-out accuracy from this file until raw model/clip/sample provenance is established. Never modify parser rules using a scored batch."
+}

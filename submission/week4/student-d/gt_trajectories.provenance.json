@@ -1,0 +1,11 @@
+{
+  "clips": 1300,
+  "frame": "ego_at_t0",
+  "time_step_s": 0.1,
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "source_jsonl_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
+  "npz_sha256": "de11ee77b07df997c074360c0c2043ad20c45a8f22eb44665f6c3044f1b8bbd5",
+  "script": "scripts/export_gt_npz.py",
+  "script_sha256": "e5c189e0f131b400509161e684ac027832f0461a03df0687ab882f58efd8ef0d",
+  "credit": "Offline NPZ handoff layout from Adeniyi PR12; populated from verified export without alternative thresholds or duplicate inference."
+}

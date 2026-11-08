@@ -59,7 +59,14 @@
     "turn_only_disagreements": 14,
     "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
     "source_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
-    "status": "AWAITING_TWO_HUMAN_REVIEWS"
+    "status": "AWAITING_TWO_HUMAN_REVIEWS",
+    "split_longitudinal_agreement": 1.0,
+    "turn_only_lateral_agreement": 0.9892307692307692,
+    "split_flag_counts": {
+      "stop_or_deceleration": 260,
+      "turn": 195
+    },
+    "availability_crosscheck": "1080 complete plus129 partial equals1209 box-available clips, matching the instructor Week4 feedback."
   },
   "collision_sanity": {
     "clips": 1300,

@@ -1,29 +1,9 @@
-Week 4 status, November 6, 2026
+Week4 publication status, November7,2026
 
-Completed software
-- Parser v3 candidate: UNSPECIFIED, explicit KEEP and NUDGE classes, with source/guideline hashes. Historical v2 and its report reproduction paths are preserved.
-- Required agreement score and V0/V1/V2 selectors with deterministic ties. q currently uses stability one.
-- Saved-output diversity and full-dev default/random/oracle evaluation tools, paired confidence intervals and a dev failure-threshold proposal.
-- Pinned all-split ground-truth export, predicted motion labeling and requested full-dev sweep runner.
-- Annotation scoring requiring two independent completed human sheets, adjudication and an explicit parser hash.
-- Sampler now defaults to the team dataset revision; perturbation audits accept clip-specific seeds and reject inconsistent per-clip metadata/runtime.
-- Week 4 paper source with confirmed C1-C4, agreement/group/medoid/confidence equations and experimental setup.
+The November6 offline-only note is preserved in docs/history/week4_status_before_gpu.txt.
+Current results and limitations: docs/week4_status.txt.
+Published artifacts and draft report: submission/week4/README.md.
+Remaining requirements from the emails: docs/week4_remaining_work.md.
+All-branch audit: docs/week4_branch_audit.md.
 
-Verification
-127 repository unit tests passed. 109 metric/perturbation tests passed. All new tests use synthetic fixtures. No new GPU or gated dataset run was performed.
-
-Existing data inspected
-The supplied CSV contains 150 unique nonempty IDs/texts, with no completed human labels. No exact or normalized overlaps with the old 50-row development sheets were found. Source provenance, unusual fragments and near-matches need review. Independent blank sheets and a separate blank adjudication sheet were created locally. The CSV was not copied into the code repository.
-Historical ten-clip-per-model saved Week 3 outputs support only the explicitly named diagnostic JSON files here. They do not satisfy the new 300-dev sweep or demonstrate prediction accuracy.
-
-Required remaining evidence
-1. Link each annotation text to raw dev outputs, model/clip/sample IDs and source revisions. Verify garbled fragments without silently rewriting hard examples.
-2. Two independent humans complete the sheets with names/dates. Compute kappa before adjudication, then score the frozen parser.
-3. Execute the pinned GT export; calibrate the extractor on real futures, compare split flags, and complete the independent 30-example camera/trajectory review.
-4. Run both official model environments on allocated GPUs for the 300-dev sweep and the 20-clip clean/noise/dark/fog experiment. Verify loader shape and model preprocessing first. Record actual Slurm GPU-hours separately from inference time.
-5. Implement/verify obstacle-frame and timestamp alignment plus collision.py and tests; demonstrate near-zero collision on ground truth before reporting the proxy.
-6. Complete real V0/V1/V2 evaluation, confidence risk-coverage/fallback calibration, baseline agreement and says-stop-but-moves rates.
-7. Assemble the combined report with actual key numbers and team GPU-hours. The pasted email omits criteria(a)/(b), and the Nov12 prototype target follows the Nov11 deadline; confirm these with the instructor.
-8. Retry the unavailable Pinocchio page. The baseline-watch note records the bounded DriveVer recheck.
-
-Use docs/week4_plan.md for commands. Keep test evaluation untouched until settings are frozen.
+All1300 provisional labels and futures are exported. Independent human reviews, complete model evaluation and collision-proxy validation remain pending. PR11 is not merged.

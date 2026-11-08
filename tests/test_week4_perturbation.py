@@ -4,11 +4,17 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from eval.week4_perturbation import compare
+from eval.week4_perturbation import compare, main
 
 
 class Week4ComparisonTests(unittest.TestCase):
+    def test_cli_rejects_recovered_slots_as_original_paired_draws(self):
+        args=['compare','--clean','clean.jsonl','--corrupt','fog.jsonl','--condition','fog','--output','unused.json']
+        with patch('sys.argv',args),patch('eval.week4_perturbation.load_observations',return_value=({},[dict(k8_retry_calls=1)])),patch('eval.week4_perturbation.compare') as comparison:
+            with self.assertRaisesRegex(ValueError,'Recovered K8 slots'):main()
+            comparison.assert_not_called()
     def test_paired_deviation_and_whole_k_timing(self):
         with tempfile.TemporaryDirectory() as directory:
             clean, fog = Path(directory) / "clean.jsonl", Path(directory) / "fog.jsonl"

@@ -79,12 +79,12 @@
         "job_id": "19752142",
         "state": "RUNNING",
         "allocated_gpus": 1,
-        "elapsed_seconds": 500,
+        "elapsed_seconds": 1936,
         "time_limit_seconds": 32700,
         "maximum_gpus": 1
       }
     ],
-    "consumed_gpu_seconds": 3354,
+    "consumed_gpu_seconds": 4790,
     "access": {
       "palmetto_user": "rvummad",
       "gpu_test": "accepted",
@@ -105,7 +105,7 @@
     },
     "maximum_total_gpu_seconds": 35554,
     "accounting_note": "Includes failures and retries. Recovery32700s plus actual prior2854s caps total at35554s, below ten GPU-hours.",
-    "checked_utc": "2026-11-07T23:33:38.577289+00:00",
+    "checked_utc": "2026-11-07T23:56:47.480743+00:00",
     "actual_gpu_hours_final": false,
     "gpu_failure_note": "Earlier full-dev attempts failed at clip201 due to malformed model output. A256/512-token diagnostic produced the same170-token premature answer termination; the limit remains256. Recovery19752142 continues recording failures and has advanced beyond that clip. No complete full-dev performance result is claimed."
   }

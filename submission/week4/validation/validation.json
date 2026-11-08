@@ -1,0 +1,13 @@
+{
+  "unit_tests": 160,
+  "scope": "CPU repository tests; not model performance validation",
+  "pdf_pages": 21,
+  "pdf_qa": "Rendered and visually inspected every page;21-page draft, with pending fields preserved",
+  "data_checks": "1300 label/future IDs, source hashes, archive CRCs and dataset pin verified",
+  "original_csv_sha256": "cdb7a94735e7f1e35ae89b6ff3b84357e276cc253b70f80029d0971b99414d9c",
+  "human_reviews_completed": 0,
+  "model_performance_complete": false,
+  "repository_visibility": "private",
+  "report_builder_sha256": "9bf663d5f1e467e7ca51134289802807114da69b0b0654a8eb9fbe0a4be808dc",
+  "npz_real_data_selfcheck": "Reproduced and compared every array;1300 IDs, timestamps, shape, finite values, dataset pin and source hash verified"
+}
