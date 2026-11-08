@@ -37,3 +37,9 @@ Use a separate report environment with reportlab,matplotlib,pillow andpypdf; do 
 Complete independent text annotations and extractor reviews, resolve malformed model-output handling and ground-truth collision overlaps, gather other teammates Week4 GPU allocations, confirm instructor access, and finalize the report by November 11. The email prototype target of November 12 conflicts with that deadline and needs clarification. Teammate approval is required before merging PR11. No email was sent and no collaborator was invited as part of publication.
 
 Reproduce the compact trajectory handoff with `python -m scripts.export_gt_npz --output /tmp/gt_trajectories.npz`. The script verifies all1300 IDs, timestamps, finite arrays, dataset pin and source hash, and refuses to overwrite existing output.
+
+## Newly closed K16 diagnostic
+
+Alpamayo 1.5,K16,T0.6 attempted all300 dev clips:297 valid complete groups (4,752 samples),3 failed groups. The raw closed attempt is preserved in evidence/recovery-k16-t06-closed-attempt.tar.gz. report-inputs/recovery_k16_t06_diagnostic.json describes only the297 valid groups, after accounting for all300 attempts with the existing source auditor. Of those297 groups,185 (62.2896%) have two or more provisional parsed intents; mean pairwise trajectory ADE is1.5306m. These are conditional descriptive statistics, potentially biased by excluded failures, not full-dev performance, parser accuracy or a go/no-go decision. The K1 baseline also remains failed. The PDF is the earlier publication snapshot and has not been regenerated with this supplemental diagnostic. CPU job19759119 passed the real-data audit and assertions; CPU job19759177 preserved the raw archive. No additional GPU allocation was used.
+
+The team handoff is ../../docs/week4_team_handoff.txt. It is a draft to send manually, not a message already sent. Human-review readiness has been checked, but zero human reviews are complete.

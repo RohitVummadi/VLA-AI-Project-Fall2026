@@ -1,0 +1,18 @@
+Hi everyone, the current Week 4 code, real-data evidence, draft report, and review materials are in PR #11:
+https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11
+
+We have futures and provisional labels for all 1,300 clips. The model sweep is running, but we do not have final performance results yet. Please avoid duplicate GPU jobs; the total approved allocation budget is 10 GPU-hours, including failed attempts.
+
+Zach: Review the sampling settings, saved run records, and diversity outputs as configurations finish. Confirm counts and revisions before accepting results. Please also act as the second independent text annotator when the replacement 150-text batch is ready, or confirm another independent human with Isaac. Do not compare labels until both sheets are finished.
+
+Isaac: Confirm the existing parser/guidelines freeze before human scoring and coordinate the 150-text validation. The original supplied CSV is preserved, but its provenance is unverified. We need a new traceable batch from both models before assigning the sheets. Complete one sheet independently, record your name/date, preserve both original sheets, and adjudicate disagreements only afterward. Do not change parser rules based on this batch.
+
+Adeniyi and Owen: Download submission/week4/human-review/Student_D_Review_Package.zip. Review all 30 examples independently, one reviewer per CSV. Fill long_correct, lat_correct, your name/date, and notes. After both sheets are complete, discuss disagreements and record threshold decisions and reasons. Please reconcile PR #12's nudge thresholds with the instructor's 0.5-2 m and below-15-degree rule before changing anything. Adeniyi, update your draft to the pinned dataset revision and supply your final methods/contribution notes.
+
+Owen: Also review the collision assumptions and the saved ground-truth overlap examples. Thirty of 1,080 fully covered clips overlap under the current proxy, so we cannot treat the rate as validated. Check frame origin, box conventions, timestamps, and the required 4.8 m by 2.0 m footprint. Review the failure-threshold proposal and evaluation definitions when outputs are available.
+
+Rohit: Continue the run/analysis/report integration. Ask the instructor how to handle the single malformed K=1 output without silently dropping or replacing the clip, and clarify the November 11 report deadline versus the November 12 prototype target. Confirm instructor repository access and collect each teammate's Week 4 GPU allocations, including failed jobs.
+
+Everyone: Send your actual GPU job IDs/hours, source revision, and short contribution/limitations note. One teammate must review PR #11 before merging. We will submit one combined PDF, not separate individual reports. Work toward the explicit November 11 deadline until the instructor says otherwise.
+
+Detailed requirements and evidence: docs/week4_remaining_work.md. The 150-text batch is not ready yet; the 30-example extractor review is ready now. No model-performance, parser-accuracy, or validated collision claim should be made until the required checks and reviews finish.
