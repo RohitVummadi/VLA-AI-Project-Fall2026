@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8195,
-      "sha256": "261d3240239e379825c84ae98d179b287ec9f1d0ffdd9a39e39f51e3ba901f47"
+      "bytes": 9432,
+      "sha256": "2aa79e962602836b9503ff2dc85c16ea784fd80f821b54d4be716e9dc4511aa1"
     },
     {
       "path": "annotation/frozen_guidelines.md",
@@ -97,6 +97,11 @@
       "path": "evidence/recovery-k16-t06-closed-attempt.tar.gz",
       "bytes": 13549422,
       "sha256": "8673be0f1ec46577a40795f787cb3966ecc820e9f8f4b7d374a8ebcd3daaba47"
+    },
+    {
+      "path": "evidence/recovery-model15-remaining-closed-attempts.tar.gz",
+      "bytes": 46311794,
+      "sha256": "b0a7340c8571cb4f7f2a139f60b4951621a0964930290f6da70a69dcbfd5deef"
     },
     {
       "path": "human-review/Student_D_Review_Package.zip",
@@ -349,9 +354,34 @@
       "sha256": "132b47e4e7a0a20c37f69aa85b220331119a9d2bc47f516e84d068d52261162b"
     },
     {
+      "path": "report-inputs/model15_closed_attempts_summary.json",
+      "bytes": 2624,
+      "sha256": "c14c0bdd96a593a12a584d810223c7383c7fcfa922a2bdbe17bf7d9b893b04ce"
+    },
+    {
+      "path": "report-inputs/model15_closed_run_records.json",
+      "bytes": 104584,
+      "sha256": "0dc7559a48a2a2be7ec44cea99cc570bc2ab29ff9faec71624f2718361e8086f"
+    },
+    {
       "path": "report-inputs/recovery_k16_t06_diagnostic.json",
       "bytes": 79697,
       "sha256": "e1e698adfb7a70068ce001d943edc8a591588e61b06cdaed36d4f0f75ddc39ef"
+    },
+    {
+      "path": "report-inputs/recovery_k16_t08_diagnostic.json",
+      "bytes": 77646,
+      "sha256": "e2807849e2c322d110c26e8d6157a3d04259e83a902b16f5ab596a751b8ee82a"
+    },
+    {
+      "path": "report-inputs/recovery_k16_t10_diagnostic.json",
+      "bytes": 70624,
+      "sha256": "0a88908d3baf46a58d70920e579bb03d0da1149865fb795ff92466f36a92c370"
+    },
+    {
+      "path": "report-inputs/recovery_k32_t10_diagnostic.json",
+      "bytes": 67838,
+      "sha256": "907fda7d6a146debf589ae29805beda30b0ff8a29509c7cee083a25f34315feb"
     },
     {
       "path": "report-inputs/run_records.json",
@@ -395,8 +425,8 @@
     },
     {
       "path": "validation/validation.json",
-      "bytes": 1282,
-      "sha256": "7717a96aa37851f7cdff347056bff265e812d5bcb334fab428c2230746717730"
+      "bytes": 1591,
+      "sha256": "e3d2a08f02b68a40e3886825cbc417faa76b91cf76aa9f11db2cd798ca20e10e"
     }
   ],
   "exclusions": [

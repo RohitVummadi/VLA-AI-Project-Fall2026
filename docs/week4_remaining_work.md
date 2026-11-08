@@ -40,7 +40,7 @@ The November4 task email controls this week. The October20 email supplies standi
 
 ## Immediate blockers
 
-1. Finish the saved-output sweep. The first full 300-clip K1 attempt has299 valid pairs and one malformed model output. Resolve how invalid native outputs should enter the final evaluation without deleting, replacing or silently relabeling them.
+1. Finish the remaining original-Alpamayo and perturbation sweep. All five Alpamayo1.5 attempts have now closed: valid/failed counts are299/1 (K1T0.6),297/3 (K16T0.6),287/13 (K16T0.8),254/46 (K16T1),239/61 (K32T1). All errors concern empty reasoning. Resolve invalid-native-output handling without deleting, replacing or silently relabeling clips. Conditional diversity is not full-dev performance or a temperature-selection result.
 2. Obtain two independent150-text annotations and adjudication, plus two independent30-example extractor reviews. Keep parser/guideline hashes frozen.
 3. Resolve the persistent ground-truth box overlaps before interpreting collision rates.
 4. Gather other teammates Week4 GPU allocations and confirm instructor repository access.

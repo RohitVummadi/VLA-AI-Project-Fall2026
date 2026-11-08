@@ -55,3 +55,9 @@ All13 remote branches and12 historical PRs were checked. Nine branches are clean
 ## Approved branch cleanup completed
 
 Following user approval,9 merged/duplicate remote branches and2 merged local copies were removed. Four remote branches remain: main, week4/offline-completion (PR11), traj-intent (PR12), and week4-perturbation-runner-rohit (PR10). No open PR was closed or merged. The earlier audit above is historical. Exact deleted heads and verification are in ../../eval/reports/week4/branch_cleanup_completed.json. Experiment evidence was retained.
+
+## All Alpamayo1.5 attempts closed
+
+All five requested Alpamayo1.5 configurations have now attempted all300 dev clips. Valid/failed group counts are K1/T0.6:299/1;K16/T0.6:297/3;K16/T0.8:287/13;K16/T1.0:254/46;K32/T1.0:239/61. Every recorded failure says the reasoning text was empty. The five records match the current dev split, dataset pin, requested/resolved model revision and sampling source; all use the same generation cap256, seed42,top-p0.98 and graphs off. None is a fully valid300-clip experiment.
+
+The three newly closed attempts are preserved in evidence/recovery-model15-remaining-closed-attempts.tar.gz; their input/run/source hashes, sample counts, error IDs and archive transport SHA were checked. CPU job19771447 completed the audits and conditional diversity diagnostics without a GPU allocation. Results in report-inputs/recovery_k16_t08_diagnostic.json, recovery_k16_t10_diagnostic.json and recovery_k32_t10_diagnostic.json describe valid groups only and may have selection bias. They must not be substituted for full-dev performance or go/no-go evidence. The older PDF remains an earlier draft snapshot. Original Alpamayo inference is still running; the queued CPU analysis and human-review gates remain pending.
