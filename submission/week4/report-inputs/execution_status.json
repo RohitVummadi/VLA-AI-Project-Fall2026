@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-08T06:24:05.274469+00:00",
+  "checked_utc": "2026-11-08T07:20:41.897346+00:00",
   "gpu_budget_seconds": 36000,
   "gpu_jobs": [
     {
@@ -40,8 +40,8 @@
     },
     {
       "job_id": "19752142",
-      "state": "RUNNING",
-      "elapsed_seconds": 25174,
+      "state": "FAILED",
+      "elapsed_seconds": 28231,
       "allocated_gpus": 1
     },
     {
@@ -57,7 +57,8 @@
       "allocated_gpus": 1
     }
   ],
-  "consumed_gpu_seconds": 28119,
+  "consumed_gpu_seconds": 31176,
   "maximum_total_gpu_seconds": 35645,
-  "gpu_failure_note": "Alpamayo1.5 attempts retain native format failures. Original-model K1 and K16/T0.6 are complete. K16/T0.8 closed299 valid/1 failed; the traceable150-text human batch is ready. T1.0 and perturbations remain in progress. Failed configurations remain separate from full-dev comparisons."
+  "gpu_failure_note": "All requested attempts are closed. Original model: K1 and K16/T0.6 complete 300/300; K16/T0.8 and T1.0 each 299 valid/1 failed. All five Alpamayo 1.5 configurations failed validation. Noise/darkening paired results are accepted; fog recovery is excluded. Failed/recovered outputs remain separate from accepted comparisons.",
+  "allocations_closed": true
 }

@@ -62,6 +62,8 @@ def build(evidence, output):
     annotation=read(evidence/'annotation_score.json')
     batch_protocol=read(evidence/'annotation_batch_protocol.json')
     batch_freeze=read(evidence/'annotation_freeze_record.json')
+    teammate_parser=read(evidence/'teammate_parser_update.json')
+    perturbation_validation=read(evidence/'perturbation_validation.json') or {}
     if batch_protocol and (batch_protocol.get('rows')!=150 or not batch_freeze or batch_freeze.get('rows')!=150):
         raise ValueError('Traceable annotation batch requires150 frozen rows')
     calibration=read(evidence/'calibration/summary.json')
@@ -133,7 +135,7 @@ def build(evidence, output):
     used=sum(j.get('elapsed_seconds',0)*j.get('allocated_gpus',0) for j in execution.get('gpu_jobs',[]))/3600
     budget=execution.get('gpu_budget_seconds',36000)/3600
     para(f'Tracked Week 4 GPU allocation: {used:.4f} GPU-hours. Hard task budget: {budget:g} GPU-hours. Other team usage must be supplied before treating this as the team-wide total.')
-    if execution.get('checked_utc'):para('Allocation snapshot checked at '+execution['checked_utc']+'. Active jobs continue accruing time.')
+    if execution.get('checked_utc'):para('Allocation accounting checked at '+execution['checked_utc']+('. All tracked GPU allocations are closed.' if execution.get('allocations_closed') else '. Active jobs continue accruing time.'))
     if baseline:
         scores=baseline['strata']['all']['metrics']
         para(f"Alpamayo 1 K=1 baseline: 300/300 valid dev clips; ADE@6.4s {scores['ade_6.4s']:.4f} m; FDE@6.4s {scores['fde_6.4s']:.4f} m. Cross-model comparisons remain pending.")
@@ -151,6 +153,7 @@ def build(evidence, output):
     if run_records:
         rows=[['Recorded attempt','Requested clips','Valid clips','Failed clips','Status']]
         for name,record in sorted(run_records.items()):
+            if record.get('requested_clips')!=300:continue
             rows.append([name,record.get('requested_clips'),record.get('successful_clips'),record.get('failures'),record.get('status')])
         table(rows,[235,65,65,65,70])
     if native_failure:
@@ -285,6 +288,8 @@ def build(evidence, output):
     para('Student C: Isaac, parser validation','Heading1')
     para('Source: parsing/intent.py, parsing/annotation_guidelines.md and scripts/score_annotations.py, PR11. Expected parser and guideline hashes are recorded in configs/parser_v3_candidate.json.')
     para('Parser v3 uses UNSPECIFIED for omitted dimensions, explicit KEEP and separate NUDGE classes. Agreement excludes UNSPECIFIED/UNKNOWN text fields, awards the required partial credit, and is neutral at 0.5 when neither field is specified.')
+    if teammate_parser:
+        para('Isaac\'s new candidate parsing/intent_v3.py (e1bae94) passes 24 isolated tests. Current results use frozen parsing.intent:parse_intent. Main1fae4a2 adds proposals for the original unverified CSV; ten normalized texts overlap the traceable batch. Confirm reviewer exposure before labeling; replace an exposed reviewer or agree an untouched batch. No candidate adoption or held-out scoring occurred.')
     if batch_protocol:
         para('A traceable 150-text batch is ready: 75 texts per model, from the closed K16/T0.8 attempts. All selected texts match raw dev clip/sample IDs, with no normalized duplicates or overlap with the old development texts. Both independent reviewer sheets are blank; team freeze confirmation and human labels remain pending.')
         para('Language screening strata: '+json.dumps(batch_protocol['strata'],sort_keys=True)+'. Every five-text/model language target is met. These strata guide sampling and are not human intent labels.')
@@ -317,30 +322,37 @@ def build(evidence, output):
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        fig,axes=plt.subplots(2,1,figsize=(10,6))
+        fig,axes=plt.subplots(2,1,figsize=(10,5))
         for ax,key,label in zip(axes,['long_histogram','lat_histogram'],['Longitudinal','Lateral']):
             values=calibration[key];bars=ax.bar(list(values),list(values.values()),color='#356a91')
             ax.bar_label(bars,padding=2);ax.set(ylabel='Clips',title=label+' provisional labels')
             ax.tick_params(axis='x',labelsize=8,rotation=20);ax.margins(y=.18)
         fig.tight_layout();path=assets/'class_histogram.png';fig.savefig(path,dpi=170);plt.close(fig)
-        story.append(Image(str(path),width=500,height=300));story.append(Spacer(1,8))
+        story.append(Image(str(path),width=500,height=250));story.append(Spacer(1,8))
     para('Limitations: provisional geometric labels require two independent human reviews and documented threshold decisions.')
     review_pages(review_main,'Extractor review examples: 12 in main text')
     if review_main:story.append(PageBreak())
     para('Student E: Rohit, perturbations and report','Heading1')
-    para('Source: perturb/perturb.py, sampling/perturb_adapter.py and eval/week4_perturbation.py, PR11. The real-image grid verifies the input boundary; it is not a completed20-clip result.')
+    para('Source: perturb/perturb.py, sampling/perturb_adapter.py and eval/week4_perturbation.py, PR11. The real-image grid verifies the input boundary. Validated paired comparisons are listed below when available. All runs use Alpamayo 1.5, K=8, T=0.8, graphs off and the fixed 20-dev-clip list.')
     image(evidence/'input-probe/model_boundary_grid.png')
     para('Real front-wide input near t0. Conditions are clean, Gaussian noise L2, darkening L2, and constant-depth fog L2. Images are captured at the loader/model boundary.')
     if probe:para(f"Clip {probe['clip_id']}; camera {probe['grid_camera_index']}; actual frame timestamp {probe['grid_frame_timestamp_us']} microseconds; prediction origin 5,100,000 microseconds.")
     rows=[['Condition','Clips','Mean prediction deviation (m)','Majority-intent change']]
     for name in ('gaussian_noise','darkening','fog'):
         result=read(evidence/(name+'_summary.json'))
+        validation=perturbation_validation.get('conditions',{}).get(name,{})
+        excluded=validation.get('paired_status')=='EXCLUDED_RECOVERED_SLOTS'
+        if excluded and result:raise ValueError('Recovered slots cannot enter the requested paired report')
+        if excluded:
+            rows.append([name,'20 raw','Excluded','Excluded']);continue
         if result and result['clips']!=20:raise ValueError('Perturbation report requires all 20 selected dev clips')
         rows.append([name,'Pending' if result is None else result['clips'],
                      'Pending' if result is None else fmt(result['mean_xy_deviation_m']),
-                     'Pending' if result is None else fmt(result.get('majority_change_rate'))])
+                     'Pending' if result is None else ('n/a (0 comparable)' if result['majority_change_rate'] is None else f"{result['majority_changed_clips']}/{result['majority_comparable_clips']} ({100*result['majority_change_rate']:.2f}%)")])
     table(rows,[120,55,175,150])
-    para('Limitations: deviation compares clean and corrupted predictions; it does not measure error against ground truth. Majority ties are excluded and their denominator must be reported.')
+    if perturbation_validation.get('conditions',{}).get('fog',{}).get('paired_status')=='EXCLUDED_RECOVERED_SLOTS':
+        para('Fog is excluded from the requested paired comparison: two empty-reasoning slots in two clips required two recovery calls. All raw outputs, malformed-slot records and retry metrics are preserved. No smaller experiment or substitute result is reported.')
+    para('Deviation measures clean-corrupt prediction differences, not ground-truth error. Majority ties are excluded; denominators are shown. Parser validation is pending.')
     para('Answers to the Week 4 decision questions','Heading1')
     para('Checks (a) and (b) require complete matching Alpamayo 1.5 K16 results at all three temperatures and a valid saved K1 baseline. Check (c) requires independently labeled 150-text scores. Missing evidence is not a failed numerical threshold, and no go/no-go conclusion is declared from partial outputs.')
     para('Paper draft: confirmed contributions and method','Heading1')
@@ -392,15 +404,24 @@ def build(evidence, output):
         para(key+': '+' '.join(body.split()))
     sources[str(references)]=hashlib.sha256(references.read_bytes()).hexdigest()
     para('Blockers and remaining work','Heading1')
-    para('Complete any unfinished runs within the remaining allocation budget. Obtain independent text labels and trajectory reviews, verify collision sanity, finalize the selected temperature and failure definition, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
+    para('Resolve failed and recovered configurations with the instructor before planning any rerun. No additional GPU allocation is planned. Obtain independent text labels and trajectory reviews, verify collision sanity, finalize the selected temperature and failure definition, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
     para('Baseline watch: DriveVer author paper checked November 7; no runnable release link located there. Pinocchio author page remained inaccessible through the reader, so current availability is unresolved.')
     para('Schedule and access questions: the email deadline is November 11,2026, while its prototype target says November 12. Treat November 11 as the report deadline and request clarification. Keep the repository private; instructor collaborator access and other teammates GPU allocations still need confirmation.')
     para('Plan for next week','Heading1')
     para('Resolve the model-format failures and collision alignment questions, complete independent text/extractor reviews, rerun affected evaluation after documented threshold decisions, review the three go/no-go checks with the instructor, and freeze settings before any test performance evaluation. Complete teammate review before merging PR11.')
     para('Appendix: sources and execution records','Heading1')
     para('Dataset pin: 71c92e95a7b02b4febfd8c87dd38989bbec757ef. Requirements: instructor email, VLA Project - Week 4, November 4, 2026. Team code: https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11. Baseline records: https://arxiv.org/abs/2607.00399 and https://mjf-su.github.io/pinocchio/.')
+    for key,label in [('model1/k1_t06.run.json','Alpamayo 1'),('model15/k1_t06.run.json','Alpamayo 1.5')]:
+        record=run_records.get(key)
+        if record:para(label+' checkpoint revision: '+record['model_revision_resolved']+'. Upstream Python fingerprint: '+record['upstream_python_source_sha256']+'.')
+    if run_records:
+        para('Sampling Python fingerprint: '+next(iter(run_records.values()))['sampling_python_source_sha256']+'.')
+    if batch_freeze:
+        para('Frozen parser: '+batch_freeze['parser_freeze']['parser_sha256']+'. Guidelines: '+batch_freeze['parser_freeze']['guidelines_sha256']+'.')
+    para('Code and result-input hashes follow. Full artifact and per-image hashes are preserved in submission/week4/MANIFEST.json.')
     small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9
     for name,digest in sorted(sources.items()):
+        if name.endswith('.png'):continue
         story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,1))
     review_pages(review_appendix,'Appendix: 18 extractor review examples')
     output.parent.mkdir(parents=True,exist_ok=True)

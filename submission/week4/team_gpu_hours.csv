@@ -1,5 +1,5 @@
 owner,week4_allocated_gpu_hours,job_ids,status,checked_utc
-rvummad task execution,7.810833,19668122;19668632;19669108;19669740;19751610;19751719;19752142;19772115;19773098,running snapshot; not final and not team-wide,2026-11-08T06:24:05.274469+00:00
+rvummad task execution,8.660000,19668122;19668632;19669108;19669740;19751610;19751719;19752142;19772115;19773098,final rvummad task accounting; other owners still pending,2026-11-08T07:20:41.897346+00:00
 Zach other allocations,,,not yet supplied,
 Owen other allocations,,,not yet supplied,
 Isaac other allocations,,,not yet supplied,

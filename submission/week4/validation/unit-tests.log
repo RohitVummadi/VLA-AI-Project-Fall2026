@@ -1,8 +1,8 @@
-.........................................2026-11-08 01:24:21,359 INFO Loading model 1.5; 3 clips, K=1, graph=False
-2026-11-08 01:24:21,359 INFO Preparing clip 1/3: a
-2026-11-08 01:24:21,359 INFO a: 1 samples in 2.000s
-2026-11-08 01:24:21,360 INFO Preparing clip 2/3: bad
-2026-11-08 01:24:21,360 ERROR Clip failed: bad
+.........................................2026-11-08 02:29:55,475 INFO Loading model 1.5; 3 clips, K=1, graph=False
+2026-11-08 02:29:55,475 INFO Preparing clip 1/3: a
+2026-11-08 02:29:55,475 INFO a: 1 samples in 2.000s
+2026-11-08 02:29:55,475 INFO Preparing clip 2/3: bad
+2026-11-08 02:29:55,476 ERROR Clip failed: bad
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 325, in main
     rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
@@ -11,9 +11,9 @@ Traceback (most recent call last):
     if clip=='bad': raise ValueError('fixture error')
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: fixture error
-2026-11-08 01:24:21,360 INFO Preparing clip 3/3: b
-2026-11-08 01:24:21,360 INFO b: 1 samples in 2.000s
-2026-11-08 01:24:21,361 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,476 INFO Preparing clip 3/3: b
+2026-11-08 02:29:55,476 INFO b: 1 samples in 2.000s
+2026-11-08 02:29:55,477 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 281, in main
     raise FileExistsError('A run artifact already exists; choose a new output path')
@@ -49,23 +49,23 @@ python -m unittest: error: benchmark controls output, K and warmup
 usage: python -m unittest [-h] --output-dir OUTPUT_DIR [--ks KS [KS ...]]
                           [--repeats REPEATS] [--aggregate-only]
 python -m unittest: error: benchmark controls output, K and warmup
-..2026-11-08 01:24:21,718 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+..2026-11-08 02:29:55,826 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 281, in main
     raise FileExistsError('A run artifact already exists; choose a new output path')
 FileExistsError: A run artifact already exists; choose a new output path
-2026-11-08 01:24:21,719 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,826 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 281, in main
     raise FileExistsError('A run artifact already exists; choose a new output path')
 FileExistsError: A run artifact already exists; choose a new output path
-2026-11-08 01:24:21,719 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,827 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 281, in main
     raise FileExistsError('A run artifact already exists; choose a new output path')
 FileExistsError: A run artifact already exists; choose a new output path
-.2026-11-08 01:24:21,720 INFO Loading model 1.5; 1 clips, K=1, graph=False
-2026-11-08 01:24:21,721 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+.2026-11-08 02:29:55,828 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-11-08 02:29:55,829 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 313, in main
     runner = Runner(a)
@@ -79,11 +79,11 @@ Traceback (most recent call last):
   File "/Users/rohit/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
     raise effect
 RuntimeError: fixture
-.2026-11-08 01:24:21,722 INFO Loading model 1.5; 2 clips, K=1, graph=False
-2026-11-08 01:24:21,722 INFO Preparing clip 1/2: a
-2026-11-08 01:24:21,723 INFO a: 1 samples in 2.000s
-2026-11-08 01:24:21,723 INFO Preparing clip 2/2: bad
-2026-11-08 01:24:21,723 ERROR Clip failed: bad
+.2026-11-08 02:29:55,830 INFO Loading model 1.5; 2 clips, K=1, graph=False
+2026-11-08 02:29:55,830 INFO Preparing clip 1/2: a
+2026-11-08 02:29:55,830 INFO a: 1 samples in 2.000s
+2026-11-08 02:29:55,831 INFO Preparing clip 2/2: bad
+2026-11-08 02:29:55,831 ERROR Clip failed: bad
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 325, in main
     rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
@@ -92,7 +92,7 @@ Traceback (most recent call last):
     if clip == 'bad': raise RuntimeError('fixture')
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: fixture
-2026-11-08 01:24:21,723 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,831 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 325, in main
     rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
@@ -101,26 +101,26 @@ Traceback (most recent call last):
     if clip == 'bad': raise RuntimeError('fixture')
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: fixture
-2026-11-08 01:24:21,725 INFO Loading model 1.5; 1 clips, K=1, graph=False
-2026-11-08 01:24:21,725 INFO Preparing clip 1/1: interrupt
-.2026-11-08 01:24:21,726 INFO Loading model 1.5; 1 clips, K=4, graph=False
-2026-11-08 01:24:21,726 INFO Preparing clip 1/1: a
-2026-11-08 01:24:21,727 ERROR Clip failed: a
+2026-11-08 02:29:55,833 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-11-08 02:29:55,833 INFO Preparing clip 1/1: interrupt
+.2026-11-08 02:29:55,834 INFO Loading model 1.5; 1 clips, K=4, graph=False
+2026-11-08 02:29:55,834 INFO Preparing clip 1/1: a
+2026-11-08 02:29:55,834 ERROR Clip failed: a
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 327, in main
     raise ValueError('Runner did not return exactly K aligned samples')
 ValueError: Runner did not return exactly K aligned samples
-2026-11-08 01:24:21,727 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,835 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 327, in main
     raise ValueError('Runner did not return exactly K aligned samples')
 ValueError: Runner did not return exactly K aligned samples
-..................2026-11-08 01:24:21,746 INFO Loading model 1.5; 1 clips, K=8, graph=False
-2026-11-08 01:24:21,746 INFO Preparing clip 1/1: fixture
-2026-11-08 01:24:21,746 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,746 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,746 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 2, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,746 ERROR Clip failed: fixture
+..................2026-11-08 02:29:55,853 INFO Loading model 1.5; 1 clips, K=8, graph=False
+2026-11-08 02:29:55,853 INFO Preparing clip 1/1: fixture
+2026-11-08 02:29:55,854 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,854 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,854 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 2, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,854 ERROR Clip failed: fixture
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 325, in main
     rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
@@ -131,7 +131,7 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/k8_recovery.py", line 58, in recover_k8
     raise ValueError(f'K=8 recovery exhausted two retries for slots {exhausted}; '
 ValueError: K=8 recovery exhausted two retries for slots [0]; see malformed sidecar; clip remains incomplete
-2026-11-08 01:24:21,747 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,854 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 325, in main
     rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
@@ -142,18 +142,18 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/k8_recovery.py", line 58, in recover_k8
     raise ValueError(f'K=8 recovery exhausted two retries for slots {exhausted}; '
 ValueError: K=8 recovery exhausted two retries for slots [0]; see malformed sidecar; clip remains incomplete
-.2026-11-08 01:24:21,747 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,747 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,747 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 2, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-..2026-11-08 01:24:21,748 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,748 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 5, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-.2026-11-08 01:24:21,751 INFO Loading model 1.5; 1 clips, K=8, graph=False
-2026-11-08 01:24:21,751 INFO Preparing clip 1/1: fixture
-2026-11-08 01:24:21,752 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,753 INFO fixture: 8 samples in 0.000s
-.2026-11-08 01:24:21,758 INFO Loading model 1.5; 1 clips, K=1, graph=False
-2026-11-08 01:24:21,759 INFO Preparing clip 1/1: fixture
-2026-11-08 01:24:21,759 ERROR Clip failed: fixture
+.2026-11-08 02:29:55,855 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,855 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,855 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 2, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+..2026-11-08 02:29:55,855 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,855 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 5, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+.2026-11-08 02:29:55,858 INFO Loading model 1.5; 1 clips, K=8, graph=False
+2026-11-08 02:29:55,859 INFO Preparing clip 1/1: fixture
+2026-11-08 02:29:55,859 WARNING Rejected K=8 generation: {'clip_id': 'fixture', 'k': 8, 'sample_id': 0, 'seed': 3844867175, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,861 INFO fixture: 8 samples in 0.000s
+.2026-11-08 02:29:55,865 INFO Loading model 1.5; 1 clips, K=1, graph=False
+2026-11-08 02:29:55,866 INFO Preparing clip 1/1: fixture
+2026-11-08 02:29:55,866 ERROR Clip failed: fixture
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 330, in main
     encoded = ''.join(encode_row(r) for r in rows)
@@ -167,7 +167,7 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/common.py", line 56, in validate_row
     raise ValueError('Reasoning text must be nonempty')
 ValueError: Reasoning text must be nonempty
-2026-11-08 01:24:21,759 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,866 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 330, in main
     encoded = ''.join(encode_row(r) for r in rows)
@@ -181,9 +181,9 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/common.py", line 56, in validate_row
     raise ValueError('Reasoning text must be nonempty')
 ValueError: Reasoning text must be nonempty
-2026-11-08 01:24:21,762 INFO Loading model 1.5; 1 clips, K=4, graph=False
-2026-11-08 01:24:21,763 INFO Preparing clip 1/1: fixture
-2026-11-08 01:24:21,763 ERROR Clip failed: fixture
+2026-11-08 02:29:55,869 INFO Loading model 1.5; 1 clips, K=4, graph=False
+2026-11-08 02:29:55,869 INFO Preparing clip 1/1: fixture
+2026-11-08 02:29:55,870 ERROR Clip failed: fixture
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 330, in main
     encoded = ''.join(encode_row(r) for r in rows)
@@ -197,7 +197,7 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/common.py", line 56, in validate_row
     raise ValueError('Reasoning text must be nonempty')
 ValueError: Reasoning text must be nonempty
-2026-11-08 01:24:21,763 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,870 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 330, in main
     encoded = ''.join(encode_row(r) for r in rows)
@@ -211,9 +211,9 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/common.py", line 56, in validate_row
     raise ValueError('Reasoning text must be nonempty')
 ValueError: Reasoning text must be nonempty
-2026-11-08 01:24:21,766 INFO Loading model 1.5; 1 clips, K=16, graph=False
-2026-11-08 01:24:21,767 INFO Preparing clip 1/1: fixture
-2026-11-08 01:24:21,767 ERROR Clip failed: fixture
+2026-11-08 02:29:55,873 INFO Loading model 1.5; 1 clips, K=16, graph=False
+2026-11-08 02:29:55,873 INFO Preparing clip 1/1: fixture
+2026-11-08 02:29:55,874 ERROR Clip failed: fixture
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 330, in main
     encoded = ''.join(encode_row(r) for r in rows)
@@ -227,7 +227,7 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/common.py", line 56, in validate_row
     raise ValueError('Reasoning text must be nonempty')
 ValueError: Reasoning text must be nonempty
-2026-11-08 01:24:21,767 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+2026-11-08 02:29:55,874 ERROR Sampling failed; inspect partial output and error sidecar before rerun
 Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/sample.py", line 330, in main
     encoded = ''.join(encode_row(r) for r in rows)
@@ -241,16 +241,16 @@ Traceback (most recent call last):
   File "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026/sampling/common.py", line 56, in validate_row
     raise ValueError('Reasoning text must be nonempty')
 ValueError: Reasoning text must be nonempty
-..2026-11-08 01:24:21,768 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 3, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-2026-11-08 01:24:21,768 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 3, 'seed': 42, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-.2026-11-08 01:24:21,768 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
-.........................2026-11-08 01:24:21,780 INFO Loading model 1.5; 2 clips, K=1, graph=False
-2026-11-08 01:24:21,780 INFO Preparing clip 1/2: first
-2026-11-08 01:24:21,781 INFO first: 1 samples in 2.000s
-2026-11-08 01:24:21,781 INFO Preparing clip 2/2: second
-2026-11-08 01:24:21,781 INFO second: 1 samples in 2.000s
+..2026-11-08 02:29:55,874 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 3, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+2026-11-08 02:29:55,875 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 3, 'seed': 42, 'attempt': 1, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+.2026-11-08 02:29:55,875 WARNING Rejected K=8 generation: {'clip_id': 'clip', 'k': 8, 'sample_id': 0, 'seed': 42, 'attempt': 0, 'reason': 'empty_reasoning', 'reasoning_text': ' ', 'rng_policy': 'continue_seeded_clip_rng_without_reseeding'}
+.........................2026-11-08 02:29:55,887 INFO Loading model 1.5; 2 clips, K=1, graph=False
+2026-11-08 02:29:55,887 INFO Preparing clip 1/2: first
+2026-11-08 02:29:55,887 INFO first: 1 samples in 2.000s
+2026-11-08 02:29:55,887 INFO Preparing clip 2/2: second
+2026-11-08 02:29:55,887 INFO second: 1 samples in 2.000s
 .............................
 ----------------------------------------------------------------------
-Ran 160 tests in 1.507s
+Ran 160 tests in 1.497s
 
 OK
