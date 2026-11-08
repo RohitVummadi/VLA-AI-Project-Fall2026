@@ -115,3 +115,10 @@ The initial preinstalled Python environments lacked Matplotlib and produced one 
 ## Evidence recovery follow-up
 
 After the original review, the user-uploaded terminal transcript was recovered locally. It confirms job19608687 elapsed01:53:51, FAILED/1:0, sampler_exit=1, 1,561 new unique texts,150 selected from150 clips, and partial JSONL sizes. See `job19608687_evidence.txt`. The supplied script requests one H100; actual GPU allocation and source commit have not been independently recovered. Earlier statements that the transcript was unavailable describe the original audit scope and are superseded by this follow-up.
+
+
+## Scheduler and saved-file confirmation — November8 follow-up
+
+This update supersedes earlier historical-job allocation/text-recovery qualifications. User-pasted scheduler output confirms job19608687 allocated one H100 for01:53:51 (1.8975GPU-hours), FAILED/1:0. Saved selection_summary.txt confirms1,561 new unique reasoning texts,150 selected from150 distinct clips, and original parser-50 exclusion not verified. job_metadata.txt confirms Python3.12.16, H10080GB, sampler_exit=1, model7aba8293c09993f2e125c6819df05d7fa3e873ea, and fallback dataset39414de6f0ab867238ad6a0299fcd18b26081b42 because configs/dataset_revision.txt was absent. It must remain separate from the later team's dataset71c92e95a7b02b4febfd8c87dd38989bbec757ef sweep. These records support partial text recovery, not complete300-clip K16 success. Known distinct allocations now total at least10.5575GPU-hours; other teammates remain pending.
+
+Source commit remains unknown. The full log exists on Palmetto; it has not been transferred or fully inspected in this review. See job19608687_evidence.txt and Zach_contribution_and_gpu.md. No new cluster work or annotation is needed to document these facts.

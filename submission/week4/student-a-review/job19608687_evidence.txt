@@ -76,3 +76,33 @@ Locally supplied submission script requests (not proof of actual allocation):
 #SBATCH --output=week4-generate150-%j.log
 
 Submission script SHA256: a70b06b835a0c0b1c700b448db692c0d21794d05ca5e6763771eeaeaa23e5236
+
+FOLLOW-UP CONFIRMATION — user-pasted Palmetto command output, November8,2026
+Unrelated login/network details omitted. This is supplied evidence, not an agent cluster query.
+
+sacct -j 19608687 --format=JobID,State,Elapsed,ExitCode,AllocTRES%100
+Parent job19608687: FAILED 01:53:51 1:0
+AllocTRES: billing=26,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=64G,node=1
+Partition: work1; AllocCPUS:8
+Child batch/extern/python steps belong to this parent and are not additional GPU allocations.
+
+selection_summary.txt:
+NEW unique reasoning texts (excluding old runs and supplied original-50 file if available): 1561
+Selected: 150
+Distinct clips selected: 150
+Original parser-50 exclusion verified: False
+Blind CSV labels intentionally omitted; selection strata are NOT true labels.
+If original parser-50 exclusion is false, compare before treating these as held out.
+
+job_metadata.txt:
+Job=19608687 run=/scratch/zjfogle/student-a-runs/week4_150_19608687 host=nodeai07.palmetto.clemson.edu
+Python 3.12.16
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+WARNING: configs/dataset_revision.txt absent; using recorded Week 3 revision. Coordinate with Owen.
+dataset_revision=39414de6f0ab867238ad6a0299fcd18b26081b42
+model_revision=7aba8293c09993f2e125c6819df05d7fa3e873ea
+sampler_exit=1
+
+User directory listing confirms the full log exists at /home/zjfogle/week4-generate150-19608687.log (101K), plus partial JSONL, metric/error/run sidecars, the selected CSV and provenance CSV.
+Source commit is not recorded in the supplied metadata and remains unknown. Complete raw files/full log were not transferred or independently reprocessed in this follow-up.

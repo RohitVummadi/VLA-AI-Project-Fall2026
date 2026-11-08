@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15637,
-      "sha256": "ab1e8eceb2e127e5499e299efb3de12b7b679917e003252e214c162c97a07a79"
+      "bytes": 15695,
+      "sha256": "546f374dc381491321263563a5b2bc8c5268193dd827cbeb12ce02249a55212f"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -800,23 +800,23 @@
     },
     {
       "path": "student-a-review/Feedback_for_Rohit.md",
-      "bytes": 1843,
-      "sha256": "9bd3a7b0604bb6b48c35409ae9127039833f352165161e8112951e545185561d"
+      "bytes": 2317,
+      "sha256": "50aa09b49cd36c8ad387f04be964afd6001c394d6478b2284b89eacc932d696e"
     },
     {
       "path": "student-a-review/Student_A_Week4_PR11_Review.md",
-      "bytes": 18583,
-      "sha256": "f68b2b671372b8cb7975b5beea49210de42b11a3be181443a34a5d6fcda19ce0"
+      "bytes": 19762,
+      "sha256": "343e19b951489841c975d60f7467a6b28759d39349670860d1d4a8bae06ee158"
     },
     {
       "path": "student-a-review/Zach_contribution_and_gpu.md",
-      "bytes": 1790,
-      "sha256": "3730c5aa95cd38c6eb6c17c639fbbe2e907cfdc5f390fe972e479cd4f845a23b"
+      "bytes": 2446,
+      "sha256": "2a9bbf2ecbf28e621df62813c324772010f13fcc41ed8904628062a3182e3112"
     },
     {
       "path": "student-a-review/job19608687_evidence.txt",
-      "bytes": 2668,
-      "sha256": "3ddce5331d6e936585a8c463e8bb80ca37bae635606a3eb5ce37a732c1f44855"
+      "bytes": 4311,
+      "sha256": "534ed1ed77cff2e16b480ccc16298206ec20d1e1ac0217615d043e17dd64bf4c"
     },
     {
       "path": "student-a-review/pr11-additional-checks.json",
@@ -865,8 +865,8 @@
     },
     {
       "path": "team_gpu_hours.csv",
-      "bytes": 569,
-      "sha256": "dda9d3eef820a4cad0d28ac413ea5e9f730f8426d46a516aa34d0593bf0f9702"
+      "bytes": 574,
+      "sha256": "59a4808c300beebb9d179e98edce196a69ecf134920b30cf657f555c720aa488"
     },
     {
       "path": "validation/new-main-parser-tests.log",
@@ -895,5 +895,5 @@
   "pending_cpu_analysis": "19752415",
   "all_files_below_100MB": true,
   "student_a_reviewed_head": "f8bee36423116a7cbf8f209539e2a2024b347383",
-  "student_a_review_status": "technical handoff; no GitHub approval; historical allocation qualified"
+  "student_a_review_status": "technical handoff; no GitHub approval; historical one-H100 allocation confirmed by user-supplied sacct; source commit unknown"
 }
