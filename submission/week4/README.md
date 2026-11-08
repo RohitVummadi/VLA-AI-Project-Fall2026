@@ -69,3 +69,7 @@ The reproduced Alpamayo1.5 failure was not caused by our cached inputs or by our
 The original model's requestedK1/T0.6 baseline is now fully complete:300/300 valid dev clips, zero failures. MeanADE at6.4s is1.970494m and meanFDE at6.4s is5.948856m. report-inputs/model1_k1_baseline_summary.json contains1/3/6.4s metrics, per-clip values, strata, source hashes and a failure-threshold proposal requiring review. The source export contains1,300 records, but metrics evaluate only the300 dev IDs. evidence/recovery-model1-k1-complete.tar.gz preserves the raw successful attempt. This is a baseline-only result, not a completedK>1 comparison, collision validation or conservative-fallback claim. The older PDF has not been regenerated with this supplement.
 
 The controlled comparison consumed91 allocatedGPU-seconds; with the existing recovery cap, total possible allocation is35,645 seconds, below the approved36,000. The main sweep and its queued CPU evaluation continue unchanged.
+
+## Revised combined draft
+
+The current22-page PDF now includes the verified300-dev original-model K1 baseline on page1 and by stratum, all six closed-attempt counts, the native API failure reproduction, and a dated allocated GPU-hour snapshot. All22 pages were rendered and visually checked. The report rejects incomplete/mismatched baseline inputs. Human scores, unfinished K>1 comparisons, and go/no-go remain pending; the savedK1 fallback is not described as conservative. The running sweep and planned annotation-source policy are unchanged.

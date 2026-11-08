@@ -21,7 +21,9 @@ def build(evidence, output):
     if output.exists():raise FileExistsError('Choose a fresh report output')
     styles=getSampleStyleSheet();styles['BodyText'].fontSize=10;styles['BodyText'].leading=14
     for name in ('Heading1','Heading2','Title'):styles[name].keepWithNext=True
-    story=[];sources={}
+    story=[];sources={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in
+        [('scripts/build_week4_report.py',Path(__file__)),
+         ('eval/reports/week4/paper_draft.tex',Path('eval/reports/week4/paper_draft.tex'))]}
     assets=output.parent/(output.stem+'-assets')
     assets.mkdir(parents=True,exist_ok=True)
     def read(path):
@@ -48,6 +50,11 @@ def build(evidence, output):
             story.append(Image(str(path),width=width,height=width*h/w));story.append(Spacer(1,8))
             sources[str(path.relative_to(evidence))]=hashlib.sha256(path.read_bytes()).hexdigest()
     def fmt(value):return 'Pending' if value is None else f'{value:.4f}'
+    def threshold_text(proposal):
+        return (f"Failure threshold review: {proposal['starting_threshold_m']:.2f} m gives "
+                f"{100*proposal['starting_failure_rate']:.2f}% failures. The dev-only proposal is "
+                f"{proposal['proposed_dev_only_threshold_m']:.4f} m, giving "
+                f"{100*proposal['proposed_failure_rate']:.2f}%. Review and freezing are still required.")
     execution=read(evidence/'execution_status.json') or {}
     run_records=read(evidence/'run_records.json') or {}
     gate=read(evidence/'go_nogo.json') or {}
@@ -55,6 +62,20 @@ def build(evidence, output):
     calibration=read(evidence/'calibration/summary.json')
     gt=read(evidence/'gt_status.json')
     probe=read(evidence/'input-probe/input_check.json')
+    baseline=read(evidence/'model1_k1_baseline_summary.json')
+    native_failure=read(evidence/'failure_investigation_summary.json')
+    if baseline:
+        with Path('configs/splits/dev.csv').open(newline='') as stream:
+            dev_ids={row['clip_id'] for row in csv.DictReader(stream)}
+        if (baseline.get('status')!='COMPLETE_K1_BASELINE_ONLY'
+                or baseline.get('model')!='1' or baseline.get('k')!=1
+                or baseline.get('requested_clips')!=300
+                or baseline.get('successful_clips')!=300 or baseline.get('failed_clips')!=0
+                or len(baseline.get('per_clip',[]))!=300
+                or {row['clip_id'] for row in baseline['per_clip']}!=dev_ids
+                or baseline['run']['status']!='complete'
+                or baseline['run']['dataset_revision']!=Path('configs/dataset_revision.txt').read_text().strip()):
+            raise ValueError('Standalone baseline requires all300 verified dev clips')
     baselines={}
     for path in sorted(evidence.glob('selection_*.json')):
         result=read(path)
@@ -107,6 +128,10 @@ def build(evidence, output):
     used=sum(j.get('elapsed_seconds',0)*j.get('allocated_gpus',0) for j in execution.get('gpu_jobs',[]))/3600
     budget=execution.get('gpu_budget_seconds',36000)/3600
     para(f'Tracked Week 4 GPU allocation: {used:.4f} GPU-hours. Hard task budget: {budget:g} GPU-hours. Other team usage must be supplied before treating this as the team-wide total.')
+    if execution.get('checked_utc'):para('Allocation snapshot checked at '+execution['checked_utc']+'. Active jobs continue accruing time.')
+    if baseline:
+        scores=baseline['strata']['all']['metrics']
+        para(f"Alpamayo 1 K=1 baseline: 300/300 valid dev clips; ADE@6.4s {scores['ade_6.4s']:.4f} m; FDE@6.4s {scores['fde_6.4s']:.4f} m. Comparisons remain pending.")
     if execution.get('gpu_failure_note'):para(execution['gpu_failure_note'])
     if calibration:
         agreement=calibration.get('turn_only_joint_agreement')
@@ -123,6 +148,10 @@ def build(evidence, output):
         for name,record in sorted(run_records.items()):
             rows.append([name,record.get('requested_clips'),record.get('successful_clips'),record.get('failures'),record.get('status')])
         table(rows,[235,65,65,65,70])
+    if native_failure:
+        para('Native-format investigation','Heading2')
+        para('Fresh official inputs and cached inputs produced identical preprocessing on two dev clips. On one known failing clip, a direct official API call and our wrapper produced identical 170-token output, extracted reasoning, trajectories and rotations. Both lacked the reasoning-end and trajectory-start markers; increasing the earlier token cap from 256 to 512 did not resolve that case.')
+        para('Source: submission/week4/failure-investigation and scripts/diagnose_generation.py, PR11. The isolated control allocated 91 GPU-seconds. No production sampler or model source was changed. This reproduces one native failure under the recorded SDPA settings; other failure causes and attention backends remain untested. Instructor handling guidance is pending.')
     para('Both models use top-p 0.98, base seed 42 and graphs off. Required runs are K=1 at T=0.6 and K=16 at T=0.6, 0.8 and 1.0 for both models, plus K=32 at T=1.0 for Alpamayo 1.5.')
     diversity_rows=[['Model / T / K','Clips','Mean unique text','Mean unique intent','Pairwise ADE (m)']]
     for path in sorted(evidence.glob('diversity_*.json')):
@@ -131,11 +160,19 @@ def build(evidence, output):
         diversity_rows.append([f"{config['model'].split('/')[-1]} / {config['temperature']} / {result['k']}",
             result['clips'],fmt(stats['distinct_reasoning_strings']['mean']),
             fmt(stats.get('distinct_parsed_intents',{}).get('mean')),fmt(stats['mean_pairwise_ade_m']['mean'])])
-    if len(diversity_rows)==1:diversity_rows.append(['Requested sweep','Pending','Pending','Pending','Pending'])
+    if len(diversity_rows)==1:diversity_rows.append(['Requested sweep','n/a','Pending','Pending','Pending'])
     table(diversity_rows,[190,40,85,90,95])
     para('Limitations: parsed-intent statistics remain provisional until parser validation is complete.')
     para('Student B: Owen, headroom and collision','Heading1')
     para('Source: eval/headroom.py, eval/collision.py and scripts/review_gt_collisions.py, PR11. Collision case studies are diagnostics, not validated model collision rates.')
+    if baseline:
+        para('Completed original-model K=1 baseline','Heading2')
+        metrics=['ade_1s','fde_1s','ade_3s','fde_3s','ade_6.4s','fde_6.4s']
+        table([['Cohort / clips','ADE 1s','FDE 1s','ADE 3s','FDE 3s','ADE 6.4s','FDE 6.4s']]+
+              [[{'all':'All dev','stop_or_deceleration':'Stop/deceleration','turn_or_lane_change':'Turn/lane change','neither':'Neither flag'}.get(name,name)+' / '+str(item['clips']),*[fmt(item['metrics'][key]) for key in metrics]]
+               for name,item in baseline['strata'].items()],[140,60,60,60,60,60,60])
+        para('This is the requested 300-dev K1/T0.6 baseline, not a headroom or cross-model comparison. Only 300 dev futures were evaluated; the 1000 test futures were excluded from performance metrics. Source: model1_k1_baseline_summary.json, with raw run records and input/source hashes.')
+        para(threshold_text(baseline['failure_threshold_proposal']))
     for path in sorted(evidence.glob('selection_*.json')):
         result=read(path)
         if result['clips']!=300:raise ValueError('Selection results must cover all 300 dev clips')
@@ -149,7 +186,7 @@ def build(evidence, output):
         para('Collision diagnostic: '+json.dumps({k:v for k,v in result['collisions'].items() if k!='per_clip'},sort_keys=True))
         para('Default-sample field agreement: '+fmt(result['default_mean_field_agreement']))
         para('Default says-stop-but-not-extracted-stop: '+json.dumps(result['default_says_stop_but_not_extracted_stop']))
-        para('Failure-threshold proposal: '+json.dumps(result['headroom']['failure_threshold'],sort_keys=True))
+        para(threshold_text(result['headroom']['failure_threshold']))
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
@@ -165,7 +202,7 @@ def build(evidence, output):
         axes[1].set(xlabel='Coverage',ylabel='Failure fraction',xlim=(0,1),ylim=(0,1));axes[1].legend(fontsize=6);axes[1].grid()
         fig.tight_layout();chart=assets/(path.stem+'.png');fig.savefig(chart,dpi=160);plt.close(fig)
         story.append(Image(str(chart),width=500,height=165));story.append(Spacer(1,8))
-    if not list(evidence.glob('selection_*.json')):para('Full-dev trajectory evaluation is pending complete aligned model outputs and ground truth.')
+    if not list(evidence.glob('selection_*.json')):para('Full-dev K>1 comparisons are pending complete matching candidate and baseline outputs. The standalone K=1 baseline above is a separate completed result.' if baseline else 'Full-dev trajectory evaluation is pending complete aligned model outputs and ground truth.')
     para('Limitations: collision rates require temporal coverage and a satisfactory ground-truth sanity check; the proxy uses autogenerated logged, non-reactive boxes.')
     if collision_sanity:
         para(f"Ground-truth sanity: {collision_sanity['gt_collision_clips']}/{collision_sanity['covered_clips']} fully covered clips overlap ({collision_sanity['gt_collision_rate']*100:.2f}%). This is not nearzero; the proxy remains unvalidated.")
@@ -235,10 +272,10 @@ def build(evidence, output):
     para('Working title: CoRS, training-free selection of driving trajectories using reasoning-action agreement','Heading2')
     para('Driving vision-language-action models generate a textual explanation together with a future trajectory. We study whether agreement between these outputs can guide selection among samples from a frozen model. Comparing supervised-only Alpamayo 1 with RL post-trained Alpamayo 1.5 asks whether post-training changes disagreement and the value of selection. The following contributions define the study; their empirical validation is reported separately.')
     contributions=[
-      'C1: A reasoning-action agreement metric: a text-to-intent parser and a trajectory-to-intent extractor sharing one schema, validated on a human-labeled set that we release.',
+      'C1: A reasoning-action agreement metric: a text-to-intent parser and a trajectory-to-intent extractor sharing one schema, to be validated on a human-labeled set planned for release.',
       'C2: CoRS, a training-free test-time selector that uses agreement-weighted intent consensus and medoid selection among K samples of a frozen driving VLA.',
-      'C3: A CoRS confidence score that predicts trajectory failures, evaluated with risk-coverage curves and a conservative fallback.',
-      'C4: Analysis on two models (supervised-only Alpamayo 1 vs. RL-trained Alpamayo 1.5): scaling with K, the gap to the oracle, a collision proxy, and robustness under sensor perturbations.']
+      'C3: A CoRS confidence score intended to predict trajectory failures, to be evaluated with risk-coverage curves and the saved K=1 fallback. Its conservativeness is not assumed.',
+      'C4: Planned analysis on two models (supervised-only Alpamayo 1 vs. RL-trained Alpamayo 1.5): scaling with K, the gap to the oracle, a collision proxy, and robustness under sensor perturbations.']
     for text in contributions:para(text)
     para('These are the confirmed research contributions being tested, not a declaration that their empirical validation is complete.')
     para('V0 uses all trajectories, V1 uses the largest parsed-intent group, and V2 uses agreement-weighted votes. Deterministic ties use the lowest sample ID. Specified text fields F exclude UNSPECIFIED and UNKNOWN; empty F receives neutral agreement 0.5. Exact field matches receive 1. STOP/DECELERATE, same-direction NUDGE/LANE_CHANGE, and LANE_CHANGE/TURN receive 0.5; other mismatches receive 0.')
@@ -289,7 +326,7 @@ def build(evidence, output):
     para('Dataset pin: 71c92e95a7b02b4febfd8c87dd38989bbec757ef. Requirements: instructor email, VLA Project - Week 4, November 4, 2026. Team code: https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11. Baseline records: https://arxiv.org/abs/2607.00399 and https://mjf-su.github.io/pinocchio/.')
     small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9
     for name,digest in sorted(sources.items()):
-        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,4))
+        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,3))
     review_pages(review_appendix,'Appendix: 18 extractor review examples')
     output.parent.mkdir(parents=True,exist_ok=True)
     def footer(canvas,doc):

@@ -1,73 +1,63 @@
 {
+  "checked_utc": "2026-11-08T05:11:55.973151+00:00",
   "gpu_budget_seconds": 36000,
   "gpu_jobs": [
     {
       "job_id": "19668122",
       "state": "CANCELLED by 491756",
-      "allocated_gpus": 1,
-      "elapsed_seconds": 309
+      "elapsed_seconds": 309,
+      "allocated_gpus": 1
     },
     {
       "job_id": "19668632",
       "state": "CANCELLED by 491756",
-      "allocated_gpus": 0,
-      "elapsed_seconds": 0
+      "elapsed_seconds": 0,
+      "allocated_gpus": 0
     },
     {
       "job_id": "19669108",
       "state": "FAILED",
-      "allocated_gpus": 1,
-      "elapsed_seconds": 2063
+      "elapsed_seconds": 2063,
+      "allocated_gpus": 1
     },
     {
       "job_id": "19669740",
       "state": "FAILED",
-      "allocated_gpus": 1,
-      "elapsed_seconds": 382
+      "elapsed_seconds": 382,
+      "allocated_gpus": 1
     },
     {
       "job_id": "19751610",
       "state": "CANCELLED by 491756",
-      "allocated_gpus": 0,
-      "elapsed_seconds": 0
+      "elapsed_seconds": 0,
+      "allocated_gpus": 0
     },
     {
       "job_id": "19751719",
       "state": "COMPLETED",
-      "allocated_gpus": 1,
-      "elapsed_seconds": 100
+      "elapsed_seconds": 100,
+      "allocated_gpus": 1
     },
     {
       "job_id": "19752142",
       "state": "RUNNING",
-      "allocated_gpus": 1,
-      "elapsed_seconds": 1936,
-      "time_limit_seconds": 32700,
-      "maximum_gpus": 1
+      "elapsed_seconds": 20844,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "19772115",
+      "state": "CANCELLED by 491756",
+      "elapsed_seconds": 0,
+      "allocated_gpus": 0
+    },
+    {
+      "job_id": "19773098",
+      "state": "COMPLETED",
+      "elapsed_seconds": 91,
+      "allocated_gpus": 1
     }
   ],
-  "consumed_gpu_seconds": 4790,
-  "access": {
-    "palmetto_user": "rvummad",
-    "gpu_test": "accepted",
-    "model_and_dataset_access": "verified",
-    "models_cached": true,
-    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef"
-  },
-  "cpu_jobs": {
-    "dependencies": "19667269",
-    "model_cache": "19667271",
-    "input_probe": "19667282",
-    "ground_truth": "19668124",
-    "calibration": "19668125",
-    "obstacle_realignment": "19669424",
-    "evaluation": "19752415",
-    "calibration_v2": "19751723",
-    "collision_review": "19751870"
-  },
-  "maximum_total_gpu_seconds": 35554,
-  "accounting_note": "Includes failures and retries. Recovery32700s plus actual prior2854s caps total at35554s, below ten GPU-hours.",
-  "checked_utc": "2026-11-07T23:56:47.480743+00:00",
-  "actual_gpu_hours_final": false,
-  "gpu_failure_note": "Earlier full-dev attempts failed at clip201 due to malformed model output. A256/512-token diagnostic produced the same170-token premature answer termination; the limit remains256. Recovery19752142 continues recording failures and has advanced beyond that clip. No complete full-dev performance result is claimed."
+  "consumed_gpu_seconds": 23789,
+  "maximum_total_gpu_seconds": 35645,
+  "gpu_failure_note": "All five Alpamayo1.5 attempts accounted for300 dev clips but contain native empty-reasoning failures; the original-model K1 baseline is complete. Native API control reproduced one failure. Remaining original-model/perturbation runs continue within the existing allocation."
 }

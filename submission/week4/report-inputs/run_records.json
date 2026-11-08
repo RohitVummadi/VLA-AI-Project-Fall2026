@@ -1,8 +1,56 @@
 {
-  "Alpamayo1.5 K1 T0.6, attempt19752142": {
+  "model15/k16_t06.run.json": {
+    "status": "failed",
+    "requested_clips": 300,
+    "successful_clips": 297,
+    "failures": 3,
+    "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
+  },
+  "model15/k16_t08.run.json": {
+    "status": "failed",
+    "requested_clips": 300,
+    "successful_clips": 287,
+    "failures": 13,
+    "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
+  },
+  "model15/k16_t10.run.json": {
+    "status": "failed",
+    "requested_clips": 300,
+    "successful_clips": 254,
+    "failures": 46,
+    "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
+  },
+  "model15/k1_t06.run.json": {
+    "status": "failed",
     "requested_clips": 300,
     "successful_clips": 299,
     "failures": 1,
-    "status": "failed"
+    "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
+  },
+  "model15/k32_t10.run.json": {
+    "status": "failed",
+    "requested_clips": 300,
+    "successful_clips": 239,
+    "failures": 61,
+    "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
+  },
+  "model1/k1_t06.run.json": {
+    "status": "complete",
+    "requested_clips": 300,
+    "successful_clips": 300,
+    "failures": 0,
+    "model_revision_resolved": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58"
   }
 }

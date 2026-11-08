@@ -35,13 +35,13 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 22783123,
-      "sha256": "5b670060fcf49a81decadf2aa1163bdf52f486d950ed691547b02d9952fbb9c3"
+      "bytes": 22786097,
+      "sha256": "da7e37579150cdcbb0db159c17e563d03812b0e1d377888b6807eec842ad70cc"
     },
     {
       "path": "README.md",
-      "bytes": 11143,
-      "sha256": "dae7b141e19c5862405b980a45c2f9e40e28154c6064257b7e729ed2fb97ea0a"
+      "bytes": 11690,
+      "sha256": "ab5bd81cea1d0a7449b88cddb9c04d6514154afdc29235eec737a5d7207ba401"
     },
     {
       "path": "annotation/frozen_guidelines.md",
@@ -390,8 +390,13 @@
     },
     {
       "path": "report-inputs/execution_status.json",
-      "bytes": 2174,
-      "sha256": "248738f1706018b418d737639d55bd58c04986758a68696cd8a92ca1784e979b"
+      "bytes": 1629,
+      "sha256": "128668c700fd97f852b8144ed6f9dd19cb05f292d9c79b04c91a8cce61b791e9"
+    },
+    {
+      "path": "report-inputs/failure_investigation_summary.json",
+      "bytes": 1750,
+      "sha256": "2d7ef5499188277fda44d38a95b084ae7212a71430fea4a9653b16e3a11e041a"
     },
     {
       "path": "report-inputs/gt_collision_sanity.json",
@@ -455,8 +460,8 @@
     },
     {
       "path": "report-inputs/run_records.json",
-      "bytes": 151,
-      "sha256": "403d99e1ade88c32f16549f7009203a635e989d0d3e1f3dde863b5db6959fc8e"
+      "bytes": 2309,
+      "sha256": "a2c3d8e848916fc1d69e374182e32cb2c7abe13fe323ac5288132abc5fdcb049"
     },
     {
       "path": "student-d/Adeniyi_Week4_Draft.docx",
@@ -485,18 +490,18 @@
     },
     {
       "path": "team_gpu_hours.csv",
-      "bytes": 409,
-      "sha256": "414dbba3e3b5604e5b2347f17f6a187c33b7bfdfe2306f45bd380ec5c2761766"
+      "bytes": 427,
+      "sha256": "72023d14429b6216f20b7a576cf9086b61f1c30aea57b5a7c94e51559d471bcf"
     },
     {
       "path": "validation/unit-tests.log",
-      "bytes": 20731,
-      "sha256": "e54f96bc6dc1cfe7db59f70c6ca28769eb487b910c34fbf700596058b65e5c55"
+      "bytes": 20593,
+      "sha256": "009defc9336a0c90385a6a07982f840b96f6c90d9ede57a95dffad515ea1a774"
     },
     {
       "path": "validation/validation.json",
-      "bytes": 2155,
-      "sha256": "c78889ee7c63803e3a1fc5d2417848e987380c0836869b5978815e08f93821ad"
+      "bytes": 2378,
+      "sha256": "fa201d4def913d9fcfdf6ebc920e3c41022c1bd421a96f487a5f30030999fe61"
     }
   ],
   "exclusions": [

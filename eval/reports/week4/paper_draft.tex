@@ -7,13 +7,13 @@ post-training changes reasoning--action disagreement and the value of selection.
 The four confirmed contributions define the study:
 \begin{description}
 \item[C1.] A reasoning--action agreement metric: a text-to-intent parser and a
-trajectory-to-intent extractor sharing one schema, validated on a human-labeled
-set that we release.
+trajectory-to-intent extractor sharing one schema, to be validated on a human-labeled
+set planned for release.
 \item[C2.] CoRS, a training-free test-time selector that uses agreement-weighted
 intent consensus and medoid selection among $K$ samples of a frozen driving VLA.
-\item[C3.] A CoRS confidence score that predicts trajectory failures, evaluated
-with risk--coverage curves and a conservative fallback.
-\item[C4.] Analysis on two models (supervised-only Alpamayo 1 vs. RL-trained
+\item[C3.] A CoRS confidence score intended to predict trajectory failures, to be evaluated
+with risk--coverage curves and the saved $K=1$ fallback. Its conservativeness is not assumed.
+\item[C4.] Planned analysis on two models (supervised-only Alpamayo 1 vs. RL-trained
 Alpamayo 1.5): scaling with $K$, the gap to the oracle, a collision proxy, and
 robustness under sensor perturbations.
 \end{description}

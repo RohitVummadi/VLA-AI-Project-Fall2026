@@ -1,19 +1,20 @@
 {
   "unit_tests": 160,
   "scope": "CPU repository tests; not model performance validation",
-  "pdf_pages": 21,
-  "pdf_qa": "Rendered and visually inspected every page;21-page draft, with pending fields preserved",
+  "pdf_pages": 22,
+  "pdf_qa": "Rendered and visually inspected all22 revised pages; key numbers fit page1, images/tables legible, no source-only blank page.",
   "data_checks": "1300 label/future IDs, source hashes, archive CRCs and dataset pin verified",
   "original_csv_sha256": "cdb7a94735e7f1e35ae89b6ff3b84357e276cc253b70f80029d0971b99414d9c",
   "human_reviews_completed": 0,
   "model_performance_complete": false,
   "repository_visibility": "private",
-  "report_builder_sha256": "9bf663d5f1e467e7ca51134289802807114da69b0b0654a8eb9fbe0a4be808dc",
+  "report_builder_sha256": "b10d444d4399e358fef030b9221d37c070f4777abdf6682d8623e92aa640452e",
   "npz_real_data_selfcheck": "Reproduced and compared every array;1300 IDs, timestamps, shape, finite values, dataset pin and source hash verified",
   "closed_k16_diagnostic": "CPU19759119 passed audited300-attempt accounting and real-data assertions;297 valid groups,3 failures. Local archive SHA/CRC,4,752 rows,input/run/source hashes and failed IDs verified.",
   "collision_followup": "CPU19759474 and19759688 completed;3 raw-metadata cases and3 track-stability records. Local script hashes, case counts, rig frames and timestamps verified. No collision correction or human validation.",
-  "branch_cleanup": "13 branch heads and12 PRs checked;9 candidates,0 deletions.",
+  "branch_cleanup": "Nine merged/duplicate remote branches and two local copies removed after approval; four remote branches remain.",
   "model15_all_closed_audits": "CPU19771447 passed three new closed-attempt audits. All five records match current dev/pin/sampling source/requested model revision; no fully valid configuration. Local archive SHA and15 members,16,304 new valid sample pairs, failed IDs and diagnostic source hashes checked.",
   "native_failure_control": "CPU19772112 passed two-clip fresh/cache/preprocessing equality and official missing-marker extraction reproduction. GPU19773098 passed direct API/wrapper equality on one failed dev clip,91 allocatedGPU-seconds. No production source change; other native failures and attention backends untested.",
-  "r1_k1_baseline": "CPU19773105 audited full300-dev K1 baseline with0 failures and evaluated actual1/3/6.4s errors using existing metrics. Input/archive hashes,300 rows,empty errors,source script and per-clip aggregate means verified."
+  "r1_k1_baseline": "CPU19773105 audited full300-dev K1 baseline with0 failures and evaluated actual1/3/6.4s errors using existing metrics. Input/archive hashes,300 rows,empty errors,source script and per-clip aggregate means verified.",
+  "report_input_guards": "Rejected a299-row baseline and wrong dataset pin before writing a PDF; accepted verified300-dev K1 data."
 }
