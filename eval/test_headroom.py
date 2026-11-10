@@ -54,3 +54,23 @@ def test_outside_dev_rejected(tmp_path):
     path.write_text('{"clip_id":"test-clip"}\n')
     with pytest.raises(ValueError, match='outside dev'):
         load_rows(path, {'dev': {}}, 'revision')
+
+
+def test_derived_clip_seed_uses_base_seed_contract():
+    data = fixtures()
+    for rows in data[2].values():
+        rows[0].update(seed=123456, base_seed=42)
+    evaluate(*data)
+
+
+def test_same_oracle_candidate_is_used_at_short_horizons():
+    data = fixtures()
+    for rows in data[3].values():
+        rows[0]['trajectory'] = np.zeros((64, 2))
+        rows[0]['trajectory'][10:, 0] = 10
+        rows[1]['trajectory'] = np.zeros((64, 2))
+        rows[1]['trajectory'][:10, 0] = 1
+    records, _, _ = evaluate(*data)
+    selected = [r for r in records if r['k'] == 2 and r['stratum'] == 'all'
+                and r['method'] == 'oracle' and r['metric'] == 'ade_1s']
+    assert selected[0]['mean_m'] == 1

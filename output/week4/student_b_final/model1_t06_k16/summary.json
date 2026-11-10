@@ -1,0 +1,54 @@
+{
+  "model": "nvidia/Alpamayo-R1-10B",
+  "temperature": 0.6,
+  "headroom": [
+    {
+      "k": 1,
+      "reduction_percent": 2.263684072587979,
+      "ci95_percent": [
+        -7.857507744315159,
+        12.081151085844542
+      ]
+    },
+    {
+      "k": 2,
+      "reduction_percent": 31.091009871608588,
+      "ci95_percent": [
+        23.9598041724825,
+        37.79196147834461
+      ]
+    },
+    {
+      "k": 4,
+      "reduction_percent": 50.338940766314686,
+      "ci95_percent": [
+        45.03059568401029,
+        55.356265977485776
+      ]
+    },
+    {
+      "k": 8,
+      "reduction_percent": 62.122258664663434,
+      "ci95_percent": [
+        58.30766607041639,
+        65.71051570482041
+      ]
+    },
+    {
+      "k": 16,
+      "reduction_percent": 70.18054169555236,
+      "ci95_percent": [
+        67.00761984035326,
+        73.11766907883609
+      ]
+    }
+  ],
+  "configuration": "model1_t06_k16",
+  "matched_dev_clips": 300,
+  "requested_dev_clips": 300,
+  "saved_candidate_clips": 300,
+  "saved_default_clips": 300,
+  "scope": "full_dev",
+  "excluded_clip_ids": [],
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef"
+}

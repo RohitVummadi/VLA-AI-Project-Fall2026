@@ -16,6 +16,7 @@
 """Load data from physical_ai_av.PhysicalAIAVDatasetInterface for model inference."""
 
 from typing import Any
+from pathlib import Path
 
 import numpy as np
 import physical_ai_av
@@ -68,7 +69,8 @@ def load_physical_aiavdataset(
             - clip_id: The clip ID
     """
     if avdi is None:
-        avdi = physical_ai_av.PhysicalAIAVDatasetInterface()
+        avdi = physical_ai_av.PhysicalAIAVDatasetInterface(
+            revision=(Path(__file__).resolve().parent / 'dataset_revision.txt').read_text().strip())
 
     if camera_features is None:
         camera_features = [
