@@ -158,5 +158,13 @@
   "validation.json": {
     "bytes": 714,
     "sha256": "7c8d5160986bc3c9f6e0084fa451a442dd348179438291e62cc723e7f64741fb"
+  },
+  "shared_extractor/reviewer1.csv": {
+    "bytes": 4467,
+    "sha256": "ddad8630ed3021aa988e232661a892e6331d490e2a14e2d0c955ac255b9eeaf5"
+  },
+  "shared_extractor/Student_D_Review_Package.zip": {
+    "bytes": 14536646,
+    "sha256": "5ffab7a64b753e5c0728ef885ad148150a88e47ca187f162c8fa3757b73400a2"
   }
 }
