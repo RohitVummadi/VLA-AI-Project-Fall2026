@@ -4,7 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
-from selection.traj_intent import extract_traj_intent
+import importlib.util
+
+# Historical review diagnostics must keep the extractor that produced their labels.
+EXTRACTOR=Path("submission/week4/student-d/threshold-revision/before/selection/traj_intent.py")
+spec=importlib.util.spec_from_file_location("reviewed_extractor",EXTRACTOR)
+module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+extract_traj_intent=module.extract_traj_intent
 
 
 def build():
@@ -12,7 +19,7 @@ def build():
     output=root/'student-d/adeniyi-review'
     source=root/'student-d/gt_trajectories.npz'
     saved=np.load(source,allow_pickle=False)
-    with Path('configs/gt_intents.csv').open() as stream:
+    with Path('submission/week4/student-d/threshold-revision/before/configs/gt_intents.csv').open() as stream:
         labels={r['clip_id']:r for r in csv.DictReader(stream)}
     with Path('configs/splits/dev.csv').open() as stream:
         dev={r['clip_id'] for r in csv.DictReader(stream)}
@@ -46,7 +53,7 @@ def build():
                     'Raising only the nudge minimum to1m makes sub1m nudges UNKNOWN under the current KEEP rule (<0.5m); it does not automatically make them KEEP.',
                     'Relative acceleration and turn-speed cutoffs are diagnostic proposals, not adopted labels.',
                     'STOP means at least ten consecutive0.1s intervals below0.5m/s anywhere in the future, even when the vehicle later moves.'],
-        source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [source,Path('selection/traj_intent.py'),Path(__file__)]})
+        source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [source,EXTRACTOR,Path(__file__)]})
     (output/'diagnostics_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (root/'report-inputs/extractor_review_diagnostics.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary

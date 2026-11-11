@@ -1,15 +1,15 @@
 parameter,starting_value,final_value,reason,reviewer1_name,reviewer2_name,decision_date,affected_source_revision
-nudge_peak_min_m,.5,,,,,,
-nudge_peak_max_m,2,,,,,,
-nudge_heading_limit_deg,15,,,,,,
-lane_change_final_min_m,2,,,,,,
-lane_change_final_max_m,5,,,,,,
-lane_change_heading_limit_deg,20,,,,,,
-turn_heading_min_deg,30,,,,,,
-turn_distance_min_m,5,,,,,,
-stop_speed_below_mps,.5,,,,,,
-stop_duration_s,1,,,,,,
-deceleration_drop_min_mps,2,,,,,,
-speed_window_s,.5,,,,,,
-window_start_spacing_s,2,,,,,,
-acceleration_speed_increase_above_mps,1,,,,,,
+nudge_peak_min_m,.5,1.0,"PROPOSED, needs both reviewers' sign-off and the instructor's specification. 7 of 9 sampled nudge clips peak at 0.5-0.7 m and look like lane-position drift; only the 1.3 m and 1.4 m clips look like real shifts. Count of clips between 0.5 and 1.0 m needs the diagnostics file.",,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); change requires a new extractor revision and rerun of affected labels"
+nudge_peak_max_m,2,2,Unchanged: no sampled clip tests it.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+nudge_heading_limit_deg,15,15,Unchanged: all sampled nudge clips have heading change under 3.5 degrees.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+lane_change_final_min_m,2,2,"Unchanged: one ambiguous example (snowy road, offset still growing) is not enough to change it.",,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+lane_change_final_max_m,5,5,Unchanged: same reason.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+lane_change_heading_limit_deg,20,20,Unchanged: no evidence either way.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+turn_heading_min_deg,30,30,Unchanged: three sampled road bends meet the rule (37-47 degrees over 80-140 m at 15-23 m/s); separating bends from turns would be a new rule. Recorded as a limitation.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+turn_distance_min_m,5,5,Unchanged: same reason.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+stop_speed_below_mps,.5,.5,Unchanged: vehicles leaving a standstill meet the rule; STOP means stationary for 1 s within the window.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+stop_duration_s,1,1,Unchanged: same reason.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+deceleration_drop_min_mps,2,2,Unchanged: Student B's value and the split flags (98.9% agreement) depend on it. Gradual slowdowns missed in 3 sampled clips are recorded as a limitation.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+speed_window_s,.5,.5,Unchanged: Student B's value; same reason.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+window_start_spacing_s,2,2,Unchanged: Student B's value; same reason.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"
+acceleration_speed_increase_above_mps,1,1,Unchanged for this revision: only one sampled clip (30.2 to 31.3 m/s cruising) shows the problem. Flag a relative criterion for the next revision after counting high-speed ACCELERATE clips.,,,,"extractor sha256 3c8bda4e (labels from job 19668124, dataset 71c92e95); unchanged, no new extractor revision needed"

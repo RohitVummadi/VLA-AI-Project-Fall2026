@@ -74,6 +74,8 @@ def build(evidence, output):
     calibration=read(evidence/'calibration/summary.json')
     review_comparison=read(evidence/'adeniyi_review_comparison.json')
     review_diagnostics=read(evidence/'extractor_review_diagnostics.json')
+    threshold_revision=read(evidence/'extractor_threshold_revision.json')
+    threshold_impact=read(evidence/'extractor_threshold_evaluation_impact.json')
     gt=read(evidence/'gt_status.json')
     probe=read(evidence/'input-probe/input_check.json')
     baseline=read(evidence/'model1_k1_baseline_summary.json')
@@ -123,7 +125,7 @@ def build(evidence, output):
             if row['figure']!=row['clip_id']+'.png' or Path(row['figure']).name!=row['figure']:
                 raise ValueError('Invalid review figure path')
             image(review_folder/row['figure'],width=480)
-            para(f"{row['group']}: provisional {row['provisional_long']} / {row['provisional_lat']}")
+            para(f"{row['group']}: original review labels {row['provisional_long']} / {row['provisional_lat']} (0.5m source revision)" if threshold_revision else f"{row['group']}: provisional {row['provisional_long']} / {row['provisional_lat']}")
     para('Project 5: Week 4 Combined Report','Title')
     para('DRAFT: human validation and any unfinished experiments remain pending.','Heading2')
     para('Assigned task owners are named below. Recorded new Palmetto runs were executed under rvummad; unmerged teammate work is credited separately. This is a progress snapshot, not the final November 11 submission.')
@@ -233,7 +235,7 @@ def build(evidence, output):
         para('This is the requested 300-dev K1/T0.6 baseline, not a headroom or cross-model comparison. Only 300 dev futures were evaluated; the 1000 test futures were excluded from performance metrics. Source: model1_k1_baseline_summary.json, with raw run records and input/source hashes.')
         para(threshold_text(baseline['failure_threshold_proposal']))
     if owen_summaries:
-        para('The following selector tables preserve the earlier team evaluation and its recorded random draws and difference intervals. Owen’s accepted headroom tables above use his own random draws and paired bootstrap; the accepted oracle reduction interval is used below. These are separate producing analyses, not contradictory coverage counts.')
+        para('The following selector tables were rerun offline on all300 complete original-model dev clips using the1.0m extractor revision, frozen parser and2.95m failure rule. Owen’s accepted headroom tables use his own random draws and bootstrap; oracle/default trajectory errors do not depend on this extractor change. Earlier selector outputs are archived separately.')
     for path in sorted(evidence.glob('selection_*.json')):
         result=read(path)
         if result['clips']!=300:raise ValueError('Selection results must cover all 300 dev clips')
@@ -346,6 +348,21 @@ def build(evidence, output):
     para('Student D: Adeniyi and Owen, extractor','Heading1')
     para('Source: scripts/extract_gt_intents.py, selection/traj_intent.py and scripts/calibrate_extractor.py, PR11. Adeniyi PR12 supplies an unmerged exporter and draft with a different nudge policy; it was reviewed and not substituted for the instructor policy.')
     para('Ground-truth export: '+('Pending' if gt is None else f"{gt['successful_clips']} / {gt['requested_clips']} clips; status {gt['status']}"))
+    if threshold_revision:
+        para('Applied Student D threshold revision', 'Heading2')
+        para('On November 11, the user instructed us to apply Student D’s supplied threshold_decisions CSV. The nudge minimum changes from0.5m to1.0m. All13 other listed settings remain unchanged. Both reviewer names and the decision date remain blank in the original CSV; no joint reviewer or instructor sign-off is claimed. User authorization is recorded separately from those missing approvals.')
+        table([['Effect','Previous0.5m revision','Applied1.0m revision'],
+               ['NUDGE_LEFT',140,threshold_revision['lat_histogram']['NUDGE_LEFT']],
+               ['NUDGE_RIGHT',166,threshold_revision['lat_histogram']['NUDGE_RIGHT']],
+               ['UNKNOWN',267,threshold_revision['lat_histogram']['UNKNOWN']],
+               ['KEEP',383,threshold_revision['lat_histogram']['KEEP']],
+               ['Changed clip labels','Not applicable',str(threshold_revision['changed_labels'])+' /1300'],
+               ['Changed review examples','Original review retained',str(threshold_revision['changed_review_examples'])+' /30']],[180,160,160])
+        para('Only162 lateral labels changed:47 dev and115 test, all NUDGE to UNKNOWN. KEEP still requires peak offset below0.5m, so the0.5m-to-below1m gap is UNKNOWN. No longitudinal, TURN or LANE_CHANGE label changed. Consequently both split-flag consistency rates remain98.9231% TURN-only and87% including lane changes. All1300 saved futures were re-extracted; test futures were used only for the assigned extractor validation, not model performance or threshold search.')
+        if threshold_impact:
+            para(f"Offline original-model K16/T0.6 rerun: V0 and V1 selected samples are unchanged; V2 changes {threshold_impact['changed_selected_samples']['V2']}/300 selections. V2 mean ADE@6.4s changes from {threshold_impact['selection_ade_before']['V2']:.4f}m to {threshold_impact['selection_ade_after']['V2']:.4f}m. Default field agreement changes from {threshold_impact['default_mean_field_agreement_before']:.4f} to {threshold_impact['default_mean_field_agreement_after']:.4f}. Confidence, STOP-motion and collision summaries below were recomputed. The2.95m failure rule remains fixed. No model inference was added; incomplete model1.5 runs remain excluded from full-dev claims.")
+        para('The current class histograms below use the applied revision. Review judgments, comparison tables and30 camera plots retain their original0.5m source labels, so the supplied judgments are never reassigned to new labels. Seven reviewed clip labels changed and need renewed human confirmation. Earlier labels, selector results and report are preserved in student-d/threshold-revision/before. Exact new labels, changed IDs and source hashes accompany the revision record.')
+
     if calibration:
         para('Longitudinal histogram: '+json.dumps(calibration['long_histogram'],sort_keys=True))
         para('Lateral histogram: '+json.dumps(calibration['lat_histogram'],sort_keys=True))
@@ -382,17 +399,17 @@ def build(evidence, output):
                 rows.append([item['clip_id'][:8],dimensions,item['reason_from_document']])
         table(rows,[70,100,330])
         para('The clear no judgments concern gradual slowing labeled MAINTAIN, small drifts labeled NUDGE, a highway speed increase labeled ACCELERATE, and a gentle bend labeled UNKNOWN. Other uncertain cases concern starting from rest, curves versus turns and lane changes, and limited scene visibility. A single frame and geometric plots cannot establish driver intent.')
-        para('Proposed decisions remain open', 'Heading2')
+        para('CSV settings applied and remaining proposals', 'Heading2')
         table([['Proposal','Current disposition'],
-               ['Raise minimum nudge peak from 0.5m to1.0m','Discussion only; instructor specification and joint decision required.'],
+               ['Raise minimum nudge peak from 0.5m to1.0m','Applied on explicit user instruction. Joint reviewer/instructor sign-off remains unrecorded.'],
                ['Relative acceleration cutoff, max(1m/s,10% of current speed)','Diagnostic only; no change to the frozen extractor.'],
                ['Treat gentle curves as KEEP instead of UNKNOWN; distinguish curves from turns','New semantic rules requiring agreement and fresh validation.'],
-               ['STOP, deceleration, lane-change and other thresholds','No final signed decisions supplied; current rules retained.']],[240,260])
-        para('STOP means at least1s below0.5m/s anywhere in the future, including vehicles that later move. The0.5s deceleration windows spaced2s apart can miss gradual slowing. Raising only the nudge minimum makes sub1m nudges UNKNOWN, not KEEP: KEEP still requires peak offset below0.5m.')
+               ['STOP, deceleration, lane-change and other13 CSV settings','Applied as unchanged values from the CSV; names/date remain blank.']],[240,260])
+        para('STOP means at least1s below0.5m/s anywhere in the future, including vehicles that later move. The0.5s deceleration windows spaced2s apart can miss gradual slowing. The applied nudge change makes sub1m former nudges UNKNOWN, not KEEP: KEEP still requires peak offset below0.5m.')
         para('Original files remain unchanged in submission/week4/student-d/adeniyi-review. All30 judgments were repaired from damaged CSV quoting and checked against the DOCX. Working reasons and attributed name/date come from that document. The original CSV hash is stale; no final labels were invented.')
     if review_diagnostics:
         para('Saved-future diagnostics for review concerns', 'Heading2')
-        para('Exact saved futures reproduce all1300 archived labels. These descriptive counts use recorded speeds and separate dev/test clips. Test futures are used only for the assigned extractor validation, without threshold tuning or model test evaluation.')
+        para('These historical review diagnostics reproduce the1300 source labels using the archived0.5m extractor, not the applied1.0m revision. The descriptive counts use recorded speeds and separate dev/test clips. Test futures are used only for the assigned extractor validation, without threshold tuning or model test evaluation.')
         rows=[['Diagnostic flag','Dev /300','Test /1000','All /1300','Review /30']]
         for key,label in [('nudge_peak_below_1m','NUDGE with peak0.5m to below1m'),
                           ('maintain_with_net_speed_drop_at_least_2mps','MAINTAIN with net speed drop at least2m/s'),
@@ -401,7 +418,7 @@ def build(evidence, output):
                           ('stop_with_final_speed_at_least_half_mps','STOP with final speed at least0.5m/s')]:
             rows.append([label,*[review_diagnostics['cohorts'][name][key] for name in ['dev','test','all_exported','reviewed_30']]])
         table(rows,[260,60,60,60,60])
-        para('162/306 NUDGE labels fall below1m. Flags overlap and do not establish errors or distinguish curves from turns. Current rules and labels remain unchanged; no GPU run occurred. Per-clip diagnostics and proposals are preserved.')
+        para('162/306 NUDGE labels fall below1m. Flags overlap and do not establish errors or distinguish curves from turns. The user-directed revision above supersedes the nudge labels; the other proposals remain unadopted. No GPU run occurred. Historical per-clip diagnostics are preserved.')
     if not review_comparison:
         para('Limitations: provisional geometric labels require two independent human reviews and documented threshold decisions.')
     review_pages(review_main,'Extractor review examples: 12 in main text')

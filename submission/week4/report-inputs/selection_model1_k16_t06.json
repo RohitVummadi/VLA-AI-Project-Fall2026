@@ -77698,12 +77698,12 @@
       "fde_6.4s": 4.410244871198392
     },
     "V2": {
-      "ade_1s": 0.04020542118451941,
-      "fde_1s": 0.10262322723012363,
-      "ade_3s": 0.3310047384389469,
-      "fde_3s": 0.9490466837748401,
-      "ade_6.4s": 1.4985302326686383,
-      "fde_6.4s": 4.50890739166565
+      "ade_1s": 0.04010919189070779,
+      "fde_1s": 0.10237434563466292,
+      "ade_3s": 0.33120093390622424,
+      "fde_3s": 0.9519923511072506,
+      "ade_6.4s": 1.5114388507308438,
+      "fde_6.4s": 4.56163712281401
     }
   },
   "selection_strata": {
@@ -77751,7 +77751,7 @@
               "ci_upper": -1.0023784292906215
             }
           },
-          "mean_field_agreement": 0.4633333333333333,
+          "mean_field_agreement": 0.45,
           "text_stop_clips": 28,
           "says_stop_but_not_extracted_stop_rate": 0.32142857142857145
         },
@@ -77796,52 +77796,52 @@
               "ci_upper": -1.020017787531288
             }
           },
-          "mean_field_agreement": 0.44333333333333336,
+          "mean_field_agreement": 0.43666666666666665,
           "text_stop_clips": 29,
           "says_stop_but_not_extracted_stop_rate": 0.3793103448275862
         },
         "V2": {
           "metrics": {
-            "ade_1s": 0.04020542118451941,
-            "fde_1s": 0.10262322723012363,
-            "ade_3s": 0.3310047384389469,
-            "fde_3s": 0.9490466837748401,
-            "ade_6.4s": 1.4985302326686383,
-            "fde_6.4s": 4.50890739166565
+            "ade_1s": 0.04010919189070779,
+            "fde_1s": 0.10237434563466292,
+            "ade_3s": 0.33120093390622424,
+            "fde_3s": 0.9519923511072506,
+            "ade_6.4s": 1.5114388507308438,
+            "fde_6.4s": 4.56163712281401
           },
           "paired_minus_default_95ci": {
             "ade_1s": {
-              "mean_difference": -0.00665532809209323,
-              "ci_lower": -0.010150429301524213,
-              "ci_upper": -0.0035992404353671625
+              "mean_difference": -0.006751557385904846,
+              "ci_lower": -0.010244564276826846,
+              "ci_upper": -0.003717863896135708
             },
             "fde_1s": {
-              "mean_difference": -0.020144278544160385,
-              "ci_lower": -0.02988998864609559,
-              "ci_upper": -0.011365710562042068
+              "mean_difference": -0.020393160139621093,
+              "ci_lower": -0.029932354915786916,
+              "ci_upper": -0.011729462047645682
             },
             "ade_3s": {
-              "mean_difference": -0.08906364657708991,
-              "ci_lower": -0.12296656988898565,
-              "ci_upper": -0.05542484900260461
+              "mean_difference": -0.08886745110981259,
+              "ci_lower": -0.12296331987367572,
+              "ci_upper": -0.05522560863564327
             },
             "fde_3s": {
-              "mean_difference": -0.28535924089918785,
-              "ci_lower": -0.39498999006595886,
-              "ci_upper": -0.171646721269663
+              "mean_difference": -0.2824135735667774,
+              "ci_lower": -0.3916065755007016,
+              "ci_upper": -0.16975636530689134
             },
             "ade_6.4s": {
-              "mean_difference": -0.47196400505997105,
-              "ci_lower": -0.6332493436806558,
-              "ci_upper": -0.30685397141870296
+              "mean_difference": -0.4590553869977657,
+              "ci_lower": -0.6289350341358725,
+              "ci_upper": -0.28823945354981606
             },
             "fde_6.4s": {
-              "mean_difference": -1.439948448443377,
-              "ci_lower": -2.00053685337538,
-              "ci_upper": -0.9251230596490423
+              "mean_difference": -1.387218717295017,
+              "ci_lower": -1.9640664280239861,
+              "ci_upper": -0.8384108299038274
             }
           },
-          "mean_field_agreement": 0.49416666666666664,
+          "mean_field_agreement": 0.4891666666666667,
           "text_stop_clips": 32,
           "says_stop_but_not_extracted_stop_rate": 0.375
         }
@@ -77891,7 +77891,7 @@
               "ci_upper": -1.1472463617837254
             }
           },
-          "mean_field_agreement": 0.5916666666666667,
+          "mean_field_agreement": 0.575,
           "text_stop_clips": 25,
           "says_stop_but_not_extracted_stop_rate": 0.24
         },
@@ -77936,7 +77936,7 @@
               "ci_upper": -1.1956215597697586
             }
           },
-          "mean_field_agreement": 0.6,
+          "mean_field_agreement": 0.5833333333333334,
           "text_stop_clips": 26,
           "says_stop_but_not_extracted_stop_rate": 0.3076923076923077
         },
@@ -77981,7 +77981,7 @@
               "ci_upper": -1.2543010660246408
             }
           },
-          "mean_field_agreement": 0.6416666666666667,
+          "mean_field_agreement": 0.625,
           "text_stop_clips": 29,
           "says_stop_but_not_extracted_stop_rate": 0.3103448275862069
         }
@@ -78031,7 +78031,7 @@
               "ci_upper": 0.3870348332243331
             }
           },
-          "mean_field_agreement": 0.4666666666666667,
+          "mean_field_agreement": 0.4444444444444444,
           "text_stop_clips": 1,
           "says_stop_but_not_extracted_stop_rate": 1.0
         },
@@ -78082,43 +78082,43 @@
         },
         "V2": {
           "metrics": {
-            "ade_1s": 0.07008508480743332,
-            "fde_1s": 0.1852977517378737,
-            "ade_3s": 0.5188947055560857,
-            "fde_3s": 1.2996819672319533,
-            "ade_6.4s": 1.8968494709939436,
-            "fde_6.4s": 5.602501825336043
+            "ade_1s": 0.06944990928228072,
+            "fde_1s": 0.18363840837958903,
+            "ade_3s": 0.5202215587478516,
+            "fde_3s": 1.3191654990403974,
+            "ade_6.4s": 1.9821929962101916,
+            "fde_6.4s": 5.949929067889325
           },
           "paired_minus_default_95ci": {
             "ade_1s": {
-              "mean_difference": -0.0025829595052595344,
-              "ci_lower": -0.012904994488847575,
-              "ci_upper": 0.00879000591469853
+              "mean_difference": -0.003218135030412138,
+              "ci_lower": -0.013335830803464895,
+              "ci_upper": 0.007555972718443926
             },
             "fde_1s": {
-              "mean_difference": -0.007718992760920113,
-              "ci_lower": -0.039129872861438854,
-              "ci_upper": 0.025978053021184604
+              "mean_difference": -0.00937833611920479,
+              "ci_lower": -0.03937447879754877,
+              "ci_upper": 0.023923984190778576
             },
             "ade_3s": {
-              "mean_difference": -0.1049194880386452,
-              "ci_lower": -0.20880346416720827,
-              "ci_upper": 0.01092551148371834
+              "mean_difference": -0.10359263484687943,
+              "ci_lower": -0.20871302172743725,
+              "ci_upper": 0.013797584793854845
             },
             "fde_3s": {
-              "mean_difference": -0.40099583195031824,
-              "ci_lower": -0.7124050551190994,
-              "ci_upper": -0.07834062961259919
+              "mean_difference": -0.38151230014187404,
+              "ci_lower": -0.7092600724164702,
+              "ci_upper": -0.027469538333584762
             },
             "ade_6.4s": {
-              "mean_difference": -0.3246272273120231,
-              "ci_lower": -0.8139487342946162,
-              "ci_upper": 0.16023823226494208
+              "mean_difference": -0.2392837020957748,
+              "ci_lower": -0.7701787907253649,
+              "ci_upper": 0.2981301648278191
             },
             "fde_6.4s": {
-              "mean_difference": -0.6413017968460268,
-              "ci_lower": -2.3084161626062403,
-              "ci_upper": 1.113341073514229
+              "mean_difference": -0.2938745542927457,
+              "ci_lower": -2.017998273750005,
+              "ci_upper": 1.5488291572396238
             }
           },
           "mean_field_agreement": 0.4777777777777778,
@@ -78171,7 +78171,7 @@
               "ci_upper": -0.831916985998266
             }
           },
-          "mean_field_agreement": 0.4230769230769231,
+          "mean_field_agreement": 0.4128205128205128,
           "text_stop_clips": 2,
           "says_stop_but_not_extracted_stop_rate": 1.0
         },
@@ -78216,60 +78216,60 @@
               "ci_upper": -0.8207793922739793
             }
           },
-          "mean_field_agreement": 0.4076923076923077,
+          "mean_field_agreement": 0.4025641025641026,
           "text_stop_clips": 1,
           "says_stop_but_not_extracted_stop_rate": 1.0
         },
         "V2": {
           "metrics": {
-            "ade_1s": 0.03698151678209504,
-            "fde_1s": 0.09297028146707165,
-            "ade_3s": 0.3177174626009026,
-            "fde_3s": 0.943523695846195,
-            "ade_6.4s": 1.4701474386159297,
-            "fde_6.4s": 4.3137244404641235
+            "ade_1s": 0.036980050682035456,
+            "fde_1s": 0.09297031209519778,
+            "ade_3s": 0.3177131048909218,
+            "fde_3s": 0.9435592920941086,
+            "ade_6.4s": 1.4703121913540345,
+            "fde_6.4s": 4.314671586256996
           },
           "paired_minus_default_95ci": {
             "ade_1s": {
-              "mean_difference": -0.006600358196230757,
-              "ci_lower": -0.010659329219537429,
-              "ci_upper": -0.002861976327224715
+              "mean_difference": -0.006601824296290334,
+              "ci_lower": -0.010659365872038917,
+              "ci_upper": -0.002868655086924374
             },
             "fde_1s": {
-              "mean_difference": -0.020380129377088937,
-              "ci_lower": -0.030551248080244793,
-              "ci_upper": -0.009835013036494282
+              "mean_difference": -0.020380098748962787,
+              "ci_lower": -0.030551186058289336,
+              "ci_upper": -0.00983501073938482
             },
             "ade_3s": {
-              "mean_difference": -0.07908502143159105,
-              "ci_lower": -0.11547010057604158,
-              "ci_upper": -0.04335101792368819
+              "mean_difference": -0.0790893791415719,
+              "ci_lower": -0.11548317370598413,
+              "ci_upper": -0.04335537563366903
             },
             "fde_3s": {
-              "mean_difference": -0.23674382383899134,
-              "ci_lower": -0.3546502262246988,
-              "ci_upper": -0.1193586799602971
+              "mean_difference": -0.2367082275910777,
+              "ci_lower": -0.35457992363506946,
+              "ci_upper": -0.11935779005409927
             },
             "ade_6.4s": {
-              "mean_difference": -0.41074973410760124,
-              "ci_lower": -0.6018011801866708,
-              "ci_upper": -0.236552163679536
+              "mean_difference": -0.4105849813694966,
+              "ci_lower": -0.6016405462670188,
+              "ci_upper": -0.23653980722417814
             },
             "fde_6.4s": {
-              "mean_difference": -1.2924078837904553,
-              "ci_lower": -1.9077692502507075,
-              "ci_upper": -0.7276733684177127
+              "mean_difference": -1.2914607379975818,
+              "ci_lower": -1.9067984258130117,
+              "ci_upper": -0.727626011128069
             }
           },
-          "mean_field_agreement": 0.45256410256410257,
+          "mean_field_agreement": 0.45,
           "text_stop_clips": 1,
           "says_stop_but_not_extracted_stop_rate": 1.0
         }
       }
     }
   },
-  "candidate_mean_field_agreement": 0.43515625,
-  "default_mean_field_agreement": 0.4425,
+  "candidate_mean_field_agreement": 0.4253645833333333,
+  "default_mean_field_agreement": 0.43416666666666665,
   "default_says_stop_but_not_extracted_stop": {
     "text_stop_clips": 29,
     "non_stop_clips": 11,
@@ -78404,210 +78404,210 @@
       },
       {
         "confidence_threshold": 0.625,
-        "retained_clips": 50,
-        "coverage": 0.16666666666666666,
-        "selected_failure_risk": 0.12,
-        "selected_mean_ade_m": 1.4946299070926787,
+        "retained_clips": 49,
+        "coverage": 0.16333333333333333,
+        "selected_failure_risk": 0.10204081632653061,
+        "selected_mean_ade_m": 1.4309408194484536,
         "fallback_failure_rate": 0.19,
-        "fallback_mean_ade_m": 1.9109081097676888
+        "fallback_mean_ade_m": 1.914622283785233
       },
       {
         "confidence_threshold": 0.59375,
-        "retained_clips": 52,
-        "coverage": 0.17333333333333334,
-        "selected_failure_risk": 0.11538461538461539,
-        "selected_mean_ade_m": 1.4665050320982596,
+        "retained_clips": 51,
+        "coverage": 0.17,
+        "selected_failure_risk": 0.09803921568627451,
+        "selected_mean_ade_m": 1.404762087597055,
         "fallback_failure_rate": 0.19,
-        "fallback_mean_ade_m": 1.910673553604169
+        "fallback_mean_ade_m": 1.9143877276217134
       },
       {
         "confidence_threshold": 0.5625,
-        "retained_clips": 61,
-        "coverage": 0.20333333333333334,
-        "selected_failure_risk": 0.09836065573770492,
-        "selected_mean_ade_m": 1.4375321097669294,
+        "retained_clips": 60,
+        "coverage": 0.2,
+        "selected_failure_risk": 0.08333333333333333,
+        "selected_mean_ade_m": 1.3845677249020498,
         "fallback_failure_rate": 0.18,
-        "fallback_mean_ade_m": 1.8921833410119038
+        "fallback_mean_ade_m": 1.8958975150294484
       },
       {
         "confidence_threshold": 0.53125,
-        "retained_clips": 66,
-        "coverage": 0.22,
-        "selected_failure_risk": 0.10606060606060606,
-        "selected_mean_ade_m": 1.4293884274821942,
+        "retained_clips": 65,
+        "coverage": 0.21666666666666667,
+        "selected_failure_risk": 0.09230769230769231,
+        "selected_mean_ade_m": 1.3803729386486943,
         "fallback_failure_rate": 0.18,
-        "fallback_mean_ade_m": 1.8895842352126704
+        "fallback_mean_ade_m": 1.893298409230215
       },
       {
         "confidence_threshold": 0.5,
-        "retained_clips": 126,
-        "coverage": 0.42,
-        "selected_failure_risk": 0.09523809523809523,
-        "selected_mean_ade_m": 1.4676938183885948,
+        "retained_clips": 125,
+        "coverage": 0.4166666666666667,
+        "selected_failure_risk": 0.088,
+        "selected_mean_ade_m": 1.4425122073224261,
         "fallback_failure_rate": 0.15666666666666668,
-        "fallback_mean_ade_m": 1.7797419033017772
+        "fallback_mean_ade_m": 1.7834560773193213
       },
       {
         "confidence_threshold": 0.46875,
-        "retained_clips": 140,
-        "coverage": 0.4666666666666667,
-        "selected_failure_risk": 0.1,
-        "selected_mean_ade_m": 1.4660719279722023,
+        "retained_clips": 139,
+        "coverage": 0.4633333333333333,
+        "selected_failure_risk": 0.09352517985611511,
+        "selected_mean_ade_m": 1.4434149260032276,
         "fallback_failure_rate": 0.15666666666666668,
-        "fallback_mean_ade_m": 1.7575484446151104
+        "fallback_mean_ade_m": 1.761262618632655
       },
       {
         "confidence_threshold": 0.4375,
-        "retained_clips": 156,
-        "coverage": 0.52,
-        "selected_failure_risk": 0.10256410256410256,
-        "selected_mean_ade_m": 1.4745459556316314,
+        "retained_clips": 155,
+        "coverage": 0.5166666666666667,
+        "selected_failure_risk": 0.0967741935483871,
+        "selected_mean_ade_m": 1.4542824121088693,
         "fallback_failure_rate": 0.15333333333333332,
-        "fallback_mean_ade_m": 1.729206707202919
+        "fallback_mean_ade_m": 1.7329208812204635
       },
       {
         "confidence_threshold": 0.40625,
-        "retained_clips": 168,
-        "coverage": 0.56,
-        "selected_failure_risk": 0.09523809523809523,
-        "selected_mean_ade_m": 1.451846705099754,
+        "retained_clips": 167,
+        "coverage": 0.5566666666666666,
+        "selected_failure_risk": 0.08982035928143713,
+        "selected_mean_ade_m": 1.4329033009287362,
         "fallback_failure_rate": 0.14,
-        "fallback_mean_ade_m": 1.6767500929648695
+        "fallback_mean_ade_m": 1.680464266982414
       },
       {
         "confidence_threshold": 0.375,
-        "retained_clips": 179,
-        "coverage": 0.5966666666666667,
-        "selected_failure_risk": 0.09497206703910614,
-        "selected_mean_ade_m": 1.440870894177151,
+        "retained_clips": 175,
+        "coverage": 0.5833333333333334,
+        "selected_failure_risk": 0.09142857142857143,
+        "selected_mean_ade_m": 1.4303657894101474,
         "fallback_failure_rate": 0.14333333333333334,
-        "fallback_mean_ade_m": 1.6710670508690937
+        "fallback_mean_ade_m": 1.6841473603826784
       },
       {
         "confidence_threshold": 0.34375,
-        "retained_clips": 184,
-        "coverage": 0.6133333333333333,
-        "selected_failure_risk": 0.09239130434782608,
-        "selected_mean_ade_m": 1.4352742163730359,
+        "retained_clips": 180,
+        "coverage": 0.6,
+        "selected_failure_risk": 0.08888888888888889,
+        "selected_mean_ade_m": 1.4249365494539126,
         "fallback_failure_rate": 0.13666666666666666,
-        "fallback_mean_ade_m": 1.6456972075700984
+        "fallback_mean_ade_m": 1.6587775170836834
       },
       {
         "confidence_threshold": 0.3125,
-        "retained_clips": 194,
-        "coverage": 0.6466666666666666,
-        "selected_failure_risk": 0.08762886597938144,
-        "selected_mean_ade_m": 1.4192795309073258,
+        "retained_clips": 190,
+        "coverage": 0.6333333333333333,
+        "selected_failure_risk": 0.08421052631578947,
+        "selected_mean_ade_m": 1.4144990012897343,
         "fallback_failure_rate": 0.13,
-        "fallback_mean_ade_m": 1.61829537305986
+        "fallback_mean_ade_m": 1.6297573408591541
       },
       {
         "confidence_threshold": 0.28125,
-        "retained_clips": 203,
-        "coverage": 0.6766666666666666,
-        "selected_failure_risk": 0.08866995073891626,
-        "selected_mean_ade_m": 1.4205762272639626,
+        "retained_clips": 199,
+        "coverage": 0.6633333333333333,
+        "selected_failure_risk": 0.08542713567839195,
+        "selected_mean_ade_m": 1.4160379667518228,
         "fallback_failure_rate": 0.12333333333333334,
-        "fallback_mean_ade_m": 1.5879611108514036
+        "fallback_mean_ade_m": 1.5994230786506975
       },
       {
         "confidence_threshold": 0.25,
-        "retained_clips": 211,
-        "coverage": 0.7033333333333334,
-        "selected_failure_risk": 0.0947867298578199,
-        "selected_mean_ade_m": 1.4384675802998044,
+        "retained_clips": 206,
+        "coverage": 0.6866666666666666,
+        "selected_failure_risk": 0.09223300970873786,
+        "selected_mean_ade_m": 1.4346493488856842,
         "fallback_failure_rate": 0.12,
-        "fallback_mean_ade_m": 1.5760505867262515
+        "fallback_mean_ade_m": 1.5859969901979172
       },
       {
         "confidence_threshold": 0.21875,
-        "retained_clips": 216,
-        "coverage": 0.72,
-        "selected_failure_risk": 0.09259259259259259,
-        "selected_mean_ade_m": 1.4238582369806974,
+        "retained_clips": 211,
+        "coverage": 0.7033333333333334,
+        "selected_failure_risk": 0.09004739336492891,
+        "selected_mean_ade_m": 1.4197842920143264,
         "fallback_failure_rate": 0.11666666666666667,
-        "fallback_mean_ade_m": 1.5712783932429557
+        "fallback_mean_ade_m": 1.5812247967146216
       },
       {
         "confidence_threshold": 0.203125,
-        "retained_clips": 217,
-        "coverage": 0.7233333333333334,
-        "selected_failure_risk": 0.0967741935483871,
-        "selected_mean_ade_m": 1.439731454175417,
+        "retained_clips": 212,
+        "coverage": 0.7066666666666667,
+        "selected_failure_risk": 0.09433962264150944,
+        "selected_mean_ade_m": 1.4360510942606497,
         "fallback_failure_rate": 0.11666666666666667,
-        "fallback_mean_ade_m": 1.56398053211126
+        "fallback_mean_ade_m": 1.5739269355829262
       },
       {
         "confidence_threshold": 0.1875,
-        "retained_clips": 229,
-        "coverage": 0.7633333333333333,
-        "selected_failure_risk": 0.09606986899563319,
-        "selected_mean_ade_m": 1.4446005919451652,
+        "retained_clips": 224,
+        "coverage": 0.7466666666666667,
+        "selected_failure_risk": 0.09821428571428571,
+        "selected_mean_ade_m": 1.4604058904141533,
         "fallback_failure_rate": 0.11666666666666667,
-        "fallback_mean_ade_m": 1.556186753942383
+        "fallback_mean_ade_m": 1.5639808324964826
       },
       {
         "confidence_threshold": 0.15625,
-        "retained_clips": 233,
-        "coverage": 0.7766666666666666,
-        "selected_failure_risk": 0.0944206008583691,
-        "selected_mean_ade_m": 1.4286663312468473,
+        "retained_clips": 228,
+        "coverage": 0.76,
+        "selected_failure_risk": 0.09649122807017543,
+        "selected_mean_ade_m": 1.4438449082361533,
         "fallback_failure_rate": 0.11666666666666667,
-        "fallback_mean_ade_m": 1.55664171179498
+        "fallback_mean_ade_m": 1.56443579034908
       },
       {
         "confidence_threshold": 0.140625,
-        "retained_clips": 234,
-        "coverage": 0.78,
-        "selected_failure_risk": 0.09401709401709402,
-        "selected_mean_ade_m": 1.4293305227073818,
+        "retained_clips": 229,
+        "coverage": 0.7633333333333333,
+        "selected_failure_risk": 0.09606986899563319,
+        "selected_mean_ade_m": 1.444457319698056,
         "fallback_failure_rate": 0.11666666666666667,
-        "fallback_mean_ade_m": 1.5595507488726428
+        "fallback_mean_ade_m": 1.5673448274267423
       },
       {
         "confidence_threshold": 0.125,
-        "retained_clips": 248,
-        "coverage": 0.8266666666666667,
-        "selected_failure_risk": 0.10483870967741936,
-        "selected_mean_ade_m": 1.47290425200771,
-        "fallback_failure_rate": 0.11666666666666667,
-        "fallback_mean_ade_m": 1.5432300346861823
+        "retained_clips": 244,
+        "coverage": 0.8133333333333334,
+        "selected_failure_risk": 0.10245901639344263,
+        "selected_mean_ade_m": 1.4729334853099965,
+        "fallback_failure_rate": 0.11333333333333333,
+        "fallback_mean_ade_m": 1.5471584912934064
       },
       {
         "confidence_threshold": 0.09375,
-        "retained_clips": 255,
-        "coverage": 0.85,
-        "selected_failure_risk": 0.10980392156862745,
-        "selected_mean_ade_m": 1.4814162539950333,
-        "fallback_failure_rate": 0.12,
-        "fallback_mean_ade_m": 1.5405177504382777
+        "retained_clips": 251,
+        "coverage": 0.8366666666666667,
+        "selected_failure_risk": 0.10756972111553785,
+        "selected_mean_ade_m": 1.481580321460002,
+        "fallback_failure_rate": 0.11666666666666667,
+        "fallback_mean_ade_m": 1.544446207045502
       },
       {
         "confidence_threshold": 0.0625,
-        "retained_clips": 270,
-        "coverage": 0.9,
-        "selected_failure_risk": 0.11481481481481481,
-        "selected_mean_ade_m": 1.4960274237414224,
-        "fallback_failure_rate": 0.12,
-        "fallback_mean_ade_m": 1.5493812068357726
+        "retained_clips": 264,
+        "coverage": 0.88,
+        "selected_failure_risk": 0.11363636363636363,
+        "selected_mean_ade_m": 1.5037201417989847,
+        "fallback_failure_rate": 0.11666666666666667,
+        "fallback_mean_ade_m": 1.555963295907939
       },
       {
         "confidence_threshold": 0.03125,
-        "retained_clips": 276,
-        "coverage": 0.92,
-        "selected_failure_risk": 0.11594202898550725,
-        "selected_mean_ade_m": 1.5134968430051718,
-        "fallback_failure_rate": 0.12,
-        "fallback_mean_ade_m": 1.5471970458208486
+        "retained_clips": 271,
+        "coverage": 0.9033333333333333,
+        "selected_failure_risk": 0.11439114391143912,
+        "selected_mean_ade_m": 1.517043031578415,
+        "fallback_failure_rate": 0.11666666666666667,
+        "fallback_mean_ade_m": 1.5524197645775535
       },
       {
         "confidence_threshold": 0.0,
         "retained_clips": 300,
         "coverage": 1.0,
-        "selected_failure_risk": 0.11,
-        "selected_mean_ade_m": 1.4985302326686383,
-        "fallback_failure_rate": 0.11,
-        "fallback_mean_ade_m": 1.4985302326686383
+        "selected_failure_risk": 0.11333333333333333,
+        "selected_mean_ade_m": 1.5114388507308438,
+        "fallback_failure_rate": 0.11333333333333333,
+        "fallback_mean_ade_m": 1.5114388507308438
       }
     ],
     "note": "Dev diagnostic. No operating confidence threshold or safety guarantee is established."
@@ -78860,7 +78860,7 @@
             "UNSPECIFIED",
             "LANE_CHANGE_RIGHT"
           ],
-          "q": 0.375,
+          "q": 0.3125,
           "stability": 1.0,
           "group_size": 12,
           "mean_ade_to_group_m": 1.8117023003537474,
@@ -78987,7 +78987,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -79030,7 +79030,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -79259,7 +79259,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 17.20936097265687,
-              "max_speed_drop_mps": 0.21203468971386386,
+              "max_speed_drop_mps": 0.2120346897138603,
               "distance_traveled_m": 111.25903363119181,
               "stopped_for_1s": false,
               "final_speed_mps": 17.20936097265687,
@@ -79301,7 +79301,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 17.20936097265687,
-              "max_speed_drop_mps": 0.21203468971386386,
+              "max_speed_drop_mps": 0.2120346897138603,
               "distance_traveled_m": 111.25903363119181,
               "stopped_for_1s": false,
               "final_speed_mps": 17.20936097265687,
@@ -79343,7 +79343,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 17.20936097265687,
-              "max_speed_drop_mps": 0.21203468971386386,
+              "max_speed_drop_mps": 0.2120346897138603,
               "distance_traveled_m": 111.25903363119181,
               "stopped_for_1s": false,
               "final_speed_mps": 17.20936097265687,
@@ -79563,7 +79563,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -79606,7 +79606,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -79649,7 +79649,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -79881,7 +79881,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.8442591428856813e-05,
-              "max_speed_drop_mps": 0.008919792249836498,
+              "max_speed_drop_mps": 0.008919792249836496,
               "distance_traveled_m": 4.679734601401866,
               "stopped_for_1s": true,
               "final_speed_mps": 4.261228790642022,
@@ -79923,7 +79923,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.00013874006072001066,
-              "max_speed_drop_mps": 0.000958815217010911,
+              "max_speed_drop_mps": 0.0009588152170109101,
               "distance_traveled_m": 1.8608156397421578,
               "stopped_for_1s": true,
               "final_speed_mps": 2.601492480567109,
@@ -79965,7 +79965,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.00013874006072001066,
-              "max_speed_drop_mps": 0.000958815217010911,
+              "max_speed_drop_mps": 0.0009588152170109101,
               "distance_traveled_m": 1.8608156397421578,
               "stopped_for_1s": true,
               "final_speed_mps": 2.601492480567109,
@@ -80652,7 +80652,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -80695,7 +80695,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -80738,7 +80738,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -81116,7 +81116,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -81158,7 +81158,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -81200,7 +81200,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -81890,7 +81890,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -81933,7 +81933,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -81976,7 +81976,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -82201,7 +82201,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -82244,7 +82244,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -82287,7 +82287,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -82511,7 +82511,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -82526,7 +82526,7 @@
               "peak_signed_lateral_offset_m": 0.7864537835121155
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         },
@@ -82575,39 +82575,37 @@
         "V2": {
           "clip_id": "0f601933-322f-49ea-bf05-31099f269b07",
           "variant": "V2",
-          "sample_id": 3,
+          "sample_id": 5,
           "k": 16,
           "selected_intent": [
             "UNSPECIFIED",
-            "NUDGE_LEFT"
+            "NUDGE_RIGHT"
           ],
-          "q": 0.25,
+          "q": 0.0,
           "stability": 1.0,
-          "group_size": 12,
-          "mean_ade_to_group_m": 1.8770224618910163,
+          "group_size": 4,
+          "mean_ade_to_group_m": 1.4515708219844161,
           "text_intent": {
             "long": "UNSPECIFIED",
-            "lat": "NUDGE_LEFT",
+            "lat": "NUDGE_RIGHT",
             "yield": false,
-            "cause_entities": [
-              "vehicle"
-            ]
+            "cause_entities": []
           },
           "motion_intent": {
-            "long": "DECELERATE",
-            "lat": "TURN_RIGHT",
+            "long": "ACCELERATE",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
-              "minimum_speed_mps": 3.3166361431491547,
-              "max_speed_drop_mps": 2.2872991054240535,
-              "distance_traveled_m": 33.885740858139386,
+              "minimum_speed_mps": 6.764569436019875,
+              "max_speed_drop_mps": 0.0,
+              "distance_traveled_m": 48.6872999520212,
               "stopped_for_1s": false,
-              "final_speed_mps": 3.3606756166239817,
-              "speed_change_mps": -3.446680515632969,
-              "heading_change_deg": -40.246037646216166,
-              "lateral_offset_m": -2.1235227584838867,
-              "peak_signed_lateral_offset_m": -2.1235227584838867
+              "final_speed_mps": 8.755811364960518,
+              "speed_change_mps": 1.9484552327035676,
+              "heading_change_deg": 2.122601724034368,
+              "lateral_offset_m": 0.8182715177536011,
+              "peak_signed_lateral_offset_m": 0.8182715177536011
             }
           },
           "field_agreement": 0.0,
@@ -82633,12 +82631,12 @@
           "fde_6.4s": 1.0956318807024108
         },
         "V2": {
-          "ade_1s": 0.09225190750885169,
-          "fde_1s": 0.2573509007039696,
-          "ade_3s": 0.7915902706180928,
-          "fde_3s": 2.011373858533826,
-          "ade_6.4s": 1.3934748218360964,
-          "fde_6.4s": 1.0956318807024108
+          "ade_1s": 0.0636690088769846,
+          "fde_1s": 0.1826804495811591,
+          "ade_3s": 0.8512986642475531,
+          "fde_3s": 2.888132789913816,
+          "ade_6.4s": 5.233933456567269,
+          "fde_6.4s": 16.729857795600054
         }
       }
     },
@@ -82670,7 +82668,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.7875767258612099,
-              "max_speed_drop_mps": 6.600076694696862,
+              "max_speed_drop_mps": 6.600076694696863,
               "distance_traveled_m": 48.411234258411184,
               "stopped_for_1s": false,
               "final_speed_mps": 1.787755342337515,
@@ -82712,7 +82710,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.7875767258612099,
-              "max_speed_drop_mps": 6.600076694696862,
+              "max_speed_drop_mps": 6.600076694696863,
               "distance_traveled_m": 48.411234258411184,
               "stopped_for_1s": false,
               "final_speed_mps": 1.787755342337515,
@@ -82754,7 +82752,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.7875767258612099,
-              "max_speed_drop_mps": 6.600076694696862,
+              "max_speed_drop_mps": 6.600076694696863,
               "distance_traveled_m": 48.411234258411184,
               "stopped_for_1s": false,
               "final_speed_mps": 1.787755342337515,
@@ -82825,7 +82823,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.657998921507736,
-              "max_speed_drop_mps": 0.5466732289920522,
+              "max_speed_drop_mps": 0.5466732289920531,
               "distance_traveled_m": 29.06282033617588,
               "stopped_for_1s": false,
               "final_speed_mps": 4.702302168165172,
@@ -82868,7 +82866,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.657998921507736,
-              "max_speed_drop_mps": 0.5466732289920522,
+              "max_speed_drop_mps": 0.5466732289920531,
               "distance_traveled_m": 29.06282033617588,
               "stopped_for_1s": false,
               "final_speed_mps": 4.702302168165172,
@@ -82911,7 +82909,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.657998921507736,
-              "max_speed_drop_mps": 0.5466732289920522,
+              "max_speed_drop_mps": 0.5466732289920531,
               "distance_traveled_m": 29.06282033617588,
               "stopped_for_1s": false,
               "final_speed_mps": 4.702302168165172,
@@ -83131,7 +83129,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -83146,7 +83144,7 @@
               "peak_signed_lateral_offset_m": -0.6502240896224976
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         },
@@ -83171,7 +83169,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -83186,7 +83184,7 @@
               "peak_signed_lateral_offset_m": -0.6502240896224976
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         },
@@ -83199,7 +83197,7 @@
             "UNSPECIFIED",
             "NUDGE_RIGHT"
           ],
-          "q": 0.3125,
+          "q": 0.125,
           "stability": 1.0,
           "group_size": 15,
           "mean_ade_to_group_m": 0.6904929936261647,
@@ -83211,7 +83209,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -83226,7 +83224,7 @@
               "peak_signed_lateral_offset_m": -0.6502240896224976
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         }
@@ -83286,7 +83284,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 14.642216242941972,
-              "max_speed_drop_mps": 0.2311981027132184,
+              "max_speed_drop_mps": 0.23119810271321484,
               "distance_traveled_m": 110.85783447443694,
               "stopped_for_1s": false,
               "final_speed_mps": 17.781964914813223,
@@ -83904,7 +83902,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.9069141490025378,
-              "max_speed_drop_mps": 0.06035089543854377,
+              "max_speed_drop_mps": 0.06035089543854388,
               "distance_traveled_m": 6.7753257614765126,
               "stopped_for_1s": false,
               "final_speed_mps": 1.2297745475907098,
@@ -83946,7 +83944,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.9069141490025378,
-              "max_speed_drop_mps": 0.06035089543854377,
+              "max_speed_drop_mps": 0.06035089543854388,
               "distance_traveled_m": 6.7753257614765126,
               "stopped_for_1s": false,
               "final_speed_mps": 1.2297745475907098,
@@ -83988,7 +83986,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.9069141490025378,
-              "max_speed_drop_mps": 0.06035089543854377,
+              "max_speed_drop_mps": 0.06035089543854388,
               "distance_traveled_m": 6.7753257614765126,
               "stopped_for_1s": false,
               "final_speed_mps": 1.2297745475907098,
@@ -85044,7 +85042,7 @@
             "UNSPECIFIED",
             "NUDGE_LEFT"
           ],
-          "q": 0.0625,
+          "q": 0.0,
           "stability": 1.0,
           "group_size": 16,
           "mean_ade_to_group_m": 1.012914322201828,
@@ -85131,7 +85129,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.90341348334067,
-              "max_speed_drop_mps": 3.7850266723232773,
+              "max_speed_drop_mps": 3.785026672323278,
               "distance_traveled_m": 61.12217902271256,
               "stopped_for_1s": false,
               "final_speed_mps": 5.90341348334067,
@@ -85171,7 +85169,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.90341348334067,
-              "max_speed_drop_mps": 3.7850266723232773,
+              "max_speed_drop_mps": 3.785026672323278,
               "distance_traveled_m": 61.12217902271256,
               "stopped_for_1s": false,
               "final_speed_mps": 5.90341348334067,
@@ -85211,7 +85209,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.90341348334067,
-              "max_speed_drop_mps": 3.7850266723232773,
+              "max_speed_drop_mps": 3.785026672323278,
               "distance_traveled_m": 61.12217902271256,
               "stopped_for_1s": false,
               "final_speed_mps": 5.90341348334067,
@@ -85432,7 +85430,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.5588994489413994,
-              "max_speed_drop_mps": 0.1683647737416223,
+              "max_speed_drop_mps": 0.16836477374162317,
               "distance_traveled_m": 25.259387456356237,
               "stopped_for_1s": false,
               "final_speed_mps": 3.93720254205353,
@@ -85475,7 +85473,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.5588994489413994,
-              "max_speed_drop_mps": 0.1683647737416223,
+              "max_speed_drop_mps": 0.16836477374162317,
               "distance_traveled_m": 25.259387456356237,
               "stopped_for_1s": false,
               "final_speed_mps": 3.93720254205353,
@@ -85498,7 +85496,7 @@
             "UNSPECIFIED",
             "NUDGE_LEFT"
           ],
-          "q": 0.125,
+          "q": 0.0,
           "stability": 1.0,
           "group_size": 16,
           "mean_ade_to_group_m": 1.101298763519915,
@@ -85518,7 +85516,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.5588994489413994,
-              "max_speed_drop_mps": 0.1683647737416223,
+              "max_speed_drop_mps": 0.16836477374162317,
               "distance_traveled_m": 25.259387456356237,
               "stopped_for_1s": false,
               "final_speed_mps": 3.93720254205353,
@@ -85583,7 +85581,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -85625,7 +85623,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -85667,7 +85665,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -85781,12 +85779,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.88734197621948,
-              "max_speed_drop_mps": 1.215433405843319,
+              "max_speed_drop_mps": 1.2154334058433172,
               "distance_traveled_m": 89.9657472512881,
               "stopped_for_1s": false,
               "final_speed_mps": 13.503939031469391,
@@ -85824,12 +85822,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.88734197621948,
-              "max_speed_drop_mps": 1.215433405843319,
+              "max_speed_drop_mps": 1.2154334058433172,
               "distance_traveled_m": 89.9657472512881,
               "stopped_for_1s": false,
               "final_speed_mps": 13.503939031469391,
@@ -86053,7 +86051,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.4527413906856839,
-              "max_speed_drop_mps": 1.5851156363902605,
+              "max_speed_drop_mps": 1.58511563639026,
               "distance_traveled_m": 15.474613300503107,
               "stopped_for_1s": false,
               "final_speed_mps": 2.2774008359617404,
@@ -86095,7 +86093,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.4527413906856839,
-              "max_speed_drop_mps": 1.5851156363902605,
+              "max_speed_drop_mps": 1.58511563639026,
               "distance_traveled_m": 15.474613300503107,
               "stopped_for_1s": false,
               "final_speed_mps": 2.2774008359617404,
@@ -86137,7 +86135,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.4527413906856839,
-              "max_speed_drop_mps": 1.5851156363902605,
+              "max_speed_drop_mps": 1.58511563639026,
               "distance_traveled_m": 15.474613300503107,
               "stopped_for_1s": false,
               "final_speed_mps": 2.2774008359617404,
@@ -86519,7 +86517,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.5347192106695111,
-              "max_speed_drop_mps": 2.620866279463976,
+              "max_speed_drop_mps": 2.6208662794639768,
               "distance_traveled_m": 21.171687711192114,
               "stopped_for_1s": false,
               "final_speed_mps": 4.432519694175256,
@@ -86673,7 +86671,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.310469390706116,
-              "max_speed_drop_mps": 2.3509424930602094,
+              "max_speed_drop_mps": 2.350942493060211,
               "distance_traveled_m": 70.96537542548803,
               "stopped_for_1s": false,
               "final_speed_mps": 8.310469390706116,
@@ -86715,7 +86713,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.310469390706116,
-              "max_speed_drop_mps": 2.3509424930602094,
+              "max_speed_drop_mps": 2.350942493060211,
               "distance_traveled_m": 70.96537542548803,
               "stopped_for_1s": false,
               "final_speed_mps": 8.310469390706116,
@@ -86757,7 +86755,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.310469390706116,
-              "max_speed_drop_mps": 2.3509424930602094,
+              "max_speed_drop_mps": 2.350942493060211,
               "distance_traveled_m": 70.96537542548803,
               "stopped_for_1s": false,
               "final_speed_mps": 8.310469390706116,
@@ -86827,7 +86825,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.698216766877792,
-              "max_speed_drop_mps": 1.2116096319460947,
+              "max_speed_drop_mps": 1.2116096319460965,
               "distance_traveled_m": 79.2785365582453,
               "stopped_for_1s": false,
               "final_speed_mps": 10.698216766877792,
@@ -86869,7 +86867,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.264224931755644,
-              "max_speed_drop_mps": 0.9339448834337478,
+              "max_speed_drop_mps": 0.9339448834337496,
               "distance_traveled_m": 81.04417196683534,
               "stopped_for_1s": false,
               "final_speed_mps": 11.264224931755644,
@@ -86911,7 +86909,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.264224931755644,
-              "max_speed_drop_mps": 0.9339448834337478,
+              "max_speed_drop_mps": 0.9339448834337496,
               "distance_traveled_m": 81.04417196683534,
               "stopped_for_1s": false,
               "final_speed_mps": 11.264224931755644,
@@ -86977,7 +86975,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -87020,7 +87018,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -87063,7 +87061,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -87441,12 +87439,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.619132250584965,
-              "max_speed_drop_mps": 1.2091193815371657,
+              "max_speed_drop_mps": 1.2091193815371675,
               "distance_traveled_m": 77.84433817964126,
               "stopped_for_1s": false,
               "final_speed_mps": 10.619132250584965,
@@ -87484,7 +87482,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -87527,7 +87525,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -87640,7 +87638,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -87683,7 +87681,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -88069,7 +88067,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.885702333071566,
-              "max_speed_drop_mps": 0.9593211096354852,
+              "max_speed_drop_mps": 0.9593211096354857,
               "distance_traveled_m": 28.96759270477111,
               "stopped_for_1s": false,
               "final_speed_mps": 4.4518285420385535,
@@ -88528,7 +88526,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -88571,7 +88569,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -88614,7 +88612,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -89043,7 +89041,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.014976561160730172,
-              "max_speed_drop_mps": 0.4282243821807951,
+              "max_speed_drop_mps": 0.42822438218079506,
               "distance_traveled_m": 14.250951070805408,
               "stopped_for_1s": true,
               "final_speed_mps": 5.637880604802836,
@@ -89210,40 +89208,42 @@
         "V2": {
           "clip_id": "38904c74-920b-4c73-bef8-74c0764385ac",
           "variant": "V2",
-          "sample_id": 15,
+          "sample_id": 0,
           "k": 16,
           "selected_intent": [
-            "UNSPECIFIED",
-            "NUDGE_LEFT"
+            "MAINTAIN",
+            "KEEP"
           ],
-          "q": 0.375,
+          "q": 0.03125,
           "stability": 1.0,
-          "group_size": 15,
-          "mean_ade_to_group_m": 0.4779913655365563,
+          "group_size": 1,
+          "mean_ade_to_group_m": 0.0,
           "text_intent": {
-            "long": "UNSPECIFIED",
-            "lat": "NUDGE_LEFT",
-            "yield": false,
-            "cause_entities": []
-          },
-          "motion_intent": {
             "long": "MAINTAIN",
             "lat": "KEEP",
             "yield": false,
+            "cause_entities": [
+              "lane"
+            ]
+          },
+          "motion_intent": {
+            "long": "MAINTAIN",
+            "lat": "UNKNOWN",
+            "yield": false,
             "cause_entities": [],
             "diagnostics": {
-              "minimum_speed_mps": 8.974776803084998,
+              "minimum_speed_mps": 8.98406524434288,
               "max_speed_drop_mps": 0.0,
-              "distance_traveled_m": 57.66058542047793,
+              "distance_traveled_m": 58.040451069924664,
               "stopped_for_1s": false,
-              "final_speed_mps": 9.12677279236236,
-              "speed_change_mps": 0.13923129726143024,
-              "heading_change_deg": 0.8246986762477058,
-              "lateral_offset_m": 0.361768513917923,
-              "peak_signed_lateral_offset_m": 0.361768513917923
+              "final_speed_mps": 9.181575533856007,
+              "speed_change_mps": 0.19403403875507763,
+              "heading_change_deg": 1.5838750673962667,
+              "lateral_offset_m": 0.8751819133758545,
+              "peak_signed_lateral_offset_m": 0.8751819133758545
             }
           },
-          "field_agreement": 0.0,
+          "field_agreement": 0.5,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         }
@@ -89266,12 +89266,12 @@
           "fde_6.4s": 0.5314033621612452
         },
         "V2": {
-          "ade_1s": 0.01532801686679106,
-          "fde_1s": 0.03473360118651695,
-          "ade_3s": 0.09200691342537366,
-          "fde_3s": 0.25768866101513804,
-          "ade_6.4s": 0.30669307964465364,
-          "fde_6.4s": 0.5314033621612452
+          "ade_1s": 0.015042127355173292,
+          "fde_1s": 0.0347395736711163,
+          "ade_3s": 0.09115715997910913,
+          "fde_3s": 0.26462992935828994,
+          "ade_6.4s": 0.3388198635750749,
+          "fde_6.4s": 0.7160967917716093
         }
       }
     },
@@ -89455,7 +89455,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.90474352326865,
-              "max_speed_drop_mps": 0.15510476337665224,
+              "max_speed_drop_mps": 0.15510476337665047,
               "distance_traveled_m": 89.9476882086305,
               "stopped_for_1s": false,
               "final_speed_mps": 14.262836937540124,
@@ -89495,7 +89495,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.90474352326865,
-              "max_speed_drop_mps": 0.15510476337665224,
+              "max_speed_drop_mps": 0.15510476337665047,
               "distance_traveled_m": 89.9476882086305,
               "stopped_for_1s": false,
               "final_speed_mps": 14.262836937540124,
@@ -89537,7 +89537,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.864725726111349,
-              "max_speed_drop_mps": 0.01965441317351946,
+              "max_speed_drop_mps": 0.01965441317352301,
               "distance_traveled_m": 90.34677827958276,
               "stopped_for_1s": false,
               "final_speed_mps": 14.738227869986618,
@@ -89607,7 +89607,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.4863243414507803,
-              "max_speed_drop_mps": 1.729106425299471,
+              "max_speed_drop_mps": 1.7291064252994715,
               "distance_traveled_m": 35.26821458705302,
               "stopped_for_1s": false,
               "final_speed_mps": 3.4863243414507803,
@@ -89649,7 +89649,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.4863243414507803,
-              "max_speed_drop_mps": 1.729106425299471,
+              "max_speed_drop_mps": 1.7291064252994715,
               "distance_traveled_m": 35.26821458705302,
               "stopped_for_1s": false,
               "final_speed_mps": 3.4863243414507803,
@@ -89691,7 +89691,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.4863243414507803,
-              "max_speed_drop_mps": 1.729106425299471,
+              "max_speed_drop_mps": 1.7291064252994715,
               "distance_traveled_m": 35.26821458705302,
               "stopped_for_1s": false,
               "final_speed_mps": 3.4863243414507803,
@@ -89761,7 +89761,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 26.206993405101144,
-              "max_speed_drop_mps": 0.5862091393634756,
+              "max_speed_drop_mps": 0.5862091393634792,
               "distance_traveled_m": 170.51122206876184,
               "stopped_for_1s": false,
               "final_speed_mps": 26.206993405101144,
@@ -89803,7 +89803,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 26.206993405101144,
-              "max_speed_drop_mps": 0.5862091393634756,
+              "max_speed_drop_mps": 0.5862091393634792,
               "distance_traveled_m": 170.51122206876184,
               "stopped_for_1s": false,
               "final_speed_mps": 26.206993405101144,
@@ -89845,7 +89845,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 26.206993405101144,
-              "max_speed_drop_mps": 0.5862091393634756,
+              "max_speed_drop_mps": 0.5862091393634792,
               "distance_traveled_m": 170.51122206876184,
               "stopped_for_1s": false,
               "final_speed_mps": 26.206993405101144,
@@ -90068,7 +90068,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.48431262886633253,
-              "max_speed_drop_mps": 4.674680578551128,
+              "max_speed_drop_mps": 4.674680578551127,
               "distance_traveled_m": 34.60601596335786,
               "stopped_for_1s": false,
               "final_speed_mps": 0.5867431966825467,
@@ -90111,7 +90111,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.48431262886633253,
-              "max_speed_drop_mps": 4.674680578551128,
+              "max_speed_drop_mps": 4.674680578551127,
               "distance_traveled_m": 34.60601596335786,
               "stopped_for_1s": false,
               "final_speed_mps": 0.5867431966825467,
@@ -90154,7 +90154,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.48431262886633253,
-              "max_speed_drop_mps": 4.674680578551128,
+              "max_speed_drop_mps": 4.674680578551127,
               "distance_traveled_m": 34.60601596335786,
               "stopped_for_1s": false,
               "final_speed_mps": 0.5867431966825467,
@@ -90219,12 +90219,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.4388317422531263,
-              "max_speed_drop_mps": 4.38215546646576,
+              "max_speed_drop_mps": 4.382155466465759,
               "distance_traveled_m": 40.25857733246499,
               "stopped_for_1s": false,
               "final_speed_mps": 1.4388317422531263,
@@ -90261,12 +90261,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.4388317422531263,
-              "max_speed_drop_mps": 4.38215546646576,
+              "max_speed_drop_mps": 4.382155466465759,
               "distance_traveled_m": 40.25857733246499,
               "stopped_for_1s": false,
               "final_speed_mps": 1.4388317422531263,
@@ -90303,12 +90303,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.4388317422531263,
-              "max_speed_drop_mps": 4.38215546646576,
+              "max_speed_drop_mps": 4.382155466465759,
               "distance_traveled_m": 40.25857733246499,
               "stopped_for_1s": false,
               "final_speed_mps": 1.4388317422531263,
@@ -91000,7 +91000,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 31.48407594734799,
-              "max_speed_drop_mps": 0.10413034675785227,
+              "max_speed_drop_mps": 0.10413034675784871,
               "distance_traveled_m": 202.06071472384062,
               "stopped_for_1s": false,
               "final_speed_mps": 31.6516718287758,
@@ -91042,7 +91042,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 31.48407594734799,
-              "max_speed_drop_mps": 0.10413034675785227,
+              "max_speed_drop_mps": 0.10413034675784871,
               "distance_traveled_m": 202.06071472384062,
               "stopped_for_1s": false,
               "final_speed_mps": 31.6516718287758,
@@ -91084,7 +91084,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 31.48407594734799,
-              "max_speed_drop_mps": 0.10413034675785227,
+              "max_speed_drop_mps": 0.10413034675784871,
               "distance_traveled_m": 202.06071472384062,
               "stopped_for_1s": false,
               "final_speed_mps": 31.6516718287758,
@@ -91460,7 +91460,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -91502,7 +91502,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -91544,7 +91544,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -91776,7 +91776,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.77632079152883,
-              "max_speed_drop_mps": 0.8365565770035825,
+              "max_speed_drop_mps": 0.8365565770035808,
               "distance_traveled_m": 86.45698131110993,
               "stopped_for_1s": false,
               "final_speed_mps": 14.643219237128163,
@@ -91818,7 +91818,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.77632079152883,
-              "max_speed_drop_mps": 0.8365565770035825,
+              "max_speed_drop_mps": 0.8365565770035808,
               "distance_traveled_m": 86.45698131110993,
               "stopped_for_1s": false,
               "final_speed_mps": 14.643219237128163,
@@ -91860,7 +91860,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.77632079152883,
-              "max_speed_drop_mps": 0.8365565770035825,
+              "max_speed_drop_mps": 0.8365565770035808,
               "distance_traveled_m": 86.45698131110993,
               "stopped_for_1s": false,
               "final_speed_mps": 14.643219237128163,
@@ -92086,7 +92086,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.694859048772717,
-              "max_speed_drop_mps": 0.4995716417900127,
+              "max_speed_drop_mps": 0.49957164179000557,
               "distance_traveled_m": 122.12149190251512,
               "stopped_for_1s": false,
               "final_speed_mps": 18.694859048772717,
@@ -92128,7 +92128,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.694859048772717,
-              "max_speed_drop_mps": 0.4995716417900127,
+              "max_speed_drop_mps": 0.49957164179000557,
               "distance_traveled_m": 122.12149190251512,
               "stopped_for_1s": false,
               "final_speed_mps": 18.694859048772717,
@@ -92170,7 +92170,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.694859048772717,
-              "max_speed_drop_mps": 0.4995716417900127,
+              "max_speed_drop_mps": 0.49957164179000557,
               "distance_traveled_m": 122.12149190251512,
               "stopped_for_1s": false,
               "final_speed_mps": 18.694859048772717,
@@ -92394,7 +92394,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.171587663525958,
-              "max_speed_drop_mps": 2.054392892943314,
+              "max_speed_drop_mps": 2.054392892943313,
               "distance_traveled_m": 32.80575246661682,
               "stopped_for_1s": false,
               "final_speed_mps": 5.624617786566652,
@@ -92436,7 +92436,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.171587663525958,
-              "max_speed_drop_mps": 2.054392892943314,
+              "max_speed_drop_mps": 2.054392892943313,
               "distance_traveled_m": 32.80575246661682,
               "stopped_for_1s": false,
               "final_speed_mps": 5.624617786566652,
@@ -92459,7 +92459,7 @@
             "UNSPECIFIED",
             "NUDGE_LEFT"
           ],
-          "q": 0.625,
+          "q": 0.1875,
           "stability": 1.0,
           "group_size": 16,
           "mean_ade_to_group_m": 3.3101407364497133,
@@ -92478,7 +92478,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.171587663525958,
-              "max_speed_drop_mps": 2.054392892943314,
+              "max_speed_drop_mps": 2.054392892943313,
               "distance_traveled_m": 32.80575246661682,
               "stopped_for_1s": false,
               "final_speed_mps": 5.624617786566652,
@@ -92859,7 +92859,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 15.453019977628342,
-              "max_speed_drop_mps": 0.7349390764325037,
+              "max_speed_drop_mps": 0.7349390764325019,
               "distance_traveled_m": 102.0437312725819,
               "stopped_for_1s": false,
               "final_speed_mps": 15.629081561256443,
@@ -92901,7 +92901,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 15.453019977628342,
-              "max_speed_drop_mps": 0.7349390764325037,
+              "max_speed_drop_mps": 0.7349390764325019,
               "distance_traveled_m": 102.0437312725819,
               "stopped_for_1s": false,
               "final_speed_mps": 15.629081561256443,
@@ -92943,7 +92943,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 15.453019977628342,
-              "max_speed_drop_mps": 0.7349390764325037,
+              "max_speed_drop_mps": 0.7349390764325019,
               "distance_traveled_m": 102.0437312725819,
               "stopped_for_1s": false,
               "final_speed_mps": 15.629081561256443,
@@ -93320,12 +93320,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.020314110972154,
-              "max_speed_drop_mps": 1.8312563265419568,
+              "max_speed_drop_mps": 1.831256326541956,
               "distance_traveled_m": 37.113356036621255,
               "stopped_for_1s": false,
               "final_speed_mps": 5.020314110972154,
@@ -93363,12 +93363,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.020314110972154,
-              "max_speed_drop_mps": 1.8312563265419568,
+              "max_speed_drop_mps": 1.831256326541956,
               "distance_traveled_m": 37.113356036621255,
               "stopped_for_1s": false,
               "final_speed_mps": 5.020314110972154,
@@ -93406,12 +93406,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.020314110972154,
-              "max_speed_drop_mps": 1.8312563265419568,
+              "max_speed_drop_mps": 1.831256326541956,
               "distance_traveled_m": 37.113356036621255,
               "stopped_for_1s": false,
               "final_speed_mps": 5.020314110972154,
@@ -93722,7 +93722,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.852986861751704,
-              "max_speed_drop_mps": 0.47412218342395995,
+              "max_speed_drop_mps": 0.47412218342396173,
               "distance_traveled_m": 36.007112991407865,
               "stopped_for_1s": false,
               "final_speed_mps": 5.957216874201251,
@@ -93787,7 +93787,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -93939,12 +93939,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.1112363391837685,
-              "max_speed_drop_mps": 3.7243244486435594,
+              "max_speed_drop_mps": 3.724324448643559,
               "distance_traveled_m": 24.68563135235052,
               "stopped_for_1s": false,
               "final_speed_mps": 1.7471975862367968,
@@ -93986,7 +93986,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.7637360773450308,
-              "max_speed_drop_mps": 4.203155396397156,
+              "max_speed_drop_mps": 4.203155396397157,
               "distance_traveled_m": 26.092815578761115,
               "stopped_for_1s": false,
               "final_speed_mps": 2.8224051698935098,
@@ -94028,7 +94028,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.7637360773450308,
-              "max_speed_drop_mps": 4.203155396397156,
+              "max_speed_drop_mps": 4.203155396397157,
               "distance_traveled_m": 26.092815578761115,
               "stopped_for_1s": false,
               "final_speed_mps": 2.8224051698935098,
@@ -94096,7 +94096,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.266517652601356,
-              "max_speed_drop_mps": 2.969064686873188,
+              "max_speed_drop_mps": 2.969064686873187,
               "distance_traveled_m": 38.18353304611419,
               "stopped_for_1s": false,
               "final_speed_mps": 8.01058220172795,
@@ -94136,7 +94136,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.266517652601356,
-              "max_speed_drop_mps": 2.969064686873188,
+              "max_speed_drop_mps": 2.969064686873187,
               "distance_traveled_m": 38.18353304611419,
               "stopped_for_1s": false,
               "final_speed_mps": 8.01058220172795,
@@ -94176,7 +94176,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.266517652601356,
-              "max_speed_drop_mps": 2.969064686873188,
+              "max_speed_drop_mps": 2.969064686873187,
               "distance_traveled_m": 38.18353304611419,
               "stopped_for_1s": false,
               "final_speed_mps": 8.01058220172795,
@@ -94468,7 +94468,7 @@
             "UNSPECIFIED",
             "NUDGE_LEFT"
           ],
-          "q": 0.0625,
+          "q": 0.0,
           "stability": 1.0,
           "group_size": 16,
           "mean_ade_to_group_m": 0.6372318197400549,
@@ -94555,7 +94555,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.234008387174061,
-              "max_speed_drop_mps": 0.013131412999571879,
+              "max_speed_drop_mps": 0.013131412999570102,
               "distance_traveled_m": 46.86725716497674,
               "stopped_for_1s": false,
               "final_speed_mps": 8.704772456383248,
@@ -94595,7 +94595,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.14188125323675,
-              "max_speed_drop_mps": 0.08440981386454549,
+              "max_speed_drop_mps": 0.08440981386454638,
               "distance_traveled_m": 46.108263701769246,
               "stopped_for_1s": false,
               "final_speed_mps": 9.656493660912558,
@@ -94635,7 +94635,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.234008387174061,
-              "max_speed_drop_mps": 0.013131412999571879,
+              "max_speed_drop_mps": 0.013131412999570102,
               "distance_traveled_m": 46.86725716497674,
               "stopped_for_1s": false,
               "final_speed_mps": 8.704772456383248,
@@ -95164,7 +95164,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.02433778621619517,
-              "max_speed_drop_mps": 2.876390078408556,
+              "max_speed_drop_mps": 2.876390078408555,
               "distance_traveled_m": 9.452254735392472,
               "stopped_for_1s": true,
               "final_speed_mps": 0.3343011295887927,
@@ -95206,7 +95206,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.02433778621619517,
-              "max_speed_drop_mps": 2.876390078408556,
+              "max_speed_drop_mps": 2.876390078408555,
               "distance_traveled_m": 9.452254735392472,
               "stopped_for_1s": true,
               "final_speed_mps": 0.3343011295887927,
@@ -95248,7 +95248,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.02433778621619517,
-              "max_speed_drop_mps": 2.876390078408556,
+              "max_speed_drop_mps": 2.876390078408555,
               "distance_traveled_m": 9.452254735392472,
               "stopped_for_1s": true,
               "final_speed_mps": 0.3343011295887927,
@@ -95472,7 +95472,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 14.412251682151778,
-              "max_speed_drop_mps": 5.774556524381353,
+              "max_speed_drop_mps": 5.7745565243813495,
               "distance_traveled_m": 123.44813638944798,
               "stopped_for_1s": false,
               "final_speed_mps": 14.412251682151778,
@@ -95514,7 +95514,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 14.49792041864891,
-              "max_speed_drop_mps": 6.085315394777968,
+              "max_speed_drop_mps": 6.085315394777965,
               "distance_traveled_m": 119.97958015126486,
               "stopped_for_1s": false,
               "final_speed_mps": 14.49792041864891,
@@ -95556,7 +95556,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 14.49792041864891,
-              "max_speed_drop_mps": 6.085315394777968,
+              "max_speed_drop_mps": 6.085315394777965,
               "distance_traveled_m": 119.97958015126486,
               "stopped_for_1s": false,
               "final_speed_mps": 14.49792041864891,
@@ -95774,7 +95774,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.186892278493826e-05,
-              "max_speed_drop_mps": 0.01032448082693178,
+              "max_speed_drop_mps": 0.010324480826931777,
               "distance_traveled_m": 0.031306122659117745,
               "stopped_for_1s": true,
               "final_speed_mps": 0.007335077971471132,
@@ -96231,7 +96231,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -96273,7 +96273,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -96315,7 +96315,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -96582,7 +96582,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.2168688384258763,
-              "max_speed_drop_mps": 0.3625160117995867,
+              "max_speed_drop_mps": 0.36251601179958715,
               "distance_traveled_m": 11.581370630873977,
               "stopped_for_1s": false,
               "final_speed_mps": 1.755684782174922,
@@ -96622,7 +96622,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.2168688384258763,
-              "max_speed_drop_mps": 0.3625160117995867,
+              "max_speed_drop_mps": 0.36251601179958715,
               "distance_traveled_m": 11.581370630873977,
               "stopped_for_1s": false,
               "final_speed_mps": 1.755684782174922,
@@ -96842,7 +96842,7 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -96885,7 +96885,7 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -96928,7 +96928,7 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -97395,7 +97395,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.8941552461699869,
-              "max_speed_drop_mps": 0.1291375135568309,
+              "max_speed_drop_mps": 0.12913751355683,
               "distance_traveled_m": 32.41530378370032,
               "stopped_for_1s": false,
               "final_speed_mps": 6.666227441903295,
@@ -98242,7 +98242,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 21.519847902203956,
-              "max_speed_drop_mps": 0.7848560190030369,
+              "max_speed_drop_mps": 0.7848560190030405,
               "distance_traveled_m": 144.4615498692334,
               "stopped_for_1s": false,
               "final_speed_mps": 21.519847902203956,
@@ -98284,7 +98284,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 21.519847902203956,
-              "max_speed_drop_mps": 0.7848560190030369,
+              "max_speed_drop_mps": 0.7848560190030405,
               "distance_traveled_m": 144.4615498692334,
               "stopped_for_1s": false,
               "final_speed_mps": 21.519847902203956,
@@ -98326,7 +98326,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 21.519847902203956,
-              "max_speed_drop_mps": 0.7848560190030369,
+              "max_speed_drop_mps": 0.7848560190030405,
               "distance_traveled_m": 144.4615498692334,
               "stopped_for_1s": false,
               "final_speed_mps": 21.519847902203956,
@@ -98397,7 +98397,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 23.321240742205074,
-              "max_speed_drop_mps": 0.7421271752436986,
+              "max_speed_drop_mps": 0.7421271752437022,
               "distance_traveled_m": 153.59261945901397,
               "stopped_for_1s": false,
               "final_speed_mps": 23.325501859756834,
@@ -98440,7 +98440,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 23.321240742205074,
-              "max_speed_drop_mps": 0.7421271752436986,
+              "max_speed_drop_mps": 0.7421271752437022,
               "distance_traveled_m": 153.59261945901397,
               "stopped_for_1s": false,
               "final_speed_mps": 23.325501859756834,
@@ -98483,7 +98483,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 23.321240742205074,
-              "max_speed_drop_mps": 0.7421271752436986,
+              "max_speed_drop_mps": 0.7421271752437022,
               "distance_traveled_m": 153.59261945901397,
               "stopped_for_1s": false,
               "final_speed_mps": 23.325501859756834,
@@ -98702,7 +98702,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -98744,7 +98744,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -98786,7 +98786,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -99057,7 +99057,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.092648332385128,
-              "max_speed_drop_mps": 0.14108817679928087,
+              "max_speed_drop_mps": 0.1410881767992791,
               "distance_traveled_m": 72.20343185043558,
               "stopped_for_1s": false,
               "final_speed_mps": 11.220766248683148,
@@ -99165,12 +99165,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 29.943136261844366,
-              "max_speed_drop_mps": 0.563437801041168,
+              "max_speed_drop_mps": 0.5634378010411645,
               "distance_traveled_m": 196.63107229390596,
               "stopped_for_1s": false,
               "final_speed_mps": 29.943136261844366,
@@ -99208,12 +99208,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 29.943136261844366,
-              "max_speed_drop_mps": 0.563437801041168,
+              "max_speed_drop_mps": 0.5634378010411645,
               "distance_traveled_m": 196.63107229390596,
               "stopped_for_1s": false,
               "final_speed_mps": 29.943136261844366,
@@ -99251,12 +99251,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 29.943136261844366,
-              "max_speed_drop_mps": 0.563437801041168,
+              "max_speed_drop_mps": 0.5634378010411645,
               "distance_traveled_m": 196.63107229390596,
               "stopped_for_1s": false,
               "final_speed_mps": 29.943136261844366,
@@ -99326,7 +99326,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.514385798090942,
-              "max_speed_drop_mps": 0.8868046619517314,
+              "max_speed_drop_mps": 0.8868046619517305,
               "distance_traveled_m": 35.48476379247995,
               "stopped_for_1s": false,
               "final_speed_mps": 5.0225390196180575,
@@ -99368,7 +99368,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.514385798090942,
-              "max_speed_drop_mps": 0.8868046619517314,
+              "max_speed_drop_mps": 0.8868046619517305,
               "distance_traveled_m": 35.48476379247995,
               "stopped_for_1s": false,
               "final_speed_mps": 5.0225390196180575,
@@ -99410,7 +99410,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.514385798090942,
-              "max_speed_drop_mps": 0.8868046619517314,
+              "max_speed_drop_mps": 0.8868046619517305,
               "distance_traveled_m": 35.48476379247995,
               "stopped_for_1s": false,
               "final_speed_mps": 5.0225390196180575,
@@ -99524,7 +99524,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 9.161208675761355,
-              "max_speed_drop_mps": 0.090229482624121,
+              "max_speed_drop_mps": 0.09022948262411745,
               "distance_traveled_m": 64.0264392029366,
               "stopped_for_1s": false,
               "final_speed_mps": 10.742873521658398,
@@ -99567,7 +99567,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 9.161208675761355,
-              "max_speed_drop_mps": 0.090229482624121,
+              "max_speed_drop_mps": 0.09022948262411745,
               "distance_traveled_m": 64.0264392029366,
               "stopped_for_1s": false,
               "final_speed_mps": 10.742873521658398,
@@ -100254,7 +100254,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100297,7 +100297,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100340,7 +100340,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100416,7 +100416,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.62767239786638,
-              "max_speed_drop_mps": 0.8130684826280632,
+              "max_speed_drop_mps": 0.813068482628065,
               "distance_traveled_m": 94.92806701944119,
               "stopped_for_1s": false,
               "final_speed_mps": 13.62767239786638,
@@ -100459,7 +100459,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.62767239786638,
-              "max_speed_drop_mps": 0.8130684826280632,
+              "max_speed_drop_mps": 0.813068482628065,
               "distance_traveled_m": 94.92806701944119,
               "stopped_for_1s": false,
               "final_speed_mps": 13.62767239786638,
@@ -100502,7 +100502,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.62767239786638,
-              "max_speed_drop_mps": 0.8130684826280632,
+              "max_speed_drop_mps": 0.813068482628065,
               "distance_traveled_m": 94.92806701944119,
               "stopped_for_1s": false,
               "final_speed_mps": 13.62767239786638,
@@ -100567,7 +100567,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100609,7 +100609,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100651,7 +100651,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100726,7 +100726,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.093017094885687,
-              "max_speed_drop_mps": 0.41905075883214593,
+              "max_speed_drop_mps": 0.4190507588321477,
               "distance_traveled_m": 87.39830711315157,
               "stopped_for_1s": false,
               "final_speed_mps": 13.093017094885687,
@@ -100768,7 +100768,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.093017094885687,
-              "max_speed_drop_mps": 0.41905075883214593,
+              "max_speed_drop_mps": 0.4190507588321477,
               "distance_traveled_m": 87.39830711315157,
               "stopped_for_1s": false,
               "final_speed_mps": 13.093017094885687,
@@ -100810,7 +100810,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.093017094885687,
-              "max_speed_drop_mps": 0.41905075883214593,
+              "max_speed_drop_mps": 0.4190507588321477,
               "distance_traveled_m": 87.39830711315157,
               "stopped_for_1s": false,
               "final_speed_mps": 13.093017094885687,
@@ -100876,7 +100876,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100919,7 +100919,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -100962,7 +100962,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -101494,7 +101494,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -101536,7 +101536,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -101578,7 +101578,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -102109,7 +102109,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -102152,7 +102152,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -102195,7 +102195,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -102417,7 +102417,7 @@
           },
           "motion_intent": {
             "long": "STOP",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -102457,7 +102457,7 @@
           },
           "motion_intent": {
             "long": "STOP",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -102497,7 +102497,7 @@
           },
           "motion_intent": {
             "long": "STOP",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -102729,7 +102729,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.1808359517335747,
-              "max_speed_drop_mps": 0.4608909353525874,
+              "max_speed_drop_mps": 0.46089093535258696,
               "distance_traveled_m": 23.727268141933777,
               "stopped_for_1s": false,
               "final_speed_mps": 3.1808359517335747,
@@ -102771,7 +102771,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.1808359517335747,
-              "max_speed_drop_mps": 0.4608909353525874,
+              "max_speed_drop_mps": 0.46089093535258696,
               "distance_traveled_m": 23.727268141933777,
               "stopped_for_1s": false,
               "final_speed_mps": 3.1808359517335747,
@@ -102813,7 +102813,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.1808359517335747,
-              "max_speed_drop_mps": 0.4608909353525874,
+              "max_speed_drop_mps": 0.46089093535258696,
               "distance_traveled_m": 23.727268141933777,
               "stopped_for_1s": false,
               "final_speed_mps": 3.1808359517335747,
@@ -103031,7 +103031,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.939897037990939,
-              "max_speed_drop_mps": 3.3378346559824728,
+              "max_speed_drop_mps": 3.337834655982471,
               "distance_traveled_m": 111.08411320104062,
               "stopped_for_1s": false,
               "final_speed_mps": 12.939897037990939,
@@ -103073,7 +103073,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.939897037990939,
-              "max_speed_drop_mps": 3.3378346559824728,
+              "max_speed_drop_mps": 3.337834655982471,
               "distance_traveled_m": 111.08411320104062,
               "stopped_for_1s": false,
               "final_speed_mps": 12.939897037990939,
@@ -103115,7 +103115,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.939897037990939,
-              "max_speed_drop_mps": 3.3378346559824728,
+              "max_speed_drop_mps": 3.337834655982471,
               "distance_traveled_m": 111.08411320104062,
               "stopped_for_1s": false,
               "final_speed_mps": 12.939897037990939,
@@ -103183,7 +103183,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.5316806624447379,
-              "max_speed_drop_mps": 1.2775785535170379,
+              "max_speed_drop_mps": 1.2775785535170385,
               "distance_traveled_m": 18.751107358281708,
               "stopped_for_1s": false,
               "final_speed_mps": 1.5316806624447379,
@@ -103223,7 +103223,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.5316806624447379,
-              "max_speed_drop_mps": 1.2775785535170379,
+              "max_speed_drop_mps": 1.2775785535170385,
               "distance_traveled_m": 18.751107358281708,
               "stopped_for_1s": false,
               "final_speed_mps": 1.5316806624447379,
@@ -103263,7 +103263,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.5316806624447379,
-              "max_speed_drop_mps": 1.2775785535170379,
+              "max_speed_drop_mps": 1.2775785535170385,
               "distance_traveled_m": 18.751107358281708,
               "stopped_for_1s": false,
               "final_speed_mps": 1.5316806624447379,
@@ -103680,7 +103680,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -103723,7 +103723,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -103798,7 +103798,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 24.33575158331323,
-              "max_speed_drop_mps": 0.23315789896377836,
+              "max_speed_drop_mps": 0.23315789896378192,
               "distance_traveled_m": 156.8534645482433,
               "stopped_for_1s": false,
               "final_speed_mps": 24.540969029690313,
@@ -103840,7 +103840,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 24.33575158331323,
-              "max_speed_drop_mps": 0.23315789896377836,
+              "max_speed_drop_mps": 0.23315789896378192,
               "distance_traveled_m": 156.8534645482433,
               "stopped_for_1s": false,
               "final_speed_mps": 24.540969029690313,
@@ -103882,7 +103882,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 24.33575158331323,
-              "max_speed_drop_mps": 0.23315789896377836,
+              "max_speed_drop_mps": 0.23315789896378192,
               "distance_traveled_m": 156.8534645482433,
               "stopped_for_1s": false,
               "final_speed_mps": 24.540969029690313,
@@ -104109,7 +104109,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.034562727096496076,
-              "max_speed_drop_mps": 3.5291163776810666,
+              "max_speed_drop_mps": 3.5291163776810675,
               "distance_traveled_m": 19.078228517294498,
               "stopped_for_1s": true,
               "final_speed_mps": 0.33471252435311427,
@@ -104151,7 +104151,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.034562727096496076,
-              "max_speed_drop_mps": 3.5291163776810666,
+              "max_speed_drop_mps": 3.5291163776810675,
               "distance_traveled_m": 19.078228517294498,
               "stopped_for_1s": true,
               "final_speed_mps": 0.33471252435311427,
@@ -104193,7 +104193,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.034562727096496076,
-              "max_speed_drop_mps": 3.5291163776810666,
+              "max_speed_drop_mps": 3.5291163776810675,
               "distance_traveled_m": 19.078228517294498,
               "stopped_for_1s": true,
               "final_speed_mps": 0.33471252435311427,
@@ -104259,7 +104259,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -104302,7 +104302,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -104345,7 +104345,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -104809,7 +104809,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 15.29080870226825,
-              "max_speed_drop_mps": 0.41177783106786237,
+              "max_speed_drop_mps": 0.41177783106786414,
               "distance_traveled_m": 99.47780506790745,
               "stopped_for_1s": false,
               "final_speed_mps": 15.454792046274697,
@@ -104874,12 +104874,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.963443534160402,
-              "max_speed_drop_mps": 4.536976435302705,
+              "max_speed_drop_mps": 4.536976435302704,
               "distance_traveled_m": 35.17975364371014,
               "stopped_for_1s": false,
               "final_speed_mps": 0.963443534160402,
@@ -104916,12 +104916,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.030269821137199,
-              "max_speed_drop_mps": 3.2645020909539135,
+              "max_speed_drop_mps": 3.264502090953914,
               "distance_traveled_m": 35.362106901567984,
               "stopped_for_1s": false,
               "final_speed_mps": 1.030269821137199,
@@ -104958,12 +104958,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.030269821137199,
-              "max_speed_drop_mps": 3.2645020909539135,
+              "max_speed_drop_mps": 3.264502090953914,
               "distance_traveled_m": 35.362106901567984,
               "stopped_for_1s": false,
               "final_speed_mps": 1.030269821137199,
@@ -105186,12 +105186,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 16.317179161549703,
-              "max_speed_drop_mps": 0.19435258529155064,
+              "max_speed_drop_mps": 0.1943525852915542,
               "distance_traveled_m": 106.7798280513629,
               "stopped_for_1s": false,
               "final_speed_mps": 16.718780504684396,
@@ -105229,12 +105229,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 16.317179161549703,
-              "max_speed_drop_mps": 0.19435258529155064,
+              "max_speed_drop_mps": 0.1943525852915542,
               "distance_traveled_m": 106.7798280513629,
               "stopped_for_1s": false,
               "final_speed_mps": 16.718780504684396,
@@ -105272,12 +105272,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 16.317179161549703,
-              "max_speed_drop_mps": 0.19435258529155064,
+              "max_speed_drop_mps": 0.1943525852915542,
               "distance_traveled_m": 106.7798280513629,
               "stopped_for_1s": false,
               "final_speed_mps": 16.718780504684396,
@@ -105502,7 +105502,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.130848862447788,
-              "max_speed_drop_mps": 0.6602969338095743,
+              "max_speed_drop_mps": 0.6602969338095761,
               "distance_traveled_m": 80.85938096981462,
               "stopped_for_1s": false,
               "final_speed_mps": 12.130848862447788,
@@ -105545,7 +105545,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.130848862447788,
-              "max_speed_drop_mps": 0.6602969338095743,
+              "max_speed_drop_mps": 0.6602969338095761,
               "distance_traveled_m": 80.85938096981462,
               "stopped_for_1s": false,
               "final_speed_mps": 12.130848862447788,
@@ -105588,7 +105588,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.130848862447788,
-              "max_speed_drop_mps": 0.6602969338095743,
+              "max_speed_drop_mps": 0.6602969338095761,
               "distance_traveled_m": 80.85938096981462,
               "stopped_for_1s": false,
               "final_speed_mps": 12.130848862447788,
@@ -105812,7 +105812,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.075804624365754,
-              "max_speed_drop_mps": 1.9505289505757224,
+              "max_speed_drop_mps": 1.950528950575722,
               "distance_traveled_m": 19.37511235689474,
               "stopped_for_1s": false,
               "final_speed_mps": 1.075804624365754,
@@ -105854,7 +105854,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.075804624365754,
-              "max_speed_drop_mps": 1.9505289505757224,
+              "max_speed_drop_mps": 1.950528950575722,
               "distance_traveled_m": 19.37511235689474,
               "stopped_for_1s": false,
               "final_speed_mps": 1.075804624365754,
@@ -105896,7 +105896,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.075804624365754,
-              "max_speed_drop_mps": 1.9505289505757224,
+              "max_speed_drop_mps": 1.950528950575722,
               "distance_traveled_m": 19.37511235689474,
               "stopped_for_1s": false,
               "final_speed_mps": 1.075804624365754,
@@ -106120,7 +106120,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 22.097439464314917,
-              "max_speed_drop_mps": 0.4555417661737948,
+              "max_speed_drop_mps": 0.4555417661737984,
               "distance_traveled_m": 144.7598169120302,
               "stopped_for_1s": false,
               "final_speed_mps": 22.097439464314917,
@@ -106162,7 +106162,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 22.097439464314917,
-              "max_speed_drop_mps": 0.4555417661737948,
+              "max_speed_drop_mps": 0.4555417661737984,
               "distance_traveled_m": 144.7598169120302,
               "stopped_for_1s": false,
               "final_speed_mps": 22.097439464314917,
@@ -106204,7 +106204,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 22.097439464314917,
-              "max_speed_drop_mps": 0.4555417661737948,
+              "max_speed_drop_mps": 0.4555417661737984,
               "distance_traveled_m": 144.7598169120302,
               "stopped_for_1s": false,
               "final_speed_mps": 22.097439464314917,
@@ -106274,7 +106274,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.09920544493764,
-              "max_speed_drop_mps": 2.4459703205891135,
+              "max_speed_drop_mps": 2.4459703205891152,
               "distance_traveled_m": 95.6283527709384,
               "stopped_for_1s": false,
               "final_speed_mps": 12.09920544493764,
@@ -106316,7 +106316,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.09920544493764,
-              "max_speed_drop_mps": 2.4459703205891135,
+              "max_speed_drop_mps": 2.4459703205891152,
               "distance_traveled_m": 95.6283527709384,
               "stopped_for_1s": false,
               "final_speed_mps": 12.09920544493764,
@@ -106358,7 +106358,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.09920544493764,
-              "max_speed_drop_mps": 2.4459703205891135,
+              "max_speed_drop_mps": 2.4459703205891152,
               "distance_traveled_m": 95.6283527709384,
               "stopped_for_1s": false,
               "final_speed_mps": 12.09920544493764,
@@ -106423,7 +106423,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -106465,7 +106465,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -106507,7 +106507,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -106924,7 +106924,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.371126687907351,
-              "max_speed_drop_mps": 0.3099470306167693,
+              "max_speed_drop_mps": 0.30994703061676976,
               "distance_traveled_m": 17.6062368394852,
               "stopped_for_1s": false,
               "final_speed_mps": 2.373919782092452,
@@ -107345,7 +107345,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.78553626104377,
-              "max_speed_drop_mps": 0.05188404523434187,
+              "max_speed_drop_mps": 0.05188404523434009,
               "distance_traveled_m": 59.77248815014788,
               "stopped_for_1s": false,
               "final_speed_mps": 9.67570564019305,
@@ -107387,7 +107387,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.78553626104377,
-              "max_speed_drop_mps": 0.05188404523434187,
+              "max_speed_drop_mps": 0.05188404523434009,
               "distance_traveled_m": 59.77248815014788,
               "stopped_for_1s": false,
               "final_speed_mps": 9.67570564019305,
@@ -107429,7 +107429,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.78553626104377,
-              "max_speed_drop_mps": 0.05188404523434187,
+              "max_speed_drop_mps": 0.05188404523434009,
               "distance_traveled_m": 59.77248815014788,
               "stopped_for_1s": false,
               "final_speed_mps": 9.67570564019305,
@@ -107495,12 +107495,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.435854801251416,
-              "max_speed_drop_mps": 0.6986096732948823,
+              "max_speed_drop_mps": 0.6986096732948806,
               "distance_traveled_m": 60.19307198008407,
               "stopped_for_1s": false,
               "final_speed_mps": 8.435854801251416,
@@ -107538,12 +107538,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.435854801251416,
-              "max_speed_drop_mps": 0.6986096732948823,
+              "max_speed_drop_mps": 0.6986096732948806,
               "distance_traveled_m": 60.19307198008407,
               "stopped_for_1s": false,
               "final_speed_mps": 8.435854801251416,
@@ -107581,12 +107581,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.435854801251416,
-              "max_speed_drop_mps": 0.6986096732948823,
+              "max_speed_drop_mps": 0.6986096732948806,
               "distance_traveled_m": 60.19307198008407,
               "stopped_for_1s": false,
               "final_speed_mps": 8.435854801251416,
@@ -107657,7 +107657,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 26.885927077829162,
-              "max_speed_drop_mps": 1.7473134430592054,
+              "max_speed_drop_mps": 1.7473134430591983,
               "distance_traveled_m": 184.71846004379992,
               "stopped_for_1s": false,
               "final_speed_mps": 26.885927077829162,
@@ -107700,7 +107700,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 26.885927077829162,
-              "max_speed_drop_mps": 1.7473134430592054,
+              "max_speed_drop_mps": 1.7473134430591983,
               "distance_traveled_m": 184.71846004379992,
               "stopped_for_1s": false,
               "final_speed_mps": 26.885927077829162,
@@ -107743,7 +107743,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 26.885927077829162,
-              "max_speed_drop_mps": 1.7473134430592054,
+              "max_speed_drop_mps": 1.7473134430591983,
               "distance_traveled_m": 184.71846004379992,
               "stopped_for_1s": false,
               "final_speed_mps": 26.885927077829162,
@@ -107809,12 +107809,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 28.406710447666423,
-              "max_speed_drop_mps": 0.5429700996553279,
+              "max_speed_drop_mps": 0.5429700996553315,
               "distance_traveled_m": 182.89187945436674,
               "stopped_for_1s": false,
               "final_speed_mps": 28.552467696085685,
@@ -107852,12 +107852,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 28.406710447666423,
-              "max_speed_drop_mps": 0.5429700996553279,
+              "max_speed_drop_mps": 0.5429700996553315,
               "distance_traveled_m": 182.89187945436674,
               "stopped_for_1s": false,
               "final_speed_mps": 28.552467696085685,
@@ -107895,12 +107895,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 28.406710447666423,
-              "max_speed_drop_mps": 0.5429700996553279,
+              "max_speed_drop_mps": 0.5429700996553315,
               "distance_traveled_m": 182.89187945436674,
               "stopped_for_1s": false,
               "final_speed_mps": 28.552467696085685,
@@ -107966,12 +107966,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.347065982424127,
-              "max_speed_drop_mps": 0.20417733462957877,
+              "max_speed_drop_mps": 0.2041773346295752,
               "distance_traveled_m": 75.68779368160165,
               "stopped_for_1s": false,
               "final_speed_mps": 12.129321400205342,
@@ -108282,7 +108282,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.979763357284357,
-              "max_speed_drop_mps": 0.40446732422275744,
+              "max_speed_drop_mps": 0.40446732422275566,
               "distance_traveled_m": 78.3622244311227,
               "stopped_for_1s": false,
               "final_speed_mps": 11.979763357284357,
@@ -108325,7 +108325,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.979763357284357,
-              "max_speed_drop_mps": 0.40446732422275744,
+              "max_speed_drop_mps": 0.40446732422275566,
               "distance_traveled_m": 78.3622244311227,
               "stopped_for_1s": false,
               "final_speed_mps": 11.979763357284357,
@@ -108368,7 +108368,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.979763357284357,
-              "max_speed_drop_mps": 0.40446732422275744,
+              "max_speed_drop_mps": 0.40446732422275566,
               "distance_traveled_m": 78.3622244311227,
               "stopped_for_1s": false,
               "final_speed_mps": 11.979763357284357,
@@ -108433,12 +108433,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.409864132877148,
-              "max_speed_drop_mps": 0.6594894024977922,
+              "max_speed_drop_mps": 0.659489402497794,
               "distance_traveled_m": 51.45546952246359,
               "stopped_for_1s": false,
               "final_speed_mps": 7.409864132877148,
@@ -108481,7 +108481,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.98775110667405,
-              "max_speed_drop_mps": 0.11715934650420223,
+              "max_speed_drop_mps": 0.11715934650420046,
               "distance_traveled_m": 52.30136505156575,
               "stopped_for_1s": false,
               "final_speed_mps": 7.98775110667405,
@@ -108524,7 +108524,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.98775110667405,
-              "max_speed_drop_mps": 0.11715934650420223,
+              "max_speed_drop_mps": 0.11715934650420046,
               "distance_traveled_m": 52.30136505156575,
               "stopped_for_1s": false,
               "final_speed_mps": 7.98775110667405,
@@ -108743,12 +108743,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.815129606115365,
-              "max_speed_drop_mps": 0.5588445432200597,
+              "max_speed_drop_mps": 0.5588445432200606,
               "distance_traveled_m": 53.43624125570922,
               "stopped_for_1s": false,
               "final_speed_mps": 7.815129606115365,
@@ -108758,7 +108758,7 @@
               "peak_signed_lateral_offset_m": -0.6009970903396606
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         },
@@ -108827,12 +108827,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.275493399541025,
-              "max_speed_drop_mps": 0.8947055179010883,
+              "max_speed_drop_mps": 0.8947055179010874,
               "distance_traveled_m": 53.04470273202083,
               "stopped_for_1s": false,
               "final_speed_mps": 7.275493399541025,
@@ -109098,7 +109098,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 16.353508152192518,
-              "max_speed_drop_mps": 0.14719582458798186,
+              "max_speed_drop_mps": 0.1471958245879783,
               "distance_traveled_m": 108.97510061726658,
               "stopped_for_1s": false,
               "final_speed_mps": 17.407778787182433,
@@ -109140,7 +109140,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 16.353508152192518,
-              "max_speed_drop_mps": 0.14719582458798186,
+              "max_speed_drop_mps": 0.1471958245879783,
               "distance_traveled_m": 108.97510061726658,
               "stopped_for_1s": false,
               "final_speed_mps": 17.407778787182433,
@@ -109560,7 +109560,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.840329840371537,
-              "max_speed_drop_mps": 1.686205068068297,
+              "max_speed_drop_mps": 1.6862050680682978,
               "distance_traveled_m": 45.430781703854066,
               "stopped_for_1s": false,
               "final_speed_mps": 4.840329840371537,
@@ -109602,7 +109602,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 4.840329840371537,
-              "max_speed_drop_mps": 1.686205068068297,
+              "max_speed_drop_mps": 1.6862050680682978,
               "distance_traveled_m": 45.430781703854066,
               "stopped_for_1s": false,
               "final_speed_mps": 4.840329840371537,
@@ -109672,7 +109672,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 14.606219693081144,
-              "max_speed_drop_mps": 0.06445159983704762,
+              "max_speed_drop_mps": 0.06445159983704585,
               "distance_traveled_m": 93.7352038949831,
               "stopped_for_1s": false,
               "final_speed_mps": 14.631470200564658,
@@ -109714,7 +109714,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 14.606219693081144,
-              "max_speed_drop_mps": 0.06445159983704762,
+              "max_speed_drop_mps": 0.06445159983704585,
               "distance_traveled_m": 93.7352038949831,
               "stopped_for_1s": false,
               "final_speed_mps": 14.631470200564658,
@@ -109756,7 +109756,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 14.606219693081144,
-              "max_speed_drop_mps": 0.06445159983704762,
+              "max_speed_drop_mps": 0.06445159983704585,
               "distance_traveled_m": 93.7352038949831,
               "stopped_for_1s": false,
               "final_speed_mps": 14.631470200564658,
@@ -109821,12 +109821,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.369874626958248,
-              "max_speed_drop_mps": 3.1855882184483324,
+              "max_speed_drop_mps": 3.185588218448329,
               "distance_traveled_m": 73.73442353203316,
               "stopped_for_1s": false,
               "final_speed_mps": 7.369874626958248,
@@ -109863,12 +109863,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.2419623986308705,
-              "max_speed_drop_mps": 4.174854647153943,
+              "max_speed_drop_mps": 4.1748546471539445,
               "distance_traveled_m": 68.75678796632667,
               "stopped_for_1s": false,
               "final_speed_mps": 5.2419623986308705,
@@ -109905,12 +109905,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.2419623986308705,
-              "max_speed_drop_mps": 4.174854647153943,
+              "max_speed_drop_mps": 4.1748546471539445,
               "distance_traveled_m": 68.75678796632667,
               "stopped_for_1s": false,
               "final_speed_mps": 5.2419623986308705,
@@ -109980,7 +109980,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 30.226645415417476,
-              "max_speed_drop_mps": 0.09355553728766708,
+              "max_speed_drop_mps": 0.09355553728766353,
               "distance_traveled_m": 194.02004496356034,
               "stopped_for_1s": false,
               "final_speed_mps": 30.226645415417476,
@@ -110022,7 +110022,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 30.226645415417476,
-              "max_speed_drop_mps": 0.09355553728766708,
+              "max_speed_drop_mps": 0.09355553728766353,
               "distance_traveled_m": 194.02004496356034,
               "stopped_for_1s": false,
               "final_speed_mps": 30.226645415417476,
@@ -110064,7 +110064,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 30.226645415417476,
-              "max_speed_drop_mps": 0.09355553728766708,
+              "max_speed_drop_mps": 0.09355553728766353,
               "distance_traveled_m": 194.02004496356034,
               "stopped_for_1s": false,
               "final_speed_mps": 30.226645415417476,
@@ -110445,7 +110445,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.2149437965618737,
-              "max_speed_drop_mps": 1.5152991862277463,
+              "max_speed_drop_mps": 1.5152991862277454,
               "distance_traveled_m": 21.03359828740249,
               "stopped_for_1s": false,
               "final_speed_mps": 2.2149437965618737,
@@ -110487,7 +110487,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.2149437965618737,
-              "max_speed_drop_mps": 1.5152991862277463,
+              "max_speed_drop_mps": 1.5152991862277454,
               "distance_traveled_m": 21.03359828740249,
               "stopped_for_1s": false,
               "final_speed_mps": 2.2149437965618737,
@@ -110529,7 +110529,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.2149437965618737,
-              "max_speed_drop_mps": 1.5152991862277463,
+              "max_speed_drop_mps": 1.5152991862277454,
               "distance_traveled_m": 21.03359828740249,
               "stopped_for_1s": false,
               "final_speed_mps": 2.2149437965618737,
@@ -110686,7 +110686,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 9.796096817497052,
-              "max_speed_drop_mps": 1.329143165096582,
+              "max_speed_drop_mps": 1.3291431650965801,
               "distance_traveled_m": 71.56245181066332,
               "stopped_for_1s": false,
               "final_speed_mps": 9.796096817497052,
@@ -111225,7 +111225,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.741814245045065,
-              "max_speed_drop_mps": 2.7063227205687355,
+              "max_speed_drop_mps": 2.7063227205687372,
               "distance_traveled_m": 92.83926306089758,
               "stopped_for_1s": false,
               "final_speed_mps": 12.840713632984224,
@@ -111268,7 +111268,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.741814245045065,
-              "max_speed_drop_mps": 2.7063227205687355,
+              "max_speed_drop_mps": 2.7063227205687372,
               "distance_traveled_m": 92.83926306089758,
               "stopped_for_1s": false,
               "final_speed_mps": 12.840713632984224,
@@ -111311,7 +111311,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 12.741814245045065,
-              "max_speed_drop_mps": 2.7063227205687355,
+              "max_speed_drop_mps": 2.7063227205687372,
               "distance_traveled_m": 92.83926306089758,
               "stopped_for_1s": false,
               "final_speed_mps": 12.840713632984224,
@@ -111841,7 +111841,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -111883,7 +111883,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -111925,7 +111925,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -112462,7 +112462,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.295934524973468,
-              "max_speed_drop_mps": 7.461660009355089,
+              "max_speed_drop_mps": 7.461660009355093,
               "distance_traveled_m": 115.34301727926717,
               "stopped_for_1s": false,
               "final_speed_mps": 8.295934524973468,
@@ -112504,7 +112504,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.295934524973468,
-              "max_speed_drop_mps": 7.461660009355089,
+              "max_speed_drop_mps": 7.461660009355093,
               "distance_traveled_m": 115.34301727926717,
               "stopped_for_1s": false,
               "final_speed_mps": 8.295934524973468,
@@ -112546,7 +112546,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.008609659111237,
-              "max_speed_drop_mps": 5.822947970645625,
+              "max_speed_drop_mps": 5.822947970645627,
               "distance_traveled_m": 114.33337864862585,
               "stopped_for_1s": false,
               "final_speed_mps": 10.008609659111237,
@@ -112766,12 +112766,12 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.0265555832507451,
-              "max_speed_drop_mps": 0.1313665051389583,
+              "max_speed_drop_mps": 0.1313665051389581,
               "distance_traveled_m": 10.086668194832772,
               "stopped_for_1s": false,
               "final_speed_mps": 2.4434371976666687,
@@ -112806,12 +112806,12 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.0265555832507451,
-              "max_speed_drop_mps": 0.1313665051389583,
+              "max_speed_drop_mps": 0.1313665051389581,
               "distance_traveled_m": 10.086668194832772,
               "stopped_for_1s": false,
               "final_speed_mps": 2.4434371976666687,
@@ -112846,12 +112846,12 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 1.0265555832507451,
-              "max_speed_drop_mps": 0.1313665051389583,
+              "max_speed_drop_mps": 0.1313665051389581,
               "distance_traveled_m": 10.086668194832772,
               "stopped_for_1s": false,
               "final_speed_mps": 2.4434371976666687,
@@ -113075,7 +113075,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.923158014276332,
-              "max_speed_drop_mps": 0.030478162689401067,
+              "max_speed_drop_mps": 0.03047816268940018,
               "distance_traveled_m": 52.83244387719796,
               "stopped_for_1s": false,
               "final_speed_mps": 9.037400974230561,
@@ -113117,7 +113117,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.923158014276332,
-              "max_speed_drop_mps": 0.030478162689401067,
+              "max_speed_drop_mps": 0.03047816268940018,
               "distance_traveled_m": 52.83244387719796,
               "stopped_for_1s": false,
               "final_speed_mps": 9.037400974230561,
@@ -113159,7 +113159,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.923158014276332,
-              "max_speed_drop_mps": 0.030478162689401067,
+              "max_speed_drop_mps": 0.03047816268940018,
               "distance_traveled_m": 52.83244387719796,
               "stopped_for_1s": false,
               "final_speed_mps": 9.037400974230561,
@@ -113692,12 +113692,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 22.396556452231053,
-              "max_speed_drop_mps": 0.46275963924716734,
+              "max_speed_drop_mps": 0.4627596392471638,
               "distance_traveled_m": 144.95609058124114,
               "stopped_for_1s": false,
               "final_speed_mps": 22.396556452231053,
@@ -113852,7 +113852,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.394840253699655,
-              "max_speed_drop_mps": 1.8790902688788709,
+              "max_speed_drop_mps": 1.8790902688788726,
               "distance_traveled_m": 91.00116962441382,
               "stopped_for_1s": false,
               "final_speed_mps": 11.394840253699655,
@@ -114320,7 +114320,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -114363,7 +114363,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -114406,7 +114406,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -114482,7 +114482,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.976390228767217,
-              "max_speed_drop_mps": 1.4703629484138716,
+              "max_speed_drop_mps": 1.4703629484138698,
               "distance_traveled_m": 99.14356562532049,
               "stopped_for_1s": false,
               "final_speed_mps": 13.976390228767217,
@@ -114525,7 +114525,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.976390228767217,
-              "max_speed_drop_mps": 1.4703629484138716,
+              "max_speed_drop_mps": 1.4703629484138698,
               "distance_traveled_m": 99.14356562532049,
               "stopped_for_1s": false,
               "final_speed_mps": 13.976390228767217,
@@ -114568,7 +114568,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.976390228767217,
-              "max_speed_drop_mps": 1.4703629484138716,
+              "max_speed_drop_mps": 1.4703629484138698,
               "distance_traveled_m": 99.14356562532049,
               "stopped_for_1s": false,
               "final_speed_mps": 13.976390228767217,
@@ -114639,7 +114639,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.492612777881637,
-              "max_speed_drop_mps": 0.8528300266705173,
+              "max_speed_drop_mps": 0.8528300266705182,
               "distance_traveled_m": 39.40642936735999,
               "stopped_for_1s": false,
               "final_speed_mps": 5.492612777881637,
@@ -114682,7 +114682,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.492612777881637,
-              "max_speed_drop_mps": 0.8528300266705173,
+              "max_speed_drop_mps": 0.8528300266705182,
               "distance_traveled_m": 39.40642936735999,
               "stopped_for_1s": false,
               "final_speed_mps": 5.492612777881637,
@@ -114725,7 +114725,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.492612777881637,
-              "max_speed_drop_mps": 0.8528300266705173,
+              "max_speed_drop_mps": 0.8528300266705182,
               "distance_traveled_m": 39.40642936735999,
               "stopped_for_1s": false,
               "final_speed_mps": 5.492612777881637,
@@ -114795,7 +114795,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.18385273996298,
-              "max_speed_drop_mps": 0.1887050310944538,
+              "max_speed_drop_mps": 0.18870503109445735,
               "distance_traveled_m": 124.61272967352025,
               "stopped_for_1s": false,
               "final_speed_mps": 21.780905210103917,
@@ -114837,7 +114837,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.18385273996298,
-              "max_speed_drop_mps": 0.1887050310944538,
+              "max_speed_drop_mps": 0.18870503109445735,
               "distance_traveled_m": 124.61272967352025,
               "stopped_for_1s": false,
               "final_speed_mps": 21.780905210103917,
@@ -114879,7 +114879,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.18385273996298,
-              "max_speed_drop_mps": 0.1887050310944538,
+              "max_speed_drop_mps": 0.18870503109445735,
               "distance_traveled_m": 124.61272967352025,
               "stopped_for_1s": false,
               "final_speed_mps": 21.780905210103917,
@@ -114949,7 +114949,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.363171368168921,
-              "max_speed_drop_mps": 0.3662466295687423,
+              "max_speed_drop_mps": 0.36624662956874143,
               "distance_traveled_m": 35.70889084203513,
               "stopped_for_1s": false,
               "final_speed_mps": 5.539010460991469,
@@ -114991,7 +114991,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.363171368168921,
-              "max_speed_drop_mps": 0.3662466295687423,
+              "max_speed_drop_mps": 0.36624662956874143,
               "distance_traveled_m": 35.70889084203513,
               "stopped_for_1s": false,
               "final_speed_mps": 5.539010460991469,
@@ -115033,7 +115033,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.363171368168921,
-              "max_speed_drop_mps": 0.3662466295687423,
+              "max_speed_drop_mps": 0.36624662956874143,
               "distance_traveled_m": 35.70889084203513,
               "stopped_for_1s": false,
               "final_speed_mps": 5.539010460991469,
@@ -115103,7 +115103,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 29.372957783000764,
-              "max_speed_drop_mps": 0.03392319327913995,
+              "max_speed_drop_mps": 0.033923193279143504,
               "distance_traveled_m": 188.28028217519147,
               "stopped_for_1s": false,
               "final_speed_mps": 29.394866101459385,
@@ -115145,7 +115145,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 28.929459479406148,
-              "max_speed_drop_mps": 0.44227326570645076,
+              "max_speed_drop_mps": 0.4422732657064472,
               "distance_traveled_m": 187.89756761210634,
               "stopped_for_1s": false,
               "final_speed_mps": 28.929459479406148,
@@ -115187,7 +115187,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 28.929459479406148,
-              "max_speed_drop_mps": 0.44227326570645076,
+              "max_speed_drop_mps": 0.4422732657064472,
               "distance_traveled_m": 187.89756761210634,
               "stopped_for_1s": false,
               "final_speed_mps": 28.929459479406148,
@@ -115409,12 +115409,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 20.42233519275953,
-              "max_speed_drop_mps": 0.46009526752438745,
+              "max_speed_drop_mps": 0.4600952675243839,
               "distance_traveled_m": 131.7252238077586,
               "stopped_for_1s": false,
               "final_speed_mps": 20.42233519275953,
@@ -115451,12 +115451,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 20.42233519275953,
-              "max_speed_drop_mps": 0.46009526752438745,
+              "max_speed_drop_mps": 0.4600952675243839,
               "distance_traveled_m": 131.7252238077586,
               "stopped_for_1s": false,
               "final_speed_mps": 20.42233519275953,
@@ -115568,7 +115568,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.929191222668099,
-              "max_speed_drop_mps": 0.5289254657335629,
+              "max_speed_drop_mps": 0.5289254657335611,
               "distance_traveled_m": 80.55915426429695,
               "stopped_for_1s": false,
               "final_speed_mps": 11.929191222668099,
@@ -115610,7 +115610,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.929191222668099,
-              "max_speed_drop_mps": 0.5289254657335629,
+              "max_speed_drop_mps": 0.5289254657335611,
               "distance_traveled_m": 80.55915426429695,
               "stopped_for_1s": false,
               "final_speed_mps": 11.929191222668099,
@@ -115652,7 +115652,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.929191222668099,
-              "max_speed_drop_mps": 0.5289254657335629,
+              "max_speed_drop_mps": 0.5289254657335611,
               "distance_traveled_m": 80.55915426429695,
               "stopped_for_1s": false,
               "final_speed_mps": 11.929191222668099,
@@ -115877,7 +115877,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.623763434941447,
-              "max_speed_drop_mps": 0.05150524338493767,
+              "max_speed_drop_mps": 0.05150524338493945,
               "distance_traveled_m": 87.47748943317549,
               "stopped_for_1s": false,
               "final_speed_mps": 13.748984704975678,
@@ -115920,7 +115920,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.623763434941447,
-              "max_speed_drop_mps": 0.05150524338493767,
+              "max_speed_drop_mps": 0.05150524338493945,
               "distance_traveled_m": 87.47748943317549,
               "stopped_for_1s": false,
               "final_speed_mps": 13.748984704975678,
@@ -115963,7 +115963,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 13.623763434941447,
-              "max_speed_drop_mps": 0.05150524338493767,
+              "max_speed_drop_mps": 0.05150524338493945,
               "distance_traveled_m": 87.47748943317549,
               "stopped_for_1s": false,
               "final_speed_mps": 13.748984704975678,
@@ -116028,12 +116028,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.331280964081547,
-              "max_speed_drop_mps": 2.3440143209639057,
+              "max_speed_drop_mps": 2.344014320963902,
               "distance_traveled_m": 85.8521437644458,
               "stopped_for_1s": false,
               "final_speed_mps": 10.331280964081547,
@@ -116070,12 +116070,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.331280964081547,
-              "max_speed_drop_mps": 2.3440143209639057,
+              "max_speed_drop_mps": 2.344014320963902,
               "distance_traveled_m": 85.8521437644458,
               "stopped_for_1s": false,
               "final_speed_mps": 10.331280964081547,
@@ -116112,12 +116112,12 @@
           },
           "motion_intent": {
             "long": "DECELERATE",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.331280964081547,
-              "max_speed_drop_mps": 2.3440143209639057,
+              "max_speed_drop_mps": 2.344014320963902,
               "distance_traveled_m": 85.8521437644458,
               "stopped_for_1s": false,
               "final_speed_mps": 10.331280964081547,
@@ -116337,7 +116337,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -116379,7 +116379,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -116803,7 +116803,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -116818,7 +116818,7 @@
               "peak_signed_lateral_offset_m": -0.5191335082054138
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         },
@@ -116845,7 +116845,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -116860,7 +116860,7 @@
               "peak_signed_lateral_offset_m": -0.5191335082054138
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         },
@@ -116873,7 +116873,7 @@
             "UNSPECIFIED",
             "NUDGE_RIGHT"
           ],
-          "q": 0.375,
+          "q": 0.0,
           "stability": 1.0,
           "group_size": 16,
           "mean_ade_to_group_m": 2.0425201723649535,
@@ -116887,7 +116887,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -116902,7 +116902,7 @@
               "peak_signed_lateral_offset_m": -0.5191335082054138
             }
           },
-          "field_agreement": 1.0,
+          "field_agreement": 0.0,
           "says_stop": false,
           "says_stop_but_not_extracted_stop": false
         }
@@ -117117,7 +117117,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 8.083414286375126e-05,
-              "max_speed_drop_mps": 0.002922427840529923,
+              "max_speed_drop_mps": 0.0029224278405299217,
               "distance_traveled_m": 0.032409921288517454,
               "stopped_for_1s": true,
               "final_speed_mps": 0.012142229825265643,
@@ -117267,12 +117267,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 15.150026857829342,
-              "max_speed_drop_mps": 0.663601540226157,
+              "max_speed_drop_mps": 0.6636015402261553,
               "distance_traveled_m": 98.94294018103759,
               "stopped_for_1s": false,
               "final_speed_mps": 15.51694192751677,
@@ -117310,12 +117310,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 15.150026857829342,
-              "max_speed_drop_mps": 0.663601540226157,
+              "max_speed_drop_mps": 0.6636015402261553,
               "distance_traveled_m": 98.94294018103759,
               "stopped_for_1s": false,
               "final_speed_mps": 15.51694192751677,
@@ -117353,12 +117353,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 15.150026857829342,
-              "max_speed_drop_mps": 0.663601540226157,
+              "max_speed_drop_mps": 0.6636015402261553,
               "distance_traveled_m": 98.94294018103759,
               "stopped_for_1s": false,
               "final_speed_mps": 15.51694192751677,
@@ -117423,7 +117423,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -117465,7 +117465,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -117507,7 +117507,7 @@
           },
           "motion_intent": {
             "long": "ACCELERATE",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -117577,12 +117577,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.5130538757555625,
-              "max_speed_drop_mps": 0.6540640539394307,
+              "max_speed_drop_mps": 0.6540640539394316,
               "distance_traveled_m": 37.75875468958051,
               "stopped_for_1s": false,
               "final_speed_mps": 6.266018974094911,
@@ -117619,12 +117619,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.5130538757555625,
-              "max_speed_drop_mps": 0.6540640539394307,
+              "max_speed_drop_mps": 0.6540640539394316,
               "distance_traveled_m": 37.75875468958051,
               "stopped_for_1s": false,
               "final_speed_mps": 6.266018974094911,
@@ -117661,12 +117661,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.5130538757555625,
-              "max_speed_drop_mps": 0.6540640539394307,
+              "max_speed_drop_mps": 0.6540640539394316,
               "distance_traveled_m": 37.75875468958051,
               "stopped_for_1s": false,
               "final_speed_mps": 6.266018974094911,
@@ -117736,7 +117736,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.955478417040744,
-              "max_speed_drop_mps": 0.30016193071826436,
+              "max_speed_drop_mps": 0.3001619307182608,
               "distance_traveled_m": 122.53161187604698,
               "stopped_for_1s": false,
               "final_speed_mps": 19.036646263922464,
@@ -117778,7 +117778,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 18.955478417040744,
-              "max_speed_drop_mps": 0.30016193071826436,
+              "max_speed_drop_mps": 0.3001619307182608,
               "distance_traveled_m": 122.53161187604698,
               "stopped_for_1s": false,
               "final_speed_mps": 19.036646263922464,
@@ -117821,7 +117821,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 19.353035163363007,
-              "max_speed_drop_mps": 0.3005347988666003,
+              "max_speed_drop_mps": 0.30053479886660384,
               "distance_traveled_m": 126.02676132229352,
               "stopped_for_1s": false,
               "final_speed_mps": 19.525336770335862,
@@ -118507,7 +118507,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.0007437169556104815,
-              "max_speed_drop_mps": 0.09885722399496234,
+              "max_speed_drop_mps": 0.09885722399496236,
               "distance_traveled_m": 0.2826219812905648,
               "stopped_for_1s": true,
               "final_speed_mps": 0.18047661086636485,
@@ -118549,7 +118549,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.0007437169556104815,
-              "max_speed_drop_mps": 0.09885722399496234,
+              "max_speed_drop_mps": 0.09885722399496236,
               "distance_traveled_m": 0.2826219812905648,
               "stopped_for_1s": true,
               "final_speed_mps": 0.18047661086636485,
@@ -118591,7 +118591,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.0007437169556104815,
-              "max_speed_drop_mps": 0.09885722399496234,
+              "max_speed_drop_mps": 0.09885722399496236,
               "distance_traveled_m": 0.2826219812905648,
               "stopped_for_1s": true,
               "final_speed_mps": 0.18047661086636485,
@@ -118656,7 +118656,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -118698,7 +118698,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -118740,7 +118740,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -118815,7 +118815,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.469202280809869,
-              "max_speed_drop_mps": 0.035106969759929996,
+              "max_speed_drop_mps": 0.03510696975993177,
               "distance_traveled_m": 77.01455247718101,
               "stopped_for_1s": false,
               "final_speed_mps": 12.197878865158033,
@@ -118857,7 +118857,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.469202280809869,
-              "max_speed_drop_mps": 0.035106969759929996,
+              "max_speed_drop_mps": 0.03510696975993177,
               "distance_traveled_m": 77.01455247718101,
               "stopped_for_1s": false,
               "final_speed_mps": 12.197878865158033,
@@ -118899,7 +118899,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.469202280809869,
-              "max_speed_drop_mps": 0.035106969759929996,
+              "max_speed_drop_mps": 0.03510696975993177,
               "distance_traveled_m": 77.01455247718101,
               "stopped_for_1s": false,
               "final_speed_mps": 12.197878865158033,
@@ -119124,7 +119124,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.987802113043302,
-              "max_speed_drop_mps": 3.58059750448942,
+              "max_speed_drop_mps": 3.580597504489419,
               "distance_traveled_m": 42.39241598011186,
               "stopped_for_1s": false,
               "final_speed_mps": 2.987802113043302,
@@ -119589,7 +119589,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.923475933491341,
-              "max_speed_drop_mps": 0.20825168422316054,
+              "max_speed_drop_mps": 0.20825168422316231,
               "distance_traveled_m": 80.2044669279676,
               "stopped_for_1s": false,
               "final_speed_mps": 14.321848307859161,
@@ -119629,7 +119629,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.923475933491341,
-              "max_speed_drop_mps": 0.20825168422316054,
+              "max_speed_drop_mps": 0.20825168422316231,
               "distance_traveled_m": 80.2044669279676,
               "stopped_for_1s": false,
               "final_speed_mps": 14.321848307859161,
@@ -119669,7 +119669,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 11.923475933491341,
-              "max_speed_drop_mps": 0.20825168422316054,
+              "max_speed_drop_mps": 0.20825168422316231,
               "distance_traveled_m": 80.2044669279676,
               "stopped_for_1s": false,
               "final_speed_mps": 14.321848307859161,
@@ -120202,7 +120202,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.000518628797394,
-              "max_speed_drop_mps": 0.3333590724817208,
+              "max_speed_drop_mps": 0.3333590724817217,
               "distance_traveled_m": 35.10410377698581,
               "stopped_for_1s": false,
               "final_speed_mps": 6.216275234068899,
@@ -121170,12 +121170,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 16.137202270855845,
-              "max_speed_drop_mps": 0.27784961526741014,
+              "max_speed_drop_mps": 0.2778496152674137,
               "distance_traveled_m": 105.21971232161789,
               "stopped_for_1s": false,
               "final_speed_mps": 16.137202270855845,
@@ -121212,12 +121212,12 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 16.137202270855845,
-              "max_speed_drop_mps": 0.27784961526741014,
+              "max_speed_drop_mps": 0.2778496152674137,
               "distance_traveled_m": 105.21971232161789,
               "stopped_for_1s": false,
               "final_speed_mps": 16.137202270855845,
@@ -121599,7 +121599,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.379857446280861,
-              "max_speed_drop_mps": 0.005707923121581082,
+              "max_speed_drop_mps": 0.005707923121580194,
               "distance_traveled_m": 34.748565670059,
               "stopped_for_1s": false,
               "final_speed_mps": 5.464698065593585,
@@ -121642,7 +121642,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.379857446280861,
-              "max_speed_drop_mps": 0.005707923121581082,
+              "max_speed_drop_mps": 0.005707923121580194,
               "distance_traveled_m": 34.748565670059,
               "stopped_for_1s": false,
               "final_speed_mps": 5.464698065593585,
@@ -121685,7 +121685,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 5.379857446280861,
-              "max_speed_drop_mps": 0.005707923121581082,
+              "max_speed_drop_mps": 0.005707923121580194,
               "distance_traveled_m": 34.748565670059,
               "stopped_for_1s": false,
               "final_speed_mps": 5.464698065593585,
@@ -121755,7 +121755,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 17.1298050179833,
-              "max_speed_drop_mps": 0.10835336326807976,
+              "max_speed_drop_mps": 0.10835336326808331,
               "distance_traveled_m": 116.05918531618008,
               "stopped_for_1s": false,
               "final_speed_mps": 18.512328737519763,
@@ -121909,7 +121909,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.8963386758018888,
-              "max_speed_drop_mps": 2.752295463827867,
+              "max_speed_drop_mps": 2.7522954638278683,
               "distance_traveled_m": 41.23830993772389,
               "stopped_for_1s": false,
               "final_speed_mps": 2.8963386758018888,
@@ -121951,7 +121951,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.9575596194783333,
-              "max_speed_drop_mps": 2.1034876973894674,
+              "max_speed_drop_mps": 2.1034876973894683,
               "distance_traveled_m": 41.37112588904985,
               "stopped_for_1s": false,
               "final_speed_mps": 3.9575596194783333,
@@ -121993,7 +121993,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 3.9575596194783333,
-              "max_speed_drop_mps": 2.1034876973894674,
+              "max_speed_drop_mps": 2.1034876973894683,
               "distance_traveled_m": 41.37112588904985,
               "stopped_for_1s": false,
               "final_speed_mps": 3.9575596194783333,
@@ -122367,7 +122367,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -122410,7 +122410,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -122453,7 +122453,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_RIGHT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -122720,7 +122720,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.820545013457622,
-              "max_speed_drop_mps": 0.4268874986327216,
+              "max_speed_drop_mps": 0.4268874986327198,
               "distance_traveled_m": 76.9402879257315,
               "stopped_for_1s": false,
               "final_speed_mps": 13.144861480368608,
@@ -122763,7 +122763,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.820545013457622,
-              "max_speed_drop_mps": 0.4268874986327216,
+              "max_speed_drop_mps": 0.4268874986327198,
               "distance_traveled_m": 76.9402879257315,
               "stopped_for_1s": false,
               "final_speed_mps": 13.144861480368608,
@@ -122990,7 +122990,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.6615511952373434,
-              "max_speed_drop_mps": 1.997644346812351,
+              "max_speed_drop_mps": 1.9976443468123508,
               "distance_traveled_m": 12.95499864524254,
               "stopped_for_1s": false,
               "final_speed_mps": 0.6853298561105005,
@@ -123032,7 +123032,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.6615511952373434,
-              "max_speed_drop_mps": 1.997644346812351,
+              "max_speed_drop_mps": 1.9976443468123508,
               "distance_traveled_m": 12.95499864524254,
               "stopped_for_1s": false,
               "final_speed_mps": 0.6853298561105005,
@@ -123074,7 +123074,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 0.6615511952373434,
-              "max_speed_drop_mps": 1.997644346812351,
+              "max_speed_drop_mps": 1.9976443468123508,
               "distance_traveled_m": 12.95499864524254,
               "stopped_for_1s": false,
               "final_speed_mps": 0.6853298561105005,
@@ -123189,7 +123189,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.804995214830911,
-              "max_speed_drop_mps": 3.5287564336126227,
+              "max_speed_drop_mps": 3.5287564336126245,
               "distance_traveled_m": 51.99219310172411,
               "stopped_for_1s": false,
               "final_speed_mps": 7.08119064184364,
@@ -123233,7 +123233,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 7.469601021568152,
-              "max_speed_drop_mps": 2.8803881338370694,
+              "max_speed_drop_mps": 2.880388133837071,
               "distance_traveled_m": 55.02026006163868,
               "stopped_for_1s": false,
               "final_speed_mps": 7.536486008337628,
@@ -123460,7 +123460,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.338057820872939,
-              "max_speed_drop_mps": 2.4872385912613257,
+              "max_speed_drop_mps": 2.4872385912613293,
               "distance_traveled_m": 84.02034872184205,
               "stopped_for_1s": false,
               "final_speed_mps": 10.338057820872939,
@@ -123502,7 +123502,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.338057820872939,
-              "max_speed_drop_mps": 2.4872385912613257,
+              "max_speed_drop_mps": 2.4872385912613293,
               "distance_traveled_m": 84.02034872184205,
               "stopped_for_1s": false,
               "final_speed_mps": 10.338057820872939,
@@ -123544,7 +123544,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 10.338057820872939,
-              "max_speed_drop_mps": 2.4872385912613257,
+              "max_speed_drop_mps": 2.4872385912613293,
               "distance_traveled_m": 84.02034872184205,
               "stopped_for_1s": false,
               "final_speed_mps": 10.338057820872939,
@@ -123610,7 +123610,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -123653,7 +123653,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -123696,7 +123696,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -123767,7 +123767,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -123810,7 +123810,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -123853,7 +123853,7 @@
           },
           "motion_intent": {
             "long": "MAINTAIN",
-            "lat": "NUDGE_LEFT",
+            "lat": "UNKNOWN",
             "yield": false,
             "cause_entities": [],
             "diagnostics": {
@@ -124086,7 +124086,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.630118707200326,
-              "max_speed_drop_mps": 0.9781193096785046,
+              "max_speed_drop_mps": 0.9781193096785064,
               "distance_traveled_m": 49.22157570135669,
               "stopped_for_1s": false,
               "final_speed_mps": 6.79938748439234,
@@ -124129,7 +124129,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.630118707200326,
-              "max_speed_drop_mps": 0.9781193096785046,
+              "max_speed_drop_mps": 0.9781193096785064,
               "distance_traveled_m": 49.22157570135669,
               "stopped_for_1s": false,
               "final_speed_mps": 6.79938748439234,
@@ -124172,7 +124172,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 6.630118707200326,
-              "max_speed_drop_mps": 0.9781193096785046,
+              "max_speed_drop_mps": 0.9781193096785064,
               "distance_traveled_m": 49.22157570135669,
               "stopped_for_1s": false,
               "final_speed_mps": 6.79938748439234,
@@ -124396,7 +124396,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 25.902713085414284,
-              "max_speed_drop_mps": 0.2010942476379256,
+              "max_speed_drop_mps": 0.20109424763792205,
               "distance_traveled_m": 167.09455238826854,
               "stopped_for_1s": false,
               "final_speed_mps": 25.903363046019496,
@@ -124438,7 +124438,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 25.902713085414284,
-              "max_speed_drop_mps": 0.2010942476379256,
+              "max_speed_drop_mps": 0.20109424763792205,
               "distance_traveled_m": 167.09455238826854,
               "stopped_for_1s": false,
               "final_speed_mps": 25.903363046019496,
@@ -124461,7 +124461,7 @@
             "UNSPECIFIED",
             "NUDGE_RIGHT"
           ],
-          "q": 0.1875,
+          "q": 0.125,
           "stability": 1.0,
           "group_size": 16,
           "mean_ade_to_group_m": 0.6998903366198559,
@@ -124480,7 +124480,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 25.902713085414284,
-              "max_speed_drop_mps": 0.2010942476379256,
+              "max_speed_drop_mps": 0.20109424763792205,
               "distance_traveled_m": 167.09455238826854,
               "stopped_for_1s": false,
               "final_speed_mps": 25.903363046019496,
@@ -124854,7 +124854,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.981302858065459,
-              "max_speed_drop_mps": 1.9900709713314897,
+              "max_speed_drop_mps": 1.9900709713314906,
               "distance_traveled_m": 37.20253000547766,
               "stopped_for_1s": false,
               "final_speed_mps": 2.981302858065459,
@@ -124898,7 +124898,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.981302858065459,
-              "max_speed_drop_mps": 1.9900709713314897,
+              "max_speed_drop_mps": 1.9900709713314906,
               "distance_traveled_m": 37.20253000547766,
               "stopped_for_1s": false,
               "final_speed_mps": 2.981302858065459,
@@ -124942,7 +124942,7 @@
             "cause_entities": [],
             "diagnostics": {
               "minimum_speed_mps": 2.981302858065459,
-              "max_speed_drop_mps": 1.9900709713314897,
+              "max_speed_drop_mps": 1.9900709713314906,
               "distance_traveled_m": 37.20253000547766,
               "stopped_for_1s": false,
               "final_speed_mps": 2.981302858065459,
@@ -127911,15 +127911,10 @@
   "source_sha256": {
     "samples": "4d4356848ccc76edc99ee4424b2a369f2b96a1636ad48d6c54ad0f5187a22a48",
     "default": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07",
-    "ground_truth": "e5bc4d639867c2bc409acc7ec3472a2fa934bd2793ff90143b327e593f194189",
+    "ground_truth": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f",
     "manifest": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
     "parser": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
-    "extractor": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf"
+    "extractor": "260a7b9cc0aa7f65ddf9162f113af867f372321eb56339087e58664c6fd083ad"
   },
-  "confidence_refresh": {
-    "threshold_source": "configs/failure_threshold.json",
-    "threshold_sha256": "51f2c7a7df4bb9ec9475197fab1c2b5c4a1e8fa674692267a03c99d18a1190c9",
-    "source_selection_sha256": "1abc23de367a36312b3c2795d95b483ee3fa630c81e1fbbd4419aa996f43c0d0",
-    "method": "Reused saved per-clip errors and confidence; no trajectories or selector choices changed"
-  }
+  "extractor_threshold_revision": "Student D CSV applied on user instruction,2026-11-11; nudge minimum1.0m"
 }

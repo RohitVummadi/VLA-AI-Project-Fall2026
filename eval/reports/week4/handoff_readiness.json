@@ -21,5 +21,11 @@
   "review_sheets_supplied": 2,
   "ai_assisted_reviews_supplied": 1,
   "second_review_independent_human_confirmed": false,
-  "review_comparison": "submission/week4/student-d/adeniyi-review/comparison_summary.json"
+  "review_comparison": "submission/week4/student-d/adeniyi-review/comparison_summary.json",
+  "extractor_threshold_revision": "user_authorized_2026-11-11_nudge1m",
+  "changed_review_examples": 7,
+  "renewed_confirmation_required": true,
+  "joint_threshold_signoff": "not_recorded",
+  "current_working_package": "submission/week4/human-review/Student_D_Review_Working.zip",
+  "current_working_package_sha256": "9f34d6e33c1665945c00f2c7f9ffc1335dd2d4e1425f14dd19abfb5bdad776cd"
 }

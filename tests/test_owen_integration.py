@@ -67,7 +67,7 @@ class OwenIntegrationTests(unittest.TestCase):
 
     def test_refreshed_curves_keep_saved_selection_errors(self):
         inputs=Path('submission/week4/report-inputs')
-        current=json.loads((inputs/'selection_model1_k16_t06.json').read_text())
+        current=json.loads(Path('submission/week4/student-d/threshold-revision/before/submission/week4/report-inputs/selection_model1_k16_t06.json').read_text())
         old=json.loads((inputs.parent/'archive/before_Owen_selection_model1_k16_t06.json').read_text())
         self.assertEqual(current['per_clip'],old['per_clip'])
         self.assertEqual(current['confidence']['failure_threshold_m'],2.95)

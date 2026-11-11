@@ -11,7 +11,7 @@ class TrajectoryV3Tests(unittest.TestCase):
 
     def test_nudge_offset_boundaries_and_signed_return_to_center(self):
         for sign, direction in ((1, "LEFT"), (-1, "RIGHT")):
-            for peak in (.5, 1.2, 2):
+            for peak in (1.0, 1.2, 2):
                 lateral = np.r_[np.zeros(8), np.linspace(0, sign * peak, 24),
                                 np.linspace(sign * peak, 0, 24), np.zeros(8)]
                 result = extract_traj_intent(self.path(lateral), 10)
@@ -26,7 +26,7 @@ class TrajectoryV3Tests(unittest.TestCase):
                                  f"LANE_CHANGE_{direction}")
 
     def test_nudge_upper_bound_and_keep(self):
-        for peak, expected in ((.49, "KEEP"), (2.01, "UNKNOWN")):
+        for peak, expected in ((.49, "KEEP"), (.5, "UNKNOWN"), (.99, "UNKNOWN"), (2.01, "UNKNOWN")):
             lateral = np.r_[np.zeros(8), np.linspace(0, peak, 24),
                             np.linspace(peak, 0, 24), np.zeros(8)]
             self.assertEqual(extract_traj_intent(self.path(lateral), 10)["lat"], expected)

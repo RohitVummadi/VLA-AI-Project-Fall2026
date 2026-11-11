@@ -17,7 +17,8 @@ def refresh(inputs=Path('submission/week4/report-inputs')):
         rows = result['per_clip']
         if len(rows) != 300 or {r['clip_id'] for r in rows} != set(errors):
             raise ValueError('Selection and baseline clip IDs must match exactly')
-        previous = inputs.parent/'archive'/('before_Owen_'+path.name)
+        extractor = result.get('source_sha256', {}).get('extractor', 'unknown')[:8]
+        previous = inputs.parent/'archive'/('before_confidence_'+extractor+'_'+path.name)
         if not previous.exists():
             shutil.copy2(path, previous)
         result['confidence'] = risk_coverage(

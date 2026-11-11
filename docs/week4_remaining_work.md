@@ -1,3 +1,13 @@
+## Applied Student D CSV revision November 11
+
+The user explicitly authorized application of the supplied proposed threshold_decisions.csv. Minimum nudge peak is now1.0m; all13 other listed values remain unchanged. The source CSV is preserved byte-for-byte in configs/extractor_threshold_decisions.csv and student-d/threshold-revision. Reviewer names and decision date are still blank; application is user-authorized, not a claimed joint reviewer or instructor decision. Separate approval provenance is in configs/extractor_threshold_approval.json.
+
+All1300 saved futures were rerun offline.162 lateral labels changed from NUDGE to UNKNOWN,47 dev and115 test clips. UNKNOWN increases267->429, NUDGE_LEFT140->67, NUDGE_RIGHT166->77; KEEP383 and every longitudinal/TURN/LANE_CHANGE label remain unchanged. Seven original review examples changed label and require renewed confirmation. Test futures were used only for assigned extractor validation, not model evaluation or parameter search.
+
+The complete300-dev original-model K16/T0.6 selection evaluation was rerun using saved raw outputs and the frozen parser/failure rule. V0/V1 selections are unchanged; V2 changes2 samples. V2 ADE@6.4s changes1.4985m->1.5114m and default agreement0.4425->0.4342. Updated confidence, STOP-motion and collision summaries accompany the report. No GPU work was added. Incomplete configurations remain excluded from full-dev claims.
+
+The original0.5m extractor, labels, selection result, report and manifest remain under student-d/threshold-revision/before. Original review sheets and plots still describe that source revision and have not been relabeled. Historical diagnostics use the archived extractor. Reproduce current labels with `python -m scripts.refresh_extractor_revision`; existing source archives provide the inputs for the complete dev evaluation.
+
 ## Student D review update, November 10
 
 Use human-review/Student_D_Review_Working.zip for the repaired derivative package. Source packages remain unchanged. Reproduce measurements with `python -m scripts.review_extractor_diagnostics`.

@@ -39,7 +39,7 @@ class StudentDReviewTests(unittest.TestCase):
     def test_saved_diagnostics_cover_original_labels_without_changes(self):
         with (REVIEW/'all_clip_diagnostics.csv').open() as stream:
             rows=list(csv.DictReader(stream))
-        with Path('configs/gt_intents.csv').open() as stream:
+        with Path('submission/week4/student-d/threshold-revision/before/configs/gt_intents.csv').open() as stream:
             original={r['clip_id']:(r['long'],r['lat']) for r in csv.DictReader(stream)}
         self.assertEqual({r['clip_id']:(r['long'],r['lat']) for r in rows},original)
         summary=json.loads((REVIEW/'diagnostics_summary.json').read_text())
@@ -51,4 +51,6 @@ class StudentDReviewTests(unittest.TestCase):
         for key,expected in [('nudge_peak_below_1m',162),('maintain_with_net_speed_drop_at_least_2mps',108),('accelerate_below_proposed_relative_cutoff',45)]:
             self.assertEqual(groups['all_exported'][key],expected)
         with (ROOT/'report-inputs/calibration/threshold_decisions.csv').open() as stream:
-            self.assertTrue(all(not r['final_value'] for r in csv.DictReader(stream)))
+            rows=list(csv.DictReader(stream))
+            self.assertEqual(next(r['final_value'] for r in rows if r['parameter']=='nudge_peak_min_m'),'1.0')
+            self.assertTrue(all(not r['reviewer1_name'] and not r['reviewer2_name'] and not r['decision_date'] for r in rows))
