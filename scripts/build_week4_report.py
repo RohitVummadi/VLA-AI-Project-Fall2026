@@ -30,7 +30,7 @@ def build(evidence, output):
     def read(path):
         path=Path(path)
         if not path.exists():return None
-        sources[str(path.relative_to(evidence))]=hashlib.sha256(path.read_bytes()).hexdigest()
+        sources[str(path.relative_to(evidence)) if path.is_relative_to(evidence) else str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
         return json.loads(path.read_text())
     def para(text,style='BodyText'):
         story.append(Paragraph(escape(str(text)),styles[style]))
@@ -49,13 +49,18 @@ def build(evidence, output):
             from PIL import Image as PILImage
             with PILImage.open(path) as source:w,h=source.size
             story.append(Image(str(path),width=width,height=width*h/w));story.append(Spacer(1,8))
-            sources[str(path.relative_to(evidence))]=hashlib.sha256(path.read_bytes()).hexdigest()
+            sources[str(path.relative_to(evidence)) if path.is_relative_to(evidence) else str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     def fmt(value):return 'Pending' if value is None else f'{value:.4f}'
+    from eval.confidence import load_failure_threshold
+    failure_threshold = load_failure_threshold()
+    read(Path('configs/failure_threshold.json'))
+    owen_root = Path('submission/week4/student-b/student_b_final')
+    owen_summaries = read(owen_root/'all_summaries.json')
+    read(Path('submission/week4/student-b/collision_investigation/dev_collision_summary.json'))
     def threshold_text(proposal):
-        return (f"Failure threshold review: {proposal['starting_threshold_m']:.2f} m gives "
-                f"{100*proposal['starting_failure_rate']:.2f}% failures. The dev-only proposal is "
-                f"{proposal['proposed_dev_only_threshold_m']:.4f} m, giving "
-                f"{100*proposal['proposed_failure_rate']:.2f}%. Review and freezing are still required.")
+        return (f"Frozen failure rule accepted from Owen: planar ADE@6.4s > {failure_threshold:.2f} m. "
+                "Equality is not failure. The original-model dev baseline has 60/300 failures (20%). "
+                "The same threshold applies across selectors, K and temperatures; this is trajectory error, not safety failure.")
     execution=read(evidence/'execution_status.json') or {}
     run_records=read(evidence/'run_records.json') or {}
     gate=read(evidence/'go_nogo.json') or {}
@@ -103,7 +108,7 @@ def build(evidence, output):
             if row['figure']!=row['clip_id']+'.png' or Path(row['figure']).name!=row['figure']:
                 raise ValueError('Invalid review figure path')
             path=review_folder/row['figure']
-            sources[str(path.relative_to(evidence))]=hashlib.sha256(path.read_bytes()).hexdigest()
+            sources[str(path.relative_to(evidence)) if path.is_relative_to(evidence) else str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
         for group in sorted({r['group'] for r in examples}):
             subset=[r for r in examples if r['group']==group]
             if len(subset)!=5:raise ValueError('Require five review examples per group')
@@ -143,7 +148,7 @@ def build(evidence, output):
     if calibration:
         agreement=calibration.get('turn_only_joint_agreement')
         label='Pending' if agreement is None else f'{agreement*100:.2f}%'
-        para(f"Real-future export: {calibration['clips']} clips. Instructor TURN-only split comparison: {label} joint agreement. Independent human review is pending; this is not extractor accuracy.")
+        para(f"Real-future export: {calibration['clips']} clips. Instructor TURN-only split comparison: {label} joint agreement. Owen completed one 30-example review; the second independent review and reconciliation remain pending. This split consistency rate is not extractor accuracy.")
     para('Limitations: a final go/no-go decision requires complete experiments and independent human validation.')
     story.append(PageBreak())
     para('Student A: Zach, sampling and diversity','Heading1')
@@ -194,6 +199,29 @@ def build(evidence, output):
     para('Limitations: parsed-intent statistics remain provisional until parser validation is complete.')
     para('Student B: Owen, headroom and collision','Heading1')
     para('Source: eval/headroom.py, eval/collision.py and scripts/review_gt_collisions.py, PR11. Collision case studies are diagnostics, not validated model collision rates.')
+    if owen_summaries:
+        para("Owen's accepted Week 4 results", 'Heading2')
+        para('Accepted contribution by Owen Rogers, B-Week-4 commit 8f12b256a470af0fd4e6e45ab746dbd520675ca1. Evaluation and collision analysis used saved outputs on CPU, with zero additional GPU-hours. Source tables, per-clip errors, exclusions, plots and original code snapshots are preserved in submission/week4/student-b. These results take precedence for Owen’s contribution; previous team outputs remain archived.')
+        with (owen_root/'all_headroom.csv').open(newline='') as stream:
+            owen_rows=list(csv.DictReader(stream))
+        sources[str(owen_root/'all_headroom.csv')]=hashlib.sha256((owen_root/'all_headroom.csv').read_bytes()).hexdigest()
+        rows=[['Model / T / K','Matched / 300','Default','Random','Oracle','Reduction / 95% CI']]
+        for item in owen_summaries:
+            k=max(x['k'] for x in item['headroom'])
+            match=[r for r in owen_rows if r['configuration']==item['configuration'] and int(r['k'])==k and r['stratum']=='all' and r['metric']=='ade_6.4s']
+            means={r['method']:float(r['mean_m']) for r in match}
+            reduction=item['headroom'][-1]
+            model='1.5' if '1.5' in item['model'] else '1'
+            rows.append([f"{model} / {item['temperature']} / {k}",str(item['matched_dev_clips']),*[f"{means[m]:.5f}" for m in ('default','random','oracle')],f"{reduction['reduction_percent']:.2f}% [{reduction['ci95_percent'][0]:.2f}, {reduction['ci95_percent'][1]:.2f}]"])
+        table(rows,[95,75,65,65,65,135])
+        para('ADE@6.4s in meters. Only original Alpamayo 1, T=0.6, K=16 has all 300 matched dev clips. The other six rows are conditional diagnostics and cannot establish a best temperature or the incomplete full-dev go/no-go checks. Bootstrap intervals use 5,000 paired clip resamples. Missing outputs can bias conditional comparisons.')
+        para('Matched counts are 300, 299, 299, 296, 286, 254 and 239. Alpamayo 1.5 candidate sampling counts are 297, 287, 254 and 239; intersecting with its 299-valid K=1 baseline gives the matched counts above. Do not equate successful sampling with matched evaluation coverage.')
+        for item in owen_summaries:
+            para(item['configuration']+' oracle scaling', 'Heading2')
+            image(owen_root/item['configuration']/'oracle_curves.png',width=480)
+        para(threshold_text(None))
+        para('Owen collision investigation: 242/300 dev clips have full obstacle coverage, 33 partial and 25 unavailable. Five of the 242 fully covered ground-truth trajectories overlap boxes (2.07%). The five cases were investigated; raw-frame checks show transformation/interpolation cannot be their sole cause. Box identity and footprint conventions remain unresolved. Saved overlap rates are unvalidated diagnostics, not physical collision rates.')
+        para('The earlier 30/1080 overlap result below covers fully observed clips across the 1300-clip export. Its denominator is different from Owen’s dev-only 5/242 result. Neither establishes collision validity.')
     if baseline:
         para('Completed original-model K=1 baseline','Heading2')
         metrics=['ade_1s','fde_1s','ade_3s','fde_3s','ade_6.4s','fde_6.4s']
@@ -202,6 +230,8 @@ def build(evidence, output):
                for name,item in baseline['strata'].items()],[140,60,60,60,60,60,60])
         para('This is the requested 300-dev K1/T0.6 baseline, not a headroom or cross-model comparison. Only 300 dev futures were evaluated; the 1000 test futures were excluded from performance metrics. Source: model1_k1_baseline_summary.json, with raw run records and input/source hashes.')
         para(threshold_text(baseline['failure_threshold_proposal']))
+    if owen_summaries:
+        para('The following selector tables preserve the earlier team evaluation and its recorded random draws and difference intervals. Owen’s accepted headroom tables above use his own random draws and paired bootstrap; the accepted oracle reduction interval is used below. These are separate producing analyses, not contradictory coverage counts.')
     for path in sorted(evidence.glob('selection_*.json')):
         result=read(path)
         if result['clips']!=300:raise ValueError('Selection results must cover all 300 dev clips')
@@ -238,6 +268,9 @@ def build(evidence, output):
         rows.append(['V2 minus trajectory-only V0',*[fmt(ci[k]) for k in ('mean_difference','ci_lower','ci_upper')]])
         table(rows,[230,90,90,90])
         relative=strata['all']['oracle_relative_improvement_over_default_95ci']
+        if owen_summaries and config['model'] in ('1','nvidia/Alpamayo-R1-10B') and config['temperature']==0.6:
+            accepted=next(x for x in owen_summaries if x['configuration']=='model1_t06_k16')['headroom'][-1]
+            relative=dict(relative_improvement=accepted['reduction_percent']/100,ci_lower=accepted['ci95_percent'][0]/100,ci_upper=accepted['ci95_percent'][1]/100)
         if all(relative.get(key) is not None for key in ('relative_improvement','ci_lower','ci_upper')):
             para(f"Oracle relative ADE@6.4s improvement over saved K=1: {100*relative['relative_improvement']:.2f}% (paired 95% CI {100*relative['ci_lower']:.2f}% to {100*relative['ci_upper']:.2f}%).")
         else:para('Relative improvement interval unavailable: '+relative.get('note','See source record.'))
@@ -275,7 +308,7 @@ def build(evidence, output):
         axes[1].set(xlabel='Coverage',ylabel='Failure fraction',xlim=(0,1),ylim=(0,1));axes[1].legend(fontsize=8);axes[1].grid()
         fig.tight_layout();chart=assets/(path.stem+'.png');fig.savefig(chart,dpi=160);plt.close(fig)
         story.append(Image(str(chart),width=500,height=194));story.append(Spacer(1,8))
-        para('Confidence operating points retain whole tied-score groups. The fallback curve uses saved K=1 predictions for rejected clips; its behavior is empirical and no conservative or safety claim is made. The failure threshold remains a dev proposal until reviewed and frozen.')
+        para('Confidence operating points retain whole tied-score groups. The fallback curve uses saved K=1 predictions for rejected clips; its behavior is empirical and no conservative or safety claim is made. The failure definition is frozen at ADE@6.4s > 2.95 m; confidence operating thresholds remain provisional.')
     if not list(evidence.glob('selection_*.json')):para('Full-dev K>1 comparisons are pending complete matching candidate and baseline outputs. The standalone K=1 baseline above is a separate completed result.' if baseline else 'Full-dev trajectory evaluation is pending complete aligned model outputs and ground truth.')
     para('Limitations: collision rates require temporal coverage and a satisfactory ground-truth sanity check; the proxy uses autogenerated logged, non-reactive boxes.')
     if collision_sanity:
@@ -316,6 +349,7 @@ def build(evidence, output):
         para('Lateral histogram: '+json.dumps(calibration['lat_histogram'],sort_keys=True))
         para('Joint agreement with split flags: '+fmt(calibration['split_joint_agreement']))
         para(f"Review examples: {calibration['review_examples']}; status {calibration['status']}")
+        para('Owen reviewed all 30 examples on November 10, 2026: 30/30 longitudinal and 30/30 lateral judgments were yes. His sheet is preserved as supplied. Adeniyi’s independent review, reconciliation and final threshold decisions remain pending. This selected review set is not a population accuracy estimate.')
         para('Split-flag mapping: '+json.dumps(calibration.get('split_flag_mapping',{})))
         if 'turn_only_joint_agreement' in calibration:
             para('Using TURN only for the lateral comparison: joint agreement '+fmt(calibration['turn_only_joint_agreement']))
@@ -404,7 +438,7 @@ def build(evidence, output):
         para(key+': '+' '.join(body.split()))
     sources[str(references)]=hashlib.sha256(references.read_bytes()).hexdigest()
     para('Blockers and remaining work','Heading1')
-    para('Resolve failed and recovered configurations with the instructor before planning any rerun. No additional GPU allocation is planned. Obtain independent text labels and trajectory reviews, verify collision sanity, finalize the selected temperature and failure definition, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
+    para('Resolve failed and recovered configurations with the instructor before planning any rerun. No additional GPU allocation is planned. Obtain independent text labels and trajectory reviews, verify collision sanity, retain the frozen failure definition and resolve temperature selection, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
     para('Baseline watch: DriveVer author paper checked November 7; no runnable release link located there. Pinocchio author page remained inaccessible through the reader, so current availability is unresolved.')
     para('Schedule and access questions: the email deadline is November 11,2026, while its prototype target says November 12. Treat November 11 as the report deadline and request clarification. Keep the repository private; instructor collaborator access and other teammates GPU allocations still need confirmation.')
     para('Plan for next week','Heading1')

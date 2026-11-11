@@ -78281,7 +78281,7 @@
     "rate": 0.4340425531914894
   },
   "confidence": {
-    "failure_threshold_m": 2.947481819330422,
+    "failure_threshold_m": 2.95,
     "failure_rule": "ADE strictly greater than threshold",
     "baseline_failure_rate": 0.2,
     "curve": [
@@ -127915,5 +127915,11 @@
     "manifest": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
     "parser": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
     "extractor": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf"
+  },
+  "confidence_refresh": {
+    "threshold_source": "configs/failure_threshold.json",
+    "threshold_sha256": "51f2c7a7df4bb9ec9475197fab1c2b5c4a1e8fa674692267a03c99d18a1190c9",
+    "source_selection_sha256": "1abc23de367a36312b3c2795d95b483ee3fa630c81e1fbbd4419aa996f43c0d0",
+    "method": "Reused saved per-clip errors and confidence; no trajectories or selector choices changed"
   }
 }

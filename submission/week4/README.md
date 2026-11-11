@@ -1,3 +1,19 @@
+## Accepted Owen integration, November 10
+
+The current combined draft is29 pages. All165 workflow tests pass, and all29 final PDF pages were rendered and checked.
+
+Owen's submitted Week 4 contribution is accepted by the user. His original PDF, final result tables, seven configuration curves, per-clip errors, exclusions, collision investigation, threshold configuration, and source snapshots are preserved in submission/week4/student-b. Source branch: B-Week-4, commit 8f12b256a470af0fd4e6e45ab746dbd520675ca1. Original source files are snapshots for attribution, not replacements for the active sampler, parser or extractor.
+
+Matched dev comparison counts are 300,299,299,296,286,254,239. Candidate success counts and matched evaluation counts differ where the K=1 baseline is incomplete. Only original Alpamayo1/T0.6 has all300 matched clips. Its accepted oracle improvement is70.18%, paired95% interval67.01%-73.12%. Earlier numerical outputs remain archived and retain their producing source revisions.
+
+The frozen failure rule is planar ADE@6.4s >2.95m, equality excluded. This gives60/300 failures on the original-model baseline. Confidence curves were refreshed from saved per-clip errors and unchanged choices. No model inference or GPU allocation was added.
+
+Owen completed reviewer1 on November10:30/30 longitudinal and30/30 lateral judgments yes. The uploaded ZIP is preserved byte-for-byte; the earlier ZIP remains archived. Adeniyi's independent reviewer2, reconciliation and final extractor threshold decisions remain pending. Working status records supersede older statements that both sheets are blank. The original supplied summary/README are historical source records and are not silently rewritten inside the ZIP.
+
+Owen's collision investigation covers242 fully observed dev clips,33 partial and25 unavailable:5/242 overlaps(2.07%). The earlier30/1080 result covers fully observed clips across the1300-clip export. Both remain unvalidated; do not mix their denominators. Owen reports zero additional GPU-hours. Owen's local evaluation is recorded as0 GPU-hours; Zach, Isaac and Adeniyi allocations remain pending.
+
+Remaining: independent150-text annotations and scoring; Adeniyi's extractor review and reconciliation; collision validity; instructor guidance and access; other team GPU allocations; teammate review before merge and final submission. No new GPU runs, merge, final submission or message to others occurred.
+
 # Week4 publication snapshot
 
 This is the current work from PR11, published for team review. The repository remains private. The PDF is visibly marked DRAFT and is not the final November 11 submission. No independent human reviews or completed full-dev performance claim is implied.
@@ -46,7 +62,7 @@ archive/Report_Draft_before_CPU_completion.pdf is an obsolete earlier snapshot, 
 
 ## Rebuilding the current report
 
-Use a separate report environment with reportlab,matplotlib,pillow andpypdf; do not alter the official model environments. From the repository root, copy report-inputs into a temporary evidence directory, extract human-review/Student_D_Review_Package.zip there, and copy the extracted package files into its calibration subdirectory. The compact report figures are already in report-inputs/calibration-report. Then run scripts.build_week4_report with --evidence-dir pointing to that prepared directory and a fresh --output path. The builder reads the repository paper/bibliography sources too. The live Palmetto job is19752142; CPU analysis19752415 follows it. Do not rerun scripts.week4_recovery or allocate another GPU merely to rebuild a report.
+From the repository root, use a separate report environment with reportlab, matplotlib, pillow, pypdf and numpy. Run `python -m scripts.build_week4_report --evidence-dir submission/week4/report-inputs --output /tmp/Project5_Week4_Report.pdf` with a fresh output path. The builder also reads the imported student-b evidence, frozen threshold and existing paper/bibliography. Do not extract the supplied ZIP over the working calibration summary: the source ZIP intentionally retains its original pre-review status text. No cluster or GPU work is needed. Run `python -m scripts.refresh_week4_confidence` to reproduce the saved-error confidence update without changing selector choices.
 
 ## Remaining gates
 

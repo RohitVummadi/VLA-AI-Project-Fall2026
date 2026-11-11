@@ -28,5 +28,15 @@
   "turn_only_disagreements": 14,
   "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
   "source_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
-  "status": "AWAITING_TWO_HUMAN_REVIEWS"
+  "status": "ONE_HUMAN_REVIEW_COMPLETE_SECOND_PENDING",
+  "human_reviews_completed": 1,
+  "completed_reviewers": [
+    "Owen"
+  ],
+  "pending_reviewers": [
+    "Adeniyi"
+  ],
+  "longitudinal_yes": 30,
+  "lateral_yes": 30,
+  "threshold_decisions": "pending"
 }

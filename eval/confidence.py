@@ -1,5 +1,18 @@
 """Tie-aware risk/coverage and empirical K=1 fallback evaluation on dev."""
+import json
+from pathlib import Path
 import numpy as np
+
+
+def load_failure_threshold(path=Path("configs/failure_threshold.json")):
+    config = json.loads(Path(path).read_text())
+    value = config["threshold_m"]
+    if (config.get("status") != "frozen"
+            or config.get("metric") != "planar_ADE_6.4s_m"
+            or config.get("comparison") != "strictly_greater_than"
+            or type(value) not in (int, float) or not np.isfinite(value) or value < 0):
+        raise ValueError("Expected a frozen finite ADE@6.4s threshold with strict comparison")
+    return float(value)
 
 
 def risk_coverage(confidence, selected_errors, baseline_errors, failure_threshold):

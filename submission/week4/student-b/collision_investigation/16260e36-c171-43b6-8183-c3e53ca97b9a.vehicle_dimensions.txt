@@ -1,0 +1,1 @@
+VehicleDimensions(length=4.92500019073486, width=2.1159999370575, height=1.47599995136261, rear_axle_to_bbox_center=1.35350012779236, wheelbase=2.84999990463257, track_width=1.5785000324249299)

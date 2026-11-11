@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 from scripts.run_week4_sweep import configurations
+from eval.confidence import load_failure_threshold
 
 
 def complete(path, k, clips):
@@ -20,6 +21,7 @@ def complete(path, k, clips):
 
 
 def analyze(run_dir, ground_truth, output):
+    threshold = load_failure_threshold()
     run_dir,ground_truth,output=map(Path,(run_dir,ground_truth,output))
     output.mkdir(parents=True,exist_ok=False)
     status=dict(status='running',completed=[],diversity_completed=[],run_records={},unavailable=[],errors=[],
@@ -70,9 +72,6 @@ def analyze(run_dir, ground_truth, output):
                 headroom=output/('headroom_'+label+'.json')
                 run('headroom_'+label,'eval.headroom','--samples',samples,'--default',baseline,
                     '--ground-truth',ground_truth,'--output',headroom)
-                proposal=json.loads(headroom.read_text())['failure_threshold']
-                threshold=(2. if .15<=proposal['starting_failure_rate']<=.30 else
-                           proposal['proposed_dev_only_threshold_m'])
                 run('selection_'+label,'eval.selection_results','--samples',samples,'--default',baseline,
                     '--ground-truth',ground_truth,'--parser',freeze['parser'],
                     '--parser-sha256',freeze['parser_sha256'],'--failure-threshold',threshold,
