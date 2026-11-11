@@ -1,25 +1,18 @@
 {
-  "status": "OFFLINE_DEV_RERUN_COMPLETE",
+  "status": "FINAL_COOWNER_0_5M_EVALUATION_RESTORED",
   "clips": 300,
-  "changed_selected_samples": {
-    "V0": 0,
-    "V1": 0,
-    "V2": 2
+  "all_original_choices_reproduced": true,
+  "v2_ade_m": 1.4985302326686383,
+  "default_mean_field_agreement": 0.4425,
+  "archived_1m_v2_ade_m": 1.5114388507308438,
+  "archived_1m_default_mean_field_agreement": 0.43416666666666665,
+  "source_sha256": {
+    "samples": "4d4356848ccc76edc99ee4424b2a369f2b96a1636ad48d6c54ad0f5187a22a48",
+    "default": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07",
+    "ground_truth": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f",
+    "manifest": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+    "parser": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
+    "extractor": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf"
   },
-  "default_mean_field_agreement_before": 0.4425,
-  "default_mean_field_agreement_after": 0.43416666666666665,
-  "selection_ade_before": {
-    "V0": 1.4616771573876475,
-    "V1": 1.4611097636160806,
-    "V2": 1.4985302326686383
-  },
-  "selection_ade_after": {
-    "V0": 1.4616771573876475,
-    "V1": 1.4611097636160806,
-    "V2": 1.5114388507308438
-  },
-  "confidence_baseline_failure_rate": 0.2,
-  "extractor_sha256": "260a7b9cc0aa7f65ddf9162f113af867f372321eb56339087e58664c6fd083ad",
-  "parser_unchanged": true,
   "new_gpu_runs": 0
 }

@@ -1,3 +1,15 @@
+## Final co-owner reconciliation update November 11
+
+Owen's addendum and B-Week-4 commit9ae6d8bc8528f5873988249f2f0575b30881a5a7 report that Owen and Adeniyi retained all14 original settings, with both names and November11 in the finalized CSV. Canonical nudge range is restored to0.5-2.0m, heading below15 degrees. The earlier1.0m user-directed revision is archived as a comparison under student-d/threshold-revision/comparison_1m. It is not the co-owners' finalized version.
+
+All1300 saved futures reproduce the original labels: NUDGE_LEFT140, NUDGE_RIGHT166, UNKNOWN267, KEEP383.162 labels are restored from the1.0m variant (47dev,115test). The complete300-dev original-model selector rerun reproduces all original selections and metrics: V2 ADE1.4985m, default agreement0.4425. The1.0m comparison has V2 ADE1.5114m and2 different V2 choices. Confidence and overlap summaries use canonical0.5m; failure threshold remains2.95m. No new GPU inference occurred.
+
+Owen reports all9 clear no and16 uncertain field judgments reconciled, retaining original labels under geometric rules and documenting semantic limits. The25-row record is a field-level reconciliation, not25 separate clips. This does not retroactively establish independent human review provenance or population accuracy. Original judgments remain preserved.
+
+Collision follow-up: Owen fixed his local half-turn interpolation issue and reports10 collision/adapter tests passed. The team's archived alignment and active implementation already handle rectangle half-turn equivalence. The five raw-frame GT overlaps remain:5/242 fully observed dev clips,33 partial and25 unavailable. No boxes were removed; actor identity/reference conventions remain unresolved. Source code snapshots are preserved for attribution, not substituted for the team's incompatible adapter interface.
+
+Remaining: independent150-text human annotations and frozen-parser scoring; native model-output guidance and incomplete full-dev1.5 checks; unresolved collision validity; other team GPU allocations, instructor access/guidance and final report submission. The Rohit annotation draft is AI-generated and does not close the human annotation requirement. Isaac should finish independent labels before consulting that draft.
+
 ## Applied Student D CSV revision November 11
 
 The user explicitly authorized application of the supplied proposed threshold_decisions.csv. Minimum nudge peak is now1.0m; all13 other listed values remain unchanged. The source CSV is preserved byte-for-byte in configs/extractor_threshold_decisions.csv and student-d/threshold-revision. Reviewer names and decision date are still blank; application is user-authorized, not a claimed joint reviewer or instructor decision. Separate approval provenance is in configs/extractor_threshold_approval.json.

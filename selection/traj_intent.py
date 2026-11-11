@@ -1,4 +1,4 @@
-"""Trajectory intent with Student D's user-approved 1m nudge minimum."""
+"""Provisional trajectory-to-intent extractor for 64 ego-frame waypoints."""
 import numpy as np
 
 
@@ -35,8 +35,8 @@ def extract_traj_intent(trajectory, current_speed):
                "LANE_CHANGE_LEFT" if 2 <= offset <= 5 and abs(heading_change) < 20 else
                "LANE_CHANGE_RIGHT" if -5 <= offset <= -2 and abs(heading_change) < 20 else
                # At exactly 2 m, an eligible lane change takes precedence.
-               "NUDGE_LEFT" if 1.0 <= peak_offset <= 2 and abs(heading_change) < 15 else
-               "NUDGE_RIGHT" if -2 <= peak_offset <= -1.0 and abs(heading_change) < 15 else
+               "NUDGE_LEFT" if .5 <= peak_offset <= 2 and abs(heading_change) < 15 else
+               "NUDGE_RIGHT" if -2 <= peak_offset <= -.5 and abs(heading_change) < 15 else
                "KEEP" if abs(peak_offset) < .5 else "UNKNOWN")
     return {"long": longitudinal, "lat": lateral, "yield": False, "cause_entities": [],
             "diagnostics": {"minimum_speed_mps": float(speeds.min()),

@@ -92,7 +92,7 @@ def main():
         axes[1,0].plot(times,speed);axes[1,0].axhline(row['current_speed'],color='grey',linestyle='--',label='Current speed')
         axes[1,0].set(xlabel='Future time (s)',ylabel='Planar speed (m/s)');axes[1,0].legend();axes[1,0].grid()
         axes[1,1].plot(times,xyz[:,1]);axes[1,1].set(xlabel='Future time (s)',ylabel='Left offset (m)');axes[1,1].grid()
-        for bound in (-2,-1,-.5,.5,1,2):axes[1,1].axhline(bound,color='grey',linestyle=':',alpha=.5)
+        for bound in (-2,-.5,.5,2):axes[1,1].axhline(bound,color='grey',linestyle=':',alpha=.5)
         fig.suptitle(f"{row['clip_id']}\nProvisional {row['long']} / {row['lat']}; heading change {row['diagnostics']['heading_change_deg']:.2f} deg")
         fig.tight_layout()
         name=f"{row['clip_id']}.png";fig.savefig(a.output_dir/name,dpi=150);plt.close(fig)

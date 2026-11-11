@@ -1,23 +1,18 @@
 {
-  "status": "APPLIED_ON_USER_INSTRUCTION",
-  "applied_date": "2026-11-11",
-  "instruction": "apply and it change the report accordingly based on the csv from student d",
-  "source_csv_sha256": "d0520681b25a1ffb5722ab05473e11c2b120c739dc338e9d40c405b5296ec71c",
-  "reviewer_signoff": "Both reviewer names and decision date remain blank in the supplied CSV",
-  "instructor_confirmation": "not_recorded",
-  "changed_parameters": {
-    "nudge_peak_min_m": {
-      "before": 0.5,
-      "after": 1.0
-    }
-  },
-  "unchanged_parameters": 13,
-  "keep_rule": "peak absolute offset below0.5m; sub1m former nudges become UNKNOWN, not KEEP",
+  "status": "COOWNER_FINAL_RETAINED_VALUES_RESTORED",
+  "decision_date": "2026-11-11",
+  "nudge_peak_min_m": 0.5,
+  "reviewer1": "Owen",
+  "reviewer2": "Adeniyi Onaolapo",
+  "confirmation_source": "Owen reports Adeniyi agreement; finalized CSV and reconciliation published on B-Week-4",
+  "source_commit": "9ae6d8bc8528f5873988249f2f0575b30881a5a7",
+  "source_csv_sha256": "43e4dad2cac2fadb23074cb0f5790ce8900a5a4242b3b71dddb994629f955f3e",
+  "extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+  "earlier_user_directed_1m_revision": "Preserved as comparison, superseded by this user-authorized co-owner finalization",
+  "independent_human_provenance": "Not established by the reported reconciliation",
   "clips": 1300,
-  "changed_labels": 162,
-  "changed_dev_labels": 47,
-  "changed_test_labels": 115,
-  "changed_review_examples": 7,
+  "restored_labels_from_1m": 162,
+  "changed_labels_from_original": 0,
   "long_histogram": {
     "MAINTAIN": 619,
     "DECELERATE": 132,
@@ -26,20 +21,17 @@
   },
   "lat_histogram": {
     "LANE_CHANGE_RIGHT": 85,
-    "UNKNOWN": 429,
-    "NUDGE_RIGHT": 77,
-    "NUDGE_LEFT": 67,
+    "UNKNOWN": 267,
+    "NUDGE_RIGHT": 166,
+    "NUDGE_LEFT": 140,
     "KEEP": 383,
     "LANE_CHANGE_LEFT": 70,
     "TURN_LEFT": 99,
     "TURN_RIGHT": 90
   },
-  "split_joint_agreement": 0.87,
-  "disagreements": 169,
-  "turn_only_joint_agreement": 0.9892307692307692,
-  "turn_only_disagreements": 14,
-  "extractor_sha256": "260a7b9cc0aa7f65ddf9162f113af867f372321eb56339087e58664c6fd083ad",
-  "labels_sha256": "95ef046f3476285300d159a853f1b6187aa82ada3281ebd5e4f131aac7d725d9",
-  "source_npz_sha256": "de11ee77b07df997c074360c0c2043ad20c45a8f22eb44665f6c3044f1b8bbd5",
-  "scope": "All1300 existing futures for assigned extractor validation only; no model test performance or test tuning"
+  "labels_sha256": "71632d3fe681859c2393828b1fb40621eb913290948028a51122ccb044da11b0",
+  "comparison_scope": "1.0m archived comparison;0.5m canonical",
+  "comparison_1m_nudge_left": 67,
+  "comparison_1m_nudge_right": 77,
+  "comparison_1m_unknown": 429
 }

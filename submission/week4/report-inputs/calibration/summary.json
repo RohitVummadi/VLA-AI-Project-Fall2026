@@ -8,9 +8,9 @@
   },
   "lat_histogram": {
     "LANE_CHANGE_RIGHT": 85,
-    "UNKNOWN": 429,
-    "NUDGE_RIGHT": 77,
-    "NUDGE_LEFT": 67,
+    "UNKNOWN": 267,
+    "NUDGE_RIGHT": 166,
+    "NUDGE_LEFT": 140,
     "KEEP": 383,
     "LANE_CHANGE_LEFT": 70,
     "TURN_LEFT": 99,
@@ -28,7 +28,7 @@
   "turn_only_disagreements": 14,
   "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
   "source_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
-  "status": "SECOND_REVIEW_SUPPLIED_AI_ASSISTED_RECONCILIATION_PENDING",
+  "status": "JOINT_RECONCILIATION_REPORTED_COMPLETE",
   "human_reviews_completed": 1,
   "completed_reviewers": [
     "Owen"
@@ -36,11 +36,21 @@
   "pending_reviewers": [],
   "longitudinal_yes": 30,
   "lateral_yes": 30,
-  "threshold_decisions": "Applied on user instruction; reviewer sign-off and reconciliation pending",
+  "threshold_decisions": "All14 original settings retained; both names/date in source CSV",
   "review_sheets_supplied": 2,
   "ai_assisted_reviews_supplied": 1,
-  "reconciliation": "pending",
+  "reconciliation": "JOINT_RECONCILIATION_REPORTED_COMPLETE",
   "second_review_independence": "Limited: supplied document labels this AI reading and discloses exposure to first four Owen rows",
-  "current_extractor_sha256": "260a7b9cc0aa7f65ddf9162f113af867f372321eb56339087e58664c6fd083ad",
-  "review_figures_revision": "Historical0.5m nudge minimum; original judgments preserved"
+  "current_extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+  "review_figures_revision": "Original0.5m labels match restored active revision",
+  "resolved_disagreements": 9,
+  "resolved_uncertain_judgments": 16,
+  "final_correct_longitudinal": 30,
+  "final_correct_lateral": 30,
+  "reviewers_recorded": [
+    "Owen",
+    "Adeniyi Onaolapo"
+  ],
+  "confirmation_source": "Owen reports Adeniyi agreement in this chat",
+  "independent_human_provenance_confirmed": false
 }

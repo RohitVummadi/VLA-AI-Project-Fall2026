@@ -52,5 +52,5 @@ class StudentDReviewTests(unittest.TestCase):
             self.assertEqual(groups['all_exported'][key],expected)
         with (ROOT/'report-inputs/calibration/threshold_decisions.csv').open() as stream:
             rows=list(csv.DictReader(stream))
-            self.assertEqual(next(r['final_value'] for r in rows if r['parameter']=='nudge_peak_min_m'),'1.0')
-            self.assertTrue(all(not r['reviewer1_name'] and not r['reviewer2_name'] and not r['decision_date'] for r in rows))
+            self.assertEqual(next(r['final_value'] for r in rows if r['parameter']=='nudge_peak_min_m'),'0.5')
+            self.assertTrue(all(r['reviewer1_name']=='Owen' and r['reviewer2_name']=='Adeniyi Onaolapo' and r['decision_date']=='2026-11-11' for r in rows))
