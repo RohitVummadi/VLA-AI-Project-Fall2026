@@ -1,5 +1,5 @@
 {
-  "status": "owen_integrated_review_snapshot_not_final",
+  "status": "student_d_review_integrated_draft",
   "checked_date": "2026-11-10",
   "source_pr": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11",
   "files": [
@@ -45,13 +45,13 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 23534987,
-      "sha256": "196ea6390bcf0470a56c230f76c8f07f8e0baec2b15acdfaa5e46c1d6c4b74ec"
+      "bytes": 23543891,
+      "sha256": "4137eb60adf1b4d47fb36b3799e9c766070e0b4fbfee243bef52caee4248a5b0"
     },
     {
       "path": "README.md",
-      "bytes": 17262,
-      "sha256": "6770f87757d7702b01562e66db2c1589cedff3352aea5800d239282f532da088"
+      "bytes": 19430,
+      "sha256": "7efe3846557858ef7ff3dae9c18bdfe58f3a9e8686759553d0eefa6f8d0609cb"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -219,9 +219,19 @@
       "sha256": "96bec36e4b25f41130cfaffcd35dd7397414f88d0704c245805479378b4b855a"
     },
     {
+      "path": "archive/MANIFEST_before_Adeniyi.json",
+      "bytes": 47470,
+      "sha256": "3369f3cf1d4b52610c0ef80f82d1feecc241674145a4a562cf2e8aab9dea788d"
+    },
+    {
       "path": "archive/MANIFEST_before_Owen.json",
       "bytes": 31406,
       "sha256": "76e97c0479646c96cdbca9a9841e1c39034ecbfc7a96ac984edae9887638d1d0"
+    },
+    {
+      "path": "archive/Project5_Week4_Report_before_Adeniyi.pdf",
+      "bytes": 23534987,
+      "sha256": "196ea6390bcf0470a56c230f76c8f07f8e0baec2b15acdfaa5e46c1d6c4b74ec"
     },
     {
       "path": "archive/Project5_Week4_Report_before_Owen.pdf",
@@ -464,9 +474,19 @@
       "sha256": "5ffab7a64b753e5c0728ef885ad148150a88e47ca187f162c8fa3757b73400a2"
     },
     {
+      "path": "human-review/Student_D_Review_Working.zip",
+      "bytes": 14542506,
+      "sha256": "6c2fd9f959908a68000672859cafabaf74021608f8f1796812503d4c6de8fc6b"
+    },
+    {
       "path": "human-review/handoff_readiness.json",
-      "bytes": 872,
-      "sha256": "7c73f79dbb3090f7a21adbe646ec5deb57576f6a22d4f53e5bd5912aca487ee2"
+      "bytes": 1082,
+      "sha256": "e7d8a5927f225b3328f0d8268d1c679ac4b8d751136849539cd67f52cc53e307"
+    },
+    {
+      "path": "report-inputs/adeniyi_review_comparison.json",
+      "bytes": 14878,
+      "sha256": "1879fcd47002bf1cf6a7fa486b2d16ce8cbe4f2d6fa0481fe4bf7d8cf063edca"
     },
     {
       "path": "report-inputs/annotation_batch_protocol.json",
@@ -495,8 +515,8 @@
     },
     {
       "path": "report-inputs/calibration/reviewer2.csv",
-      "bytes": 3898,
-      "sha256": "118841b184cd9a35cfb015e9cffda8ad2b370370f556e82893bd97414ff65f4d"
+      "bytes": 7431,
+      "sha256": "e85426afcc1e956214523f7d60c20dac052422e6fab20280cfbac16e66593547"
     },
     {
       "path": "report-inputs/calibration/split_disagreements.csv",
@@ -505,8 +525,8 @@
     },
     {
       "path": "report-inputs/calibration/summary.json",
-      "bytes": 1064,
-      "sha256": "62d79a1e887d539975df155214c2c998e40555fb5c81c9675c87f2aa81c367ef"
+      "bytes": 1295,
+      "sha256": "6a739490eb89ba2f60b74f5f5266c5ac043d4315a9ccab4422266116db8f3044"
     },
     {
       "path": "report-inputs/calibration/threshold_decisions.csv",
@@ -717,6 +737,11 @@
       "path": "report-inputs/execution_status.json",
       "bytes": 1708,
       "sha256": "14348406ae1a40d606829017c04929367dae33e943622ac1a2fb2553a6c6ff69"
+    },
+    {
+      "path": "report-inputs/extractor_review_diagnostics.json",
+      "bytes": 2286,
+      "sha256": "ace0b9994317bb587bc62179edd4675555c548a57b4b5f9f9e1c00382f460b0c"
     },
     {
       "path": "report-inputs/failure_investigation_summary.json",
@@ -1224,6 +1249,71 @@
       "sha256": "51473c9ea3647e9eb98cdd5850b64d92395bf7bcd507b126a775d6b84f0314fe"
     },
     {
+      "path": "student-d/adeniyi-review/Adeniyi_30_Example_Review.docx",
+      "bytes": 22408,
+      "sha256": "0c7db44a65034f4083598fe6aac808bb5467c664bbef8bcc676c085f117bcc24"
+    },
+    {
+      "path": "student-d/adeniyi-review/IMPORT_MANIFEST.json",
+      "bytes": 1641,
+      "sha256": "966c4c2e3141567c3744332b11d678499978a915a1db8841af7a40574d50abba"
+    },
+    {
+      "path": "student-d/adeniyi-review/README.txt",
+      "bytes": 1045,
+      "sha256": "956780be7786107f71dd1f97169562ec398bc17e509d9001130417e426afb7df"
+    },
+    {
+      "path": "student-d/adeniyi-review/Review_Package_updated_original.zip",
+      "bytes": 14541090,
+      "sha256": "f05416efe01fc05bfc35aa5a15735d4d27a6824c26658ae1c1db98ddb53d7af5"
+    },
+    {
+      "path": "student-d/adeniyi-review/all_clip_diagnostics.csv",
+      "bytes": 344919,
+      "sha256": "6131f88b2a846424cd15ea92c97a9a29df8ad73403b2fc32135fa33db39efa51"
+    },
+    {
+      "path": "student-d/adeniyi-review/comparison.csv",
+      "bytes": 3040,
+      "sha256": "c4a77c51582b5b743e2157695457472749d688e37b5c59bc8acfbd90c51e449f"
+    },
+    {
+      "path": "student-d/adeniyi-review/comparison_summary.json",
+      "bytes": 14878,
+      "sha256": "1879fcd47002bf1cf6a7fa486b2d16ce8cbe4f2d6fa0481fe4bf7d8cf063edca"
+    },
+    {
+      "path": "student-d/adeniyi-review/diagnostics_summary.json",
+      "bytes": 2286,
+      "sha256": "ace0b9994317bb587bc62179edd4675555c548a57b4b5f9f9e1c00382f460b0c"
+    },
+    {
+      "path": "student-d/adeniyi-review/document_text.txt",
+      "bytes": 10195,
+      "sha256": "a2ee498b7526bb15800e8d63b8b90ceaa07d5a4d40713a109fc5195071c31935"
+    },
+    {
+      "path": "student-d/adeniyi-review/reviewed_clip_diagnostics.csv",
+      "bytes": 8216,
+      "sha256": "72a80a5810de4948ec4510e126e93b297996109fa96a20c99e2b5c00d15ed885"
+    },
+    {
+      "path": "student-d/adeniyi-review/reviewer2_original.csv",
+      "bytes": 8028,
+      "sha256": "8e88333252eb1a9267b5ed7ad8a31a344a7ac08277966aed40dea75e67e97eb4"
+    },
+    {
+      "path": "student-d/adeniyi-review/reviewer2_repaired.csv",
+      "bytes": 9994,
+      "sha256": "97655f46aebe172c312f93e1bd2aab74aa6b5660ba07b618e81483d2124f5c59"
+    },
+    {
+      "path": "student-d/adeniyi-review/threshold_proposals.csv",
+      "bytes": 2196,
+      "sha256": "c40b6490254b2d99eaf269e4955340fb750e18fe88b0dbc6c2665274d0461055"
+    },
+    {
       "path": "student-d/gt_trajectories.npz",
       "bytes": 1296030,
       "sha256": "de11ee77b07df997c074360c0c2043ad20c45a8f22eb44665f6c3044f1b8bbd5"
@@ -1252,6 +1342,11 @@
       "path": "validation/owen_integration.json",
       "bytes": 586,
       "sha256": "82c4b90c0ba2ca78fefce08575bc42a75d7006360b2f627f3d275a778e1b9057"
+    },
+    {
+      "path": "validation/student_d_review_integration.json",
+      "bytes": 470,
+      "sha256": "1c7ba2178faa9cf4ff2c2a0a6a1a3258ba9de126cc156004b239f3d077a27032"
     },
     {
       "path": "validation/unit-tests.log",

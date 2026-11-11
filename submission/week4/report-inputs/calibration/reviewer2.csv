@@ -1,31 +1,31 @@
 clip_id,group,provisional_long,provisional_lat,figure,camera_index,frame_timestamp_us,long_correct,lat_correct,reviewer_name,review_date,notes
-10a1a8c2-d4a8-4b13-972a-ef36b2ed35dc,STOP,STOP,KEEP,10a1a8c2-d4a8-4b13-972a-ef36b2ed35dc.png,1,5085426,,,,,
-39457f85-f1ea-4cc7-a65b-94b462eb800b,STOP,STOP,NUDGE_RIGHT,39457f85-f1ea-4cc7-a65b-94b462eb800b.png,1,5098843,,,,,
-d14131fa-4e3a-41a9-a283-c213aa1d3827,STOP,STOP,KEEP,d14131fa-4e3a-41a9-a283-c213aa1d3827.png,1,5066678,,,,,
-e7a07851-eaee-49e9-b3ac-7ee9c1158ccb,STOP,STOP,NUDGE_LEFT,e7a07851-eaee-49e9-b3ac-7ee9c1158ccb.png,1,5074401,,,,,
-f4fc523c-4dd8-4728-b35d-e8aed5399028,STOP,STOP,KEEP,f4fc523c-4dd8-4728-b35d-e8aed5399028.png,1,5073500,,,,,
-15a57879-9678-4d42-87f4-cec9b43102e7,DECELERATE,DECELERATE,NUDGE_RIGHT,15a57879-9678-4d42-87f4-cec9b43102e7.png,1,5081690,,,,,
-68d90cf0-fd1a-4575-8b62-45cc6a23bad9,DECELERATE,DECELERATE,NUDGE_LEFT,68d90cf0-fd1a-4575-8b62-45cc6a23bad9.png,1,5095444,,,,,
-6d8ef789-2675-46a3-a613-21d4333f380b,DECELERATE,DECELERATE,NUDGE_RIGHT,6d8ef789-2675-46a3-a613-21d4333f380b.png,1,5096956,,,,,
-c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6,DECELERATE,DECELERATE,KEEP,c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6.png,1,5095626,,,,,
-e6dd1fe0-b275-48df-8032-2ac11da71a44,DECELERATE,DECELERATE,UNKNOWN,e6dd1fe0-b275-48df-8032-2ac11da71a44.png,1,5076493,,,,,
-24ee1e8d-bff1-4aca-aee8-2e26a814675d,MAINTAIN_ACCELERATE,MAINTAIN,KEEP,24ee1e8d-bff1-4aca-aee8-2e26a814675d.png,1,5078802,,,,,
-4b6e23d9-ba56-44ad-a909-c741c2bfdcae,MAINTAIN_ACCELERATE,MAINTAIN,UNKNOWN,4b6e23d9-ba56-44ad-a909-c741c2bfdcae.png,1,5069273,,,,,
-4fe78dc9-3fcd-4284-b879-b521c578db39,MAINTAIN_ACCELERATE,MAINTAIN,KEEP,4fe78dc9-3fcd-4284-b879-b521c578db39.png,1,5073070,,,,,
-5950477c-ca43-4126-983a-8f14a61d3581,MAINTAIN_ACCELERATE,MAINTAIN,UNKNOWN,5950477c-ca43-4126-983a-8f14a61d3581.png,1,5097230,,,,,
-a960b013-cd21-44e9-8698-6d2d726390b4,MAINTAIN_ACCELERATE,MAINTAIN,KEEP,a960b013-cd21-44e9-8698-6d2d726390b4.png,1,5066753,,,,,
-0b59c59d-25b9-4115-8fd8-d76f9f2a7c35,NUDGE_LANE_CHANGE,MAINTAIN,NUDGE_LEFT,0b59c59d-25b9-4115-8fd8-d76f9f2a7c35.png,1,5085808,,,,,
-4b87af9f-9776-48c1-8ba2-f107a90ae808,NUDGE_LANE_CHANGE,MAINTAIN,NUDGE_LEFT,4b87af9f-9776-48c1-8ba2-f107a90ae808.png,1,5076064,,,,,
-60293455-70c4-467b-8b82-27fc8cf3c22c,NUDGE_LANE_CHANGE,MAINTAIN,NUDGE_RIGHT,60293455-70c4-467b-8b82-27fc8cf3c22c.png,1,5090471,,,,,
-c1c97335-a629-4d63-af04-0c76f0f4bbd9,NUDGE_LANE_CHANGE,ACCELERATE,NUDGE_RIGHT,c1c97335-a629-4d63-af04-0c76f0f4bbd9.png,1,5093074,,,,,
-ffcdff08-2633-4638-ae0f-26ae55efdfa5,NUDGE_LANE_CHANGE,MAINTAIN,LANE_CHANGE_LEFT,ffcdff08-2633-4638-ae0f-26ae55efdfa5.png,1,5084630,,,,,
-4f25cec5-06f4-468e-90b5-246127bd5e3c,TURN_LEFT,ACCELERATE,TURN_LEFT,4f25cec5-06f4-468e-90b5-246127bd5e3c.png,1,5098503,,,,,
-9f1bbb8f-a84f-4658-9e6c-ac4b50987e71,TURN_LEFT,ACCELERATE,TURN_LEFT,9f1bbb8f-a84f-4658-9e6c-ac4b50987e71.png,1,5084207,,,,,
-b15bc447-c290-4eca-b0d9-36c4487cd791,TURN_LEFT,MAINTAIN,TURN_LEFT,b15bc447-c290-4eca-b0d9-36c4487cd791.png,1,5084519,,,,,
-bc5981e9-3b93-4086-add8-8f4645053460,TURN_LEFT,ACCELERATE,TURN_LEFT,bc5981e9-3b93-4086-add8-8f4645053460.png,1,5087619,,,,,
-f0ace47f-82eb-420c-9f17-fb83c08ad652,TURN_LEFT,MAINTAIN,TURN_LEFT,f0ace47f-82eb-420c-9f17-fb83c08ad652.png,1,5083343,,,,,
-60b58845-618e-41ec-871b-81e7e43d3958,TURN_RIGHT,ACCELERATE,TURN_RIGHT,60b58845-618e-41ec-871b-81e7e43d3958.png,1,5066759,,,,,
-82f9f689-6efb-4eb3-af10-070b52eeca22,TURN_RIGHT,ACCELERATE,TURN_RIGHT,82f9f689-6efb-4eb3-af10-070b52eeca22.png,1,5076815,,,,,
-a0543538-261e-4402-a44b-8548684ef42e,TURN_RIGHT,MAINTAIN,TURN_RIGHT,a0543538-261e-4402-a44b-8548684ef42e.png,1,5096208,,,,,
-b2164946-a63c-4b5a-8bd4-b4eed3a7fb3e,TURN_RIGHT,MAINTAIN,TURN_RIGHT,b2164946-a63c-4b5a-8bd4-b4eed3a7fb3e.png,1,5089724,,,,,
-e61b3e63-42c3-4804-8050-6b3074ad7c47,TURN_RIGHT,ACCELERATE,TURN_RIGHT,e61b3e63-42c3-4804-8050-6b3074ad7c47.png,1,5076706,,,,,
+10a1a8c2-d4a8-4b13-972a-ef36b2ed35dc,STOP,STOP,KEEP,10a1a8c2-d4a8-4b13-972a-ef36b2ed35dc.png,1,5085426,uncertain,yes,Adeniyi,2026-11-10,"Stationary about 3 s, then speeds up to 4 m/s. STOP by the rule, but the intent is starting to move. Offset about 0."
+39457f85-f1ea-4cc7-a65b-94b462eb800b,STOP,STOP,NUDGE_RIGHT,39457f85-f1ea-4cc7-a65b-94b462eb800b.png,1,5098843,uncertain,uncertain,Adeniyi,2026-11-10,"Still for about 1.5 s then to 8.7 m/s at a green light. Peak offset about 0.6 m right over 21 m, a gentle drift while pulling away."
+d14131fa-4e3a-41a9-a283-c213aa1d3827,STOP,STOP,KEEP,d14131fa-4e3a-41a9-a283-c213aa1d3827.png,1,5066678,yes,yes,Adeniyi,2026-11-10,Stationary for the whole 6.4 s behind traffic. No lateral motion.
+e7a07851-eaee-49e9-b3ac-7ee9c1158ccb,STOP,STOP,NUDGE_LEFT,e7a07851-eaee-49e9-b3ac-7ee9c1158ccb.png,1,5074401,uncertain,uncertain,Adeniyi,2026-11-10,"Still for about 1.3 s then to 10 m/s. Peak offset about 0.5 m, right at the nudge threshold."
+f4fc523c-4dd8-4728-b35d-e8aed5399028,STOP,STOP,KEEP,f4fc523c-4dd8-4728-b35d-e8aed5399028.png,1,5073500,uncertain,yes,Adeniyi,2026-11-10,"Still for about 2.7 s at red lights, then moves. Offset stays under 0.4 m."
+15a57879-9678-4d42-87f4-cec9b43102e7,DECELERATE,DECELERATE,NUDGE_RIGHT,15a57879-9678-4d42-87f4-cec9b43102e7.png,1,5081690,yes,no,Adeniyi,2026-11-10,"Slows from 14.5 to 9.6 m/s. Only a 0.7 m drift over 80 m, heading change about -0.3 degrees."
+68d90cf0-fd1a-4575-8b62-45cc6a23bad9,DECELERATE,DECELERATE,NUDGE_LEFT,68d90cf0-fd1a-4575-8b62-45cc6a23bad9.png,1,5095444,yes,no,Adeniyi,2026-11-10,"Slows from 18.9 to 12.4 m/s in traffic. About 0.6 m, mostly in the last second, over 95 m."
+6d8ef789-2675-46a3-a613-21d4333f380b,DECELERATE,DECELERATE,NUDGE_RIGHT,6d8ef789-2675-46a3-a613-21d4333f380b.png,1,5096956,yes,yes,Adeniyi,2026-11-10,"Slows from 7.9 to 2.0 m/s while shifting 1.3 m right, with a dumpster and cones on the right. May be pulling over, but geometrically a nudge."
+c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6,DECELERATE,DECELERATE,KEEP,c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6.png,1,5095626,yes,yes,Adeniyi,2026-11-10,Strong slowdown from 14.7 to 6 m/s. Offset under 0.2 m.
+e6dd1fe0-b275-48df-8032-2ac11da71a44,DECELERATE,DECELERATE,UNKNOWN,e6dd1fe0-b275-48df-8032-2ac11da71a44.png,1,5076493,uncertain,uncertain,Adeniyi,2026-11-10,"Speed rises to 13.9 then falls to 10.3, ending below the 12.4 start. About 8 m right offset from a gentle bend (heading -11 degrees). UNKNOWN is a non-answer; KEEP on a curve fits better."
+24ee1e8d-bff1-4aca-aee8-2e26a814675d,MAINTAIN_ACCELERATE,MAINTAIN,KEEP,24ee1e8d-bff1-4aca-aee8-2e26a814675d.png,1,5078802,no,yes,Adeniyi,2026-11-10,"Steady slowdown from 13.8 to 10.0 m/s toward traffic ahead, labelled MAINTAIN."
+4b6e23d9-ba56-44ad-a909-c741c2bfdcae,MAINTAIN_ACCELERATE,MAINTAIN,UNKNOWN,4b6e23d9-ba56-44ad-a909-c741c2bfdcae.png,1,5069273,yes,no,Adeniyi,2026-11-10,"Speed 33.4 to 33.8 m/s. About 11 m offset from a gentle highway bend (heading -5 degrees): this is lane keeping, so UNKNOWN is wrong in spirit."
+4fe78dc9-3fcd-4284-b879-b521c578db39,MAINTAIN_ACCELERATE,MAINTAIN,KEEP,4fe78dc9-3fcd-4284-b879-b521c578db39.png,1,5073070,no,yes,Adeniyi,2026-11-10,"Slows from 8.0 to 4.4 m/s (45 percent) on a city street, labelled MAINTAIN."
+5950477c-ca43-4126-983a-8f14a61d3581,MAINTAIN_ACCELERATE,MAINTAIN,UNKNOWN,5950477c-ca43-4126-983a-8f14a61d3581.png,1,5097230,yes,uncertain,Adeniyi,2026-11-10,"Speed 25.3 to 26.4 m/s. About 15 m left offset, heading 9 degrees, very dark image: a bend or a fork cannot be told apart."
+a960b013-cd21-44e9-8698-6d2d726390b4,MAINTAIN_ACCELERATE,MAINTAIN,KEEP,a960b013-cd21-44e9-8698-6d2d726390b4.png,1,5066753,uncertain,yes,Adeniyi,2026-11-10,"Slows from 5.2 to 3.1 m/s near a pedestrian crossing, then recovers to 3.8."
+0b59c59d-25b9-4115-8fd8-d76f9f2a7c35,NUDGE_LANE_CHANGE,MAINTAIN,NUDGE_LEFT,0b59c59d-25b9-4115-8fd8-d76f9f2a7c35.png,1,5085808,yes,no,Adeniyi,2026-11-10,Speed 11.5 to 12.6 m/s. Only 0.57 m left over 75 m.
+4b87af9f-9776-48c1-8ba2-f107a90ae808,NUDGE_LANE_CHANGE,MAINTAIN,NUDGE_LEFT,4b87af9f-9776-48c1-8ba2-f107a90ae808.png,1,5076064,yes,uncertain,Adeniyi,2026-11-10,0.6 m bump that returns to 0.3 m on a narrow street with parked cars. Plausible avoidance but very small.
+60293455-70c4-467b-8b82-27fc8cf3c22c,NUDGE_LANE_CHANGE,MAINTAIN,NUDGE_RIGHT,60293455-70c4-467b-8b82-27fc8cf3c22c.png,1,5090471,yes,uncertain,Adeniyi,2026-11-10,"Steady 1.4 m right drift over 83 m with bollards on the left. Gradual, not an abrupt nudge."
+c1c97335-a629-4d63-af04-0c76f0f4bbd9,NUDGE_LANE_CHANGE,ACCELERATE,NUDGE_RIGHT,c1c97335-a629-4d63-af04-0c76f0f4bbd9.png,1,5093074,no,no,Adeniyi,2026-11-10,"Speed 30.2 to 31.3 m/s (+3.6 percent, highway cruising). Offset 0.6 m over 200 m."
+ffcdff08-2633-4638-ae0f-26ae55efdfa5,NUDGE_LANE_CHANGE,MAINTAIN,LANE_CHANGE_LEFT,ffcdff08-2633-4638-ae0f-26ae55efdfa5.png,1,5084630,yes,uncertain,Adeniyi,2026-11-10,"Speed constant near 20.1 m/s. Offset reaches 3.4 m and is still growing at the end, on a snow-covered road with no visible lane markings. Looks like a bend, not a finished lane change."
+4f25cec5-06f4-468e-90b5-246127bd5e3c,TURN_LEFT,ACCELERATE,TURN_LEFT,4f25cec5-06f4-468e-90b5-246127bd5e3c.png,1,5098503,yes,yes,Adeniyi,2026-11-10,"4 to 9.2 m/s, clear 78 degree left turn."
+9f1bbb8f-a84f-4658-9e6c-ac4b50987e71,TURN_LEFT,ACCELERATE,TURN_LEFT,9f1bbb8f-a84f-4658-9e6c-ac4b50987e71.png,1,5084207,yes,yes,Adeniyi,2026-11-10,Slows to 0.45 m/s then accelerates to 5.8. Left turn of 48 degrees starting late in the window.
+b15bc447-c290-4eca-b0d9-36c4487cd791,TURN_LEFT,MAINTAIN,TURN_LEFT,b15bc447-c290-4eca-b0d9-36c4487cd791.png,1,5084519,yes,yes,Adeniyi,2026-11-10,"Speed 5.1 to 5.6 m/s, 116 degree left turn."
+bc5981e9-3b93-4086-add8-8f4645053460,TURN_LEFT,ACCELERATE,TURN_LEFT,bc5981e9-3b93-4086-add8-8f4645053460.png,1,5087619,yes,yes,Adeniyi,2026-11-10,"6 to 12 m/s, 36 degrees left, close to the 30 degree limit."
+f0ace47f-82eb-420c-9f17-fb83c08ad652,TURN_LEFT,MAINTAIN,TURN_LEFT,f0ace47f-82eb-420c-9f17-fb83c08ad652.png,1,5083343,yes,uncertain,Adeniyi,2026-11-10,"Constant 14.6 m/s. 43 degrees spread over 83 m: reads as a sweeping bend, not an intersection turn."
+60b58845-618e-41ec-871b-81e7e43d3958,TURN_RIGHT,ACCELERATE,TURN_RIGHT,60b58845-618e-41ec-871b-81e7e43d3958.png,1,5066759,yes,yes,Adeniyi,2026-11-10,"3.8 to 6.8 m/s, 78 degree right turn at a green light."
+82f9f689-6efb-4eb3-af10-070b52eeca22,TURN_RIGHT,ACCELERATE,TURN_RIGHT,82f9f689-6efb-4eb3-af10-070b52eeca22.png,1,5076815,yes,yes,Adeniyi,2026-11-10,"3.5 to 10.6 m/s, 69 degree right turn."
+a0543538-261e-4402-a44b-8548684ef42e,TURN_RIGHT,MAINTAIN,TURN_RIGHT,a0543538-261e-4402-a44b-8548684ef42e.png,1,5096208,yes,uncertain,Adeniyi,2026-11-10,About 23 m/s. 37 degrees over 137 m: a highway bend.
+b2164946-a63c-4b5a-8bd4-b4eed3a7fb3e,TURN_RIGHT,MAINTAIN,TURN_RIGHT,b2164946-a63c-4b5a-8bd4-b4eed3a7fb3e.png,1,5089724,no,uncertain,Adeniyi,2026-11-10,Steady slowdown from 17.8 to 12.8 m/s labelled MAINTAIN. 47 degrees over 90 m on a rural road that curves right.
+e61b3e63-42c3-4804-8050-6b3074ad7c47,TURN_RIGHT,ACCELERATE,TURN_RIGHT,e61b3e63-42c3-4804-8050-6b3074ad7c47.png,1,5076706,yes,yes,Adeniyi,2026-11-10,"6.2 to 8.1 m/s (marginal), 51 degree right turn at a lit intersection."

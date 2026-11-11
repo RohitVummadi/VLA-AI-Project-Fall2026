@@ -1,3 +1,15 @@
+## Student D review update, November 10
+
+Use human-review/Student_D_Review_Working.zip for the repaired derivative package. Source packages remain unchanged. Reproduce measurements with `python -m scripts.review_extractor_diagnostics`.
+
+Adeniyi supplied all30 second-review judgments and a comparison with Owen. His document describes the judgments as AI readings and discloses seeing Owen's first four rows beforehand. Record one human review plus one supplied AI-assisted reading with limited independence, not two completed independent human validations. Reconciliation and independent confirmation remain pending.
+
+Of60 dimension judgments,35 agree with Owen's yes,9 clearly disagree and16 are uncertain;10 clips agree on both dimensions. Uncertainty is not counted as error. The selected30 examples do not support population accuracy claims or intent-label kappa. Original DOCX and ZIP are preserved in student-d/adeniyi-review; the damaged CSV was repaired against the document table, with raw originals retained and all30 judgments checked. The original ZIP's reviewer2 hash is stale.
+
+Exact saved-future diagnostics reproduce all1300 original labels:162 of306 NUDGE clips have peak offset below1m;108 MAINTAIN clips lose at least2m/s net;45 ACCELERATE clips fall below/equal the proposed max(1m/s,10% of initial speed) increase. Dev/test/review counts are separated in the report and CSV. These are diagnostics, not new labels or approved thresholds. Raising the nudge minimum alone would produce UNKNOWN, not KEEP. No active extractor, parser or frozen failure rule changed.
+
+Next steps: jointly reconcile9 clear no and16 uncertain judgments; confirm a second independent human review; resolve semantic/instructor questions; record signed final threshold decisions. Only after approval should an extractor revision and affected evaluations be rerun. Text annotations, collision validation, instructor access/guidance and remaining team GPU allocations are still pending. No additional GPU work occurred.
+
 ## Accepted Owen integration, November 10
 
 Owen's submitted Week 4 contribution is accepted by the user. His original PDF, final result tables, seven configuration curves, per-clip errors, exclusions, collision investigation, threshold configuration, and source snapshots are preserved in submission/week4/student-b. Source branch: B-Week-4, commit 8f12b256a470af0fd4e6e45ab746dbd520675ca1. Original source files are snapshots for attribution, not replacements for the active sampler, parser or extractor.

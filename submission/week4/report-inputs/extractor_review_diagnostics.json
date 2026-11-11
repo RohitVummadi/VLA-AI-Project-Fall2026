@@ -1,0 +1,49 @@
+{
+  "status": "DESCRIPTIVE_DIAGNOSTICS_NO_RULE_CHANGE",
+  "scope": "Existing 1300-clip extractor validation export; dev/test counts separated. No test performance, threshold selection or calibration.",
+  "cohorts": {
+    "all_exported": {
+      "clips": 1300,
+      "nudge_peak_below_1m": 162,
+      "maintain_with_net_speed_drop_at_least_2mps": 108,
+      "accelerate_below_proposed_relative_cutoff": 45,
+      "turn_with_initial_speed_above_12mps": 29,
+      "stop_with_final_speed_at_least_half_mps": 63
+    },
+    "dev": {
+      "clips": 300,
+      "nudge_peak_below_1m": 47,
+      "maintain_with_net_speed_drop_at_least_2mps": 34,
+      "accelerate_below_proposed_relative_cutoff": 15,
+      "turn_with_initial_speed_above_12mps": 6,
+      "stop_with_final_speed_at_least_half_mps": 15
+    },
+    "test": {
+      "clips": 1000,
+      "nudge_peak_below_1m": 115,
+      "maintain_with_net_speed_drop_at_least_2mps": 74,
+      "accelerate_below_proposed_relative_cutoff": 30,
+      "turn_with_initial_speed_above_12mps": 23,
+      "stop_with_final_speed_at_least_half_mps": 48
+    },
+    "reviewed_30": {
+      "clips": 30,
+      "nudge_peak_below_1m": 7,
+      "maintain_with_net_speed_drop_at_least_2mps": 3,
+      "accelerate_below_proposed_relative_cutoff": 1,
+      "turn_with_initial_speed_above_12mps": 3,
+      "stop_with_final_speed_at_least_half_mps": 4
+    }
+  },
+  "limitations": [
+    "Geometric flags do not decide whether a maneuver is intentional or a road curve.",
+    "Raising only the nudge minimum to1m makes sub1m nudges UNKNOWN under the current KEEP rule (<0.5m); it does not automatically make them KEEP.",
+    "Relative acceleration and turn-speed cutoffs are diagnostic proposals, not adopted labels.",
+    "STOP means at least ten consecutive0.1s intervals below0.5m/s anywhere in the future, even when the vehicle later moves."
+  ],
+  "source_sha256": {
+    "submission/week4/student-d/gt_trajectories.npz": "de11ee77b07df997c074360c0c2043ad20c45a8f22eb44665f6c3044f1b8bbd5",
+    "selection/traj_intent.py": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+    "/Users/rohit/Documents/Codex/2026-11-10/do-you-x20/work/vla/scripts/review_extractor_diagnostics.py": "7499fd1276c5493499b878ebe369a19cbddb9bd992f596d2aead16dafa8f74a4"
+  }
+}

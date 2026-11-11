@@ -28,15 +28,17 @@
   "turn_only_disagreements": 14,
   "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
   "source_sha256": "206bc459ce6d5d2657a16476e248fa1e792d90b2ae783725a3f2ae784dc252f8",
-  "status": "ONE_HUMAN_REVIEW_COMPLETE_SECOND_PENDING",
+  "status": "SECOND_REVIEW_SUPPLIED_AI_ASSISTED_RECONCILIATION_PENDING",
   "human_reviews_completed": 1,
   "completed_reviewers": [
     "Owen"
   ],
-  "pending_reviewers": [
-    "Adeniyi"
-  ],
+  "pending_reviewers": [],
   "longitudinal_yes": 30,
   "lateral_yes": 30,
-  "threshold_decisions": "pending"
+  "threshold_decisions": "pending",
+  "review_sheets_supplied": 2,
+  "ai_assisted_reviews_supplied": 1,
+  "reconciliation": "pending",
+  "second_review_independence": "Limited: supplied document labels this AI reading and discloses exposure to first four Owen rows"
 }

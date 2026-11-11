@@ -10,14 +10,16 @@
   "hashes_match_candidate": true,
   "team_freeze_confirmation": "pending",
   "replacement_text_batch_ready": true,
-  "reason": "Owen review accepted; second extractor review, reconciliation and text annotations remain pending",
+  "reason": "Second reading supplied with AI/independence limits; reconciliation and independent human confirmation pending",
   "message": "docs/week4_team_handoff.txt",
   "message_sent": false,
   "checked_date": "2026-11-10",
   "completed_reviewers": [
     "Owen"
   ],
-  "pending_reviewers": [
-    "Adeniyi"
-  ]
+  "pending_reviewers": [],
+  "review_sheets_supplied": 2,
+  "ai_assisted_reviews_supplied": 1,
+  "second_review_independent_human_confirmed": false,
+  "review_comparison": "submission/week4/student-d/adeniyi-review/comparison_summary.json"
 }

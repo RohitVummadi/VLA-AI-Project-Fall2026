@@ -1,0 +1,50 @@
+{
+  "Adeniyi_30_Example_Review.docx": {
+    "bytes": 22408,
+    "sha256": "0c7db44a65034f4083598fe6aac808bb5467c664bbef8bcc676c085f117bcc24"
+  },
+  "README.txt": {
+    "bytes": 1045,
+    "sha256": "956780be7786107f71dd1f97169562ec398bc17e509d9001130417e426afb7df"
+  },
+  "Review_Package_updated_original.zip": {
+    "bytes": 14541090,
+    "sha256": "f05416efe01fc05bfc35aa5a15735d4d27a6824c26658ae1c1db98ddb53d7af5"
+  },
+  "all_clip_diagnostics.csv": {
+    "bytes": 344919,
+    "sha256": "6131f88b2a846424cd15ea92c97a9a29df8ad73403b2fc32135fa33db39efa51"
+  },
+  "comparison.csv": {
+    "bytes": 3040,
+    "sha256": "c4a77c51582b5b743e2157695457472749d688e37b5c59bc8acfbd90c51e449f"
+  },
+  "comparison_summary.json": {
+    "bytes": 14878,
+    "sha256": "1879fcd47002bf1cf6a7fa486b2d16ce8cbe4f2d6fa0481fe4bf7d8cf063edca"
+  },
+  "diagnostics_summary.json": {
+    "bytes": 2286,
+    "sha256": "ace0b9994317bb587bc62179edd4675555c548a57b4b5f9f9e1c00382f460b0c"
+  },
+  "document_text.txt": {
+    "bytes": 10195,
+    "sha256": "a2ee498b7526bb15800e8d63b8b90ceaa07d5a4d40713a109fc5195071c31935"
+  },
+  "reviewed_clip_diagnostics.csv": {
+    "bytes": 8216,
+    "sha256": "72a80a5810de4948ec4510e126e93b297996109fa96a20c99e2b5c00d15ed885"
+  },
+  "reviewer2_original.csv": {
+    "bytes": 8028,
+    "sha256": "8e88333252eb1a9267b5ed7ad8a31a344a7ac08277966aed40dea75e67e97eb4"
+  },
+  "reviewer2_repaired.csv": {
+    "bytes": 9994,
+    "sha256": "97655f46aebe172c312f93e1bd2aab74aa6b5660ba07b618e81483d2124f5c59"
+  },
+  "threshold_proposals.csv": {
+    "bytes": 2196,
+    "sha256": "c40b6490254b2d99eaf269e4955340fb750e18fe88b0dbc6c2665274d0461055"
+  }
+}

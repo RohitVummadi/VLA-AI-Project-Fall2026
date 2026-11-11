@@ -72,6 +72,8 @@ def build(evidence, output):
     if batch_protocol and (batch_protocol.get('rows')!=150 or not batch_freeze or batch_freeze.get('rows')!=150):
         raise ValueError('Traceable annotation batch requires150 frozen rows')
     calibration=read(evidence/'calibration/summary.json')
+    review_comparison=read(evidence/'adeniyi_review_comparison.json')
+    review_diagnostics=read(evidence/'extractor_review_diagnostics.json')
     gt=read(evidence/'gt_status.json')
     probe=read(evidence/'input-probe/input_check.json')
     baseline=read(evidence/'model1_k1_baseline_summary.json')
@@ -148,7 +150,7 @@ def build(evidence, output):
     if calibration:
         agreement=calibration.get('turn_only_joint_agreement')
         label='Pending' if agreement is None else f'{agreement*100:.2f}%'
-        para(f"Real-future export: {calibration['clips']} clips. Instructor TURN-only split comparison: {label} joint agreement. Owen completed one 30-example review; the second independent review and reconciliation remain pending. This split consistency rate is not extractor accuracy.")
+        para(f"Real-future export: {calibration['clips']} clips. Instructor TURN-only split comparison: {label} joint agreement. Owen completed one 30-example review; Adeniyi supplied a second reading with disclosed AI assistance and prior exposure to four Owen rows. Reconciliation and independent human confirmation remain pending. This split consistency rate is not extractor accuracy.")
     para('Limitations: a final go/no-go decision requires complete experiments and independent human validation.')
     story.append(PageBreak())
     para('Student A: Zach, sampling and diversity','Heading1')
@@ -349,7 +351,7 @@ def build(evidence, output):
         para('Lateral histogram: '+json.dumps(calibration['lat_histogram'],sort_keys=True))
         para('Joint agreement with split flags: '+fmt(calibration['split_joint_agreement']))
         para(f"Review examples: {calibration['review_examples']}; status {calibration['status']}")
-        para('Owen reviewed all 30 examples on November 10, 2026: 30/30 longitudinal and 30/30 lateral judgments were yes. His sheet is preserved as supplied. Adeniyi’s independent review, reconciliation and final threshold decisions remain pending. This selected review set is not a population accuracy estimate.')
+        para('Owen reviewed all 30 examples on November 10, 2026: 30/30 longitudinal and 30/30 lateral judgments were yes. His original sheet remains unchanged. Adeniyi supplied judgments and a comparison document covering the same 30 clips. The second reading is documented below with its assistance and independence limits. Reconciliation and final threshold decisions remain pending.')
         para('Split-flag mapping: '+json.dumps(calibration.get('split_flag_mapping',{})))
         if 'turn_only_joint_agreement' in calibration:
             para('Using TURN only for the lateral comparison: joint agreement '+fmt(calibration['turn_only_joint_agreement']))
@@ -363,7 +365,45 @@ def build(evidence, output):
             ax.tick_params(axis='x',labelsize=8,rotation=20);ax.margins(y=.18)
         fig.tight_layout();path=assets/'class_histogram.png';fig.savefig(path,dpi=170);plt.close(fig)
         story.append(Image(str(path),width=500,height=250));story.append(Spacer(1,8))
-    para('Limitations: provisional geometric labels require two independent human reviews and documented threshold decisions.')
+    if review_comparison:
+        para('Second review and comparison with Owen', 'Heading2')
+        para('Adeniyi Onaolapo supplied a 30-example review dated November 10, 2026. His document calls the judgments AI readings and says he saw the first four Owen rows before examining the figures. The remaining Owen rows were read after his review. Record this as a supplied AI-assisted reading with limited independence, not a completed second independent human validation.')
+        rows=[['Dimension','Owen yes','Adeniyi yes','Adeniyi no','Adeniyi uncertain']]
+        for key,label in [('long','Longitudinal'),('lat','Lateral')]:
+            item=review_comparison['adeniyi'][key]
+            rows.append([label,30,item['yes'],item['no'],item['uncertain']])
+        table(rows,[120,80,100,90,110])
+        para('Across 60 dimension judgments: 35 match Owen’s yes, 9 clearly disagree, and 16 are uncertain. Ten of the 30 clips match on both dimensions. Uncertain judgments are unresolved, not errors. These are correctness judgments against provisional labels, not independently supplied replacement intent labels; no intent-label kappa or extractor accuracy is claimed. Five examples per group were selected deliberately, so these proportions do not estimate accuracy over all 1300 clips.')
+        para('Clear disagreements needing discussion', 'Heading2')
+        rows=[['Clip','Dimension','Adeniyi’s reason']]
+        for item in review_comparison['all_comparisons']:
+            if 'no' in (item['adeniyi_long'],item['adeniyi_lat']):
+                dimensions=', '.join(label for field,label in [('adeniyi_long','Longitudinal'),('adeniyi_lat','Lateral')] if item[field]=='no')
+                rows.append([item['clip_id'][:8],dimensions,item['reason_from_document']])
+        table(rows,[70,100,330])
+        para('The clear no judgments concern gradual slowing labeled MAINTAIN, small drifts labeled NUDGE, a highway speed increase labeled ACCELERATE, and a gentle bend labeled UNKNOWN. Other uncertain cases concern starting from rest, curves versus turns and lane changes, and limited scene visibility. A single frame and geometric plots cannot establish driver intent.')
+        para('Proposed decisions remain open', 'Heading2')
+        table([['Proposal','Current disposition'],
+               ['Raise minimum nudge peak from 0.5m to1.0m','Discussion only; instructor specification and joint decision required.'],
+               ['Relative acceleration cutoff, max(1m/s,10% of current speed)','Diagnostic only; no change to the frozen extractor.'],
+               ['Treat gentle curves as KEEP instead of UNKNOWN; distinguish curves from turns','New semantic rules requiring agreement and fresh validation.'],
+               ['STOP, deceleration, lane-change and other thresholds','No final signed decisions supplied; current rules retained.']],[240,260])
+        para('STOP means at least1s below0.5m/s anywhere in the future, including vehicles that later move. The0.5s deceleration windows spaced2s apart can miss gradual slowing. Raising only the nudge minimum makes sub1m nudges UNKNOWN, not KEEP: KEEP still requires peak offset below0.5m.')
+        para('Original files remain unchanged in submission/week4/student-d/adeniyi-review. All30 judgments were repaired from damaged CSV quoting and checked against the DOCX. Working reasons and attributed name/date come from that document. The original CSV hash is stale; no final labels were invented.')
+    if review_diagnostics:
+        para('Saved-future diagnostics for review concerns', 'Heading2')
+        para('Exact saved futures reproduce all1300 archived labels. These descriptive counts use recorded speeds and separate dev/test clips. Test futures are used only for the assigned extractor validation, without threshold tuning or model test evaluation.')
+        rows=[['Diagnostic flag','Dev /300','Test /1000','All /1300','Review /30']]
+        for key,label in [('nudge_peak_below_1m','NUDGE with peak0.5m to below1m'),
+                          ('maintain_with_net_speed_drop_at_least_2mps','MAINTAIN with net speed drop at least2m/s'),
+                          ('accelerate_below_proposed_relative_cutoff','ACCELERATE below/equal proposed relative cutoff'),
+                          ('turn_with_initial_speed_above_12mps','TURN with initial speed above12m/s'),
+                          ('stop_with_final_speed_at_least_half_mps','STOP with final speed at least0.5m/s')]:
+            rows.append([label,*[review_diagnostics['cohorts'][name][key] for name in ['dev','test','all_exported','reviewed_30']]])
+        table(rows,[260,60,60,60,60])
+        para('162/306 NUDGE labels fall below1m. Flags overlap and do not establish errors or distinguish curves from turns. Current rules and labels remain unchanged; no GPU run occurred. Per-clip diagnostics and proposals are preserved.')
+    if not review_comparison:
+        para('Limitations: provisional geometric labels require two independent human reviews and documented threshold decisions.')
     review_pages(review_main,'Extractor review examples: 12 in main text')
     if review_main:story.append(PageBreak())
     para('Student E: Rohit, perturbations and report','Heading1')
@@ -458,6 +498,10 @@ def build(evidence, output):
     for name,digest in sorted(sources.items()):
         if name.endswith('.png'):continue
         story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,1))
+    if review_comparison:
+        story.append(PageBreak());para('Appendix: all 30 review comparisons', 'Heading1')
+        para('Owen marked both dimensions yes for every clip. Y=yes, N=no, U=uncertain. Adeniyi’s second reading has the assistance and independence limits described in Student D. Every non-yes judgment remains pending reconciliation.')
+        table([['No. / clip','Provisional long / lat','Adeniyi long','Adeniyi lat']]+[[str(r['clip_number'])+' / '+r['clip_id'][:8],r['provisional_long']+' / '+r['provisional_lat'],{'yes':'Y','no':'N','uncertain':'U'}[r['adeniyi_long']],{'yes':'Y','no':'N','uncertain':'U'}[r['adeniyi_lat']]] for r in review_comparison['all_comparisons']],[95,235,85,85])
     review_pages(review_appendix,'Appendix: 18 extractor review examples')
     output.parent.mkdir(parents=True,exist_ok=True)
     def footer(canvas,doc):
