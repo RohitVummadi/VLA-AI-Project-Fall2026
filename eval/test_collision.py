@@ -34,3 +34,22 @@ def test_stationary_collision_and_missing_frames():
     boxes[0] = None
     with pytest.raises(ValueError,match='Missing obstacle'):
         collision_flags(trajectory,boxes)
+
+
+def test_rectangle_half_turn_flip_does_not_invent_perpendicular_box():
+    # 0 and pi describe the same rectangle, not a physical 180-degree turn.
+    boxes = [[0, 0, 6, 1, 0], [0, 0, 6, 1, np.pi]]
+    midpoint = interpolate_track([0, .2], boxes, [.1])[0]
+    np.testing.assert_allclose(abs(np.cos(midpoint[4])), 1, atol=1e-12)
+    assert not overlaps(midpoint, [0, 2, 1, 1, 0])
+
+
+def test_overlap_is_invariant_to_common_rigid_frame_change():
+    first = np.array([1., 2., 4.8, 2., .4])
+    for second in ([3, 2, 4, 2, -.2], [10, 12, 4, 2, .7]):
+        pair = np.array([first, second])
+        angle = 1.1
+        rotation = np.array([[np.cos(angle), -np.sin(angle)],
+                             [np.sin(angle), np.cos(angle)]])
+        moved = boxes_to_t0(pair, rotation, [123., -53.])
+        assert overlaps(*pair) == overlaps(*moved)

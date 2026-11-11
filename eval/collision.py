@@ -62,7 +62,9 @@ def interpolate_track(times, boxes, query_times, max_gap_s=0.25):
     for box in boxes:
         rectangle(box)
     values = boxes.copy()
-    values[:,4] = np.unwrap(values[:,4])
+    # Rectangle footprints are invariant to a 180-degree heading reversal.
+    # Unwrap doubled yaw to avoid inventing a perpendicular midpoint box.
+    values[:,4] = np.unwrap(2 * values[:,4]) / 2
     output = np.full((len(queries),5), np.nan)
     for i,t in enumerate(queries):
         exact = np.flatnonzero(np.isclose(times,t,atol=1e-8,rtol=0))
