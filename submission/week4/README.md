@@ -1,3 +1,19 @@
+Current combined report:39 pages. Validation:183 passing tests, all39 pages rendered and inspected.
+
+Latest saved-output update, November 11
+
+Items2/3/4 now have all results supported by saved files. Isaac's preserved parser (SHA256 2efba6b713290ed6e89eaf463bdd5a184593bec405cddb32a0e41d15727c0a01) is used for the new diagnostics. Historical selector/diversity and perturbation results retain their original producing parser.
+
+Alpamayo1.5 K16 diversity: T0.6=184/297 (61.95%),3 failures; T0.8=218/287 (75.96%),13 failures; T1.0=228/254 (89.76%),46 failures. Counts are all complete candidate groups, independent of K1 coverage. Owen's accepted matched headroom/CI results remain unchanged:296/286/254 clips for these temperatures. Full300-clip checks and best-temperature selection remain incomplete.
+
+Standalone K1 baseline rates: Alpamayo1,300/300 valid, mean field agreement44.50%, non-STOP motion10/28 STOP texts=35.71%; Alpamayo1.5,299/300 valid, agreement38.88%, non-STOP motion13/31 STOP texts=41.94%. These use all available baseline clips, not K16 intersections. Motion mismatch is an extractor proxy, not verified physical stopping.
+
+Perturbations under the same parser: noise20 clips,0.74279m deviation,0/17 majority changes,3 tied; darkening20 clips,1.28385m,0/16 changes,4 tied; fog untouched18-clip subset,1.08934m,1/15 changes,3 tied. Both recovered clips and their clean counterparts are excluded completely. The requested20-clip fog result remains incomplete. No new GPU inference or allocated GPU-hours.
+
+Remaining: full-dev native-output failure handling/instructor guidance; protocol-compliant held-out validation if required; the full20-clip fog comparison; collision physical validity; other owners' GPU totals; refreshed baseline watch and final teammate review. Source files and36 remote/local hashes were checked. Current evidence is report-inputs/saved_output_diagnostics.json plus saved_output_import_receipt.json.
+
+Earlier dated updates below are historical. This update takes precedence for items2/3/4.
+
 ## Primary Isaac annotation reference selected November11
 
 The user selected Isaac's uploaded150-row batch as the primary working reference. Source maindf8837ef4e94857871b3bb38b813343bb366cb66. His latest parser reproduces129/150 longitudinal (86.0%) and142/150 lateral (94.7%). These single-reference scores are now on page1 and in Student C with confusion matrices and common errors. Source files and date-normalized annotations are preserved in annotation/isaac_primary_reference. Existing experiment parser and trajectory results are unchanged.

@@ -1,5 +1,5 @@
 {
-  "status": "isaac_primary_reference_integrated_draft",
+  "status": "saved_output_diagnostics_integrated_draft",
   "checked_date": "2026-11-11",
   "source_pr": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11",
   "files": [
@@ -10,8 +10,8 @@
     },
     {
       "path": "Project5_Week4_Report-assets/diversity_model1_k16_t06-distributions.png",
-      "bytes": 40603,
-      "sha256": "3e056a70b601e317dfb2ff40d19d9096f3329a76746c1d7a12cf17f74f4c96dd"
+      "bytes": 40939,
+      "sha256": "0630ff00a3fe5160ef1035fc3a8a43cd008d4d077ea2596539abb1613190e14e"
     },
     {
       "path": "Project5_Week4_Report-assets/equation0.png",
@@ -39,19 +39,34 @@
       "sha256": "ee37466e31c874489262a140805118c4bf31190adad9a21a468a05ba62335489"
     },
     {
+      "path": "Project5_Week4_Report-assets/saved_k16_t06-distributions.png",
+      "bytes": 43333,
+      "sha256": "f50962e60b297e0e9e9db60c7982d3f02e85231a5eab3025fd84bc9b92430592"
+    },
+    {
+      "path": "Project5_Week4_Report-assets/saved_k16_t08-distributions.png",
+      "bytes": 42607,
+      "sha256": "938904cd61632eb52f6aff164eefeb8e7b13a6aec4620830fd31982cce7b2c23"
+    },
+    {
+      "path": "Project5_Week4_Report-assets/saved_k16_t10-distributions.png",
+      "bytes": 43221,
+      "sha256": "00f33be3e4e1a582b287280fa0f2d8367470a936a696dabca41624fa1c483746"
+    },
+    {
       "path": "Project5_Week4_Report-assets/selection_model1_k16_t06.png",
       "bytes": 66648,
       "sha256": "b0c84f35fea8fbe5d442535f2d07c060338aac56ed56390c63e210eb00bd20f5"
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 23552902,
-      "sha256": "fa37ca92abfe629931e7e95fc553e62992bbcfff1240bf2920839727b7cbfd2d"
+      "bytes": 23723983,
+      "sha256": "355049c529d70bd9c3498b527977b1f23d862c0a14553c62a6a558422f8c5c6a"
     },
     {
       "path": "README.md",
-      "bytes": 25061,
-      "sha256": "5b050f734cc9ccce9b7e885577185bd05f93fec09c13a7aab87e8d5225b83063"
+      "bytes": 27095,
+      "sha256": "8d5d1c26bd100595704ad362905948b42bc85dd19bc1d65a44d2559564fcf893"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -354,6 +369,16 @@
       "sha256": "9b54745f9780ee3991233915893d69e9f1d4c594dd2d086c1a8a8a7eec181da2"
     },
     {
+      "path": "archive/before_saved_output_diagnostics/MANIFEST.json",
+      "bytes": 64807,
+      "sha256": "a990e355f60d40be7ca1f4eb96417ddc1053a66a353c99ac7be73c7707066589"
+    },
+    {
+      "path": "archive/before_saved_output_diagnostics/Project5_Week4_Report.pdf",
+      "bytes": 23552902,
+      "sha256": "fa37ca92abfe629931e7e95fc553e62992bbcfff1240bf2920839727b7cbfd2d"
+    },
+    {
       "path": "evaluation/final_cpu/annotation_batch.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -432,6 +457,11 @@
       "path": "evaluation/model1_k16_t06/status.json",
       "bytes": 1245,
       "sha256": "10e847aeb7ef1c36239119389b9f2c00c9423120cde1994ec76adbe09b34344f"
+    },
+    {
+      "path": "evaluation/saved_output_diagnostics/README.txt",
+      "bytes": 1761,
+      "sha256": "ac7ebe9bcaaec78aa82df8ca6a8cf93280e323a2813c21b321fef11d91c3cbc2"
     },
     {
       "path": "evaluation/source/analyze_closed_model1.py",
@@ -972,6 +1002,16 @@
       "path": "report-inputs/run_records.json",
       "bytes": 8373,
       "sha256": "12cd3f64921b9dfa32f302c021b253a0de99bbae0c242b084ea388c3805a1dde"
+    },
+    {
+      "path": "report-inputs/saved_output_diagnostics.json",
+      "bytes": 580118,
+      "sha256": "7a12a57366bfb4e556656eedad0db8756435fa18d8ac9ec5a6da020214cae4a5"
+    },
+    {
+      "path": "report-inputs/saved_output_import_receipt.json",
+      "bytes": 5445,
+      "sha256": "04c023e703639f239452741f3f255af3316f3bcdc7d8f637d4907bf629975a06"
     },
     {
       "path": "report-inputs/selection_model1_k16_t06.json",
@@ -1687,6 +1727,11 @@
       "path": "validation/owen_integration.json",
       "bytes": 586,
       "sha256": "82c4b90c0ba2ca78fefce08575bc42a75d7006360b2f627f3d275a778e1b9057"
+    },
+    {
+      "path": "validation/saved_output_diagnostics.json",
+      "bytes": 732,
+      "sha256": "f1162b9cc144f3962d4fc1f1cc5897e29659d62319a5e4de4922dc40e8f79be8"
     },
     {
       "path": "validation/student_d_review_integration.json",

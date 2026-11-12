@@ -1,3 +1,5 @@
+November11 saved-output update: latest report includes Alpamayo1.5 partial K16 diversity, both-model standalone K1 consistency, and the18-clip untouched fog subset. No GPU runs added. Full-dev checks and full20-clip fog remain incomplete. Current records: submission/week4/report-inputs/saved_output_diagnostics.json and docs/week4_remaining_work.md. Earlier status below is historical.
+
 Week4 publication status, November7,2026
 
 The November6 offline-only note is preserved in docs/history/week4_status_before_gpu.txt.

@@ -66,6 +66,8 @@ def build(evidence, output):
     gate=read(evidence/'go_nogo.json') or {}
     annotation=read(evidence/'annotation_score.json')
     single_review=read(evidence/'isaac_primary_reference_score.json')
+    saved_diagnostics=read(evidence/'saved_output_diagnostics.json')
+    if saved_diagnostics:read(evidence/'saved_output_import_receipt.json')
     batch_protocol=read(evidence/'annotation_batch_protocol.json')
     batch_freeze=read(evidence/'annotation_freeze_record.json')
     teammate_parser=read(evidence/'teammate_parser_update.json')
@@ -140,10 +142,21 @@ def build(evidence, output):
         measured='Pending' if result is None else json.dumps(result,sort_keys=True)
         if key=='check_c' and single_review:
             measured='86.0% long /94.7% lat; single-reference, provisional'
+        if saved_diagnostics and key=='check_a' and owen_summaries:
+            accepted=next(item for item in owen_summaries if item['configuration']=='model15_t06_k16')
+            improvement=next(item['reduction_percent'] for item in accepted['headroom'] if item['k']==16)
+            measured=f"T0.6: {improvement:.2f}% lower, {accepted['matched_dev_clips']}/300 matched; conditional"
+        if saved_diagnostics and key=='check_b' and saved_diagnostics['diversity']:
+            measured=' / '.join(f"{100*r['fraction_clips_with_two_or_more_parsed_intents']:.1f}%" for r in saved_diagnostics['diversity'].values())+' at T0.6/0.8/1.0; partial'
         checks.append([label,threshold,measured])
     for model,name in [('nvidia/Alpamayo-R1-10B','Alpamayo 1'),('nvidia/Alpamayo-1.5-10B','Alpamayo 1.5')]:
         agreement,stop=baselines.get(model,(None,None))
-        checks.append([name,'Baseline field agreement / STOP-text, non-STOP-motion proxy',fmt(agreement)+' / '+fmt(stop)])
+        measured=fmt(agreement)+' / '+fmt(stop)
+        if saved_diagnostics:
+            result=saved_diagnostics['baselines'].get('model1' if name=='Alpamayo 1' else 'model15')
+            if result:
+                measured=f"{100*result['mean_field_agreement']:.2f}% / {100*result['says_stop_but_moves_rate']:.2f}% ({result['valid_clips']}/300 clips)" if result['says_stop_but_moves_rate'] is not None else f"{100*result['mean_field_agreement']:.2f}% / n/a (no STOP texts)"
+        checks.append([name,'Baseline field agreement / STOP-text, non-STOP-motion proxy',measured])
     checks.append(['Team GPU-hours','All owners allocated time','Pending; rvummad snapshot below'])
     table(checks,[110,170,220])
     used=sum(j.get('elapsed_seconds',0)*j.get('allocated_gpus',0) for j in execution.get('gpu_jobs',[]))/3600
@@ -152,12 +165,12 @@ def build(evidence, output):
     if execution.get('checked_utc'):para('Allocation accounting checked at '+execution['checked_utc']+('. All tracked GPU allocations are closed.' if execution.get('allocations_closed') else '. Active jobs continue accruing time.'))
     if baseline:
         scores=baseline['strata']['all']['metrics']
-        para(f"Alpamayo 1 K=1 baseline: 300/300 valid dev clips; ADE@6.4s {scores['ade_6.4s']:.4f} m; FDE@6.4s {scores['fde_6.4s']:.4f} m. Cross-model comparisons remain pending.")
-    if execution.get('gpu_failure_note'):para(execution['gpu_failure_note'])
+        para(f"Alpamayo 1 K=1 baseline: 300/300 valid dev clips; ADE@6.4s {scores['ade_6.4s']:.4f} m; FDE@6.4s {scores['fde_6.4s']:.4f} m. Full-dev cross-model trajectory comparisons remain pending.")
+    if execution.get('gpu_failure_note') and not saved_diagnostics:para(execution['gpu_failure_note'])
     if calibration:
         agreement=calibration.get('turn_only_joint_agreement')
         label='Pending' if agreement is None else f'{agreement*100:.2f}%'
-        para(f"Real-future export: {calibration['clips']} clips. Instructor TURN-only split comparison: {label} joint agreement. Owen completed one 30-example review; Adeniyi supplied a second reading with disclosed AI assistance and prior exposure to four Owen rows. Owen now reports all25 disputed/uncertain field judgments reconciled under the original0.5m rules. The original review-independence limits remain; this split consistency rate is not extractor accuracy.")
+        para(f"Real-future export: {calibration['clips']} clips; TURN-only split consistency {label}. Co-owners retain the original 0.5m nudge rule and report reconciliation complete. Review provenance and collision limits appear in their sections." if saved_diagnostics else f"Real-future export: {calibration['clips']} clips. Instructor TURN-only split comparison: {label} joint agreement. Owen completed one 30-example review; Adeniyi supplied a second reading with disclosed AI assistance and prior exposure to four Owen rows. Owen now reports all25 disputed/uncertain field judgments reconciled under the original0.5m rules. The original review-independence limits remain; this split consistency rate is not extractor accuracy.")
     story.append(PageBreak())
     para('Student A: Zach, sampling and diversity','Heading1')
     para('Source: scripts/run_week4_sweep.py and sampling/sample.py, PR11. Run sidecars and failed attempts are preserved in submission/week4/evidence.')
@@ -187,6 +200,17 @@ def build(evidence, output):
         diversity_results.append((path,result))
     if len(diversity_rows)==1:diversity_rows.append(['Requested sweep','n/a','Pending','Pending','Pending'])
     table(diversity_rows,[190,40,85,90,95])
+    if saved_diagnostics and saved_diagnostics['diversity']:
+        para('Alpamayo 1.5: saved valid-group diversity', 'Heading2')
+        para('New diagnostics use Isaac’s preserved parser snapshot '+saved_diagnostics['parser_sha256']+'. These rows use all valid K=16 groups independently of K=1 coverage. Historical rows above retain their original parser; selection and trajectory results are unchanged.')
+        rows=[['T','Valid / failed','2+ intents','Text mean / median','Intent mean / median','Pairwise ADE mean / median (m)']]
+        for name,result in saved_diagnostics['diversity'].items():
+            stats=result['statistics']
+            cells=[f"{stats[field]['mean']:.2f} / {stats[field]['median']:.2f}" for field in ('distinct_reasoning_strings','distinct_parsed_intents','mean_pairwise_ade_m')]
+            rows.append([result['configuration']['temperature'],f"{result['clips']} / {result['failed_clips']}",f"{result['clips_with_two_or_more_intents']}/{result['clips']} ({100*result['fraction_clips_with_two_or_more_parsed_intents']:.1f}%)",*cells])
+            diversity_results.append((Path('saved_'+name),result))
+        table(rows,[30,70,110,90,90,110])
+        para('Limitations: percentages condition on valid outputs, not all 300 requested dev clips. The parser remains provisionally validated. No full-dev best temperature or go/no-go decision is inferred.')
     for path,result in diversity_results:
         import matplotlib
         matplotlib.use('Agg')
@@ -199,12 +223,21 @@ def build(evidence, output):
                 ax.bar(values,[counts[str(v)] for v in values]);ax.set(xlabel=label,ylabel='Dev clips')
         axes[2].hist(result['statistics']['mean_pairwise_ade_m']['distribution'],bins=20)
         axes[2].set(xlabel='Mean pairwise ADE (m)',ylabel='Dev clips')
-        fig.suptitle(f"{result['configuration']['model'].split('/')[-1]}: K={result['k']}, T={result['configuration']['temperature']}; 300 dev clips")
+        fig.suptitle(f"{result['configuration']['model'].split('/')[-1]}: K={result['k']}, T={result['configuration']['temperature']}; {result['clips']} valid dev clips")
         fig.tight_layout();chart=assets/(path.stem+'-distributions.png');fig.savefig(chart,dpi=160);plt.close(fig)
         story.append(Image(str(chart),width=500,height=165));story.append(Spacer(1,8))
         fraction=result.get('fraction_clips_with_two_or_more_parsed_intents')
         if fraction is not None:para(f"Clips with at least two parsed intents: {100*fraction:.2f}%. Parser validation remains pending.")
     para('Limitations: parsed-intent statistics remain provisional until parser validation is complete.')
+    if saved_diagnostics:
+        para('Standalone K=1 baseline consistency', 'Heading2')
+        para('Both models use K=1, T=0.6, seed 42, all valid baseline clips and the same latest Isaac parser plus canonical extractor. These denominators are independent of K=16 intersections.')
+        rows=[['Model','Valid /300','Mean field agreement','STOP text / non-STOP motion','STOP-text motion mismatch']]
+        for model,result in saved_diagnostics['baselines'].items():
+            rate=result['says_stop_but_moves_rate']
+            rows.append(['Alpamayo 1' if model=='model1' else 'Alpamayo 1.5',result['valid_clips'],f"{100*result['mean_field_agreement']:.2f}%",f"{result['stop_text_clips']} / {result['non_stop_motion_clips']}",'n/a (no STOP texts)' if rate is None else f'{100*rate:.2f}%'])
+        table(rows,[90,65,105,135,105])
+        para('Field agreement averages the specified-field score, including partial credit and neutral 0.5 when no dimension is specified. “Says-stop-but-moves” means text STOP with extractor long != STOP; the denominator is STOP-text clips, not all clips. STOP means at least one second below 0.5m/s anywhere in the horizon. This is a motion-label proxy, not human-verified physical stopping. The missing Alpamayo 1.5 baseline clip remains excluded and recorded.')
     para('Student B: Owen, headroom and collision','Heading1')
     para('Source: eval/headroom.py, eval/collision.py and scripts/review_gt_collisions.py, PR11. Collision case studies are diagnostics, not validated model collision rates.')
     if owen_summaries:
@@ -355,7 +388,7 @@ def build(evidence, output):
         para('The user selected Isaac Rostron’s uploaded 150-row sheet as the primary working reference. Source: parsing/v3_annotation1.csv and parsing/intent_v3.py at main df8837ef4e94857871b3bb38b813343bb366cb66. Original files are preserved in submission/week4/annotation/isaac_primary_reference/source. Only the annotation-date format was normalized in the working copy.')
         table([['Field','Matches /150','Reference accuracy','Numerical 85% target'],['Longitudinal',single_review['results']['long']['correct'],'86.0%','Above target'],['Lateral',single_review['results']['lat']['correct'],'94.7%','Above target']],[150,110,110,130])
         para('These numbers reproduce Isaac’s saved prediction comparison and a direct run of the same latest parser snapshot against his annotations. Rohit’s completed sheet is secondary: it labels a different 150 texts with zero normalized text overlap, so identical R001-R150 IDs cannot support rowwise agreement, Cohen kappa or joint adjudication.')
-        para('Validation status: one annotator supplies the reference. This is the earlier superseded traceable batch; 10 normalized texts overlap the original 150 exclusion set, which had partial schema-development use with exact development IDs unavailable. Parser freeze timing and untouched-batch eligibility remain unconfirmed. Both percentages exceed 85% numerically, but the formal held-out requirement is not established. Existing selection/diversity results retain their original frozen parser; the newly scored parser was not substituted into experiments.')
+        para('Validation status: one annotator supplies the reference. This is the earlier superseded traceable batch; 10 normalized texts overlap the original 150 exclusion set, which had partial schema-development use with exact development IDs unavailable. Parser freeze timing and untouched-batch eligibility remain unconfirmed. Both percentages exceed 85% numerically, but the formal held-out requirement is not established. Historical selection/diversity results retain their original frozen parser. New saved-output diagnostics identify their own parser snapshot.')
         abbreviations={'STOP':'S','DECELERATE':'D','MAINTAIN':'M','ACCELERATE':'A','UNSPECIFIED':'U','UNKNOWN':'?', 'KEEP':'K','NUDGE_LEFT':'NL','NUDGE_RIGHT':'NR','LANE_CHANGE_LEFT':'LCL','LANE_CHANGE_RIGHT':'LCR','TURN_LEFT':'TL','TURN_RIGHT':'TR'}
         for field,label in [('long','Longitudinal'),('lat','Lateral')]:
             para(label+' confusion matrix against Isaac', 'Heading2')
@@ -445,6 +478,15 @@ def build(evidence, output):
     if probe:para(f"Clip {probe['clip_id']}; camera {probe['grid_camera_index']}; actual frame timestamp {probe['grid_frame_timestamp_us']} microseconds; prediction origin 5,100,000 microseconds.")
     rows=[['Condition','Clips','Mean prediction deviation (m)','Majority-intent change']]
     for name in ('gaussian_noise','darkening','fog'):
+        latest=saved_diagnostics.get('perturbations',{}).get(name) if saved_diagnostics else None
+        if latest:
+            expected_count=18 if name=='fog' else 20
+            if latest['clips']!=expected_count or latest['requested_clips']!=20:
+                raise ValueError('Unexpected latest perturbation coverage')
+            rate=latest['majority_change_rate']
+            rows.append([name,str(latest['clips'])+(' subset' if name=='fog' else ''),fmt(latest['mean_xy_deviation_m']),
+                         'n/a (no comparable majorities)' if rate is None else f"{latest['majority_changed_clips']}/{latest['majority_comparable_clips']} ({100*rate:.2f}%); {latest['majority_tied_clips']} tied"])
+            continue
         result=read(evidence/(name+'_summary.json'))
         validation=perturbation_validation.get('conditions',{}).get(name,{})
         excluded=validation.get('paired_status')=='EXCLUDED_RECOVERED_SLOTS'
@@ -456,7 +498,11 @@ def build(evidence, output):
                      'Pending' if result is None else fmt(result['mean_xy_deviation_m']),
                      'Pending' if result is None else ('n/a (0 comparable)' if result['majority_change_rate'] is None else f"{result['majority_changed_clips']}/{result['majority_comparable_clips']} ({100*result['majority_change_rate']:.2f}%)")])
     table(rows,[120,55,175,150])
-    if perturbation_validation.get('conditions',{}).get('fog',{}).get('paired_status')=='EXCLUDED_RECOVERED_SLOTS':
+    if saved_diagnostics and 'fog' in saved_diagnostics['perturbations']:
+        fog=saved_diagnostics['perturbations']['fog']
+        para('The updated table uses the same latest Isaac parser for all conditions. Noise and darkening retain all 20 clips. Fog is a separate 18-clip untouched subset: both affected clips and all their clean/fog samples are excluded. Excluded IDs: '+', '.join(fog['excluded_clip_ids'])+'. The original 20-clip fog result remains incomplete, and recovered samples remain archived without entering this comparison.')
+        para('Historical noise/darkening comparisons retain their original parser and hashes in the source package. Changed majority denominators reflect the new parser; prediction deviations are unchanged. No new inference was performed.')
+    elif perturbation_validation.get('conditions',{}).get('fog',{}).get('paired_status')=='EXCLUDED_RECOVERED_SLOTS':
         para('Fog is excluded from the requested paired comparison: two empty-reasoning slots in two clips required two recovery calls. All raw outputs, malformed-slot records and retry metrics are preserved. No smaller experiment or substitute result is reported.')
     para('Deviation measures clean-corrupt prediction differences, not ground-truth error. Majority ties are excluded; denominators are shown. Parser validation is pending.')
     para('Answers to the Week 4 decision questions','Heading1')
@@ -526,10 +572,10 @@ def build(evidence, output):
         para('Annotation candidate (team confirmation pending): '+batch_freeze['parser_freeze']['parser_sha256']+'. Guidelines: '+batch_freeze['parser_freeze']['guidelines_sha256']+'.')
         if batch_freeze.get('existing_experiment_parser'):para('Unchanged experiment parser: '+batch_freeze['existing_experiment_parser']['parser_sha256']+'.')
     para('Code and result-input hashes follow. Full artifact and per-image hashes are preserved in submission/week4/MANIFEST.json.')
-    small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9
+    small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9;small.spaceBefore=0;small.spaceAfter=0
     for name,digest in sorted(sources.items()):
         if name.endswith('.png'):continue
-        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small));story.append(Spacer(1,1))
+        story.append(Paragraph(escape(f'{name}: SHA256 {digest}'),small))
     if review_comparison:
         story.append(PageBreak());para('Appendix: all 30 review comparisons', 'Heading1')
         para('Owen marked both dimensions yes for every clip. Y=yes, N=no, U=uncertain. Adeniyi’s second reading has the assistance and independence limits described in Student D. These are original pre-reconciliation judgments. Owen’s later25-row record retains the original labels as correct under the geometric rules.')
