@@ -60,13 +60,13 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 23725807,
-      "sha256": "c2dc19ba508e0c4064aa71f836becd4a1e9757bcd024fc345603706d4695227c"
+      "bytes": 23726740,
+      "sha256": "2afdbe1bdb1c8b25fbe932e313a8681f04a82ee28e9f3f1369e37a6d3244a729"
     },
     {
       "path": "README.md",
-      "bytes": 30735,
-      "sha256": "4cb68d8c2b4ebb813e494fa643e9b77d86f1c7992641752e539a9d1434a80726"
+      "bytes": 32167,
+      "sha256": "25531f8104e52f4c47661e54fc1343210ce03019d67844d06627e77d435186df"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -1077,6 +1077,11 @@
       "path": "report-inputs/collision_track_followup.json",
       "bytes": 4013,
       "sha256": "f480d14c205dcdb0e68e80d003c7acf2f12141dab4906c0b2b909d8146975d85"
+    },
+    {
+      "path": "report-inputs/completion_investigation.json",
+      "bytes": 8779,
+      "sha256": "c15fe2c86caf9291a4b12006d2d7296c2b09f0f8dd7edf647a27b2ca6afcc4dd"
     },
     {
       "path": "report-inputs/coordination_status.json",

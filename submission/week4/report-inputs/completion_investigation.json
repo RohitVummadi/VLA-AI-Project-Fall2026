@@ -1,0 +1,232 @@
+{
+  "checked_date": "2026-11-11",
+  "status": "INVESTIGATED_BOTH_STILL_INCOMPLETE",
+  "additional_gpu_seconds": 0,
+  "native": {
+    "upstream_main_commit": "36aeb4c5938cbc2eb2aed33b22434773da4ab639",
+    "upstream_url": "https://github.com/NVlabs/alpamayo1.5/commit/36aeb4c5938cbc2eb2aed33b22434773da4ab639",
+    "finding": "Same upstream revision as preserved direct-API reproduction. No upstream change available to retest.",
+    "audited_saved_runs": [
+      {
+        "setting": "k1_t06",
+        "valid_clips": 299,
+        "failed_clips": 1,
+        "failure": "Reasoning text must be nonempty",
+        "successful_preparation_plus_inference_seconds": 1274.4447541153058,
+        "sources": {
+          "k1_t06.jsonl": "fa467ac304f58074c2129aa1da92c60454306cf1a3998fd4a141239b099a35f2",
+          "k1_t06.errors.jsonl": "ae5bc0350ab7b3651578b1afd6fc37d22ec629f763f25c17b7d18890b72ccf9a",
+          "k1_t06.metrics.jsonl": "50383878bef845fa3ce74f71aa8b298fb66912b631a22a6fe3094fc0ac4bc872",
+          "k1_t06.run.json": "7ee47b981b5bb3a15b8de54b62a69cd0bd536853115647056ddc2698649241d2"
+        }
+      },
+      {
+        "setting": "k16_t06",
+        "valid_clips": 297,
+        "failed_clips": 3,
+        "failure": "Reasoning text must be nonempty",
+        "successful_preparation_plus_inference_seconds": 2719.6514904526994,
+        "sources": {
+          "k16_t06.jsonl": "dcacde7eda34f788056193d68e7074ad32c76d93e93b06b3bb2a360a13c4dbc5",
+          "k16_t06.errors.jsonl": "d237ca3ad46996d81a5cb35ff0372666bacac9164f626a43782246f40475a6f1",
+          "k16_t06.metrics.jsonl": "ce053ba35a86fef0bd76b1b7dc4a68d5a0634271d3f6b3c946a826f87e15387c",
+          "k16_t06.run.json": "142c71c68085a03fb080ef551cd754c11f5e569b41d761293831cdcbadcfe3cb"
+        }
+      },
+      {
+        "setting": "k16_t08",
+        "valid_clips": 287,
+        "failed_clips": 13,
+        "failure": "Reasoning text must be nonempty",
+        "successful_preparation_plus_inference_seconds": 2658.3415036974475,
+        "sources": {
+          "k16_t08.jsonl": "e56e99c10e93274ce13d2a5f7eb16276b8259cfb53523abec74aefc47875ef86",
+          "k16_t08.errors.jsonl": "6ceecde016737fd5d029e7dbba0e8039f1f0fe3806bf81392664c3e17200a49d",
+          "k16_t08.metrics.jsonl": "8cf7d5dc77100c5a62fe6cbd70fd103ad40cf6a9a8c7807b9f36c3b8a596f966",
+          "k16_t08.run.json": "34ba03c37a5d364e15e5533f4b64f0769fc8a755fb3b537f6c44a665e71fac2c"
+        }
+      },
+      {
+        "setting": "k16_t10",
+        "valid_clips": 254,
+        "failed_clips": 46,
+        "failure": "Reasoning text must be nonempty",
+        "successful_preparation_plus_inference_seconds": 2352.311426474713,
+        "sources": {
+          "k16_t10.jsonl": "2bf52b369e4191e697fad3e6105061d11c5b67d5e5ab74015764fb142704e538",
+          "k16_t10.errors.jsonl": "b38521add0fa760f5cf6fd0f381f4058340833b861ec8a5171b4caa0fd15d145",
+          "k16_t10.metrics.jsonl": "c8520c490f904a9a11df96ae7bcdbee8e5e0e8e035ad08e6d457b2e62d162435",
+          "k16_t10.run.json": "f9df750169b639c61ca71bb18d45e6c7b52395994f3569234c00d9a4b9430000"
+        }
+      }
+    ],
+    "remaining_cap_gpu_seconds": 4124,
+    "successful_work_lower_bound_three_k16_sweeps_seconds": 7730.30442062486,
+    "limits": "Observed successful preparation plus inference only. Excludes failed clips, startup, warmup and serialization. Not a guaranteed new-run duration. Selective retries or fabricated reasoning are not valid replacements."
+  },
+  "collision": {
+    "reproduction": {
+      "clips": 300,
+      "coverage": {
+        "complete": 242,
+        "partial_temporal_coverage": 33,
+        "unavailable": 25
+      },
+      "covered_clips": 242,
+      "gt_collision_clips": 5,
+      "gt_collision_rate": 0.02066115702479339,
+      "cases": [
+        {
+          "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+          "timestamp_us": 10800000,
+          "future_step": 57,
+          "ego_box": [
+            62.952644437048846,
+            0.644086372530146,
+            0.020343838664998892,
+            4.8,
+            2.0
+          ],
+          "overlapping_boxes": [
+            [
+              69.30788374723203,
+              -1.7422210943365257,
+              -0.017169603728050414,
+              8.06145191192627,
+              2.793997287750244
+            ]
+          ],
+          "obstacle_sources": [
+            "scene:obstacles:autolabels:v2"
+          ]
+        },
+        {
+          "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+          "timestamp_us": 8000000,
+          "future_step": 29,
+          "ego_box": [
+            0.8132384498645284,
+            0.0003617670947944178,
+            0.0010824169370363364,
+            4.8,
+            2.0
+          ],
+          "overlapping_boxes": [
+            [
+              6.447880494644342,
+              0.04970285040118692,
+              -3.097552045866882,
+              6.732295989990234,
+              2.5619943141937256
+            ]
+          ],
+          "obstacle_sources": [
+            "scene:obstacles:autolabels:v2"
+          ]
+        },
+        {
+          "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+          "timestamp_us": 5200000,
+          "future_step": 1,
+          "ego_box": [
+            1.1884651676759426,
+            6.218819526145698e-05,
+            -0.00024253919990340189,
+            4.8,
+            2.0
+          ],
+          "overlapping_boxes": [
+            [
+              2.5913747302416454,
+              0.004082872433611766,
+              -0.012046634163755864,
+              4.70630407333374,
+              1.9850724935531616
+            ]
+          ],
+          "obstacle_sources": [
+            "scene:obstacles:autolabels:v2"
+          ]
+        },
+        {
+          "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+          "timestamp_us": 11500000,
+          "future_step": 64,
+          "ego_box": [
+            11.804648023376348,
+            23.109789278049476,
+            1.571366006109586,
+            4.8,
+            2.0
+          ],
+          "overlapping_boxes": [
+            [
+              11.718612274290548,
+              24.34566334383014,
+              1.5524236812725138,
+              4.671541690826416,
+              1.9693869352340698
+            ]
+          ],
+          "obstacle_sources": [
+            "scene:obstacles:autolabels:v2"
+          ]
+        },
+        {
+          "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+          "timestamp_us": 7300000,
+          "future_step": 22,
+          "ego_box": [
+            31.366542157514,
+            -0.004315156035597468,
+            -0.004975186730199438,
+            4.8,
+            2.0
+          ],
+          "overlapping_boxes": [
+            [
+              32.84756643955567,
+              0.03390124709811004,
+              0.05078820832608665,
+              4.783907890319824,
+              1.9904870986938477
+            ]
+          ],
+          "obstacle_sources": [
+            "scene:obstacles:autolabels:v2"
+          ]
+        }
+      ],
+      "status": "REQUIRES_CASE_REVIEW",
+      "assumptions": "Centered 4.8m x 2.0m footprint at rig origin; touching counts. Autolabels, logged non-reactive futures. Missing boxes are excluded, never free space.",
+      "ground_truth_sha256": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f"
+    },
+    "raw_control_source": "student-b/collision_investigation/raw_frame_control.json",
+    "reference_sources": [
+      {
+        "url": "https://github.com/NVlabs/alpasim/blob/16d08452824e3cc66301ea03c2d39fafef99dbe9/CONTRIBUTING.md",
+        "finding": "Rig origin is rear axle center projected onto ground."
+      },
+      {
+        "url": "https://github.com/NVIDIA/ncore/blob/c5fce26bc583a1dbb7b4e84ca5b9b2c509eafb22/tools/data_converter/pai/converter.py",
+        "finding": "PhysicalAI converter places ego box centroid at rear_axle_to_bbox_center, zero lateral, half vehicle height."
+      }
+    ],
+    "finding": "Current proxy centers generic footprint at rig origin. Official references support examining a vehicle-specific rotated forward offset. Three raw automobile tracks near ego center are self-label candidates, not confirmed identities.",
+    "candidate_self_tracks": [
+      {
+        "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+        "track_id": "125"
+      },
+      {
+        "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+        "track_id": "471"
+      },
+      {
+        "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+        "track_id": "227"
+      }
+    ],
+    "limits": "No actor removed or production footprint changed. Need confirmed trajectory-origin mapping, vehicle dimensions for scored clips, identity evidence and ground-truth sanity after a versioned correction. Zero overlap must not be a tuning target."
+  }
+}
