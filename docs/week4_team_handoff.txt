@@ -1,3 +1,5 @@
+Pedram response status, November 11, 2026: The team contacted Pedram about handling invalid Alpamayo 1.5 outputs. No response has been received. Failure-handling guidance and the full-dev go/no-go checks remain pending.
+
 Latest paired annotation review, November11
 
 Rohit returned the completed matching150-text workbook. All IDs/texts match Isaac exactly; both fields,names and dates are populated on all150 rows. Before reconciliation: longitudinal141/150 agreement (94.0%), Cohen kappa0.9143183549; lateral149/150 agreement (99.3333%), kappa0.9908380161. There are9 longitudinal and1 lateral differences on10 texts. UNSPECIFIED/UNKNOWN are included and no partial credit is used in nominal kappa.

@@ -1,0 +1,14 @@
+{
+  "as_of_date": "2026-11-11",
+  "source": "user_confirmation",
+  "response_received": false,
+  "topic": "Handling invalid Alpamayo1.5 outputs",
+  "guidance_status": "pending",
+  "full_dev_go_no_go_established": false,
+  "pdf_pages_rendered": 40,
+  "changed_pages_inspected": [
+    30,
+    32
+  ],
+  "other_pages_match_prior_inspected_render": true
+}

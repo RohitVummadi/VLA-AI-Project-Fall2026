@@ -60,13 +60,13 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 23725679,
-      "sha256": "baf24626eb4d1c55baa81f8015bb4ebd48421fa1b2c6e5a72ad25845a23a14b5"
+      "bytes": 23725807,
+      "sha256": "c2dc19ba508e0c4064aa71f836becd4a1e9757bcd024fc345603706d4695227c"
     },
     {
       "path": "README.md",
-      "bytes": 30514,
-      "sha256": "4996d236848e7637509becffb1054581bd24bece25b0e903f50e1eeef847aa1e"
+      "bytes": 30735,
+      "sha256": "4cb68d8c2b4ebb813e494fa643e9b77d86f1c7992641752e539a9d1434a80726"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -1962,6 +1962,11 @@
       "path": "validation/paired_rohit_review.json",
       "bytes": 605,
       "sha256": "73d5046a254ac8e6db4a3ec0cb342cdbdb77e30e4fc7372c625d5d46e6656b5e"
+    },
+    {
+      "path": "validation/pedram_response_note.json",
+      "bytes": 352,
+      "sha256": "3975b56a4c4462c87a91376f230b8ec8e9aa6cda629561156f13bda35094105c"
     },
     {
       "path": "validation/saved_output_diagnostics.json",

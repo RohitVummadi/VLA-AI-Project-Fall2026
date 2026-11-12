@@ -1,3 +1,5 @@
+Pedram response status, November 11, 2026: The team contacted Pedram about handling invalid Alpamayo 1.5 outputs. No response has been received. Failure-handling guidance and the full-dev go/no-go checks remain pending.
+
 Current report:40 pages;187 passing workflow tests; all40 PDF pages rendered and inspected. Matching second review and Cohen kappa are complete.
 
 Latest paired annotation review, November11
