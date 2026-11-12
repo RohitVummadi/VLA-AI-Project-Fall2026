@@ -1,0 +1,11 @@
+{
+  "source": "Sayed Pedram Haeri, VLA Project - Week 4, November 4, 2026",
+  "evaluation": "Alpamayo 1.5, 300 dev clips, K=16, best evaluated temperature",
+  "minimum_relative_oracle_ade_6_4_improvement": 0.20,
+  "minimum_fraction_clips_with_two_or_more_parsed_intents": 0.15,
+  "minimum_held_out_longitudinal_accuracy": 0.85,
+  "minimum_held_out_lateral_accuracy": 0.85,
+  "held_out_texts": 150,
+  "gpu_allocation_budget_hours": 10,
+  "fallback": "saved K=1 baseline; empirical evaluation required"
+}

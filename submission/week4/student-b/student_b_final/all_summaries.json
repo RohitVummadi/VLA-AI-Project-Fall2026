@@ -1,0 +1,549 @@
+[
+  {
+    "model": "nvidia/Alpamayo-R1-10B",
+    "temperature": 0.6,
+    "headroom": [
+      {
+        "k": 1,
+        "reduction_percent": 2.263684072587979,
+        "ci95_percent": [
+          -7.857507744315159,
+          12.081151085844542
+        ]
+      },
+      {
+        "k": 2,
+        "reduction_percent": 31.091009871608588,
+        "ci95_percent": [
+          23.9598041724825,
+          37.79196147834461
+        ]
+      },
+      {
+        "k": 4,
+        "reduction_percent": 50.338940766314686,
+        "ci95_percent": [
+          45.03059568401029,
+          55.356265977485776
+        ]
+      },
+      {
+        "k": 8,
+        "reduction_percent": 62.122258664663434,
+        "ci95_percent": [
+          58.30766607041639,
+          65.71051570482041
+        ]
+      },
+      {
+        "k": 16,
+        "reduction_percent": 70.18054169555236,
+        "ci95_percent": [
+          67.00761984035326,
+          73.11766907883609
+        ]
+      }
+    ],
+    "configuration": "model1_t06_k16",
+    "matched_dev_clips": 300,
+    "requested_dev_clips": 300,
+    "saved_candidate_clips": 300,
+    "saved_default_clips": 300,
+    "scope": "full_dev",
+    "excluded_clip_ids": [],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "collision_diagnostic": {
+      "eligible_clips": 242,
+      "status": "UNVALIDATED_OVERLAP_DIAGNOSTIC"
+    }
+  },
+  {
+    "model": "nvidia/Alpamayo-R1-10B",
+    "temperature": 0.8,
+    "headroom": [
+      {
+        "k": 1,
+        "reduction_percent": 3.599916797580993,
+        "ci95_percent": [
+          -6.3155079006074555,
+          13.117878873290458
+        ]
+      },
+      {
+        "k": 2,
+        "reduction_percent": 32.23269441317193,
+        "ci95_percent": [
+          25.2738070725672,
+          38.97523825436992
+        ]
+      },
+      {
+        "k": 4,
+        "reduction_percent": 50.107537154674034,
+        "ci95_percent": [
+          44.756880438879016,
+          54.96859315326331
+        ]
+      },
+      {
+        "k": 8,
+        "reduction_percent": 61.545669680222915,
+        "ci95_percent": [
+          57.495422220694785,
+          65.34880351570011
+        ]
+      },
+      {
+        "k": 16,
+        "reduction_percent": 71.23709573601064,
+        "ci95_percent": [
+          67.78712081347891,
+          74.35893337385056
+        ]
+      }
+    ],
+    "configuration": "model1_t08_k16",
+    "matched_dev_clips": 299,
+    "requested_dev_clips": 300,
+    "saved_candidate_clips": 299,
+    "saved_default_clips": 300,
+    "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+    "excluded_clip_ids": [
+      "3a2b90d6-8b5c-441b-a7f3-25685b696c27"
+    ],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "collision_diagnostic": {
+      "eligible_clips": 242,
+      "status": "UNVALIDATED_OVERLAP_DIAGNOSTIC"
+    }
+  },
+  {
+    "model": "nvidia/Alpamayo-R1-10B",
+    "temperature": 1.0,
+    "headroom": [
+      {
+        "k": 1,
+        "reduction_percent": 1.539031666398838,
+        "ci95_percent": [
+          -8.775940415479802,
+          11.040849411159025
+        ]
+      },
+      {
+        "k": 2,
+        "reduction_percent": 30.083426128685588,
+        "ci95_percent": [
+          22.624312241837966,
+          36.977206850393834
+        ]
+      },
+      {
+        "k": 4,
+        "reduction_percent": 49.7763942590208,
+        "ci95_percent": [
+          44.09845546526155,
+          54.865849769479595
+        ]
+      },
+      {
+        "k": 8,
+        "reduction_percent": 60.99517331705324,
+        "ci95_percent": [
+          56.27333527037805,
+          65.25274515875864
+        ]
+      },
+      {
+        "k": 16,
+        "reduction_percent": 69.9471694009723,
+        "ci95_percent": [
+          66.05922762401767,
+          73.38640898457085
+        ]
+      }
+    ],
+    "configuration": "model1_t10_k16",
+    "matched_dev_clips": 299,
+    "requested_dev_clips": 300,
+    "saved_candidate_clips": 299,
+    "saved_default_clips": 300,
+    "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+    "excluded_clip_ids": [
+      "fa4d0329-903c-4c53-a494-a0be4b126cd8"
+    ],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "collision_diagnostic": {
+      "eligible_clips": 242,
+      "status": "UNVALIDATED_OVERLAP_DIAGNOSTIC"
+    }
+  },
+  {
+    "model": "nvidia/Alpamayo-1.5-10B",
+    "temperature": 0.6,
+    "headroom": [
+      {
+        "k": 1,
+        "reduction_percent": -3.045134040716979,
+        "ci95_percent": [
+          -13.826192540131345,
+          7.096717159114947
+        ]
+      },
+      {
+        "k": 2,
+        "reduction_percent": 29.53227451803192,
+        "ci95_percent": [
+          21.963452565022,
+          36.46918855028107
+        ]
+      },
+      {
+        "k": 4,
+        "reduction_percent": 49.48638119158096,
+        "ci95_percent": [
+          43.40472740052862,
+          55.34320261710893
+        ]
+      },
+      {
+        "k": 8,
+        "reduction_percent": 60.90266611481522,
+        "ci95_percent": [
+          56.36043502361527,
+          65.4544412031773
+        ]
+      },
+      {
+        "k": 16,
+        "reduction_percent": 68.34425170568132,
+        "ci95_percent": [
+          64.28768146398853,
+          72.1723758278856
+        ]
+      }
+    ],
+    "configuration": "model15_t06_k16",
+    "matched_dev_clips": 296,
+    "requested_dev_clips": 300,
+    "saved_candidate_clips": 297,
+    "saved_default_clips": 299,
+    "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+    "excluded_clip_ids": [
+      "6b04353e-87b3-4481-ac91-0947867c7f0a",
+      "977f87e2-afee-47dd-8b86-8455525a54a2",
+      "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "fc79fc21-dd98-46c2-88c5-83185fc4c995"
+    ],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "collision_diagnostic": {
+      "eligible_clips": 239,
+      "status": "UNVALIDATED_OVERLAP_DIAGNOSTIC"
+    }
+  },
+  {
+    "model": "nvidia/Alpamayo-1.5-10B",
+    "temperature": 0.8,
+    "headroom": [
+      {
+        "k": 1,
+        "reduction_percent": 5.796661250762359,
+        "ci95_percent": [
+          -2.266415675070254,
+          13.014612437506045
+        ]
+      },
+      {
+        "k": 2,
+        "reduction_percent": 32.344104239661256,
+        "ci95_percent": [
+          25.022993095947083,
+          39.4531448002777
+        ]
+      },
+      {
+        "k": 4,
+        "reduction_percent": 47.921603692701254,
+        "ci95_percent": [
+          42.01901328036684,
+          53.5512644586436
+        ]
+      },
+      {
+        "k": 8,
+        "reduction_percent": 59.85913663122635,
+        "ci95_percent": [
+          55.56994315557139,
+          63.89680377356503
+        ]
+      },
+      {
+        "k": 16,
+        "reduction_percent": 67.43960752572318,
+        "ci95_percent": [
+          63.346554689772155,
+          71.38917231962988
+        ]
+      }
+    ],
+    "configuration": "model15_t08_k16",
+    "matched_dev_clips": 286,
+    "requested_dev_clips": 300,
+    "saved_candidate_clips": 287,
+    "saved_default_clips": 299,
+    "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+    "excluded_clip_ids": [
+      "0026708c-a386-4dd2-82b1-286da952c68f",
+      "20a83d7a-8113-40fc-ae53-5a32c3ccdd97",
+      "343613ab-d83a-4145-a427-1b9df402188e",
+      "4a6ee5c5-1006-4529-959e-2f338caa0cac",
+      "6b04353e-87b3-4481-ac91-0947867c7f0a",
+      "71b66890-6b5a-4c9c-a3b9-fa03139d9445",
+      "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+      "82c46e33-597d-4f95-bfd3-827f4331c7be",
+      "977f87e2-afee-47dd-8b86-8455525a54a2",
+      "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "ac2879ef-a4e5-4996-9d4e-bd9025504a19",
+      "b6604a6a-482e-45f1-9a05-9ac191b07c36",
+      "c4f8e52a-a760-423a-bf7d-369d405e30b4",
+      "fa4d0329-903c-4c53-a494-a0be4b126cd8"
+    ],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "collision_diagnostic": {
+      "eligible_clips": 232,
+      "status": "UNVALIDATED_OVERLAP_DIAGNOSTIC"
+    }
+  },
+  {
+    "model": "nvidia/Alpamayo-1.5-10B",
+    "temperature": 1.0,
+    "headroom": [
+      {
+        "k": 1,
+        "reduction_percent": -4.2654713973885094,
+        "ci95_percent": [
+          -18.04951093771214,
+          7.666979068848915
+        ]
+      },
+      {
+        "k": 2,
+        "reduction_percent": 30.369225038884185,
+        "ci95_percent": [
+          21.401091746462434,
+          38.379785127326564
+        ]
+      },
+      {
+        "k": 4,
+        "reduction_percent": 48.186041896897535,
+        "ci95_percent": [
+          42.130335427890486,
+          53.8785308950385
+        ]
+      },
+      {
+        "k": 8,
+        "reduction_percent": 59.87811718536536,
+        "ci95_percent": [
+          55.14299375549159,
+          64.48788457320364
+        ]
+      },
+      {
+        "k": 16,
+        "reduction_percent": 68.41842175998671,
+        "ci95_percent": [
+          64.03892419854026,
+          72.8114271810585
+        ]
+      }
+    ],
+    "configuration": "model15_t10_k16",
+    "matched_dev_clips": 254,
+    "requested_dev_clips": 300,
+    "saved_candidate_clips": 254,
+    "saved_default_clips": 299,
+    "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+    "excluded_clip_ids": [
+      "0026708c-a386-4dd2-82b1-286da952c68f",
+      "085d9291-db46-4400-aa70-2d5520b3101f",
+      "0fd493e5-f6f0-464b-816c-b2f794fbdde4",
+      "10105463-def2-4a7e-a6e6-25c03b240161",
+      "13e61f3e-68f3-4749-9be4-1538301ce191",
+      "18ced1a6-9ad4-45d0-be99-810bcbaadd53",
+      "1fce2e1f-0563-42f4-84ab-60c76a85d844",
+      "20a83d7a-8113-40fc-ae53-5a32c3ccdd97",
+      "22d99c05-2fa8-4aca-b22a-62d77835c034",
+      "258c4947-94dd-4b7c-9aeb-e04a65a9bb68",
+      "355cec42-1975-447b-af83-d2fcf85a1441",
+      "42469884-5a89-4a8c-89a2-057347153e54",
+      "452628b4-68eb-4fec-af10-fb6cf443ee1e",
+      "4a6ee5c5-1006-4529-959e-2f338caa0cac",
+      "59d97434-07e3-4645-a9fc-3cea8196c1a4",
+      "60dc9cfd-178b-433f-a1bc-5680021ae9b1",
+      "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+      "6b04353e-87b3-4481-ac91-0947867c7f0a",
+      "6b1eabdb-8168-4239-aa85-c66a3acf6c29",
+      "6c84197e-b95e-4981-ad19-9eaf89eda040",
+      "6e3c4700-c207-4f23-a282-bd102e29c315",
+      "71b66890-6b5a-4c9c-a3b9-fa03139d9445",
+      "79b9b187-5325-41a1-b35d-66510f899d4c",
+      "7bfbd92d-882f-45e5-a13f-b619462a60ad",
+      "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+      "844b45f1-437d-433c-8929-5a202ffd8e4f",
+      "8cb49594-a2d9-4e87-91ac-71df55b11127",
+      "8e201dc3-6a5e-41a2-b909-6105bc3d1e01",
+      "8e7c7074-c671-4a45-99d4-01c2561d8dfc",
+      "8ee36f8b-0687-4bd1-9f89-f34dd599fa35",
+      "9678fe83-5f4e-4a1b-823f-d0dc3a5155dc",
+      "97196379-f3be-477d-8192-42783b9a74dc",
+      "977f87e2-afee-47dd-8b86-8455525a54a2",
+      "98726f11-8687-4dbe-a481-62cc5d5a4bc6",
+      "9cf78110-6513-48fb-b3e1-08b4deab7e9f",
+      "a1e6c6ff-6ecd-4bbc-a58b-8be21e2839bf",
+      "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "ac2879ef-a4e5-4996-9d4e-bd9025504a19",
+      "b6604a6a-482e-45f1-9a05-9ac191b07c36",
+      "ea6acc44-6eea-4328-be2b-a2b06b82aa08",
+      "eb101495-95b3-4a94-947b-ba84bf556cb6",
+      "f8ea5d33-cc23-417a-b18f-bbd5c5645568",
+      "fa4d0329-903c-4c53-a494-a0be4b126cd8",
+      "ff5b450b-655e-444b-ba3c-9ac8597913ad",
+      "ff948f6e-c986-469a-8108-174e3754aec3",
+      "ffe0369d-e19a-4b86-b2f9-1b07a0702c5b"
+    ],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "collision_diagnostic": {
+      "eligible_clips": 207,
+      "status": "UNVALIDATED_OVERLAP_DIAGNOSTIC"
+    }
+  },
+  {
+    "model": "nvidia/Alpamayo-1.5-10B",
+    "temperature": 1.0,
+    "headroom": [
+      {
+        "k": 1,
+        "reduction_percent": 0.37158257555875984,
+        "ci95_percent": [
+          -12.09524491174381,
+          10.436052503254093
+        ]
+      },
+      {
+        "k": 2,
+        "reduction_percent": 28.198653016992214,
+        "ci95_percent": [
+          19.794654677632845,
+          36.13541315617784
+        ]
+      },
+      {
+        "k": 4,
+        "reduction_percent": 47.744586386197966,
+        "ci95_percent": [
+          41.691203436668445,
+          53.33745134012895
+        ]
+      },
+      {
+        "k": 8,
+        "reduction_percent": 59.46678646403656,
+        "ci95_percent": [
+          54.03414334172831,
+          64.74101022121309
+        ]
+      },
+      {
+        "k": 16,
+        "reduction_percent": 66.94263571734227,
+        "ci95_percent": [
+          62.423444685293454,
+          71.34672131650315
+        ]
+      },
+      {
+        "k": 32,
+        "reduction_percent": 73.32457148147962,
+        "ci95_percent": [
+          69.3708342806885,
+          77.25094126142882
+        ]
+      }
+    ],
+    "configuration": "model15_t10_k32",
+    "matched_dev_clips": 239,
+    "requested_dev_clips": 300,
+    "saved_candidate_clips": 239,
+    "saved_default_clips": 299,
+    "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+    "excluded_clip_ids": [
+      "002640b7-58f6-4381-ae67-3de981fbcbae",
+      "0026708c-a386-4dd2-82b1-286da952c68f",
+      "01ac6602-bcc7-4936-8b44-7d8399ac195c",
+      "0fd493e5-f6f0-464b-816c-b2f794fbdde4",
+      "10105463-def2-4a7e-a6e6-25c03b240161",
+      "10c489f8-b698-47d4-a562-eb00008dca47",
+      "13e61f3e-68f3-4749-9be4-1538301ce191",
+      "1fce2e1f-0563-42f4-84ab-60c76a85d844",
+      "20a83d7a-8113-40fc-ae53-5a32c3ccdd97",
+      "22d99c05-2fa8-4aca-b22a-62d77835c034",
+      "258c4947-94dd-4b7c-9aeb-e04a65a9bb68",
+      "264ed3c3-c4db-400b-a8e4-c3f7146c0cfe",
+      "343613ab-d83a-4145-a427-1b9df402188e",
+      "42469884-5a89-4a8c-89a2-057347153e54",
+      "452628b4-68eb-4fec-af10-fb6cf443ee1e",
+      "49be05d6-1e57-4455-ac06-416bbb6e1750",
+      "4a6ee5c5-1006-4529-959e-2f338caa0cac",
+      "6576bc88-8626-4a85-842c-a45c997907f3",
+      "6691e3c3-4cba-42fc-a328-4b0bf9f05770",
+      "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+      "6b04353e-87b3-4481-ac91-0947867c7f0a",
+      "71b66890-6b5a-4c9c-a3b9-fa03139d9445",
+      "79b9b187-5325-41a1-b35d-66510f899d4c",
+      "7bfbd92d-882f-45e5-a13f-b619462a60ad",
+      "7e2bd028-c46e-42da-9990-a3403106ca85",
+      "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+      "8c42a126-055c-46ee-8c8e-b5e8d6f160a5",
+      "8cb49594-a2d9-4e87-91ac-71df55b11127",
+      "8ce5d770-1309-4fb8-8457-d881fdcc07f1",
+      "8e201dc3-6a5e-41a2-b909-6105bc3d1e01",
+      "8e7c7074-c671-4a45-99d4-01c2561d8dfc",
+      "8ee36f8b-0687-4bd1-9f89-f34dd599fa35",
+      "9252e99d-0687-4d74-b933-8dd617cc7ae9",
+      "93bd8796-477d-4957-a056-699991e18a23",
+      "94380260-e595-4846-bcab-9047e88fd573",
+      "945d4741-c732-43b2-8d02-737635d80da6",
+      "9678fe83-5f4e-4a1b-823f-d0dc3a5155dc",
+      "97196379-f3be-477d-8192-42783b9a74dc",
+      "977f87e2-afee-47dd-8b86-8455525a54a2",
+      "98726f11-8687-4dbe-a481-62cc5d5a4bc6",
+      "99ba0e13-52aa-4fd4-9aba-c644cb467ed8",
+      "9c064628-5664-4017-be82-0f4e25a9832e",
+      "9cf78110-6513-48fb-b3e1-08b4deab7e9f",
+      "a4d18b15-c269-4c9c-86b4-e79a178d922e",
+      "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "ac2879ef-a4e5-4996-9d4e-bd9025504a19",
+      "b6604a6a-482e-45f1-9a05-9ac191b07c36",
+      "be19c385-2dba-454f-8505-e3d21c24ec08",
+      "c25b6a8f-f59a-4265-9488-2558dd72011e",
+      "c4f8e52a-a760-423a-bf7d-369d405e30b4",
+      "c8f343ab-9441-4ca7-9fb7-7f9162abbdeb",
+      "e9810f7c-6929-417e-8d97-3598dfd05fb7",
+      "ea6acc44-6eea-4328-be2b-a2b06b82aa08",
+      "eb101495-95b3-4a94-947b-ba84bf556cb6",
+      "f3529490-c995-4d17-81bb-ffe5a2307f6e",
+      "f8ea5d33-cc23-417a-b18f-bbd5c5645568",
+      "fa4d0329-903c-4c53-a494-a0be4b126cd8",
+      "fc79fc21-dd98-46c2-88c5-83185fc4c995",
+      "fe6eabcc-c880-4338-ae86-30e88e2a2614",
+      "ff5b450b-655e-444b-ba3c-9ac8597913ad",
+      "ffe0369d-e19a-4b86-b2f9-1b07a0702c5b"
+    ],
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "collision_diagnostic": {
+      "eligible_clips": 192,
+      "status": "UNVALIDATED_OVERLAP_DIAGNOSTIC"
+    }
+  }
+]

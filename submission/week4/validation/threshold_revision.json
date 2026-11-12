@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checked_date": "2026-11-11",
+  "workflow_tests": 172,
+  "pdf_pages": 34,
+  "rendered_pages": 34,
+  "visual_review": "All pages checked. Final body compared against reviewed render; changed pages1,26 rechecked.",
+  "changed_labels": 162,
+  "changed_dev": 47,
+  "changed_test": 115,
+  "changed_review_examples": 7,
+  "rerun_dev_clips": 300,
+  "changed_v2_selections": 2,
+  "v2_ade_before_m": 1.4985302326686383,
+  "v2_ade_after_m": 1.5114388507308438,
+  "source_csv_preserved": true,
+  "reviewer_signoffs": "blank as supplied",
+  "authorization": "explicit user instruction",
+  "new_gpu_runs": 0
+}

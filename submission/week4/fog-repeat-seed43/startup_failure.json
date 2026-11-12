@@ -1,0 +1,9 @@
+{
+  "job_id": "20180427",
+  "status": "FAILED_DURING_STARTUP",
+  "gpu_seconds": 191,
+  "clean_samples": 0,
+  "fog_samples": 0,
+  "error": "HF_HUB_OFFLINE blocked required pinned dataset metadata request",
+  "source_sampling_changed": false
+}

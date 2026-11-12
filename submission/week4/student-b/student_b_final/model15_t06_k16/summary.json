@@ -1,0 +1,59 @@
+{
+  "model": "nvidia/Alpamayo-1.5-10B",
+  "temperature": 0.6,
+  "headroom": [
+    {
+      "k": 1,
+      "reduction_percent": -3.045134040716979,
+      "ci95_percent": [
+        -13.826192540131345,
+        7.096717159114947
+      ]
+    },
+    {
+      "k": 2,
+      "reduction_percent": 29.53227451803192,
+      "ci95_percent": [
+        21.963452565022,
+        36.46918855028107
+      ]
+    },
+    {
+      "k": 4,
+      "reduction_percent": 49.48638119158096,
+      "ci95_percent": [
+        43.40472740052862,
+        55.34320261710893
+      ]
+    },
+    {
+      "k": 8,
+      "reduction_percent": 60.90266611481522,
+      "ci95_percent": [
+        56.36043502361527,
+        65.4544412031773
+      ]
+    },
+    {
+      "k": 16,
+      "reduction_percent": 68.34425170568132,
+      "ci95_percent": [
+        64.28768146398853,
+        72.1723758278856
+      ]
+    }
+  ],
+  "configuration": "model15_t06_k16",
+  "matched_dev_clips": 296,
+  "requested_dev_clips": 300,
+  "saved_candidate_clips": 297,
+  "saved_default_clips": 299,
+  "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+  "excluded_clip_ids": [
+    "6b04353e-87b3-4481-ac91-0947867c7f0a",
+    "977f87e2-afee-47dd-8b86-8455525a54a2",
+    "a5c6020d-f712-42d2-a924-3f5175baf852",
+    "fc79fc21-dd98-46c2-88c5-83185fc4c995"
+  ],
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef"
+}

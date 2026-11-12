@@ -22,6 +22,8 @@ def audit(path, expected_k, expected_clips, expected_clip_ids=None):
         if key in groups:
             raise ValueError(f'Duplicate sample: {key}')
         observed = {name: row.get(name) for name in settings}
+        if isinstance(observed['perturbation'], dict):
+            observed['perturbation'] = {k: v for k, v in observed['perturbation'].items() if k != 'seed'}
         if reference is None:
             reference = observed
         elif observed != reference:
@@ -37,6 +39,11 @@ def audit(path, expected_k, expected_clips, expected_clip_ids=None):
             raise ValueError(f'Missing/unexpected samples for {clip}')
         if len({r['seed'] for (c, _), r in groups.items() if c == clip}) != 1:
             raise ValueError(f'Inconsistent joint-sampling seed for {clip}')
+        if len({r['runtime_s'] for (c, _), r in groups.items() if c == clip}) != 1:
+            raise ValueError(f'Inconsistent whole-K runtime for {clip}')
+        perturbations = [r['perturbation'] for (c, _), r in groups.items() if c == clip]
+        if any(p != perturbations[0] for p in perturbations):
+            raise ValueError(f'Inconsistent perturbation settings for {clip}')
     return groups
 
 

@@ -1,0 +1,168 @@
+{
+  "clips": 10,
+  "k": 16,
+  "configuration": {
+    "model": "nvidia/Alpamayo-1.5-10B",
+    "temperature": 0.6,
+    "top_p": 0.98,
+    "base_seed": 42,
+    "frame": "ego_at_t0",
+    "time_step_s": 0.1,
+    "t0_us": 5100000,
+    "max_generation_length": 256,
+    "attention": "sdpa",
+    "cuda_graph": false,
+    "model_source": "nvidia/Alpamayo-1.5-10B",
+    "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "dataset_revision": "39414de6f0ab867238ad6a0299fcd18b26081b42",
+    "software_versions": {
+      "transformers": "4.57.1",
+      "physical-ai-av": "0.2.0",
+      "numpy": "2.3.5",
+      "huggingface-hub": "0.36.0",
+      "alpamayo1_5": "0.1.0"
+    },
+    "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+    "perturbation_python_source_sha256": null,
+    "perturbation": null
+  },
+  "statistics": {
+    "distinct_reasoning_strings": {
+      "mean": 4.7,
+      "median": 3.5,
+      "distribution": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        4,
+        4,
+        4,
+        11,
+        15
+      ],
+      "counts": {
+        "1": 3,
+        "3": 2,
+        "4": 3,
+        "11": 1,
+        "15": 1
+      }
+    },
+    "mean_pairwise_ade_m": {
+      "mean": 1.4766171506292185,
+      "median": 1.243922741530891,
+      "distribution": [
+        1.1013662922954548,
+        1.1315760235579675,
+        1.1457259727933824,
+        1.1664228645966384,
+        1.234144274356001,
+        1.2537012087057813,
+        1.3314879339794503,
+        1.7807575686832662,
+        2.249216815932353,
+        2.3717725513918895
+      ]
+    },
+    "distinct_parsed_intents": {
+      "mean": 1.9,
+      "median": 2.0,
+      "distribution": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "counts": {
+        "1": 4,
+        "2": 4,
+        "3": 1,
+        "4": 1
+      }
+    }
+  },
+  "per_clip": [
+    {
+      "clip_id": "07f3e864-81ca-4004-9968-c01b35ee241b",
+      "k": 16,
+      "distinct_reasoning_strings": 1,
+      "mean_pairwise_ade_m": 1.1315760235579675,
+      "distinct_parsed_intents": 1
+    },
+    {
+      "clip_id": "1f4aecdb-0670-4391-9a51-6ff751d778b2",
+      "k": 16,
+      "distinct_reasoning_strings": 11,
+      "mean_pairwise_ade_m": 1.3314879339794503,
+      "distinct_parsed_intents": 2
+    },
+    {
+      "clip_id": "264ed3c3-c4db-400b-a8e4-c3f7146c0cfe",
+      "k": 16,
+      "distinct_reasoning_strings": 3,
+      "mean_pairwise_ade_m": 1.1013662922954548,
+      "distinct_parsed_intents": 1
+    },
+    {
+      "clip_id": "2a9706b0-eb3d-4bd7-a7c6-a02184e5f14c",
+      "k": 16,
+      "distinct_reasoning_strings": 3,
+      "mean_pairwise_ade_m": 1.7807575686832662,
+      "distinct_parsed_intents": 2
+    },
+    {
+      "clip_id": "3a934dee-dbe6-4079-ae24-b443304b7e9b",
+      "k": 16,
+      "distinct_reasoning_strings": 4,
+      "mean_pairwise_ade_m": 1.234144274356001,
+      "distinct_parsed_intents": 2
+    },
+    {
+      "clip_id": "61f1f4d6-c189-4f49-8bef-dd1eb70cee5b",
+      "k": 16,
+      "distinct_reasoning_strings": 1,
+      "mean_pairwise_ade_m": 1.2537012087057813,
+      "distinct_parsed_intents": 1
+    },
+    {
+      "clip_id": "6b04353e-87b3-4481-ac91-0947867c7f0a",
+      "k": 16,
+      "distinct_reasoning_strings": 15,
+      "mean_pairwise_ade_m": 2.249216815932353,
+      "distinct_parsed_intents": 4
+    },
+    {
+      "clip_id": "7dd8740b-4efa-43fd-b274-41fa76a7e9f9",
+      "k": 16,
+      "distinct_reasoning_strings": 1,
+      "mean_pairwise_ade_m": 1.1664228645966384,
+      "distinct_parsed_intents": 1
+    },
+    {
+      "clip_id": "b5158fda-9538-4323-ab0a-891cd852fef6",
+      "k": 16,
+      "distinct_reasoning_strings": 4,
+      "mean_pairwise_ade_m": 1.1457259727933824,
+      "distinct_parsed_intents": 3
+    },
+    {
+      "clip_id": "f2677e5a-0842-4239-b22b-912010f57927",
+      "k": 16,
+      "distinct_reasoning_strings": 4,
+      "mean_pairwise_ade_m": 2.3717725513918895,
+      "distinct_parsed_intents": 2
+    }
+  ],
+  "scope": "Saved input clips only; no claim of full dev coverage or accuracy.",
+  "parser": "parsing.intent:parse_intent",
+  "parser_source_sha256": "5797c3011d46911927b2a931403874eb0f8851cbae8da1f1c29cae8adcd559b4",
+  "input_sha256": "5c6c37c3789154d8dd91cc5f752dbfdc96618415cfc06adc2a16c142409a3b2d"
+}

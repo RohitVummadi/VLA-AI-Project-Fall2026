@@ -1,0 +1,30 @@
+Cleanup completed after user approval: nine merged/duplicate remote branches and two merged local copies were removed. Four remote branches remain: main, traj-intent, week4-perturbation-runner-rohit, and week4/offline-completion. Open PRs #10, #11 and #12 were preserved. See eval/reports/week4/branch_cleanup_completed.json for exact deleted heads and checks.
+
+The original pre-deletion review follows as historical evidence.
+
+Branch cleanup review
+
+Checked 2026-11-08T00:43:14.345645+00:00. All13 remote branches and all12 historical PRs were inspected. No branch deletion or PR closure was performed.
+
+Nine cleanup candidates:
+- docs/restore-team-readmes: PR #5 merged into main. Head 5c9dd1975f7a142743afd21b9afa79b741d99980.
+- integrate-student-b-validation: PR #8 merged into main. Head a6f3a4d38f2470b1b611b1e44533b6dd4fb70cb5.
+- refresh-week3-human-review: PR #9 merged into main. Head fe717132a5463c9225c4f13b8aacf4e84d4f0ca5.
+- student-a-provenance-update: PR #7 merged into main. Head 73429c990c9b7072eb42fff592274e90159c13ed.
+- student-a-sampling: PR #2 merged into main. Head 4121c1c8ffa918a2e5a90c40fc6a267431dc8a84.
+- student-b-week3: PR #3 merged into main. Head 0056ecf87407b4f119905b62d408ebfe6c1608fc.
+- student-e-completion: PR #6 merged into main. Head 144d848f1f93135cdd15cceb9991f645980a04b2.
+- student-e/robustness: PR #4 merged into main. Head 420298d69b84fbe9375cebaf64630258fce1f5c4.
+- week4-b: identical to main; no unique commits. Head 0e5cdb4632d9815b99a1f114f6925e4e9b095792.
+
+Keep:
+- main: default branch.
+- week4/offline-completion: active PR #11 and current Week4 results.
+- traj-intent: active PR #12; five unique commits, including unresolved extractor policy.
+
+Keep until consolidation is approved:
+- week4-perturbation-runner-rohit: all11 commits beyond main are included in PR #11, but PR #10 remains open. Review/merge PR #11 first, then close PR #10 as superseded and review deleting this branch.
+
+Deleting the nine candidate branches would reduce the remote list from13 to4. Deleting the superseded perturbation branch later would leave3. Merged commits remain reachable through main. The two local worktrees use main and week4/offline-completion; neither is a cleanup candidate.
+
+Before any deletion, recheck that the exact recorded head has not changed and confirm nobody is actively using that branch. This report cannot see unpublished work on teammates computers. User review is still required.

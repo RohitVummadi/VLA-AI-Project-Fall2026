@@ -1,0 +1,25 @@
+{
+  "accepted_by_user": true,
+  "source_branch": "B-Week-4",
+  "source_commit": "8f12b256a470af0fd4e6e45ab746dbd520675ca1",
+  "source_author": "Owen Rogers",
+  "imported_paths": [
+    "output/week4/student_b_final",
+    "output/week4/collision_investigation",
+    "output/week4/failure_threshold",
+    "configs/failure_threshold.json"
+  ],
+  "source_report_sha256": "388dbbb0ed1800684dcccd42939baa444d85fc8a60a22a64207ae62cc27757b4",
+  "uploaded_review_zip_sha256": "5ffab7a64b753e5c0728ef885ad148150a88e47ca187f162c8fa3757b73400a2",
+  "authority": "User accepted Owen results; not independently reproduced",
+  "matched_comparison_counts": [
+    300,
+    299,
+    299,
+    296,
+    286,
+    254,
+    239
+  ],
+  "additional_gpu_hours": 0
+}

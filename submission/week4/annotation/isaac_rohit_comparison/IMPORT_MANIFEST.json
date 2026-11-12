@@ -1,0 +1,22 @@
+{
+  "README.txt": {
+    "bytes": 1378,
+    "sha256": "d52060c7c93647234698da954c8c9e266f73fbf54dee017f79540d909e4396d0"
+  },
+  "comparison_summary.json": {
+    "bytes": 5150,
+    "sha256": "176b90d3d4e07218631cf2a2ebeeb1c30e012d9c3e1f2d112f572ecc1edee45b"
+  },
+  "disagreements.csv": {
+    "bytes": 1336,
+    "sha256": "47a188a27c59e429c58dba5aa9b16648d38879fde3f79c1b179b46d0d443948c"
+  },
+  "rohit_annotations.csv": {
+    "bytes": 18348,
+    "sha256": "205208b29f0aef3ba5c7d8da9aa0d02061b36e2c3338da4af33244a8e3894f20"
+  },
+  "source/Rohit_Second_Review_Isaac_Batch_150_filled.xlsx": {
+    "bytes": 14276,
+    "sha256": "a7e440d50956b9b809d0e681f76286ded922070b98fbde3f6a1515359411323f"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "checked_utc": "2026-11-08T04:29:06.218925+00:00",
+  "slurm_job_id": "19752142",
+  "model": "1.5",
+  "all_requested_configurations_attempted": true,
+  "fully_valid_configurations": 0,
+  "configurations": [
+    {
+      "configuration": "k16_t06",
+      "k": 16,
+      "temperature": 0.6,
+      "requested_clips": 300,
+      "valid_clips": 297,
+      "failed_clips": 3,
+      "valid_sample_pairs": 4752,
+      "status": "failed",
+      "error_messages": {
+        "Reasoning text must be nonempty": 3
+      },
+      "record_sha256": "142c71c68085a03fb080ef551cd754c11f5e569b41d761293831cdcbadcfe3cb"
+    },
+    {
+      "configuration": "k16_t08",
+      "k": 16,
+      "temperature": 0.8,
+      "requested_clips": 300,
+      "valid_clips": 287,
+      "failed_clips": 13,
+      "valid_sample_pairs": 4592,
+      "status": "failed",
+      "error_messages": {
+        "Reasoning text must be nonempty": 13
+      },
+      "record_sha256": "34ba03c37a5d364e15e5533f4b64f0769fc8a755fb3b537f6c44a665e71fac2c"
+    },
+    {
+      "configuration": "k16_t10",
+      "k": 16,
+      "temperature": 1.0,
+      "requested_clips": 300,
+      "valid_clips": 254,
+      "failed_clips": 46,
+      "valid_sample_pairs": 4064,
+      "status": "failed",
+      "error_messages": {
+        "Reasoning text must be nonempty": 46
+      },
+      "record_sha256": "f9df750169b639c61ca71bb18d45e6c7b52395994f3569234c00d9a4b9430000"
+    },
+    {
+      "configuration": "k1_t06",
+      "k": 1,
+      "temperature": 0.6,
+      "requested_clips": 300,
+      "valid_clips": 299,
+      "failed_clips": 1,
+      "valid_sample_pairs": 299,
+      "status": "failed",
+      "error_messages": {
+        "Reasoning text must be nonempty": 1
+      },
+      "record_sha256": "7ee47b981b5bb3a15b8de54b62a69cd0bd536853115647056ddc2698649241d2"
+    },
+    {
+      "configuration": "k32_t10",
+      "k": 32,
+      "temperature": 1.0,
+      "requested_clips": 300,
+      "valid_clips": 239,
+      "failed_clips": 61,
+      "valid_sample_pairs": 7648,
+      "status": "failed",
+      "error_messages": {
+        "Reasoning text must be nonempty": 61
+      },
+      "record_sha256": "1ad90151aa3a5ea7cc75842c2bf8c30acdbe3c0fdcfb14a662120ff4309c39bd"
+    }
+  ],
+  "shared_revision_and_source": [
+    "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+    256
+  ],
+  "validation": "Counts describe closed300-clip attempts, not completed valid experiments. Diversity diagnostics condition on valid groups and are not full-dev performance or go/no-go evidence."
+}

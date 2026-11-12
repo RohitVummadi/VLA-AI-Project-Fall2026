@@ -1,0 +1,77 @@
+{
+  "gpu_job": "19752142",
+  "gpu_state": "FAILED",
+  "gpu_exit_reason": "Earlier model configurations failed row validation; successful configurations preserved.",
+  "final_cpu_job": "19752415",
+  "final_cpu_state": "COMPLETED",
+  "final_cpu_elapsed_seconds": 232,
+  "raw_archive_job": "19779406",
+  "raw_archive_state": "COMPLETED",
+  "raw_archive_elapsed_seconds": 12,
+  "analysis_scope": "incomplete; accepted comparisons only",
+  "accepted_comparisons": [
+    "model1_k16_t06",
+    "gaussian_noise",
+    "darkening",
+    "traceable_annotation_batch"
+  ],
+  "unavailable": [
+    {
+      "configuration": "model15_k16_t06",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model15_k16_t08",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model15_k16_t10",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model15_k32_t10",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model1_k16_t08",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model1_k16_t10",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "fog",
+      "error_type": "CalledProcessError"
+    }
+  ],
+  "source_hashes_verified": true,
+  "remote_python_file_sha256": {
+    "eval/collision.py": "e5fef09fda614d26e9e3f3014b5dde1abc0c9f31b30be0341c87439a8b9ebeee",
+    "eval/confidence.py": "7581ce33510f66aedfc2881358fa62565761aeff9e1622a164d0254f306dcb68",
+    "eval/go_nogo.py": "f193f0f6f0dc0d049d8d1b148861d6f871aff9703e3a37733e71874cb2625fdb",
+    "eval/headroom.py": "a22985d1784d2d7a2d5e90b9d04892fbf52a0ba1aaaa8c8e03a6569027e09c0b",
+    "eval/metrics.py": "3a148c6306dbd03351741a6d81390a89fe5a3cfd98c314bfe3a7c35dab776f88",
+    "eval/obstacles.py": "8d8e4f740c0f29fbcdc64b37e2913b9f9c725767a2ade8e7efce51e5b44a94d8",
+    "eval/selection_results.py": "61431115b876313095a6826325594ff28ab74cf5e33f83f0f4b967829ecbc3c6",
+    "eval/test_metrics.py": "477196958eed0b3a80bc93289075239960e9267e21900a9ad882203d32131834",
+    "eval/week4_perturbation.py": "7c5838d531e1da775949b740653321758afeb8755dc047c3ce6077fc7c1d1c0c",
+    "selection/agreement.py": "aa639f30f1d91a162c8f714405e1affed0abc6cb5937660a6713e4863a35bb5d",
+    "selection/cors.py": "f85c838d6caa26747a1da035809f9d578cf4ec098cc40b63e3223dec1f50b204",
+    "selection/label_trajectories.py": "1a0c57f578676960f8b851f9c95a73fbd467f49474c909bfc121a9cf2b878f3a",
+    "selection/traj_intent.py": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+    "selection/traj_intent_v2.py": "61daa978ac18de8d9cb4baa8b3150110c63f43e917aeaeaae0fe4eac0bc4061d",
+    "parsing/intent.py": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
+    "parsing/intent_v0.py": "b205897d29c848ce69410d52974e6ba1950416b88b6ebd2acfe2fe08f81f4b83",
+    "parsing/intent_v2.py": "197004a6871832f1ee7c32f3dd251aa646d7446144b55edd5587a2e042d3f11a"
+  },
+  "local_only_archived_diagnostic_snapshots": [
+    "eval/reports/week4/diagnostic_source/week4_box_metadata_check.py",
+    "eval/reports/week4/diagnostic_source/week4_closed_run_diagnostic.py",
+    "eval/reports/week4/diagnostic_source/week4_collision_followup.py"
+  ],
+  "source_digest_note": "Whole local eval directory includes three archived diagnostic scripts absent from the frozen remote execution tree. Every remote Python source matches local bytes; recomputed digests over the exact remote file set match recorded analysis digests.",
+  "full_t06_evaluation_identical_to_incremental": true,
+  "regenerated_annotation_matches_frozen_batch": true,
+  "human_reviews_completed": 0
+}

@@ -1,0 +1,135 @@
+{
+  "checked_date": "2026-11-07",
+  "working_head": "7a709ece06c72ba772f7f60f32ed42766600b888",
+  "branches": [
+    {
+      "branch": "docs/restore-team-readmes",
+      "head": "5c9dd1975f7a142743afd21b9afa79b741d99980",
+      "merge_base": "5c9dd1975f7a142743afd21b9afa79b741d99980",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "integrate-student-b-validation",
+      "head": "a6f3a4d38f2470b1b611b1e44533b6dd4fb70cb5",
+      "merge_base": "a6f3a4d38f2470b1b611b1e44533b6dd4fb70cb5",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "main",
+      "head": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+      "merge_base": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "refresh-week3-human-review",
+      "head": "fe717132a5463c9225c4f13b8aacf4e84d4f0ca5",
+      "merge_base": "fe717132a5463c9225c4f13b8aacf4e84d4f0ca5",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "student-a-provenance-update",
+      "head": "73429c990c9b7072eb42fff592274e90159c13ed",
+      "merge_base": "73429c990c9b7072eb42fff592274e90159c13ed",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "student-a-sampling",
+      "head": "4121c1c8ffa918a2e5a90c40fc6a267431dc8a84",
+      "merge_base": "4121c1c8ffa918a2e5a90c40fc6a267431dc8a84",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "student-b-week3",
+      "head": "0056ecf87407b4f119905b62d408ebfe6c1608fc",
+      "merge_base": "0056ecf87407b4f119905b62d408ebfe6c1608fc",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "student-e-completion",
+      "head": "144d848f1f93135cdd15cceb9991f645980a04b2",
+      "merge_base": "144d848f1f93135cdd15cceb9991f645980a04b2",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "student-e/robustness",
+      "head": "420298d69b84fbe9375cebaf64630258fce1f5c4",
+      "merge_base": "420298d69b84fbe9375cebaf64630258fce1f5c4",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "traj-intent",
+      "head": "6373f3b84d4cb8601a0a63753402b56dd76bc2b1",
+      "merge_base": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+      "commits_not_in_working_branch": [
+        "6373f3b Save ground-truth trajectories for offline calibration",
+        "9a28089 Update README for nudge labels",
+        "c5e0849 Add nudge tests",
+        "cc57f47 Add NUDGE_LEFT/RIGHT lateral labels",
+        "2092d21 Add GT intent runner"
+      ],
+      "changed_paths_from_common_base": [
+        "scripts/make_gt_intents.py",
+        "selection/README.md",
+        "selection/traj_intent.py",
+        "tests/test_intents.py"
+      ],
+      "already_integrated": false,
+      "finding": "Only unintegrated branch. Useful egomotion-only loader and offline NPZ layout. Nudge thresholds conflict with Week4 instructor values. No real1300-clip result or new human annotation scores are committed here.",
+      "reuse": "Published verified futures using its NPZ handoff layout; retain active extractor thresholds. Unmerged source snapshot is archived for review."
+    },
+    {
+      "branch": "week4-b",
+      "head": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+      "merge_base": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "Identical to main at0e5cdb4; no separate new Week4 B implementation."
+    },
+    {
+      "branch": "week4-perturbation-runner-rohit",
+      "head": "c0ccd325d508f46ce5ea57dda537c752d5c7169d",
+      "merge_base": "c0ccd325d508f46ce5ea57dda537c752d5c7169d",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "All branch commits are already ancestors of the audited working head. No unintegrated update to import."
+    },
+    {
+      "branch": "week4/offline-completion",
+      "head": "7a709ece06c72ba772f7f60f32ed42766600b888",
+      "merge_base": "7a709ece06c72ba772f7f60f32ed42766600b888",
+      "commits_not_in_working_branch": [],
+      "changed_paths_from_common_base": [],
+      "already_integrated": true,
+      "finding": "Current work branch and PR11; all available deliverables are published here while review is pending."
+    }
+  ]
+}

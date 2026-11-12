@@ -1,0 +1,17 @@
+{
+  "status": "JOINT_RECONCILIATION_REPORTED_COMPLETE",
+  "decision_date": "2026-11-11",
+  "reviewed_examples": 30,
+  "field_judgments": 60,
+  "original_agreements": 35,
+  "resolved_disagreements": 9,
+  "resolved_uncertain_judgments": 16,
+  "final_correct_longitudinal": 30,
+  "final_correct_lateral": 30,
+  "thresholds_changed": false,
+  "nudge_peak_min_m": 0.5,
+  "extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+  "confirmation_source": "Owen reports Adeniyi agreement in this chat",
+  "original_independent_reviews_preserved": true,
+  "scope": "Applies only to the original reviewed extractor version. Does not approve the later team-branch 1.0m nudge revision or establish population accuracy or fully independent human review provenance."
+}

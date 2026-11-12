@@ -1,0 +1,33 @@
+{
+  "checked_utc": "2026-11-08T00:32:18.170553+00:00",
+  "extractor_review_ready": true,
+  "extractor_examples": 30,
+  "independent_blank_sheets": 1,
+  "human_reviews_completed": 1,
+  "review_package_sha256": "5ffab7a64b753e5c0728ef885ad148150a88e47ca187f162c8fa3757b73400a2",
+  "parser_sha256": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
+  "guidelines_sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030",
+  "hashes_match_candidate": true,
+  "team_freeze_confirmation": "pending",
+  "replacement_text_batch_ready": true,
+  "reason": "Second reading supplied with AI/independence limits; reconciliation and independent human confirmation pending",
+  "message": "docs/week4_team_handoff.txt",
+  "message_sent": false,
+  "checked_date": "2026-11-10",
+  "completed_reviewers": [
+    "Owen"
+  ],
+  "pending_reviewers": [],
+  "review_sheets_supplied": 2,
+  "ai_assisted_reviews_supplied": 1,
+  "second_review_independent_human_confirmed": false,
+  "review_comparison": "submission/week4/student-d/adeniyi-review/comparison_summary.json",
+  "extractor_threshold_revision": "coowner_final0.5m_2026-11-11",
+  "changed_review_examples": 0,
+  "renewed_confirmation_required": false,
+  "joint_threshold_signoff": "Final source CSV records both names/date; agreement reported by Owen",
+  "current_working_package": "submission/week4/human-review/Student_D_Review_Working.zip",
+  "current_working_package_sha256": "240553c6ada9ba867490f9f86bdfb2e7bb826b60a78a953d4af8b2ec43b98cc4",
+  "reconciliation_status": "JOINT_RECONCILIATION_REPORTED_COMPLETE",
+  "reconciliation_confirmation_source": "Owen reports Adeniyi agreement in this chat"
+}

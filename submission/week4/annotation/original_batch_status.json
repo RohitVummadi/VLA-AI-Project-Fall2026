@@ -1,0 +1,13 @@
+{
+  "status": "provenance_unverified_not_scored",
+  "sha256": "cdb7a94735e7f1e35ae89b6ff3b84357e276cc253b70f80029d0971b99414d9c",
+  "rows": 150,
+  "human_labels": "not supplied",
+  "rule": "Do not report held-out accuracy from this file until raw model/clip/sample provenance is established. Never modify parser rules using a scored batch.",
+  "exact_text_matches_in_checked_corpus": 21,
+  "normalized_only_text_matches": 4,
+  "source_rows_scanned_including_repeated_handoffs": 6353,
+  "known_review_development_overlap_ids": [],
+  "recheck": "provenance_recheck.json",
+  "warning": "Text matches do not prove the original source identity, run, model or annotation independence. The original150 remains unverified and unscored."
+}

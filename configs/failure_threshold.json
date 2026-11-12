@@ -1,0 +1,30 @@
+{
+  "status": "frozen",
+  "metric": "planar_ADE_6.4s_m",
+  "threshold_m": 2.95,
+  "comparison": "strictly_greater_than",
+  "failure_definition": "failure iff planar ADE through t0+6.4s > 2.95 meters; equality is not failure",
+  "frozen_at_utc": "2026-11-09T20:37:24.987186+00:00",
+  "calibration_split": "dev",
+  "calibration_clips": 300,
+  "calibration_model": "nvidia/Alpamayo-R1-10B",
+  "calibration_temperature": 0.6,
+  "calibration_k": 1,
+  "calibration_base_seed": 42,
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "exact_dev_80th_percentile_m": 2.947481819330422,
+  "failures": 60,
+  "failure_rate": 0.2,
+  "nonfailures": 240,
+  "starting_threshold_m": 2.0,
+  "starting_failures": 103,
+  "starting_failure_rate": 0.3433333333333333,
+  "reason": "2.0m yields 34.33%, outside requested 15-30%; rounded dev 80th percentile yields 20% and identical labels to exact percentile.",
+  "application": "Use the same fixed threshold for subsequent confidence/failure evaluation. Do not retune per selector, K, temperature or test split.",
+  "limitations": "Calibrated only on available model-1 dev baseline. Failure fraction on Alpamayo 1.5 is unknown. Trajectory error proxy, not collision or safety ground truth.",
+  "provenance": {
+    "configs\\splits\\dev.csv": "0f76a957be53cfed05a796be6ddc5e83056466a49f5e250bedcf36e9901ad5a3",
+    "data\\week4\\dev_gt.jsonl": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f",
+    "data\\week4\\model1_default.jsonl": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07"
+  }
+}

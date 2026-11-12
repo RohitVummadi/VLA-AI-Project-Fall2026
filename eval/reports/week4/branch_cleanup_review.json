@@ -1,0 +1,271 @@
+{
+  "checked_utc": "2026-11-08T00:43:14.345645+00:00",
+  "remote": "origin",
+  "main_sha": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+  "pr11_sha": "df17ddc75e845986fcf1945e0095890485ecf2df",
+  "remote_branch_count": 13,
+  "cleanup_candidates": 9,
+  "branches": [
+    {
+      "branch": "docs/restore-team-readmes",
+      "head_sha": "5c9dd1975f7a142743afd21b9afa79b741d99980",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 5,
+          "title": "Restore team overview and refresh component READMEs",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-01T21:37:49Z",
+          "head": "docs/restore-team-readmes",
+          "head_sha": "5c9dd1975f7a142743afd21b9afa79b741d99980",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/5"
+        }
+      ]
+    },
+    {
+      "branch": "integrate-student-b-validation",
+      "head_sha": "a6f3a4d38f2470b1b611b1e44533b6dd4fb70cb5",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 8,
+          "title": "Update Week 3 report with Student B validation",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-02T01:41:26Z",
+          "head": "integrate-student-b-validation",
+          "head_sha": "a6f3a4d38f2470b1b611b1e44533b6dd4fb70cb5",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/8"
+        }
+      ]
+    },
+    {
+      "branch": "main",
+      "head_sha": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+      "classification": "keep",
+      "reason": "Default branch.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": []
+    },
+    {
+      "branch": "refresh-week3-human-review",
+      "head_sha": "fe717132a5463c9225c4f13b8aacf4e84d4f0ca5",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 9,
+          "title": "Update Week 3 report with new reviews",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-02T03:30:32Z",
+          "head": "refresh-week3-human-review",
+          "head_sha": "fe717132a5463c9225c4f13b8aacf4e84d4f0ca5",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/9"
+        }
+      ]
+    },
+    {
+      "branch": "student-a-provenance-update",
+      "head_sha": "73429c990c9b7072eb42fff592274e90159c13ed",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 7,
+          "title": "Record Student A handoff publication commit",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-01T22:26:04Z",
+          "head": "student-a-provenance-update",
+          "head_sha": "73429c990c9b7072eb42fff592274e90159c13ed",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/7"
+        }
+      ]
+    },
+    {
+      "branch": "student-a-sampling",
+      "head_sha": "4121c1c8ffa918a2e5a90c40fc6a267431dc8a84",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 2,
+          "title": "Add Week 3 Student A Alpamayo sampling and instrumentation",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-01T21:28:35Z",
+          "head": "student-a-sampling",
+          "head_sha": "4121c1c8ffa918a2e5a90c40fc6a267431dc8a84",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/2"
+        }
+      ]
+    },
+    {
+      "branch": "student-b-week3",
+      "head_sha": "0056ecf87407b4f119905b62d408ebfe6c1608fc",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 3,
+          "title": "week3",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-01T18:56:33Z",
+          "head": "student-b-week3",
+          "head_sha": "0056ecf87407b4f119905b62d408ebfe6c1608fc",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/3"
+        }
+      ]
+    },
+    {
+      "branch": "student-e-completion",
+      "head_sha": "144d848f1f93135cdd15cceb9991f645980a04b2",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 6,
+          "title": "Complete Student E work and update Week 3 report",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-01T22:16:34Z",
+          "head": "student-e-completion",
+          "head_sha": "144d848f1f93135cdd15cceb9991f645980a04b2",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/6"
+        }
+      ]
+    },
+    {
+      "branch": "student-e/robustness",
+      "head_sha": "420298d69b84fbe9375cebaf64630258fce1f5c4",
+      "classification": "cleanup_candidate",
+      "reason": "All commits reachable from main and associated PR already merged.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 4,
+          "title": "Add camera perturbation module and associated tests",
+          "state": "closed",
+          "draft": false,
+          "merged_at": "2026-11-01T21:27:58Z",
+          "head": "student-e/robustness",
+          "head_sha": "420298d69b84fbe9375cebaf64630258fce1f5c4",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/4"
+        }
+      ]
+    },
+    {
+      "branch": "traj-intent",
+      "head_sha": "6373f3b84d4cb8601a0a63753402b56dd76bc2b1",
+      "classification": "keep_until_reviewed",
+      "reason": "Active open draft PR; retain unique work and its review branch.",
+      "commits_not_in_main": 5,
+      "reachable_from_pr11": false,
+      "pull_requests": [
+        {
+          "number": 12,
+          "title": "Add NUDGE labels and GT intent runner (Week 4)",
+          "state": "open",
+          "draft": true,
+          "merged_at": null,
+          "head": "traj-intent",
+          "head_sha": "6373f3b84d4cb8601a0a63753402b56dd76bc2b1",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/12"
+        }
+      ]
+    },
+    {
+      "branch": "week4-b",
+      "head_sha": "0e5cdb4632d9815b99a1f114f6925e4e9b095792",
+      "classification": "cleanup_candidate",
+      "reason": "Exactly the same commit as main, with no branch-specific commits or PR.",
+      "commits_not_in_main": 0,
+      "reachable_from_pr11": true,
+      "pull_requests": []
+    },
+    {
+      "branch": "week4-perturbation-runner-rohit",
+      "head_sha": "c0ccd325d508f46ce5ea57dda537c752d5c7169d",
+      "classification": "keep_until_reviewed",
+      "reason": "PR10 is fully included in PR11, but not main. Keep until PR11 is reviewed/merged and PR10 is explicitly closed as superseded.",
+      "commits_not_in_main": 11,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 10,
+          "title": "Prepare Week 4 dev perturbation runs",
+          "state": "open",
+          "draft": true,
+          "merged_at": null,
+          "head": "week4-perturbation-runner-rohit",
+          "head_sha": "c0ccd325d508f46ce5ea57dda537c752d5c7169d",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/10"
+        }
+      ]
+    },
+    {
+      "branch": "week4/offline-completion",
+      "head_sha": "df17ddc75e845986fcf1945e0095890485ecf2df",
+      "classification": "keep_until_reviewed",
+      "reason": "Active open draft PR; retain unique work and its review branch.",
+      "commits_not_in_main": 19,
+      "reachable_from_pr11": true,
+      "pull_requests": [
+        {
+          "number": 11,
+          "title": "Complete Week 4 tooling and publish real evidence with report draft",
+          "state": "open",
+          "draft": true,
+          "merged_at": null,
+          "head": "week4/offline-completion",
+          "head_sha": "df17ddc75e845986fcf1945e0095890485ecf2df",
+          "base": "main",
+          "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11"
+        }
+      ]
+    }
+  ],
+  "local_worktrees": [
+    "/Users/rohit/coding-crap/VLA-AI-Project-Fall2026                       c158527 [main]",
+    "/Users/rohit/.codex/worktrees/week4-completion/VLA-AI-Project-Fall2026 df17ddc [week4/offline-completion]"
+  ],
+  "deletions_performed": false,
+  "limits": "GitHub heads and PRs verified. Unpublished teammate work and future pushes are unknown. Recheck exact branch heads and active work before any user-approved deletion. No PR has been closed or merged.",
+  "historical_pull_request_count": 12,
+  "open_pull_requests": [
+    10,
+    11,
+    12
+  ]
+}

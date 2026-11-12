@@ -1,0 +1,15 @@
+{
+  "status": "AI_GENERATED_DRAFT_NOT_HUMAN_VALIDATED",
+  "display_name": "Rohit",
+  "generated_by": "Codex AI",
+  "name_assignment": "Display name changed at user request; not evidence of personal labeling",
+  "rows": 150,
+  "date": "2026-11-11",
+  "independent_human_annotation": false,
+  "human_review_complete": false,
+  "isaac_batch_alignment_confirmed": false,
+  "scoring_performed": false,
+  "csv_sha256": "16ce29a14fb4cb31f9106f88878275668038b332bceee35bb4a4f044e6b18a4c",
+  "source_packet_sha256": "ffa042d67de51c3db11137e1f6c37cdd12fb64c19cb9c77c3e9189ee3e588a4c",
+  "guidelines_sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030"
+}

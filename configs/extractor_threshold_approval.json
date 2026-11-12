@@ -1,0 +1,13 @@
+{
+  "status": "COOWNER_FINAL_RETAINED_VALUES_RESTORED",
+  "decision_date": "2026-11-11",
+  "nudge_peak_min_m": 0.5,
+  "reviewer1": "Owen",
+  "reviewer2": "Adeniyi Onaolapo",
+  "confirmation_source": "Owen reports Adeniyi agreement; finalized CSV and reconciliation published on B-Week-4",
+  "source_commit": "9ae6d8bc8528f5873988249f2f0575b30881a5a7",
+  "source_csv_sha256": "43e4dad2cac2fadb23074cb0f5790ce8900a5a4242b3b71dddb994629f955f3e",
+  "extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+  "earlier_user_directed_1m_revision": "Preserved as comparison, superseded by this user-authorized co-owner finalization",
+  "independent_human_provenance": "Not established by the reported reconciliation"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checked_date": "2026-11-10",
+  "workflow_tests": 165,
+  "focused_tests": 24,
+  "pdf_pages": 29,
+  "rendered_pages": 29,
+  "visual_review": "All 29 pages reviewed; final changed pages 7,8,23 rechecked",
+  "source_zip_integrity": "passed",
+  "baseline_failures": 60,
+  "baseline_clips": 300,
+  "failure_threshold_m": 2.95,
+  "comparison": "strictly_greater_than",
+  "human_reviews_completed": 1,
+  "second_review": "pending",
+  "owen_source_commit": "8f12b256a470af0fd4e6e45ab746dbd520675ca1",
+  "independent_reproduction_of_owen": false,
+  "new_gpu_runs": 0
+}

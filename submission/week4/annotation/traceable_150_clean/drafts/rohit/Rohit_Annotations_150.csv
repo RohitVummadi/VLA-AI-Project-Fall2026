@@ -1,0 +1,151 @@
+id,reasoning_text,long,lat,annotator_name,annotation_date
+R001,Reduce speed due to road curvature,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R002,Adapt speed to slow for the speed bump ahead.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R003,Keep distance to the lead vehicle because traffic ahead is queued at a red light.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R004,Keep distance to the lead vehicle since a vehicle is ahead in the same lane.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R005,Nudge left to pass the parked car on the right.,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R006,Accelerate through the intersection because of green traffic light,ACCELERATE,UNSPECIFIED,Rohit,2026-11-11
+R007,Keep lane to navigate through the work zone since construction cones narrow the lane.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R008,Adapt speed for the right curve since the parking lot aisle bends right ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R009,Nudge left due to the stopped car blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R010,Keep lane since the lane is clear and the oncoming truck stays in its lane,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R011,Stop to yield to the pedestrian in the crosswalk since they are blocking our lane,STOP,UNSPECIFIED,Rohit,2026-11-11
+R012,Adapt speed for the right turn to follow the driveway.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R013,Nudge to the left to clear the stopped delivery truck blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R014,Change to the right lane due to the upcoming splitter island and lane split guiding the vehicle in the right lane to proceed through the green intersection while the signal is green and the crosswalk is clear.,UNSPECIFIED,LANE_CHANGE_RIGHT,Rohit,2026-11-11
+R015,Keep distance to the lead vehicle because it is slowing for the red light,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R016,Accelerate to proceed through the intersection since the traffic light is green,ACCELERATE,UNSPECIFIED,Rohit,2026-11-11
+R017,Nudge left to pass the parked car encroaching into the lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R018,Stop due to the stop sign controlling the intersection,STOP,UNSPECIFIED,Rohit,2026-11-11
+R019,"Merge left into the mainline due to the ramp ending and the need to fit into a safe gap with traffic in the adjacent lane, while accelerating to match freeway speed.",ACCELERATE,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R020,"Change to the left lane due to the rightmost lane becoming right‑turn‑only at the upcoming signalized intersection, then continue straight with controlled speed because the light is green but the intersection is approaches.",UNSPECIFIED,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R021,Nudge to the left to increase clearance from the parked vehicle on the right,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R022,Reduce speed due to the tight right curve.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R023,Maintain lane due to clear path ahead,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R024,Stop to yield to the pedestrians in the lane.,STOP,UNSPECIFIED,Rohit,2026-11-11
+R025,Adapt speed to slow for the right-hand curve ahead.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R026,Yield due to a pedestrian crossing the road ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R027,Nudge to the left to clear the traffic cones blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R028,Nudge right due to oncoming vehicle,UNSPECIFIED,NUDGE_RIGHT,Rohit,2026-11-11
+R029,Keep at the center of the lane to continue driving since the crosswalk is clear.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R030,Stop due to a red traffic light.,STOP,UNSPECIFIED,Rohit,2026-11-11
+R031,Nudge left due to the parked vehicle encroaching from the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R032,Slow down to keep distance to the lead vehicle since it is decelerating ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R033,Keep lane since the lane is clear and no lead vehicle is present ahead,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R034,Adapt speed to slow for the speed bump in the lane.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R035,Resume speed to the speed limit since the 70 km/h speed limit sign is posted.,ACCELERATE,UNSPECIFIED,Rohit,2026-11-11
+R036,Yield to the cross-traffic vehicle crossing the intersection ahead.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R037,Nudge left to pass the stopped vehicle on the right,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R038,Turn left due to the green left arrow.,UNSPECIFIED,TURN_LEFT,Rohit,2026-11-11
+R039,Keep distance to the lead vehicle because traffic ahead is slowing.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R040,Nudge to the left to clear the parked vehicles blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R041,Change to the left lane to pass slower traffic ahead in the current lane and merge into a suitable gap while maintaining safe clearance from the left median and parked vehicles.,UNSPECIFIED,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R042,Adapt speed for the roundabout since the entry is yield controlled.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R043,Stop to keep distance to the lead vehicle at the intersection.,STOP,UNSPECIFIED,Rohit,2026-11-11
+R044,Stop for the red right-turn traffic light ahead,STOP,UNSPECIFIED,Rohit,2026-11-11
+R045,Keep distance to the lead vehicle ahead to maintain safe following.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R046,Keep distance to the lead vehicle because it is ahead preparing to turn right.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R047,Slow down for the leading vehicle ahead to maintain a safe gap,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R048,Keep at the center of the lane because the road ahead is clear.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R049,Change to the right lane and slow down due to a clear adjacent right lane and the need to position within the right lane while maintaining safe clearance from the shoulder.,DECELERATE,LANE_CHANGE_RIGHT,Rohit,2026-11-11
+R050,Adapt speed to maintain a safe distance from the lead vehicle since it is directly ahead in our lane,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R051,Accelerate to follow the lead vehicle through the roundabout.,ACCELERATE,UNSPECIFIED,Rohit,2026-11-11
+R052,Keep distance to the lead vehicle as it slows.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R053,Nudge to the left to increase clearance from the pedestrian at the right edge ahead.,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R054,"Change to the right lane because of the approaching right exit/ fallside lane and clear gap, then match speed with right‑lane traffic after merging.",UNSPECIFIED,LANE_CHANGE_RIGHT,Rohit,2026-11-11
+R055,Decelerate to maintain a safe distance to the lead vehicle ahead.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R056,Nudge left due to the parked vehicle blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R057,Stop for the red right-turn traffic light since it is red,STOP,UNSPECIFIED,Rohit,2026-11-11
+R058,Adapt speed for the left curve since the road bends left ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R059,Nudge left to increase clearance to the parked car on the right,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R060,Nudge left due to the obstruction blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R061,Nudge to the left to clear the dumpster blocking the lane ahead,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R062,Nudge to the right to create clearance for the vehicle encroaching from the left,UNSPECIFIED,NUDGE_RIGHT,Rohit,2026-11-11
+R063,Turn right at the intersection since the crosswalk is clear of pedestrians,UNSPECIFIED,TURN_RIGHT,Rohit,2026-11-11
+R064,Keep lane to continue driving because there is no lead vehicle ahead.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R065,Nudge left to increase clearance to the stopped vehicle encroaching from the right,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R066,Decelerate to maintain a safe distance to the lead vehicle,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R067,Split to the right to take the off-ramp since the lane markings indicate a right exit,UNSPECIFIED,UNKNOWN,Rohit,2026-11-11
+R068,"Change lanes to the left to position in the clear through lane and increase buffer from the right edge, slowing to execute the maneuver safely at night.",DECELERATE,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R069,Keep lane to continue along the highway because the lane ahead is clear.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R070,Nudge left to increase clearance from the parked vehicle on the right,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R071,Keep distance to the crossing vehicle since it is moving across our path ahead,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R072,Yield to the pedestrians crossing the road ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R073,Decelerate to maintain a safe distance to the lead vehicle since it is stopped ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R074,"Lane change to the left to stay on the freeway and avoid the right exit-only ramp, then match speed to maintain a safe gap behind the lead vehicle after merging.",UNSPECIFIED,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R075,Nudge left due to the stopped vehicle encroaching into our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R076,Keep distance to the lead vehicle because it is slowing ahead.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R077,Adapt speed for the right curve of the parking aisle.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R078,Nudge to the right to increase clearance from the oncoming truck,UNSPECIFIED,NUDGE_RIGHT,Rohit,2026-11-11
+R079,Keep distance to the cut-in vehicle ahead because it merges into the lane.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R080,Stop for the stop sign at the approaching intersection.,STOP,UNSPECIFIED,Rohit,2026-11-11
+R081,Maintain speed due to the lead vehicle ahead,MAINTAIN,UNSPECIFIED,Rohit,2026-11-11
+R082,Keep lane to follow the curving road since the lane ahead is clear.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R083,Keep lane to continue driving since the path ahead is clear.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R084,Keep lane to continue driving because the path ahead is clear.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R085,Turn left due to a green turn signal.,UNSPECIFIED,TURN_LEFT,Rohit,2026-11-11
+R086,Keep distance to the lead vehicle as traffic slows ahead.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R087,Stop to yield to the cross-traffic vehicle crossing the intersection.,STOP,UNSPECIFIED,Rohit,2026-11-11
+R088,Accelerate to proceed through the intersection since the straight traffic light is green,ACCELERATE,UNSPECIFIED,Rohit,2026-11-11
+R089,Change lanes to the left to position in the inner lane for a safer cruising lane due to approaching intersection conditions and the need to slow and position away from the right edge.,DECELERATE,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R090,Keep at the center of the lane to continue driving because the road ahead is clear.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R091,Keep distance to the lead vehicle since traffic ahead is slowing.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R092,Stop to keep distance from the stopped vehicle blocking the lane,STOP,UNSPECIFIED,Rohit,2026-11-11
+R093,Decelerate to maintain a safe distance to the lead vehicle since it is moving slowly ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R094,Nudge to the left to clear construction cones blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R095,Keep at the center of the lane since the lane is clear ahead,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R096,Nudge left to pass the parked car on the right side,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R097,"Change lanes to the right to enter the off-ramp due to the upcoming exit split and the available gap behind the lead truck, while keeping clearance from the adjacent truck and the right-side guardrail.",UNSPECIFIED,LANE_CHANGE_RIGHT,Rohit,2026-11-11
+R098,Nudge left due to trash bins blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R099,Keep distance to the lead vehicle since the ego is following it through the green intersection.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R100,Turn right at the roundabout since the entry is clear,UNSPECIFIED,TURN_RIGHT,Rohit,2026-11-11
+R101,Split to the right to take the off-ramp because the lane markings indicate an exit,UNSPECIFIED,UNKNOWN,Rohit,2026-11-11
+R102,"Change to the left-turn lane and slow to a stop due to queued traffic ahead and a signalized intersection, merging behind the left-lane vehicle for a safe following gap.",STOP,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R103,Stop for the red traffic light ahead,STOP,UNSPECIFIED,Rohit,2026-11-11
+R104,Nudge left due to the cones blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R105,Stop for the stop sign,STOP,UNSPECIFIED,Rohit,2026-11-11
+R106,Wait for a gap because a car is alongside in the left lane blocking an immediate merge to the left,STOP,UNSPECIFIED,Rohit,2026-11-11
+R107,Keep distance to the lead vehicle ahead in the same lane.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R108,Nudge right due to the vehicle in our lane ahead,UNSPECIFIED,NUDGE_RIGHT,Rohit,2026-11-11
+R109,Nudge left to pass the parked vehicle ahead,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R110,Adapt speed for the right curve since the narrow lane bends right ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R111,Yield to the cut-in vehicle from the left because it merges ahead into the ego lane,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R112,Keep lane since the path is clear ahead,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R113,Turn left to enter the main road since cross traffic has cleared,UNSPECIFIED,TURN_LEFT,Rohit,2026-11-11
+R114,Nudge to the right to pass the stopped vehicle blocking the lane,UNSPECIFIED,NUDGE_RIGHT,Rohit,2026-11-11
+R115,Turn right to enter the parking aisle since a curb island blocks going straight ahead,UNSPECIFIED,TURN_RIGHT,Rohit,2026-11-11
+R116,Turn left since a wall blocks straight travel ahead,UNSPECIFIED,TURN_LEFT,Rohit,2026-11-11
+R117,Split to the right to follow the exit indicated by the overhead signs,UNSPECIFIED,UNKNOWN,Rohit,2026-11-11
+R118,Keep distance to the lead vehicle since traffic ahead is slow.,UNKNOWN,UNSPECIFIED,Rohit,2026-11-11
+R119,Keep lane since the lane is clear,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R120,Stop for the red traffic light since it remains red after entry,STOP,UNSPECIFIED,Rohit,2026-11-11
+R121,Nudge left to increase clearance from the cones on the right.,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R122,Nudge left due to the vehicle turning in from the right into our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R123,Reduce speed due to the upcoming sharp right curve,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R124,Turn left at the intersection due to the stop sign,UNSPECIFIED,TURN_LEFT,Rohit,2026-11-11
+R125,Decelerate to maintain a safe distance from the lead vehicle since it is slowing ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R126,Keep lane to continue driving since no critical agent affects the ego lane.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R127,Adapt speed to slow for the narrowed work zone because construction cones constrain the lane ahead.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R128,Nudge left due to cones blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R129,Nudge left due to construction cones blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R130,Slow down for the roundabout ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R131,Nudge to the left to clear the bus stop shelter blocking the right edge of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R132,Keep lane to continue driving since no critical component is present.,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R133,Accelerate to proceed through the intersection since the traffic light turns green,ACCELERATE,UNSPECIFIED,Rohit,2026-11-11
+R134,Nudge left to increase clearance from the roadwork barrier encroaching on the lane.,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R135,Adapt speed for the speed bump ahead.,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R136,Nudge left due to lane divider posts blocking the right side,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R137,Nudge to the left to clear the stopped van blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R138,Slow down for the red traffic light ahead since it is red,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R139,"Change to the left lane due to the right lane tapering/ending after the right curve and to merge into the main through lane with safe clearance, then accelerate once established in-lane for continuing travel.",UNSPECIFIED,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R140,"Lane change to the right due to positioning into the right driving aisle for a clearer path while maintaining safe separation from a car ahead-left; once the merge is completed, continue at normal speed as the path ahead is clear.",UNSPECIFIED,LANE_CHANGE_RIGHT,Rohit,2026-11-11
+R141,Accelerate through the intersection since the straight traffic light is green,ACCELERATE,UNSPECIFIED,Rohit,2026-11-11
+R142,Slow down due to upcoming speed bumps,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R143,Adapt speed for the narrowed construction lane,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R144,Yield to the cross-traffic since a vehicle is crossing the intersection ahead,DECELERATE,UNSPECIFIED,Rohit,2026-11-11
+R145,Nudge right to follow the right curve of our lane,UNSPECIFIED,NUDGE_RIGHT,Rohit,2026-11-11
+R146,Nudge left due to the parked car encroaching from the right,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R147,Nudge left to increase clearance to the vehicle encroaching from the right,UNSPECIFIED,NUDGE_LEFT,Rohit,2026-11-11
+R148,Keep lane to stay centered between the construction cones since the path is narrowed by cones and barriers,UNSPECIFIED,KEEP,Rohit,2026-11-11
+R149,"Change to the left lane to stay on the main highway and avoid the right exit, merging into a safe gap between trucks in the adjacent lane, then match traffic speed after completing the merge.",UNSPECIFIED,LANE_CHANGE_LEFT,Rohit,2026-11-11
+R150,Keep lane to continue driving since the lane is clear,UNSPECIFIED,KEEP,Rohit,2026-11-11

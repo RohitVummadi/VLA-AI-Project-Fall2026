@@ -1,0 +1,39 @@
+{
+  "status": "coowner_finalized_geometric_labels_reconciliation_reported_complete",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "clips": 1300,
+  "source_job": "19668124",
+  "labels_sha256": "71632d3fe681859c2393828b1fb40621eb913290948028a51122ccb044da11b0",
+  "extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+  "original_split_revision": null,
+  "source_status": {
+    "status": "complete",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "requested_clips": 1300,
+    "successful_clips": 1300,
+    "failures": 0,
+    "source_sha256": {
+      "/home/rvummad/vla-week4/scripts/extract_gt_intents.py": "1fd6d678a66ac530b7ce0ccdbd86e7d021c0be1b6203bf4038c06d13b21c667e",
+      "/home/rvummad/vla-week4/selection/traj_intent.py": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+      "/home/rvummad/vla-week4/configs/splits/dev.csv": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+      "/home/rvummad/vla-week4/configs/splits/test.csv": "18b7798acc2ec35613521d3dfde53409213c983c9c6b594a83973a86260dbdd5",
+      "/home/rvummad/vla-week4/configs/dataset_revision.txt": "b563cef9a808b6c91d0047783043c0f5aa4b191c716f283d58c2f909ce4a979a"
+    }
+  },
+  "original_export_labels_sha256": "05cc5c60b6ded49ad1e7952eb48114da31d1371b20ece7d9ff6c6c059b344492",
+  "serialization": "Published CSV uses LF line endings. Label rows are identical to the preserved original CRLF export.",
+  "approval": {
+    "status": "COOWNER_FINAL_RETAINED_VALUES_RESTORED",
+    "decision_date": "2026-11-11",
+    "nudge_peak_min_m": 0.5,
+    "reviewer1": "Owen",
+    "reviewer2": "Adeniyi Onaolapo",
+    "confirmation_source": "Owen reports Adeniyi agreement; finalized CSV and reconciliation published on B-Week-4",
+    "source_commit": "9ae6d8bc8528f5873988249f2f0575b30881a5a7",
+    "source_csv_sha256": "43e4dad2cac2fadb23074cb0f5790ce8900a5a4242b3b71dddb994629f955f3e",
+    "extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+    "earlier_user_directed_1m_revision": "Preserved as comparison, superseded by this user-authorized co-owner finalization",
+    "independent_human_provenance": "Not established by the reported reconciliation"
+  },
+  "validation": "All1300 saved futures reproduce original labels; reconciliation is not population accuracy or proof of independent human review"
+}

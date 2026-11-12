@@ -2,7 +2,7 @@
 import csv
 from pathlib import Path
 
-from parsing.intent import parse_intent
+from parsing.intent_v2 import parse_intent
 
 ROOT = Path(__file__).resolve().parents[1]
 

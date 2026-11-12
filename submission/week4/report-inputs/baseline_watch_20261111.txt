@@ -1,0 +1,11 @@
+Baseline watch, November 11, 2026
+
+DriveVer: Rechecked the official arXiv abstract and full HTML. No author-linked runnable code repository or model checkpoint was located in the inspected pages. Search results did not establish an official release. This is a bounded search, not proof of non-release.
+https://arxiv.org/abs/2607.00399
+https://arxiv.org/html/2607.00399v1
+
+Pinocchio embodied-faithfulness critic: Rechecked the official paper and its project-page reference. The project page remained inaccessible through the web reader. A check for pinocchio/index.html in the mjf-su/mjf-su.github.io repository returned404. No official runnable critic code or weights were verified. The unrelated stack-of-tasks/pinocchio robotics library was excluded.
+https://arxiv.org/html/2607.04681v1
+https://mjf-su.github.io/pinocchio/
+
+Neither baseline was installed or evaluated. This recheck is incorporated into the current combined PDF.

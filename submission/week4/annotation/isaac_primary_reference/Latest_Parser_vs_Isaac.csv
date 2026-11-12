@@ -1,0 +1,151 @@
+id,reasoning_text,reference_long,parser_long,long_match,reference_lat,parser_lat,lat_match
+R001,Stop to keep distance to the lead vehicle since it is stopped ahead,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R002,Keep distance to the lead vehicle because traffic ahead is slower,DECELERATE,MAINTAIN,False,UNSPECIFIED,UNSPECIFIED,True
+R003,Split to the right to follow the ramp indicated by the lane split arrows.,UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_RIGHT,LANE_CHANGE_RIGHT,True
+R004,Change one lane left to remain in a through lane and position for the upcoming intersection while gently slowing to maintain a safe gap behind the lead vehicle.,DECELERATE,UNSPECIFIED,False,LANE_CHANGE_LEFT,UNSPECIFIED,False
+R005,Nudge left to pass the parked vehicle on the right,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R006,Split to the right to take the off-ramp since lane markings indicate a right exit split,UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_RIGHT,LANE_CHANGE_RIGHT,True
+R007,Keep lane to follow the work zone channelization,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R008,Accelerate to proceed through the intersection since the lead vehicle starts moving,ACCELERATE,ACCELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R009,Keep distance to the lead vehicle since it is stopped ahead,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R010,Maintain a reduced speed due to the lead vehicle ahead,DECELERATE,UNSPECIFIED,False,UNSPECIFIED,UNSPECIFIED,True
+R011,Slow down for the roundabout since the entry is ahead and requires yielding,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R012,Turn left at the intersection after stopping at the stop sign.,UNSPECIFIED,UNSPECIFIED,True,TURN_LEFT,TURN_LEFT,True
+R013,Nudge left due to snowbank at the right edge of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R014,Nudge left to increase clearance from the parked vehicle in the same lane.,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R015,Keep distance to the lead vehicle because it is moving slowly ahead.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R016,Nudge left due to the stopped vehicle blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R017,Keep distance to the lead vehicle because it is directly ahead and moving slowly.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R018,Stop for the red traffic light since it is red,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R019,Change to the left lane to avoid the queued right-turn lanes and merge behind the left-lane vehicle while slowing for the red traffic light.,DECELERATE,UNSPECIFIED,False,LANE_CHANGE_LEFT,LANE_CHANGE_LEFT,True
+R020,Keep distance to the cut-in vehicle since it merges into our lane ahead,DECELERATE,MAINTAIN,False,UNSPECIFIED,UNSPECIFIED,True
+R021,Keep lane to pass the oncoming vehicle in the opposite lane.,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R022,Adapt speed for the left curve ahead.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R023,Nudge left due to the stopped van blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R024,Nudge to the left to increase clearance from the parked pickup on the right,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R025,Nudge right to avoid the construction barriers on the left.,UNSPECIFIED,UNSPECIFIED,True,NUDGE_RIGHT,NUDGE_RIGHT,True
+R026,Keep distance to the lead vehicle since it is moving slowly.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R027,Nudge left due to the vehicle encroaching from the right,DECELERATE,UNSPECIFIED,False,NUDGE_LEFT,NUDGE_LEFT,True
+R028,Split to stay on the mainline since the right lanes are exit only,UNSPECIFIED,UNSPECIFIED,True,UNKNOWN,UNSPECIFIED,False
+R029,Keep distance to the lead vehicle ahead slowing for the red light.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R030,Stop for the red straight traffic light ahead.,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R031,Split to the right to take the off-ramp since the lane markings indicate a right exit ahead,UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_RIGHT,LANE_CHANGE_RIGHT,True
+R032,Slow down due to the lead vehicle ahead,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R033,Nudge left due to the roadside bollard at the right edge of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R034,Nudge right to pass the parked car on the left,UNSPECIFIED,UNSPECIFIED,True,NUDGE_RIGHT,NUDGE_RIGHT,True
+R035,Adapt speed to follow the curvy road.,DECELERATE,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R036,Keep distance to the lead vehicle since it is directly ahead in the same lane.,MAINTAIN,MAINTAIN,True,UNSPECIFIED,UNSPECIFIED,True
+R037,Adapt speed to pass the traffic island since the road narrows at the traffic island.,DECELERATE,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R038,Turn right at the intersection to follow the lead vehicle.,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R039,Adapt speed due to the road curvature.,DECELERATE,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R040,Adjust speed due to road curvature,DECELERATE,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R041,"Begin gently steering left to prepare for a lane change to the left to stay on the through lanes, since the current right lane becomes an exit-only lane ahead.",UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,LANE_CHANGE_LEFT,False
+R042,Adapt speed for the right-hand curve ahead,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R043,Stop at the stop line because the straight traffic light is red.,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R044,Stop for the red traffic light,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R045,Keep lane to continue driving because no critical agent needs attention,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R046,Turn right to follow the parking aisle.,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R047,Nudge left to clear the stopped truck blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R048,Nudge right to overtake the stopped car ahead,UNSPECIFIED,UNSPECIFIED,True,NUDGE_RIGHT,NUDGE_RIGHT,True
+R049,Reduce speed due to a tight right curve,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R050,Nudge right due to the construction barrier encroaching from the left,UNSPECIFIED,UNSPECIFIED,True,NUDGE_RIGHT,NUDGE_RIGHT,True
+R051,Keep speed through the intersection since the straight traffic light is green.,MAINTAIN,MAINTAIN,True,UNSPECIFIED,UNSPECIFIED,True
+R052,Keep distance to the lead vehicle ahead slowing toward the red light,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R053,Nudge to the right to increase clearance from the oncoming vehicle.,UNSPECIFIED,UNSPECIFIED,True,NUDGE_RIGHT,NUDGE_RIGHT,True
+R054,Keep distance to the lead vehicle since it is directly ahead in our lane approaching the right curve,MAINTAIN,DECELERATE,False,UNSPECIFIED,UNSPECIFIED,True
+R055,Adjust speed and keep safe distance due to the vehicle ahead,DECELERATE,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R056,Nudge left due to parked vehicles blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R057,Stop due to red traffic light,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R058,Keep lane since an oncoming vehicle passes in the opposing lane,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R059,Keep speed to proceed since the traffic light is green,MAINTAIN,MAINTAIN,True,UNSPECIFIED,UNSPECIFIED,True
+R060,Nudge to the left to clear the roadwork barricades blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R061,Nudge right due to the oncoming vehicle,UNSPECIFIED,UNSPECIFIED,True,NUDGE_RIGHT,NUDGE_RIGHT,True
+R062,Accelerate to proceed through the intersection since the straight traffic light turns green,ACCELERATE,ACCELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R063,Keep distance to the lead vehicle since it is turning right ahead,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R064,Adapt speed for the right curve ahead.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R065,Nudge left to increase clearance to the stopped car encroaching from the right,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R066,Keep lane to continue driving since the traffic cones are not blocking the lane.,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R067,Nudge left due to the vehicle encroaching from the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R068,Change lanes to the right and slow down to enter the right-hand slip road due to the upcoming intersection with a yield sign and low-traction snowy pavement.,DECELERATE,DECELERATE,True,LANE_CHANGE_RIGHT,LANE_CHANGE_RIGHT,True
+R069,"Maintain lane and prepare to change to the left lane because a faster vehicle is overtaking in the adjacent left lane, so there is no usable gap yet.",UNSPECIFIED,UNSPECIFIED,True,KEEP,LANE_CHANGE_LEFT,False
+R070,Nudge left to pass the parked cars on the right side,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R071,Keep lane to continue since the lane is clear and no lead vehicle is present,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R072,Keep distance to the lead vehicle because it is directly ahead in the same lane.,MAINTAIN,MAINTAIN,True,UNSPECIFIED,UNSPECIFIED,True
+R073,Slow down to yield to the cut-in vehicle from the left since it merges into our lane ahead,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R074,Wait for a gap because a car is coming from behind in the right lane blocking an immediate right lane change,MAINTAIN,STOP,False,UNSPECIFIED,UNSPECIFIED,True
+R075,Accelerate to clear the intersection because of green traffic light,ACCELERATE,ACCELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R076,Nudge left to overtake the cyclist ahead,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R077,Keep distance to the lead vehicle as it accelerates through the green intersection.,ACCELERATE,MAINTAIN,False,UNSPECIFIED,UNSPECIFIED,True
+R078,Keep lane since no lead vehicle or traffic control requires action,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R079,Adapt speed to follow the right curve because the road bends ahead.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R080,Stop due to the red traffic light,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R081,Keep lane to continue driving because the lane ahead is clear.,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R082,Stop for the stop sign at the intersection,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R083,Keep lane to continue driving since no critical agent needs attention,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R084,Adjust speed due to the road curvature.,DECELERATE,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R085,Turn right at the intersection after stopping at the stop sign.,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R086,Keep distance to the lead vehicle because it is slowing.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R087,Keep distance to the lead vehicle since it is directly ahead.,MAINTAIN,MAINTAIN,True,UNSPECIFIED,UNSPECIFIED,True
+R088,Keep lane since the road is clear ahead,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R089,Change lanes to the right to remain in the through lane and avoid the left-turn-only/construction-constrained left side while proceeding through the green intersection.,UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_RIGHT,LANE_CHANGE_RIGHT,True
+R090,Keep at the center of the lane to continue driving since no critical agent needs attention.,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R091,Keep distance to the lead vehicle because the lead vehicle is moving slowly in the same lane.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R092,Stop to keep distance to the lead vehicle.,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R093,Slow down to maintain a safe distance to the lead vehicle since it is stopped ahead,STOP,DECELERATE,False,UNSPECIFIED,UNSPECIFIED,True
+R094,Keep lane since the road is clear and no lead vehicle is present,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R095,Nudge to the left to clear the stopped vehicle blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R096,Nudge to the left to pass the stopped truck encroaching on the lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R097,"Change lanes to the right due to a clear adjacent right lane and no blocking road accepting it, maintaining safe clearance to the shoulder while gently slowing.",DECELERATE,UNSPECIFIED,False,LANE_CHANGE_RIGHT,LANE_CHANGE_RIGHT,True
+R098,Remain stopped due to the red left-turn traffic light,STOP,UNSPECIFIED,False,UNSPECIFIED,UNSPECIFIED,True
+R099,Nudge left to pass the stopped car on the right,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R100,Turn right at the intersection since the right-turn traffic light is green,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R101,Keep lane to stay on the through road as the right exit splits away.,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R102,Stop to keep distance to the lead vehicle since it is stationary ahead,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R103,Keep distance to the lead vehicle since it is moving slowly ahead in our lane,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R104,"Change to the left lane after clearing the intersection to bypass parked vehicles blocking the right curb lane, proceeding only after the crossing vehicles clear under a green signal and then accelerating once the merge is completed.",UNSPECIFIED,UNSPECIFIED,True,KEEP,LANE_CHANGE_LEFT,False
+R105,Stop at the stop line since the traffic light is red.,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R106,"Change lanes to the left due to a slower lead van in our lane, then match speed with left-lane traffic after merging because a safe gap opens on the left and the wet road calls for a smooth, turret_ij merger maneuver.",UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_LEFT,LANE_CHANGE_LEFT,True
+R107,Keep lane to follow the cone-defined path through the work zone,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R108,Keep speed through the intersection since the traffic light is green,MAINTAIN,MAINTAIN,True,UNSPECIFIED,UNSPECIFIED,True
+R109,Nudge to the left to increase clearance from the parked car on the right.,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R110,Keep lane since the road ahead is clear,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R111,Keep distance to the lead vehicle since the ego is following it in the same lane.,MAINTAIN,MAINTAIN,True,UNSPECIFIED,UNSPECIFIED,True
+R112,Nudge left due to the pedestrian encroaching from the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R113,Turn right due to the T-intersection,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R114,Stop at the stop line since the straight traffic light is red,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R115,Turn right at the roundabout since the lead vehicle is turning right ahead,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R116,Turn right to follow the parking aisle since a raised median blocks the path ahead,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R117,Keep lane to pass the traffic island on the right.,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R118,Keep at the center of the lane to continue driving because the lane ahead is clear.,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R119,Keep lane since an oncoming vehicle approaches in the opposing lane,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R120,Stop due to red traffic light ahead,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R121,Keep lane to continue driving since no immediate hazard is present.,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R122,Adapt speed to maintain a safe distance from the lead vehicle since it is stopped ahead,STOP,DECELERATE,False,UNSPECIFIED,UNSPECIFIED,True
+R123,Stop for the red right-turn traffic light,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R124,Turn right at the intersection to follow the route.,UNSPECIFIED,UNSPECIFIED,True,TURN_RIGHT,TURN_RIGHT,True
+R125,"Decelerate to yield to the pedestrian walking in our path ahead in our trajectory, ensuring we do not come into conflict in our low-speed parking lot drive aisle.",DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R126,Accelerate through the intersection since the straight traffic light turns green,ACCELERATE,ACCELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R127,Keep distance to the lead vehicle since it is slowing for the roundabout,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R128,Nudge left due to parked van blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R129,Keep lane since the road is clear,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R130,Keep lane to maintain clearance from the oncoming vehicle,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R131,Stop for the stop sign since the intersection is controlled by a stop sign,STOP,STOP,True,UNSPECIFIED,UNSPECIFIED,True
+R132,Keep lane to continue straight because the lane ahead is clear.,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R133,Keep at the center of the lane to continue driving since no critical agent is affecting the lane ahead,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R134,Slow down for the yield sign ahead at the intersection.,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R135,Nudge to the left to pass the stopped truck encroaching into the lane.,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R136,"Begin gently steering right to align with the right side of the parking aisle and keep clear of the parked trucks and dumpsters blocking the left side, with a pedestrian standing on the right side that requires extra clearance while steering right",UNSPECIFIED,UNSPECIFIED,True,NUDGE_RIGHT,UNSPECIFIED,False
+R137,Nudge to the left to clear the stopped truck blocking the right side of our lane,UNSPECIFIED,UNSPECIFIED,True,NUDGE_LEFT,NUDGE_LEFT,True
+R138,"Decelerate for a tight left curve ahead with limited visibility, keeping clearance from the building wall, curb, and a parked pickup ahead-left; no moving vehicles are present.",DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R139,"Change lanes to the left due to a slower lead vehicle in our lane and an available gap in the left adjacent lane, then match speed with left-lane traffic after merging.",UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_LEFT,LANE_CHANGE_LEFT,True
+R140,"Change one lane to the left to stay on the mainline and avoid being forced into the right exit, timing the merge after clearing trucks in the left-adjacent lanes and then accelerating to match through-lane speed with a safe gap to follow traffic ahead.",UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_LEFT,UNSPECIFIED,False
+R141,Keep at the center of the lane to continue driving. No critical agent need special attention.,MAINTAIN,MAINTAIN,True,KEEP,KEEP,True
+R142,Decelerate to maintain a safe distance to the lead vehicle since it is slowing ahead,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True
+R143,Adapt speed to pass through the narrow barrier since the lane is constrained.,DECELERATE,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R144,Keep lane since the roadway is clear of obstacles ahead,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R145,Keep lane because of clear lane ahead,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R146,Keep at the center of our lane since no critical agent needs attention,UNSPECIFIED,UNSPECIFIED,True,KEEP,UNSPECIFIED,False
+R147,Adjust speed and keep safe distance due to the lead vehicle ahead,MAINTAIN,UNKNOWN,False,UNSPECIFIED,UNSPECIFIED,True
+R148,Keep lane since the lane is clear and no lead vehicle is present,UNSPECIFIED,UNSPECIFIED,True,KEEP,KEEP,True
+R149,"Change lanes to the left due to the rightmost lane splitting toward an exit and slower trucks occupying it, then match mainline traffic after merging.",UNSPECIFIED,UNSPECIFIED,True,LANE_CHANGE_LEFT,LANE_CHANGE_LEFT,True
+R150,Adapt speed for the left curve since the lane bends left ahead,DECELERATE,DECELERATE,True,UNSPECIFIED,UNSPECIFIED,True

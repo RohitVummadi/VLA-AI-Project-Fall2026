@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "workflow_tests": 183,
+  "pdf_pages": 39,
+  "rendered_and_checked_pages": 39,
+  "downloaded_files_verified_against_remote": 36,
+  "source_records_verified_against_prior_archive": 29,
+  "source_records_total": 40,
+  "baseline_valid_clips": {
+    "model1": 300,
+    "model15": 299
+  },
+  "model15_k16_valid_clips": [
+    297,
+    287,
+    254
+  ],
+  "model15_k16_two_or_more_intent_counts": [
+    184,
+    218,
+    228
+  ],
+  "fog_requested_clips": 20,
+  "fog_untouched_clips": 18,
+  "fog_majority_comparable_clips": 15,
+  "fog_changed_majorities": 1,
+  "full_dev_go_no_go_established": false,
+  "parser_validation": "provisional_single_reference",
+  "new_gpu_runs": 0,
+  "earlier_results_preserved": true
+}

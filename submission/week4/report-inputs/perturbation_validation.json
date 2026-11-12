@@ -1,0 +1,94 @@
+{
+  "checked_utc": "2026-11-08T07:18:17.004749+00:00",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "conditions": {
+    "clean": {
+      "raw_status": "complete",
+      "requested_clips": 20,
+      "valid_raw_clips": 20,
+      "samples": 160,
+      "k8_retry_calls": 0,
+      "malformed_records": 0,
+      "malformed_slots": [],
+      "paired_status": "COMPLETE_UNTOUCHED",
+      "source_sha256": {
+        "clean.jsonl": "68b201e13b776342cf67a3527763b979d0113d08a1e234192e9b40fb388998f6",
+        "clean.malformed.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "clean.run.json": "4f300a0b401de96b3b9c71c92bf86314fc1f46a057f6b7af8746968495d33da2",
+        "clean.metrics.jsonl": "20a971034a49a0b2fb3abac5c4f0a989477d863299b7fb942a06a9fb14734d4e",
+        "clean.errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "gaussian_noise": {
+      "raw_status": "complete",
+      "requested_clips": 20,
+      "valid_raw_clips": 20,
+      "samples": 160,
+      "k8_retry_calls": 0,
+      "malformed_records": 0,
+      "malformed_slots": [],
+      "paired_status": "COMPLETE_UNTOUCHED",
+      "source_sha256": {
+        "gaussian_noise.malformed.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gaussian_noise.metrics.jsonl": "5893a5d4b4326102dc67d56505bc13637a1630a0e369493143de8773b2c4e3d4",
+        "gaussian_noise.jsonl": "0f17bac224ea56f8f6fc08059a3223441acc7d9f6adc09ec0a27406875522536",
+        "gaussian_noise.run.json": "ecb555f6e369e4d18ef999c5c62a240b9b104c3489e21c4492332b51fda178d0",
+        "gaussian_noise.errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "darkening": {
+      "raw_status": "complete",
+      "requested_clips": 20,
+      "valid_raw_clips": 20,
+      "samples": 160,
+      "k8_retry_calls": 0,
+      "malformed_records": 0,
+      "malformed_slots": [],
+      "paired_status": "COMPLETE_UNTOUCHED",
+      "source_sha256": {
+        "darkening.malformed.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "darkening.jsonl": "f17218ee723f20c571faef8af7a9914a9ac44542efc3c0659385b5a30ca27fa5",
+        "darkening.errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "darkening.metrics.jsonl": "2fd9d0fdc2055cd62cb6a3b5c0f0ef76ef63c894758fafe7253be7e6c200fbf6",
+        "darkening.run.json": "708a511b328f36368524ea113a84eb7260210c4e15df94b62d717a39f13abb04"
+      }
+    },
+    "fog": {
+      "raw_status": "complete",
+      "requested_clips": 20,
+      "valid_raw_clips": 20,
+      "samples": 160,
+      "k8_retry_calls": 2,
+      "malformed_records": 2,
+      "malformed_slots": [
+        {
+          "clip_id": "7e2bd028-c46e-42da-9990-a3403106ca85",
+          "k": 8,
+          "sample_id": 1,
+          "seed": 4284521349,
+          "attempt": 0,
+          "reason": "empty_reasoning",
+          "rng_policy": "continue_seeded_clip_rng_without_reseeding"
+        },
+        {
+          "clip_id": "de7ed543-4205-40dc-bb2e-aed747e94e6b",
+          "k": 8,
+          "sample_id": 3,
+          "seed": 2460786059,
+          "attempt": 0,
+          "reason": "empty_reasoning",
+          "rng_policy": "continue_seeded_clip_rng_without_reseeding"
+        }
+      ],
+      "paired_status": "EXCLUDED_RECOVERED_SLOTS",
+      "source_sha256": {
+        "fog.malformed.jsonl": "b82047f372f385389c1f10dfd88cce9951b2207b5d9157415326c7107da96af6",
+        "fog.jsonl": "7415d564557f15f1160fcdbda8e71fe977f53e617b7c4d301af9ad1b84b68930",
+        "fog.metrics.jsonl": "ac95d7f797d23f5aee5b15b8383f391b6a89103b11644227e95540e7d0dade86",
+        "fog.run.json": "2328c9c5ac48a722c75518115bb4947ff3436b7846620a802d6b67a7e201de75",
+        "fog.errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "scope": "Raw completeness does not accept slot recovery for the requested untouched paired protocol. Fog remains excluded; no smaller or replacement experiment is substituted."
+}

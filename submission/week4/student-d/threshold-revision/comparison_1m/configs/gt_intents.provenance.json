@@ -1,0 +1,44 @@
+{
+  "status": "user_approved_threshold_revision_pending_joint_human_validation",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "clips": 1300,
+  "source_job": "19668124",
+  "labels_sha256": "95ef046f3476285300d159a853f1b6187aa82ada3281ebd5e4f131aac7d725d9",
+  "extractor_sha256": "260a7b9cc0aa7f65ddf9162f113af867f372321eb56339087e58664c6fd083ad",
+  "original_split_revision": null,
+  "source_status": {
+    "status": "complete",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "requested_clips": 1300,
+    "successful_clips": 1300,
+    "failures": 0,
+    "source_sha256": {
+      "/home/rvummad/vla-week4/scripts/extract_gt_intents.py": "1fd6d678a66ac530b7ce0ccdbd86e7d021c0be1b6203bf4038c06d13b21c667e",
+      "/home/rvummad/vla-week4/selection/traj_intent.py": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+      "/home/rvummad/vla-week4/configs/splits/dev.csv": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+      "/home/rvummad/vla-week4/configs/splits/test.csv": "18b7798acc2ec35613521d3dfde53409213c983c9c6b594a83973a86260dbdd5",
+      "/home/rvummad/vla-week4/configs/dataset_revision.txt": "b563cef9a808b6c91d0047783043c0f5aa4b191c716f283d58c2f909ce4a979a"
+    }
+  },
+  "original_export_labels_sha256": "05cc5c60b6ded49ad1e7952eb48114da31d1371b20ece7d9ff6c6c059b344492",
+  "serialization": "Published CSV uses LF line endings. Label rows are identical to the preserved original CRLF export.",
+  "previous_labels_sha256": "52283d4b06be9e0e1d46d250c940be10f05d6bc54bdb433aa7ef666f1971d037",
+  "revision_record": "submission/week4/student-d/threshold-revision/summary.json",
+  "execution": "Offline rerun from saved NPZ; original source_job/source_status are historical export provenance, not the current extractor run",
+  "approval": {
+    "status": "APPLIED_ON_USER_INSTRUCTION",
+    "applied_date": "2026-11-11",
+    "instruction": "apply and it change the report accordingly based on the csv from student d",
+    "source_csv_sha256": "d0520681b25a1ffb5722ab05473e11c2b120c739dc338e9d40c405b5296ec71c",
+    "reviewer_signoff": "Both reviewer names and decision date remain blank in the supplied CSV",
+    "instructor_confirmation": "not_recorded",
+    "changed_parameters": {
+      "nudge_peak_min_m": {
+        "before": 0.5,
+        "after": 1.0
+      }
+    },
+    "unchanged_parameters": 13,
+    "keep_rule": "peak absolute offset below0.5m; sub1m former nudges become UNKNOWN, not KEEP"
+  }
+}

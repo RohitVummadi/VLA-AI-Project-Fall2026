@@ -1,0 +1,264 @@
+{
+  "checked_date": "2026-11-07",
+  "sources": [
+    {
+      "subject": "VLA Project - Week3",
+      "date": "2026-10-20",
+      "scope": "Standing weekly reporting and private-repository requirements"
+    },
+    {
+      "subject": "VLA Project - Week4",
+      "date": "2026-11-04",
+      "scope": "Current assignments,thresholds and deadline"
+    },
+    {
+      "subject": "Re: VLA Project - Week4",
+      "date": "2026-11-06",
+      "scope": "Access activation only; not experiment evidence"
+    },
+    {
+      "subject": "User-approved implementation plan",
+      "scope": "Ten-hour revised task budget,confidence/fallback evaluation and review gates"
+    }
+  ],
+  "items": [
+    {
+      "owner": "All",
+      "requirement": "One self-contained PDF named Project5_Week4_Report.pdf by November11",
+      "status": "draft",
+      "evidence": "submission/week4/Project5_Week4_Report.pdf",
+      "remaining": "Finish measurements/reviews before final submission; do not use separate individual reports."
+    },
+    {
+      "owner": "All",
+      "requirement": "Standing report order: summary, role sections, answers, paper, blockers, next-week plan, appendix",
+      "status": "implemented",
+      "evidence": "scripts/build_week4_report.py",
+      "remaining": "Every empirical result must identify script and source commit or PR."
+    },
+    {
+      "owner": "A Zach",
+      "requirement": "Both models on300dev:K1 seed42, K16 temperatures.6/.8/1; model1.5 K32/T1",
+      "status": "running",
+      "evidence": "scripts/week4_recovery.sbatch",
+      "remaining": "The closed recovery K1 attempt has299 valid clips and1 format failure. Remaining configurations are still running."
+    },
+    {
+      "owner": "A Zach",
+      "requirement": "Graphs off,top-p.98,80GB A100/H100, exact allocation hours",
+      "status": "verified",
+      "evidence": "eval/reports/week4/access_and_execution_snapshot.json",
+      "remaining": "Task allocations are bounded below the user-approved ten hours; team-wide total still needs other owners."
+    },
+    {
+      "owner": "A Zach",
+      "requirement": "Diversity mean,median,distribution: reasoning,parsed intents,pairwise ADE",
+      "status": "implemented_pending_results",
+      "evidence": "sampling/diversity.py",
+      "remaining": "Full-candidate diversity can be evaluated independently of a failed baseline; incomplete candidates stay explicit."
+    },
+    {
+      "owner": "A Zach",
+      "requirement": "V0 all-trajectory medoid,V1 text-majority,V2 agreement-weighted medoid",
+      "status": "implemented_pending_results",
+      "evidence": "selection/cors.py",
+      "remaining": "Real dev numbers depend on valid saved outputs and independently reviewed parser/extractor."
+    },
+    {
+      "owner": "B Owen",
+      "requirement": "Pinned dataset and unchanged dev/test membership",
+      "status": "verified",
+      "evidence": "configs/dataset_revision.txt",
+      "remaining": "Experiments use71c92e95a7b02b4febfd8c87dd38989bbec757ef. Original split revision remains unknown."
+    },
+    {
+      "owner": "B Owen",
+      "requirement": "ADE/FDE1,3,6.4s:default,ten-draw random,oracle",
+      "status": "implemented_pending_results",
+      "evidence": "eval/headroom.py",
+      "remaining": "The failed K1 baseline blocks complete300-clip comparisons. Do not silently drop or replace the failed clip."
+    },
+    {
+      "owner": "B Owen",
+      "requirement": "K curves1/2/4/8/16/32,strata,paired95% bootstrap intervals",
+      "status": "implemented_pending_results",
+      "evidence": "eval/headroom.py",
+      "remaining": "Use saved sample subsets; no extra GPU run needed."
+    },
+    {
+      "owner": "B Owen",
+      "requirement": "4.8x2m oriented collision proxy,reference-frame and time alignment",
+      "status": "implemented_not_validated",
+      "evidence": "eval/collision.py",
+      "remaining": "Corrected boxes fully cover1080 clips;129 partial and91 unavailable."
+    },
+    {
+      "owner": "B Owen",
+      "requirement": "Ground-truth collision sanity nearzero",
+      "status": "unresolved",
+      "evidence": "eval/reports/week4/real_ground_truth_summary.json",
+      "remaining": "30/1080 overlap,2.7778%. Large persistent cases were investigated. Resolve frame/box/footprint cause before trusting rates."
+    },
+    {
+      "owner": "B Owen",
+      "requirement": "Dev failure threshold starts2m,target15-30%",
+      "status": "implemented_pending_results",
+      "evidence": "eval/headroom.py",
+      "remaining": "Proposal needs complete valid baseline distribution and review before freezing."
+    },
+    {
+      "owner": "C Isaac",
+      "requirement": "UNSPECIFIED defaults,UNKNOWN ambiguity,separate NUDGE labels",
+      "status": "implemented",
+      "evidence": "parsing/intent.py",
+      "remaining": "Do not replace the frozen parser with older branch rules."
+    },
+    {
+      "owner": "C Isaac",
+      "requirement": "150 new texts,all five language strata,exclude old50development texts",
+      "status": "provenance_pending",
+      "evidence": "scripts/build_annotation_batch.py",
+      "remaining": "Original supplied150 is preserved but source-unverified. Replacement uses traceable complete pairs and discloses any source-run failures."
+    },
+    {
+      "owner": "C Isaac and Rohit or Zach",
+      "requirement": "Two independent annotators,names/dates,adjudication",
+      "status": "human_required",
+      "evidence": "parsing/annotation_guidelines.md",
+      "remaining": "No human-labeled150-text batch is supplied yet. Do not use AI labels as either reviewer."
+    },
+    {
+      "owner": "C Isaac",
+      "requirement": "Freeze parser before scoring; longitudinal/lateral kappa,accuracy,confusion matrices,ten common errors",
+      "status": "implemented_human_required",
+      "evidence": "scripts/score_annotations.py",
+      "remaining": "No rule changes based on the scored batch; a new parser needs a new held-out batch."
+    },
+    {
+      "owner": "C Isaac",
+      "requirement": "Agreement:exclude unspecified/unknown,neutral.5,required partial credit",
+      "status": "implemented",
+      "evidence": "selection/agreement.py",
+      "remaining": "Unit tests cover exact matches,partial matches,empty specified-field set and deterministic ties."
+    },
+    {
+      "owner": "D Adeniyi and Owen",
+      "requirement": "All1300 real futures and clip_id,long,lat labels",
+      "status": "measured_provisional",
+      "evidence": "configs/gt_intents.csv",
+      "remaining": "Zero extraction failures; label meanings remain uncalibrated until independent review."
+    },
+    {
+      "owner": "D Adeniyi and Owen",
+      "requirement": "Nudge peak.5-2m and heading<15deg; lane-change2-5m/<20deg;turn30deg/5m",
+      "status": "implemented_provisional",
+      "evidence": "selection/traj_intent.py",
+      "remaining": "PR12 uses different nudge thresholds; preserve it separately until reconciled with the instructor."
+    },
+    {
+      "owner": "D Adeniyi and Owen",
+      "requirement": "Compare STOP/DECELERATE and TURN with split flags; list every disagreement",
+      "status": "measured",
+      "evidence": "eval/reports/week4/real_turn_only_disagreements.csv",
+      "remaining": "1286/1300=98.9231%,14 disagreements. Including lane changes instead yields87%,169 cases. Neither is accuracy."
+    },
+    {
+      "owner": "D Adeniyi and Owen",
+      "requirement": "Thirty real camera/future examples,5eachgroup,12main/18appendix",
+      "status": "prepared_human_required",
+      "evidence": "submission/week4/human-review/Student_D_Review_Package.zip",
+      "remaining": "Both owners must independently judge labels and record threshold decisions/reasons, then rerun affected extraction/evaluation."
+    },
+    {
+      "owner": "D Adeniyi and Owen",
+      "requirement": "Named division of work and handoff by November11",
+      "status": "partly_complete",
+      "evidence": "submission/week4/student-d/gt_trajectories.npz",
+      "remaining": "NPZ uses Adeniyi export layout populated from the verified futures. Final owner statements and review decisions remain needed."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "20dev clean/noise/dark/fog,severity2,K8,T.8",
+      "status": "running",
+      "evidence": "scripts/week4_recovery.sbatch",
+      "remaining": "Real loader-boundary grid exists. Full20-clip trajectory deviation and majority-change results are pending."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Confirmed C1-C4,agreement/group/medoid/confidence equations,experimental setup",
+      "status": "draft_implemented",
+      "evidence": "eval/reports/week4/paper_draft.tex",
+      "remaining": "Claims are research contributions being tested, not completed evidence."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Page1 checks:a oracle>=20% lower,b diverse clips>=15%,c each parser field>=85%",
+      "status": "pending",
+      "evidence": "eval/go_nogo.py",
+      "remaining": "Checks require matching full300-dev results and independent150-text scores. Missing evidence is not a numerical failure."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Baseline agreement and says-stop-but-moves rate for both models",
+      "status": "implemented_pending_results",
+      "evidence": "eval/selection_results.py",
+      "remaining": "Documented motion-label proxy; full results remain blocked by incomplete valid runs."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Team-wide allocated GPU-hours,not inference-only time",
+      "status": "partly_measured",
+      "evidence": "submission/week4/team_gpu_hours.csv",
+      "remaining": "rvummad task usage is recorded. Get other owners actual Week4 allocations rather than assuming zero or reusing Week3 totals."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Current Pinocchio and DriveVer release check",
+      "status": "bounded_recheck",
+      "evidence": "eval/reports/week4/baseline_watch.txt",
+      "remaining": "DriveVer paper record rechecked; no runnable link located there. Pinocchio page inaccessible; current availability unresolved."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Carry forward related work and weekly report standing rules",
+      "status": "draft_implemented",
+      "evidence": "scripts/build_week4_report.py",
+      "remaining": "Historical15-paper release classifications remain datedOctober25; do not call them a fresh full release audit."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Confirm instructor private-repository access and coordinate final submission",
+      "status": "unverified",
+      "evidence": "docs/week4_remaining_work.md",
+      "remaining": "Repository privacy verified. Instructor collaborator identity/access and final email submission are not verified or performed."
+    },
+    {
+      "owner": "Team",
+      "requirement": "Resolve November11 deadline versus November12 prototype target",
+      "status": "clarification_needed",
+      "evidence": "docs/week4_remaining_work.md",
+      "remaining": "Use the explicit November11 report deadline; do not infer an extension."
+    },
+    {
+      "owner": "Team",
+      "requirement": "Teammate review before merge",
+      "status": "approval_required",
+      "evidence": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11",
+      "remaining": "Publication updates the draft branch; no merge or message to others is authorized by an attached email."
+    },
+    {
+      "owner": "User plan",
+      "requirement": "Confidence risk-coverage with stability1 and savedK1 fallback",
+      "status": "implemented_pending_results",
+      "evidence": "eval/confidence.py",
+      "remaining": "Tie-aware curves and actual fallback behavior require valid evaluation. No conservative/safe fallback claim."
+    },
+    {
+      "owner": "E Rohit",
+      "requirement": "Do not substitute recovered single-sample slots into the formal paired K8 comparison",
+      "status": "implemented",
+      "evidence": "eval/week4_perturbation.py",
+      "remaining": "CLI requires complete run records and rejects any retry or malformed event; conditional outputs remain diagnostics. Running sampler is unchanged."
+    }
+  ]
+}

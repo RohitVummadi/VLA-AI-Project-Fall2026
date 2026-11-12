@@ -1,0 +1,25 @@
+{
+  "status": "OFFLINE_DEV_RERUN_COMPLETE",
+  "clips": 300,
+  "changed_selected_samples": {
+    "V0": 0,
+    "V1": 0,
+    "V2": 2
+  },
+  "default_mean_field_agreement_before": 0.4425,
+  "default_mean_field_agreement_after": 0.43416666666666665,
+  "selection_ade_before": {
+    "V0": 1.4616771573876475,
+    "V1": 1.4611097636160806,
+    "V2": 1.4985302326686383
+  },
+  "selection_ade_after": {
+    "V0": 1.4616771573876475,
+    "V1": 1.4611097636160806,
+    "V2": 1.5114388507308438
+  },
+  "confidence_baseline_failure_rate": 0.2,
+  "extractor_sha256": "260a7b9cc0aa7f65ddf9162f113af867f372321eb56339087e58664c6fd083ad",
+  "parser_unchanged": true,
+  "new_gpu_runs": 0
+}

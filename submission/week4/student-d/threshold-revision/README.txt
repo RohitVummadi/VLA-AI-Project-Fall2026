@@ -1,0 +1,5 @@
+Student D source CSV applied on explicit user instruction, November11. Only nudge_peak_min_m changes0.5->1.0. All13 other CSV values are unchanged. Source names/date remain blank; user approval is recorded separately in configs/extractor_threshold_approval.json.
+
+Run python -m scripts.refresh_extractor_revision for the saved-future labels. The canonical current handoff is configs/gt_intents.csv. The before directory preserves source extractor, labels, evaluation, report, manifest and working review ZIP. Historical reviewer figures/labels are unchanged.
+
+The complete300-dev original-model K16/T0.6 rerun uses eval.selection_results, frozen parsing.intent:parse_intent, the2.95m failure threshold, saved raw outputs from recovery-model1-k1-complete.tar.gz and recovery-model1-k16-t06-complete.tar.gz, and the300 dev records from aligned-ground-truth.tar.gz. Keep run/metrics/error sidecars with each extracted JSONL. All source hashes are in the current selection_model1_k16_t06.json. No model inference or test model-performance evaluation occurred.
