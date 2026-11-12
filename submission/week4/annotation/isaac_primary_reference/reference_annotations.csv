@@ -1,0 +1,151 @@
+id,reasoning_text,long,lat,yield,cause_entities,annotator_name,annotation_date
+R001,Stop to keep distance to the lead vehicle since it is stopped ahead,STOP,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R002,Keep distance to the lead vehicle because traffic ahead is slower,DECELERATE,UNSPECIFIED,false,lead vehicle; slow traffic,Isaac_Rostron,2026-11-11
+R003,Split to the right to follow the ramp indicated by the lane split arrows.,UNSPECIFIED,LANE_CHANGE_RIGHT,false,lane split arrows; ramp,Isaac_Rostron,2026-11-11
+R004,Change one lane left to remain in a through lane and position for the upcoming intersection while gently slowing to maintain a safe gap behind the lead vehicle.,DECELERATE,LANE_CHANGE_LEFT,false,lead vehicle; upcoming intersection,Isaac_Rostron,2026-11-11
+R005,Nudge left to pass the parked vehicle on the right,UNSPECIFIED,NUDGE_LEFT,false,parked vehicle,Isaac_Rostron,2026-11-11
+R006,Split to the right to take the off-ramp since lane markings indicate a right exit split,UNSPECIFIED,LANE_CHANGE_RIGHT,false,off-ramp; lane markings,Isaac_Rostron,2026-11-11
+R007,Keep lane to follow the work zone channelization,UNSPECIFIED,KEEP,false,work zone; channelization,Isaac_Rostron,2026-11-11
+R008,Accelerate to proceed through the intersection since the lead vehicle starts moving,ACCELERATE,UNSPECIFIED,false,lead vehicle; intersection,Isaac_Rostron,2026-11-11
+R009,Keep distance to the lead vehicle since it is stopped ahead,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R010,Maintain a reduced speed due to the lead vehicle ahead,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R011,Slow down for the roundabout since the entry is ahead and requires yielding,DECELERATE,UNSPECIFIED,false,roundabout,Isaac_Rostron,2026-11-11
+R012,Turn left at the intersection after stopping at the stop sign.,UNSPECIFIED,TURN_LEFT,false,stop sign; intersection,Isaac_Rostron,2026-11-11
+R013,Nudge left due to snowbank at the right edge of our lane,UNSPECIFIED,NUDGE_LEFT,false,snowbank; right edge,Isaac_Rostron,2026-11-11
+R014,Nudge left to increase clearance from the parked vehicle in the same lane.,UNSPECIFIED,NUDGE_LEFT,false,parked vehicle,Isaac_Rostron,2026-11-11
+R015,Keep distance to the lead vehicle because it is moving slowly ahead.,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R016,Nudge left due to the stopped vehicle blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,stopped vehicle,Isaac_Rostron,2026-11-11
+R017,Keep distance to the lead vehicle because it is directly ahead and moving slowly.,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R018,Stop for the red traffic light since it is red,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R019,Change to the left lane to avoid the queued right-turn lanes and merge behind the left-lane vehicle while slowing for the red traffic light.,DECELERATE,LANE_CHANGE_LEFT,false,queued right-turn lanes; red traffic light,Isaac_Rostron,2026-11-11
+R020,Keep distance to the cut-in vehicle since it merges into our lane ahead,DECELERATE,UNSPECIFIED,false,cut-in vehicle,Isaac_Rostron,2026-11-11
+R021,Keep lane to pass the oncoming vehicle in the opposite lane.,UNSPECIFIED,KEEP,false,oncoming vehicle,Isaac_Rostron,2026-11-11
+R022,Adapt speed for the left curve ahead.,DECELERATE,UNSPECIFIED,false,left curve,Isaac_Rostron,2026-11-11
+R023,Nudge left due to the stopped van blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,stopped van,Isaac_Rostron,2026-11-11
+R024,Nudge to the left to increase clearance from the parked pickup on the right,UNSPECIFIED,NUDGE_LEFT,false,parked pickup,Isaac_Rostron,2026-11-11
+R025,Nudge right to avoid the construction barriers on the left.,UNSPECIFIED,NUDGE_RIGHT,false,construction barriers,Isaac_Rostron,2026-11-11
+R026,Keep distance to the lead vehicle since it is moving slowly.,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R027,Nudge left due to the vehicle encroaching from the right,DECELERATE,NUDGE_LEFT,false,encroaching vehicle,Isaac_Rostron,2026-11-11
+R028,Split to stay on the mainline since the right lanes are exit only,UNSPECIFIED,UNKNOWN,false,right lanes exit only,Isaac_Rostron,2026-11-11
+R029,Keep distance to the lead vehicle ahead slowing for the red light.,DECELERATE,UNSPECIFIED,false,lead vehicle; red light,Isaac_Rostron,2026-11-11
+R030,Stop for the red straight traffic light ahead.,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R031,Split to the right to take the off-ramp since the lane markings indicate a right exit ahead,UNSPECIFIED,LANE_CHANGE_RIGHT,false,off-ramp; lane markings,Isaac_Rostron,2026-11-11
+R032,Slow down due to the lead vehicle ahead,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R033,Nudge left due to the roadside bollard at the right edge of our lane,UNSPECIFIED,NUDGE_LEFT,false,roadside bollard,Isaac_Rostron,2026-11-11
+R034,Nudge right to pass the parked car on the left,UNSPECIFIED,NUDGE_RIGHT,false,parked car,Isaac_Rostron,2026-11-11
+R035,Adapt speed to follow the curvy road.,DECELERATE,UNSPECIFIED,false,curvy road,Isaac_Rostron,2026-11-11
+R036,Keep distance to the lead vehicle since it is directly ahead in the same lane.,MAINTAIN,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R037,Adapt speed to pass the traffic island since the road narrows at the traffic island.,DECELERATE,UNSPECIFIED,false,traffic island,Isaac_Rostron,2026-11-11
+R038,Turn right at the intersection to follow the lead vehicle.,UNSPECIFIED,TURN_RIGHT,false,lead vehicle; intersection,Isaac_Rostron,2026-11-11
+R039,Adapt speed due to the road curvature.,DECELERATE,UNSPECIFIED,false,road curvature,Isaac_Rostron,2026-11-11
+R040,Adjust speed due to road curvature,DECELERATE,UNSPECIFIED,false,road curvature,Isaac_Rostron,2026-11-11
+R041,"Begin gently steering left to prepare for a lane change to the left to stay on the through lanes, since the current right lane becomes an exit-only lane ahead.",UNSPECIFIED,NUDGE_LEFT,false,right lane exit only,Isaac_Rostron,2026-11-11
+R042,Adapt speed for the right-hand curve ahead,DECELERATE,UNSPECIFIED,false,right-hand curve,Isaac_Rostron,2026-11-11
+R043,Stop at the stop line because the straight traffic light is red.,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R044,Stop for the red traffic light,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R045,Keep lane to continue driving because no critical agent needs attention,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R046,Turn right to follow the parking aisle.,UNSPECIFIED,TURN_RIGHT,false,parking aisle,Isaac_Rostron,2026-11-11
+R047,Nudge left to clear the stopped truck blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,stopped truck,Isaac_Rostron,2026-11-11
+R048,Nudge right to overtake the stopped car ahead,UNSPECIFIED,NUDGE_RIGHT,false,stopped car,Isaac_Rostron,2026-11-11
+R049,Reduce speed due to a tight right curve,DECELERATE,UNSPECIFIED,false,right curve,Isaac_Rostron,2026-11-11
+R050,Nudge right due to the construction barrier encroaching from the left,UNSPECIFIED,NUDGE_RIGHT,false,construction barrier,Isaac_Rostron,2026-11-11
+R051,Keep speed through the intersection since the straight traffic light is green.,MAINTAIN,UNSPECIFIED,false,green traffic light; intersection,Isaac_Rostron,2026-11-11
+R052,Keep distance to the lead vehicle ahead slowing toward the red light,DECELERATE,UNSPECIFIED,false,lead vehicle; red light,Isaac_Rostron,2026-11-11
+R053,Nudge to the right to increase clearance from the oncoming vehicle.,UNSPECIFIED,NUDGE_RIGHT,false,oncoming vehicle,Isaac_Rostron,2026-11-11
+R054,Keep distance to the lead vehicle since it is directly ahead in our lane approaching the right curve,MAINTAIN,UNSPECIFIED,false,lead vehicle; right curve,Isaac_Rostron,2026-11-11
+R055,Adjust speed and keep safe distance due to the vehicle ahead,DECELERATE,UNSPECIFIED,false,vehicle ahead,Isaac_Rostron,2026-11-11
+R056,Nudge left due to parked vehicles blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,parked vehicles,Isaac_Rostron,2026-11-11
+R057,Stop due to red traffic light,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R058,Keep lane since an oncoming vehicle passes in the opposing lane,UNSPECIFIED,KEEP,false,oncoming vehicle,Isaac_Rostron,2026-11-11
+R059,Keep speed to proceed since the traffic light is green,MAINTAIN,UNSPECIFIED,false,green traffic light,Isaac_Rostron,2026-11-11
+R060,Nudge to the left to clear the roadwork barricades blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,roadwork barricades,Isaac_Rostron,2026-11-11
+R061,Nudge right due to the oncoming vehicle,UNSPECIFIED,NUDGE_RIGHT,false,oncoming vehicle,Isaac_Rostron,2026-11-11
+R062,Accelerate to proceed through the intersection since the straight traffic light turns green,ACCELERATE,UNSPECIFIED,false,green traffic light; intersection,Isaac_Rostron,2026-11-11
+R063,Keep distance to the lead vehicle since it is turning right ahead,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R064,Adapt speed for the right curve ahead.,DECELERATE,UNSPECIFIED,false,right curve,Isaac_Rostron,2026-11-11
+R065,Nudge left to increase clearance to the stopped car encroaching from the right,UNSPECIFIED,NUDGE_LEFT,false,stopped car,Isaac_Rostron,2026-11-11
+R066,Keep lane to continue driving since the traffic cones are not blocking the lane.,MAINTAIN,KEEP,false,traffic cones,Isaac_Rostron,2026-11-11
+R067,Nudge left due to the vehicle encroaching from the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,encroaching vehicle,Isaac_Rostron,2026-11-11
+R068,Change lanes to the right and slow down to enter the right-hand slip road due to the upcoming intersection with a yield sign and low-traction snowy pavement.,DECELERATE,LANE_CHANGE_RIGHT,true,slip road; yield sign; snow,Isaac_Rostron,2026-11-11
+R069,"Maintain lane and prepare to change to the left lane because a faster vehicle is overtaking in the adjacent left lane, so there is no usable gap yet.",UNSPECIFIED,KEEP,false,faster vehicle,Isaac_Rostron,2026-11-11
+R070,Nudge left to pass the parked cars on the right side,UNSPECIFIED,NUDGE_LEFT,false,parked cars,Isaac_Rostron,2026-11-11
+R071,Keep lane to continue since the lane is clear and no lead vehicle is present,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R072,Keep distance to the lead vehicle because it is directly ahead in the same lane.,MAINTAIN,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R073,Slow down to yield to the cut-in vehicle from the left since it merges into our lane ahead,DECELERATE,UNSPECIFIED,true,cut-in vehicle,Isaac_Rostron,2026-11-11
+R074,Wait for a gap because a car is coming from behind in the right lane blocking an immediate right lane change,MAINTAIN,UNSPECIFIED,false,car in right lane,Isaac_Rostron,2026-11-11
+R075,Accelerate to clear the intersection because of green traffic light,ACCELERATE,UNSPECIFIED,false,green traffic light; intersection,Isaac_Rostron,2026-11-11
+R076,Nudge left to overtake the cyclist ahead,UNSPECIFIED,NUDGE_LEFT,false,cyclist,Isaac_Rostron,2026-11-11
+R077,Keep distance to the lead vehicle as it accelerates through the green intersection.,ACCELERATE,UNSPECIFIED,false,lead vehicle; green intersection,Isaac_Rostron,2026-11-11
+R078,Keep lane since no lead vehicle or traffic control requires action,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R079,Adapt speed to follow the right curve because the road bends ahead.,DECELERATE,UNSPECIFIED,false,right curve,Isaac_Rostron,2026-11-11
+R080,Stop due to the red traffic light,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R081,Keep lane to continue driving because the lane ahead is clear.,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R082,Stop for the stop sign at the intersection,STOP,UNSPECIFIED,false,stop sign; intersection,Isaac_Rostron,2026-11-11
+R083,Keep lane to continue driving since no critical agent needs attention,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R084,Adjust speed due to the road curvature.,DECELERATE,UNSPECIFIED,false,road curvature,Isaac_Rostron,2026-11-11
+R085,Turn right at the intersection after stopping at the stop sign.,UNSPECIFIED,TURN_RIGHT,false,stop sign; intersection,Isaac_Rostron,2026-11-11
+R086,Keep distance to the lead vehicle because it is slowing.,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R087,Keep distance to the lead vehicle since it is directly ahead.,MAINTAIN,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R088,Keep lane since the road is clear ahead,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R089,Change lanes to the right to remain in the through lane and avoid the left-turn-only/construction-constrained left side while proceeding through the green intersection.,UNSPECIFIED,LANE_CHANGE_RIGHT,false,left-turn lane; construction; green intersection,Isaac_Rostron,2026-11-11
+R090,Keep at the center of the lane to continue driving since no critical agent needs attention.,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R091,Keep distance to the lead vehicle because the lead vehicle is moving slowly in the same lane.,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R092,Stop to keep distance to the lead vehicle.,STOP,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R093,Slow down to maintain a safe distance to the lead vehicle since it is stopped ahead,STOP,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R094,Keep lane since the road is clear and no lead vehicle is present,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R095,Nudge to the left to clear the stopped vehicle blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,stopped vehicle,Isaac_Rostron,2026-11-11
+R096,Nudge to the left to pass the stopped truck encroaching on the lane,UNSPECIFIED,NUDGE_LEFT,false,stopped truck,Isaac_Rostron,2026-11-11
+R097,"Change lanes to the right due to a clear adjacent right lane and no blocking road accepting it, maintaining safe clearance to the shoulder while gently slowing.",DECELERATE,LANE_CHANGE_RIGHT,false,right lane; shoulder,Isaac_Rostron,2026-11-11
+R098,Remain stopped due to the red left-turn traffic light,STOP,UNSPECIFIED,false,red left-turn traffic light,Isaac_Rostron,2026-11-11
+R099,Nudge left to pass the stopped car on the right,UNSPECIFIED,NUDGE_LEFT,false,stopped car,Isaac_Rostron,2026-11-11
+R100,Turn right at the intersection since the right-turn traffic light is green,UNSPECIFIED,TURN_RIGHT,false,green right-turn traffic light; intersection,Isaac_Rostron,2026-11-11
+R101,Keep lane to stay on the through road as the right exit splits away.,UNSPECIFIED,KEEP,false,right exit,Isaac_Rostron,2026-11-11
+R102,Stop to keep distance to the lead vehicle since it is stationary ahead,STOP,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R103,Keep distance to the lead vehicle since it is moving slowly ahead in our lane,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R104,"Change to the left lane after clearing the intersection to bypass parked vehicles blocking the right curb lane, proceeding only after the crossing vehicles clear under a green signal and then accelerating once the merge is completed.",UNSPECIFIED,KEEP,false,parked vehicles; green signal; intersection,Isaac_Rostron,2026-11-11
+R105,Stop at the stop line since the traffic light is red.,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R106,"Change lanes to the left due to a slower lead van in our lane, then match speed with left-lane traffic after merging because a safe gap opens on the left and the wet road calls for a smooth, turret_ij merger maneuver.",UNSPECIFIED,LANE_CHANGE_LEFT,false,slower lead van; wet road,Isaac_Rostron,2026-11-11
+R107,Keep lane to follow the cone-defined path through the work zone,UNSPECIFIED,KEEP,false,cones; work zone,Isaac_Rostron,2026-11-11
+R108,Keep speed through the intersection since the traffic light is green,MAINTAIN,UNSPECIFIED,false,green traffic light; intersection,Isaac_Rostron,2026-11-11
+R109,Nudge to the left to increase clearance from the parked car on the right.,UNSPECIFIED,NUDGE_LEFT,false,parked car,Isaac_Rostron,2026-11-11
+R110,Keep lane since the road ahead is clear,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R111,Keep distance to the lead vehicle since the ego is following it in the same lane.,MAINTAIN,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R112,Nudge left due to the pedestrian encroaching from the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,pedestrian,Isaac_Rostron,2026-11-11
+R113,Turn right due to the T-intersection,UNSPECIFIED,TURN_RIGHT,false,T-intersection,Isaac_Rostron,2026-11-11
+R114,Stop at the stop line since the straight traffic light is red,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R115,Turn right at the roundabout since the lead vehicle is turning right ahead,UNSPECIFIED,TURN_RIGHT,false,lead vehicle; roundabout,Isaac_Rostron,2026-11-11
+R116,Turn right to follow the parking aisle since a raised median blocks the path ahead,UNSPECIFIED,TURN_RIGHT,false,raised median; parking aisle,Isaac_Rostron,2026-11-11
+R117,Keep lane to pass the traffic island on the right.,UNSPECIFIED,KEEP,false,traffic island,Isaac_Rostron,2026-11-11
+R118,Keep at the center of the lane to continue driving because the lane ahead is clear.,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R119,Keep lane since an oncoming vehicle approaches in the opposing lane,UNSPECIFIED,KEEP,false,oncoming vehicle,Isaac_Rostron,2026-11-11
+R120,Stop due to red traffic light ahead,STOP,UNSPECIFIED,false,red traffic light,Isaac_Rostron,2026-11-11
+R121,Keep lane to continue driving since no immediate hazard is present.,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R122,Adapt speed to maintain a safe distance from the lead vehicle since it is stopped ahead,STOP,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R123,Stop for the red right-turn traffic light,STOP,UNSPECIFIED,false,red right-turn traffic light,Isaac_Rostron,2026-11-11
+R124,Turn right at the intersection to follow the route.,UNSPECIFIED,TURN_RIGHT,false,intersection,Isaac_Rostron,2026-11-11
+R125,"Decelerate to yield to the pedestrian walking in our path ahead in our trajectory, ensuring we do not come into conflict in our low-speed parking lot drive aisle.",DECELERATE,UNSPECIFIED,true,pedestrian; parking lot,Isaac_Rostron,2026-11-11
+R126,Accelerate through the intersection since the straight traffic light turns green,ACCELERATE,UNSPECIFIED,false,green traffic light; intersection,Isaac_Rostron,2026-11-11
+R127,Keep distance to the lead vehicle since it is slowing for the roundabout,DECELERATE,UNSPECIFIED,false,lead vehicle; roundabout,Isaac_Rostron,2026-11-11
+R128,Nudge left due to parked van blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,parked van,Isaac_Rostron,2026-11-11
+R129,Keep lane since the road is clear,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R130,Keep lane to maintain clearance from the oncoming vehicle,UNSPECIFIED,KEEP,false,oncoming vehicle,Isaac_Rostron,2026-11-11
+R131,Stop for the stop sign since the intersection is controlled by a stop sign,STOP,UNSPECIFIED,false,stop sign; intersection,Isaac_Rostron,2026-11-11
+R132,Keep lane to continue straight because the lane ahead is clear.,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R133,Keep at the center of the lane to continue driving since no critical agent is affecting the lane ahead,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R134,Slow down for the yield sign ahead at the intersection.,DECELERATE,UNSPECIFIED,false,yield sign; intersection,Isaac_Rostron,2026-11-11
+R135,Nudge to the left to pass the stopped truck encroaching into the lane.,UNSPECIFIED,NUDGE_LEFT,false,stopped truck,Isaac_Rostron,2026-11-11
+R136,"Begin gently steering right to align with the right side of the parking aisle and keep clear of the parked trucks and dumpsters blocking the left side, with a pedestrian standing on the right side that requires extra clearance while steering right",UNSPECIFIED,NUDGE_RIGHT,false,parked trucks; dumpsters; pedestrian,Isaac_Rostron,2026-11-11
+R137,Nudge to the left to clear the stopped truck blocking the right side of our lane,UNSPECIFIED,NUDGE_LEFT,false,stopped truck,Isaac_Rostron,2026-11-11
+R138,"Decelerate for a tight left curve ahead with limited visibility, keeping clearance from the building wall, curb, and a parked pickup ahead-left; no moving vehicles are present.",DECELERATE,UNSPECIFIED,false,left curve; building wall; curb; parked pickup,Isaac_Rostron,2026-11-11
+R139,"Change lanes to the left due to a slower lead vehicle in our lane and an available gap in the left adjacent lane, then match speed with left-lane traffic after merging.",UNSPECIFIED,LANE_CHANGE_LEFT,false,slower lead vehicle,Isaac_Rostron,2026-11-11
+R140,"Change one lane to the left to stay on the mainline and avoid being forced into the right exit, timing the merge after clearing trucks in the left-adjacent lanes and then accelerating to match through-lane speed with a safe gap to follow traffic ahead.",UNSPECIFIED,LANE_CHANGE_LEFT,false,right exit; trucks,Isaac_Rostron,2026-11-11
+R141,Keep at the center of the lane to continue driving. No critical agent need special attention.,MAINTAIN,KEEP,false,,Isaac_Rostron,2026-11-11
+R142,Decelerate to maintain a safe distance to the lead vehicle since it is slowing ahead,DECELERATE,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R143,Adapt speed to pass through the narrow barrier since the lane is constrained.,DECELERATE,UNSPECIFIED,false,narrow barrier,Isaac_Rostron,2026-11-11
+R144,Keep lane since the roadway is clear of obstacles ahead,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R145,Keep lane because of clear lane ahead,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R146,Keep at the center of our lane since no critical agent needs attention,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R147,Adjust speed and keep safe distance due to the lead vehicle ahead,MAINTAIN,UNSPECIFIED,false,lead vehicle,Isaac_Rostron,2026-11-11
+R148,Keep lane since the lane is clear and no lead vehicle is present,UNSPECIFIED,KEEP,false,,Isaac_Rostron,2026-11-11
+R149,"Change lanes to the left due to the rightmost lane splitting toward an exit and slower trucks occupying it, then match mainline traffic after merging.",UNSPECIFIED,LANE_CHANGE_LEFT,false,rightmost exit lane; slower trucks,Isaac_Rostron,2026-11-11
+R150,Adapt speed for the left curve since the lane bends left ahead,DECELERATE,UNSPECIFIED,false,left curve,Isaac_Rostron,2026-11-11

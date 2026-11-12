@@ -1,0 +1,54 @@
+{
+  "Isaac_Latest_Comparison_Summary.json": {
+    "bytes": 14706,
+    "sha256": "ad17cd3c74f0cdf5446c2ca4624ce5fcfad1302f6bac18cfa3e48f6a416cc362"
+  },
+  "Latest_Parser_vs_Isaac.csv": {
+    "bytes": 20251,
+    "sha256": "901369c9fd7cc1e3b65e8975c51ee328a21580a5638e6797292e7f41d33d7b6a"
+  },
+  "README.txt": {
+    "bytes": 984,
+    "sha256": "b316e4550cf2c1df1450ba2b5f6ff7472c7075ead03ce97d25afce5b045be03c"
+  },
+  "reference_annotations.csv": {
+    "bytes": 22702,
+    "sha256": "b8b87cdb10c8b539368f85d88fad037b48e129d2d015b1ab3fdcaa99ddb160e1"
+  },
+  "reference_score.json": {
+    "bytes": 7670,
+    "sha256": "0fe5b1601ca4a569c8f1888680578cb181704ec2c13a4fb48f4ab668c35c0a90"
+  },
+  "source/__pycache__/intent_v3.cpython-312.pyc": {
+    "bytes": 9361,
+    "sha256": "3e09189c21b56b6551f2084975fa124332da6d40e40bfbd134d2e48343af097b"
+  },
+  "source/annotation_guidelines.md": {
+    "bytes": 3988,
+    "sha256": "02ba0dd1a6f339676142b5c58d06dd3609f25ee731c5d97436624842659b08cb"
+  },
+  "source/annotations_150_proposed.csv": {
+    "bytes": 28329,
+    "sha256": "d296fb34d0994ab7c612465e6f9063f722e8e0f83a717efcc4a56d4884350f64"
+  },
+  "source/blind_annotation_150.csv": {
+    "bytes": 15586,
+    "sha256": "82c121fb222227b3b67fa59cacc795df6ce9baa4291f441b0ef994dda6337585"
+  },
+  "source/compare_parser.py": {
+    "bytes": 2114,
+    "sha256": "f1e1f6be0d8663382c6690bbc00ad00bca4d91d777c5e9138bf6a2db586f365d"
+  },
+  "source/intent_v3.py": {
+    "bytes": 8190,
+    "sha256": "2efba6b713290ed6e89eaf463bdd5a184593bec405cddb32a0e41d15727c0a01"
+  },
+  "source/parser_v3_check_c.txt": {
+    "bytes": 5409,
+    "sha256": "4300c557d67878c5d13c3a76e94189da5f7319c312f08f7ae8e4494d7a908cc4"
+  },
+  "source/v3_annotation1.csv": {
+    "bytes": 22554,
+    "sha256": "b7dc3c3829017289fe88874cb2bb8cecd2bf08ee91f0c344b02132ea6b44726c"
+  }
+}

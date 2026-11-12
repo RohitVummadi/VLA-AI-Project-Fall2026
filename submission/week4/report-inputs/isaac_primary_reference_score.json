@@ -1,0 +1,304 @@
+{
+  "status": "PRIMARY_SINGLE_ANNOTATOR_REFERENCE_ACCEPTED_BY_USER",
+  "source_commit": "df8837ef4e94857871b3bb38b813343bb366cb66",
+  "parser_sha256": "2efba6b713290ed6e89eaf463bdd5a184593bec405cddb32a0e41d15727c0a01",
+  "reference": "Isaac Rostron,150 rows",
+  "rows": 150,
+  "results": {
+    "long": {
+      "correct": 129,
+      "total": 150,
+      "percent": 86.0,
+      "meets_85_percent": true,
+      "confusion_matrix": {
+        "STOP": {
+          "STOP": 15,
+          "DECELERATE": 2,
+          "MAINTAIN": 0,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 1,
+          "UNKNOWN": 0
+        },
+        "DECELERATE": {
+          "STOP": 0,
+          "DECELERATE": 25,
+          "MAINTAIN": 2,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 5,
+          "UNKNOWN": 7
+        },
+        "MAINTAIN": {
+          "STOP": 1,
+          "DECELERATE": 1,
+          "MAINTAIN": 18,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 1
+        },
+        "ACCELERATE": {
+          "STOP": 0,
+          "DECELERATE": 0,
+          "MAINTAIN": 1,
+          "ACCELERATE": 4,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "UNSPECIFIED": {
+          "STOP": 0,
+          "DECELERATE": 0,
+          "MAINTAIN": 0,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 67,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "STOP": 0,
+          "DECELERATE": 0,
+          "MAINTAIN": 0,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "mismatch_ids": [
+        "R002",
+        "R004",
+        "R010",
+        "R019",
+        "R020",
+        "R027",
+        "R035",
+        "R037",
+        "R039",
+        "R040",
+        "R054",
+        "R055",
+        "R074",
+        "R077",
+        "R084",
+        "R093",
+        "R097",
+        "R098",
+        "R122",
+        "R143",
+        "R147"
+      ],
+      "common_errors": [
+        {
+          "reference": "DECELERATE",
+          "parser": "UNKNOWN",
+          "count": 7
+        },
+        {
+          "reference": "DECELERATE",
+          "parser": "UNSPECIFIED",
+          "count": 5
+        },
+        {
+          "reference": "DECELERATE",
+          "parser": "MAINTAIN",
+          "count": 2
+        },
+        {
+          "reference": "STOP",
+          "parser": "DECELERATE",
+          "count": 2
+        },
+        {
+          "reference": "MAINTAIN",
+          "parser": "DECELERATE",
+          "count": 1
+        },
+        {
+          "reference": "MAINTAIN",
+          "parser": "STOP",
+          "count": 1
+        },
+        {
+          "reference": "ACCELERATE",
+          "parser": "MAINTAIN",
+          "count": 1
+        },
+        {
+          "reference": "STOP",
+          "parser": "UNSPECIFIED",
+          "count": 1
+        },
+        {
+          "reference": "MAINTAIN",
+          "parser": "UNKNOWN",
+          "count": 1
+        }
+      ]
+    },
+    "lat": {
+      "correct": 142,
+      "total": 150,
+      "percent": 94.66666666666667,
+      "meets_85_percent": true,
+      "confusion_matrix": {
+        "KEEP": {
+          "KEEP": 27,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 2,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 1,
+          "UNKNOWN": 0
+        },
+        "NUDGE_LEFT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 23,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 1,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "NUDGE_RIGHT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 6,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 1,
+          "UNKNOWN": 0
+        },
+        "LANE_CHANGE_LEFT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 4,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 2,
+          "UNKNOWN": 0
+        },
+        "LANE_CHANGE_RIGHT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 6,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "TURN_LEFT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 1,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "TURN_RIGHT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 8,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "UNSPECIFIED": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 67,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 1,
+          "UNKNOWN": 0
+        }
+      },
+      "mismatch_ids": [
+        "R004",
+        "R028",
+        "R041",
+        "R069",
+        "R104",
+        "R136",
+        "R140",
+        "R146"
+      ],
+      "common_errors": [
+        {
+          "reference": "LANE_CHANGE_LEFT",
+          "parser": "UNSPECIFIED",
+          "count": 2
+        },
+        {
+          "reference": "KEEP",
+          "parser": "LANE_CHANGE_LEFT",
+          "count": 2
+        },
+        {
+          "reference": "UNKNOWN",
+          "parser": "UNSPECIFIED",
+          "count": 1
+        },
+        {
+          "reference": "NUDGE_LEFT",
+          "parser": "LANE_CHANGE_LEFT",
+          "count": 1
+        },
+        {
+          "reference": "NUDGE_RIGHT",
+          "parser": "UNSPECIFIED",
+          "count": 1
+        },
+        {
+          "reference": "KEEP",
+          "parser": "UNSPECIFIED",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "known_prior_batch_overlap": {
+    "parsing/annotations_review.csv": 0,
+    "parsing/annotations_review_v1.csv": 0,
+    "parsing/annotations_review_v2.csv": 0,
+    "submission/week4/annotation/original_blind_annotation_150.csv": 10,
+    "submission/week4/annotation/traceable_150/blind_annotation_150.csv": 150
+  },
+  "same_batch_as_rohit": false,
+  "shared_texts_with_rohit": 0,
+  "cohen_kappa": null,
+  "adjudication_performed": false,
+  "formal_held_out_check_c_established": false,
+  "reference_selection": "User requested Isaac batch as base reference; Rohit batch is secondary",
+  "normalization": "11Nov2026 ->2026-11-11 only; source rows and labels preserved",
+  "limitations": [
+    "Single annotator; no same-batch second annotation or joint adjudication.",
+    "This is the older superseded traceable batch;10 normalized texts overlap the original150, which was partly used for schema development. Exact development IDs were not supplied.",
+    "Parser freeze timing and untouched-batch eligibility are not confirmed.",
+    "Latest parser is scored as a source snapshot only; existing experiment parser is unchanged."
+  ]
+}

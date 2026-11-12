@@ -65,6 +65,7 @@ def build(evidence, output):
     run_records=read(evidence/'run_records.json') or {}
     gate=read(evidence/'go_nogo.json') or {}
     annotation=read(evidence/'annotation_score.json')
+    single_review=read(evidence/'isaac_primary_reference_score.json')
     batch_protocol=read(evidence/'annotation_batch_protocol.json')
     batch_freeze=read(evidence/'annotation_freeze_record.json')
     teammate_parser=read(evidence/'teammate_parser_update.json')
@@ -136,7 +137,10 @@ def build(evidence, output):
                                 ('check_b','(b) Intent diversity','At least 15% of clips have 2+ intents'),
                                 ('check_c','(c) Held-out parser','At least 85% accuracy in each field')]:
         result=gate.get(key)
-        checks.append([label,threshold,'Pending' if result is None else json.dumps(result,sort_keys=True)])
+        measured='Pending' if result is None else json.dumps(result,sort_keys=True)
+        if key=='check_c' and single_review:
+            measured='86.0% long /94.7% lat; single-reference, provisional'
+        checks.append([label,threshold,measured])
     for model,name in [('nvidia/Alpamayo-R1-10B','Alpamayo 1'),('nvidia/Alpamayo-1.5-10B','Alpamayo 1.5')]:
         agreement,stop=baselines.get(model,(None,None))
         checks.append([name,'Baseline field agreement / STOP-text, non-STOP-motion proxy',fmt(agreement)+' / '+fmt(stop)])
@@ -154,7 +158,6 @@ def build(evidence, output):
         agreement=calibration.get('turn_only_joint_agreement')
         label='Pending' if agreement is None else f'{agreement*100:.2f}%'
         para(f"Real-future export: {calibration['clips']} clips. Instructor TURN-only split comparison: {label} joint agreement. Owen completed one 30-example review; Adeniyi supplied a second reading with disclosed AI assistance and prior exposure to four Owen rows. Owen now reports all25 disputed/uncertain field judgments reconciled under the original0.5m rules. The original review-independence limits remain; this split consistency rate is not extractor accuracy.")
-    para('Limitations: a final go/no-go decision requires complete experiments and independent human validation.')
     story.append(PageBreak())
     para('Student A: Zach, sampling and diversity','Heading1')
     para('Source: scripts/run_week4_sweep.py and sampling/sample.py, PR11. Run sidecars and failed attempts are preserved in submission/week4/evidence.')
@@ -329,9 +332,9 @@ def build(evidence, output):
     para('Student C: Isaac, parser validation','Heading1')
     para('Source: parsing/intent.py, parsing/annotation_guidelines.md and scripts/score_annotations.py, PR11. Expected parser and guideline hashes are recorded in configs/parser_v3_candidate.json.')
     para('Parser v3 uses UNSPECIFIED for omitted dimensions, explicit KEEP and separate NUDGE classes. Agreement excludes UNSPECIFIED/UNKNOWN text fields, awards the required partial credit, and is neutral at 0.5 when neither field is specified.')
-    if teammate_parser:
+    if teammate_parser and not single_review:
         para('Isaac confirms that about 20% of the original 150 texts were used for schema development. All original texts and the prior traceable batch are therefore excluded from the replacement. The annotation candidate is parsing.intent_v3:parse_intent, snapshotted from main before batch selection. Existing selection/diversity results still use frozen parsing.intent:parse_intent. No candidate adoption or held-out scoring has occurred.')
-    if batch_protocol:
+    if batch_protocol and not single_review:
         para('A traceable 150-text batch is ready: 75 texts per model, from the closed K16/T0.8 attempts. All selected texts match raw dev clip/sample IDs, with no normalized duplicates or overlap with 339 known prior/development texts. Both independent reviewer sheets are blank; team freeze confirmation and human labels remain pending.')
         para('Language screening strata: '+json.dumps(batch_protocol['strata'],sort_keys=True)+'. Every five-text/model language target is met. These strata guide sampling and are not human intent labels.')
         para('Batch created: '+batch_freeze.get('frozen_utc',batch_freeze.get('created_utc'))+'. Give Isaac annotator1_packet.zip and Rohit annotator2_packet.zip from submission/week4/annotation/traceable_150_clean after confirming the parser and guidelines freeze. Compute kappa before adjudication; score the parser afterward. Keep coordinator provenance out of the blind packets.')
@@ -347,6 +350,21 @@ def build(evidence, output):
                   [[label,*[matrix[label][x] for x in labels]] for label in labels],[130]+[370/len(labels)]*len(labels))
             para('Columns: '+', '.join(f'{abbreviations[x]}={x}' for x in labels))
             para('Common errors: '+json.dumps(annotation['parser_accuracy'][field]['common_error_pairs']))
+    elif single_review:
+        para('Primary reference: Isaac’s 150 annotations', 'Heading2')
+        para('The user selected Isaac Rostron’s uploaded 150-row sheet as the primary working reference. Source: parsing/v3_annotation1.csv and parsing/intent_v3.py at main df8837ef4e94857871b3bb38b813343bb366cb66. Original files are preserved in submission/week4/annotation/isaac_primary_reference/source. Only the annotation-date format was normalized in the working copy.')
+        table([['Field','Matches /150','Reference accuracy','Numerical 85% target'],['Longitudinal',single_review['results']['long']['correct'],'86.0%','Above target'],['Lateral',single_review['results']['lat']['correct'],'94.7%','Above target']],[150,110,110,130])
+        para('These numbers reproduce Isaac’s saved prediction comparison and a direct run of the same latest parser snapshot against his annotations. Rohit’s completed sheet is secondary: it labels a different 150 texts with zero normalized text overlap, so identical R001-R150 IDs cannot support rowwise agreement, Cohen kappa or joint adjudication.')
+        para('Validation status: one annotator supplies the reference. This is the earlier superseded traceable batch; 10 normalized texts overlap the original 150 exclusion set, which had partial schema-development use with exact development IDs unavailable. Parser freeze timing and untouched-batch eligibility remain unconfirmed. Both percentages exceed 85% numerically, but the formal held-out requirement is not established. Existing selection/diversity results retain their original frozen parser; the newly scored parser was not substituted into experiments.')
+        abbreviations={'STOP':'S','DECELERATE':'D','MAINTAIN':'M','ACCELERATE':'A','UNSPECIFIED':'U','UNKNOWN':'?', 'KEEP':'K','NUDGE_LEFT':'NL','NUDGE_RIGHT':'NR','LANE_CHANGE_LEFT':'LCL','LANE_CHANGE_RIGHT':'LCR','TURN_LEFT':'TL','TURN_RIGHT':'TR'}
+        for field,label in [('long','Longitudinal'),('lat','Lateral')]:
+            para(label+' confusion matrix against Isaac', 'Heading2')
+            item=single_review['results'][field];matrix=item['confusion_matrix'];values=list(matrix)
+            table([['Reference / parser',*[abbreviations[v] for v in values]]]+[[v,*[matrix[v][x] for x in values]] for v in values],[130]+[370/len(values)]*len(values))
+            para('Columns: '+', '.join(abbreviations[v]+'='+v for v in values))
+            pairs=item['common_errors'][:10]
+            table([['Reference label','Parser label','Count']]+[[r['reference'],r['parser'],r['count']] for r in pairs],[200,200,100])
+        para('No inter-annotator kappa or adjudicated final labels were generated. No parser changes were made using the scored rows. The clean replacement batch remains available if a compliant fresh validation is required; it is not silently combined with Isaac’s reference.')
     else:para('Two independent human sheets, adjudication, kappa and held-out accuracy are pending. No model-generated labels substitute for those reviews.')
     para('Limitations: batch eligibility, independence and freeze timing need protocol evidence in addition to source hashes.')
     para('Student D: Adeniyi and Owen, extractor','Heading1')

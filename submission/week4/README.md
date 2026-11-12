@@ -1,3 +1,11 @@
+## Primary Isaac annotation reference selected November11
+
+The user selected Isaac's uploaded150-row batch as the primary working reference. Source maindf8837ef4e94857871b3bb38b813343bb366cb66. His latest parser reproduces129/150 longitudinal (86.0%) and142/150 lateral (94.7%). These single-reference scores are now on page1 and in Student C with confusion matrices and common errors. Source files and date-normalized annotations are preserved in annotation/isaac_primary_reference. Existing experiment parser and trajectory results are unchanged.
+
+The percentages exceed85% numerically, but formal held-out validation is not established: one annotator provides the reference; the source batch is the older superseded traceable150 and10 normalized texts overlap the original150 exclusion set with partial schema-development use; freeze timing and untouched eligibility remain unconfirmed. No Cohen kappa or adjudication is claimed. Rohit's completed review concerns a different150-text batch with zero text overlap and is secondary, not paired by R001-R150 IDs. The clean replacement remains available.
+
+Earlier dated updates below preserve the project history. The primary-reference status above takes precedence for annotations.
+
 ## Final co-owner reconciliation update November 11
 
 Current report:34 pages;175 workflow tests pass. All34 final pages were rendered and checked. Older counts/status sections below are historical.

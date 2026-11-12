@@ -1,3 +1,11 @@
+## Primary Isaac annotation reference selected November11
+
+The user selected Isaac's uploaded150-row batch as the primary working reference. Source maindf8837ef4e94857871b3bb38b813343bb366cb66. His latest parser reproduces129/150 longitudinal (86.0%) and142/150 lateral (94.7%). These single-reference scores are now on page1 and in Student C with confusion matrices and common errors. Source files and date-normalized annotations are preserved in annotation/isaac_primary_reference. Existing experiment parser and trajectory results are unchanged.
+
+The percentages exceed85% numerically, but formal held-out validation is not established: one annotator provides the reference; the source batch is the older superseded traceable150 and10 normalized texts overlap the original150 exclusion set with partial schema-development use; freeze timing and untouched eligibility remain unconfirmed. No Cohen kappa or adjudication is claimed. Rohit's completed review concerns a different150-text batch with zero text overlap and is secondary, not paired by R001-R150 IDs. The clean replacement remains available.
+
+Earlier dated updates below preserve the project history. The primary-reference status above takes precedence for annotations.
+
 ## Final co-owner reconciliation update November 11
 
 Owen's addendum and B-Week-4 commit9ae6d8bc8528f5873988249f2f0575b30881a5a7 report that Owen and Adeniyi retained all14 original settings, with both names and November11 in the finalized CSV. Canonical nudge range is restored to0.5-2.0m, heading below15 degrees. The earlier1.0m user-directed revision is archived as a comparison under student-d/threshold-revision/comparison_1m. It is not the co-owners' finalized version.

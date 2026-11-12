@@ -1,5 +1,5 @@
 {
-  "status": "coowner_final0.5m_reconciliation_integrated_draft",
+  "status": "isaac_primary_reference_integrated_draft",
   "checked_date": "2026-11-11",
   "source_pr": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11",
   "files": [
@@ -45,13 +45,13 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 23547908,
-      "sha256": "9b54745f9780ee3991233915893d69e9f1d4c594dd2d086c1a8a8a7eec181da2"
+      "bytes": 23552902,
+      "sha256": "fa37ca92abfe629931e7e95fc553e62992bbcfff1240bf2920839727b7cbfd2d"
     },
     {
       "path": "README.md",
-      "bytes": 23828,
-      "sha256": "676e12cd886fc1c957617d22a5c3ec5c2dcca9012ac1c31de7479c954dc3a60f"
+      "bytes": 25061,
+      "sha256": "5b050f734cc9ccce9b7e885577185bd05f93fec09c13a7aab87e8d5225b83063"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -67,6 +67,76 @@
       "path": "annotation/frozen_guidelines.md",
       "bytes": 4585,
       "sha256": "7c50f3b2d5a95f1d637f95e579bf19a66cd4d4223e157c0269ab020fa1dc1030"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/IMPORT_MANIFEST.json",
+      "bytes": 1831,
+      "sha256": "ce793fdbc12ed5005a4385505ec9bdf52d487b62104ee0ebf9a7a87eabd68463"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/Isaac_Latest_Comparison_Summary.json",
+      "bytes": 14706,
+      "sha256": "ad17cd3c74f0cdf5446c2ca4624ce5fcfad1302f6bac18cfa3e48f6a416cc362"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/Latest_Parser_vs_Isaac.csv",
+      "bytes": 20251,
+      "sha256": "901369c9fd7cc1e3b65e8975c51ee328a21580a5638e6797292e7f41d33d7b6a"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/README.txt",
+      "bytes": 984,
+      "sha256": "b316e4550cf2c1df1450ba2b5f6ff7472c7075ead03ce97d25afce5b045be03c"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/reference_annotations.csv",
+      "bytes": 22702,
+      "sha256": "b8b87cdb10c8b539368f85d88fad037b48e129d2d015b1ab3fdcaa99ddb160e1"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/reference_score.json",
+      "bytes": 7670,
+      "sha256": "0fe5b1601ca4a569c8f1888680578cb181704ec2c13a4fb48f4ab668c35c0a90"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/__pycache__/intent_v3.cpython-312.pyc",
+      "bytes": 9361,
+      "sha256": "3e09189c21b56b6551f2084975fa124332da6d40e40bfbd134d2e48343af097b"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/annotation_guidelines.md",
+      "bytes": 3988,
+      "sha256": "02ba0dd1a6f339676142b5c58d06dd3609f25ee731c5d97436624842659b08cb"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/annotations_150_proposed.csv",
+      "bytes": 28329,
+      "sha256": "d296fb34d0994ab7c612465e6f9063f722e8e0f83a717efcc4a56d4884350f64"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/blind_annotation_150.csv",
+      "bytes": 15586,
+      "sha256": "82c121fb222227b3b67fa59cacc795df6ce9baa4291f441b0ef994dda6337585"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/compare_parser.py",
+      "bytes": 2114,
+      "sha256": "f1e1f6be0d8663382c6690bbc00ad00bca4d91d777c5e9138bf6a2db586f365d"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/intent_v3.py",
+      "bytes": 8190,
+      "sha256": "2efba6b713290ed6e89eaf463bdd5a184593bec405cddb32a0e41d15727c0a01"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/parser_v3_check_c.txt",
+      "bytes": 5409,
+      "sha256": "4300c557d67878c5d13c3a76e94189da5f7319c312f08f7ae8e4494d7a908cc4"
+    },
+    {
+      "path": "annotation/isaac_primary_reference/source/v3_annotation1.csv",
+      "bytes": 22554,
+      "sha256": "b7dc3c3829017289fe88874cb2bb8cecd2bf08ee91f0c344b02132ea6b44726c"
     },
     {
       "path": "annotation/original_batch_status.json",
@@ -152,6 +222,11 @@
       "path": "annotation/traceable_150_clean/README.txt",
       "bytes": 823,
       "sha256": "ebd3a42e30802e9c073b54baf777f6d69041df3108a89663421cbd2294293270"
+    },
+    {
+      "path": "annotation/traceable_150_clean/__pycache__/parser_candidate_snapshot.py.cpython-312.pyc",
+      "bytes": 9411,
+      "sha256": "327b8c112f778c6a2ce4ee65586f74c32e6ecdcb5c03f601ccd4e7daee4ebc8e"
     },
     {
       "path": "annotation/traceable_150_clean/adjudicated_template.csv",
@@ -267,6 +342,16 @@
       "path": "archive/before_Owen_selection_model1_k16_t06.json",
       "bytes": 4017558,
       "sha256": "1abc23de367a36312b3c2795d95b483ee3fa630c81e1fbbd4419aa996f43c0d0"
+    },
+    {
+      "path": "archive/before_isaac_primary/MANIFEST.json",
+      "bytes": 61108,
+      "sha256": "3b68e7e379b64c591fce5d1229a017637aef5f50fffe68c716601aa46d271c3d"
+    },
+    {
+      "path": "archive/before_isaac_primary/Project5_Week4_Report.pdf",
+      "bytes": 23547908,
+      "sha256": "9b54745f9780ee3991233915893d69e9f1d4c594dd2d086c1a8a8a7eec181da2"
     },
     {
       "path": "evaluation/final_cpu/annotation_batch.log",
@@ -827,6 +912,11 @@
       "path": "report-inputs/input-probe/model_boundary_grid.png",
       "bytes": 980541,
       "sha256": "132b47e4e7a0a20c37f69aa85b220331119a9d2bc47f516e84d068d52261162b"
+    },
+    {
+      "path": "report-inputs/isaac_primary_reference_score.json",
+      "bytes": 7670,
+      "sha256": "0fe5b1601ca4a569c8f1888680578cb181704ec2c13a4fb48f4ab668c35c0a90"
     },
     {
       "path": "report-inputs/model15_closed_attempts_summary.json",
@@ -1582,6 +1672,11 @@
       "path": "validation/coowner_finalization.json",
       "bytes": 740,
       "sha256": "db2efa9b7290c91f807ec13d6a847c4cb681dab568a4b531fbe10634bc8af1c5"
+    },
+    {
+      "path": "validation/isaac_primary_reference.json",
+      "bytes": 326,
+      "sha256": "6d9bae5ab5dcfef3f9c39a92cb9ac517a06a9036b1f56d52f759d6ba6917dc0b"
     },
     {
       "path": "validation/new-main-parser-tests.log",
