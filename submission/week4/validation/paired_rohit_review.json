@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "workflow_tests": 187,
+  "pdf_pages": 40,
+  "rendered_and_checked_pages": 40,
+  "paired_texts_exactly_aligned": 150,
+  "valid_rohit_labels": 300,
+  "names_present": 150,
+  "dates_present": 150,
+  "source_workbook_preserved": true,
+  "longitudinal_matches": 141,
+  "lateral_matches": 149,
+  "longitudinal_kappa": 0.9143183549124143,
+  "lateral_kappa": 0.9908380161250916,
+  "disagreeing_texts": 10,
+  "isaac_parser_accuracy_retained": [
+    0.86,
+    0.9466666666666667
+  ],
+  "adjudication_performed": false,
+  "formal_held_out_check_c_established": false,
+  "new_gpu_runs": 0
+}

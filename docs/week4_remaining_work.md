@@ -1,3 +1,11 @@
+Latest paired annotation review, November11
+
+Rohit returned the completed matching150-text workbook. All IDs/texts match Isaac exactly; both fields,names and dates are populated on all150 rows. Before reconciliation: longitudinal141/150 agreement (94.0%), Cohen kappa0.9143183549; lateral149/150 agreement (99.3333%), kappa0.9908380161. There are9 longitudinal and1 lateral differences on10 texts. UNSPECIFIED/UNKNOWN are included and no partial credit is used in nominal kappa.
+
+Both original reviews are preserved. Isaac's labels and parser accuracy86.0%/94.7% remain the primary reference per the user. The10 differences include STOP/DECELERATE and KEEP/LANE_CHANGE, and are preserved in annotation/isaac_rohit_comparison/disagreements.csv. No joint adjudication is claimed. Earlier batch overlap and unconfirmed freeze timing still prevent a clean held-out check(c). No parser rules changed and no GPU run was added.
+
+The matching second review and kappa calculation are complete. Remaining annotation issues are held-out eligibility/freeze evidence and any instructor-required joint reconciliation. Pedram's guidance/full-dev1.5 checks, collision validity and teammate report approval remain pending. Earlier status notes below are historical.
+
 November11 fresh fog repeat completed
 
 Fog is assigned to Rohit with Zach helping. Rohit ran the same fixed20 dev clips under clean and severity2 fog, with Alpamayo1.5, K8, T0.8, top-p0.98, base seed43 in both arms, and unchanged model/dataset revisions. This was one predeclared inference attempt with automatic recovery disabled. All20 clean and20 fog clips passed,160 samples per arm, zero native failures and zero recovery calls.

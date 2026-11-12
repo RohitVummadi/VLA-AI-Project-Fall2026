@@ -1,0 +1,163 @@
+{
+  "rows": 150,
+  "annotators": [
+    "Isaac_Rostron",
+    "Rohit"
+  ],
+  "input_sha256": {
+    "batch": "b8b87cdb10c8b539368f85d88fad037b48e129d2d015b1ab3fdcaa99ddb160e1",
+    "annotator_a": "b8b87cdb10c8b539368f85d88fad037b48e129d2d015b1ab3fdcaa99ddb160e1",
+    "annotator_b": "205208b29f0aef3ba5c7d8da9aa0d02061b36e2c3338da4af33244a8e3894f20"
+  },
+  "method": "Unweighted nominal Cohen kappa; UNSPECIFIED and UNKNOWN included",
+  "inter_annotator": {
+    "long": {
+      "observed_agreement": 0.94,
+      "chance_agreement": 0.29973333333333335,
+      "kappa": 0.9143183549124142,
+      "note": null,
+      "agreed": 141,
+      "total": 150,
+      "disagreement_ids": [
+        "R010",
+        "R020",
+        "R027",
+        "R055",
+        "R077",
+        "R089",
+        "R093",
+        "R122",
+        "R147"
+      ],
+      "annotator_a_counts": {
+        "STOP": 18,
+        "DECELERATE": 39,
+        "UNSPECIFIED": 67,
+        "ACCELERATE": 5,
+        "MAINTAIN": 21
+      },
+      "annotator_b_counts": {
+        "STOP": 16,
+        "DECELERATE": 37,
+        "UNSPECIFIED": 67,
+        "ACCELERATE": 4,
+        "MAINTAIN": 24,
+        "UNKNOWN": 2
+      }
+    },
+    "lat": {
+      "observed_agreement": 0.9933333333333333,
+      "chance_agreement": 0.2723555555555556,
+      "kappa": 0.9908380161250916,
+      "note": null,
+      "agreed": 149,
+      "total": 150,
+      "disagreement_ids": [
+        "R104"
+      ],
+      "annotator_a_counts": {
+        "UNSPECIFIED": 67,
+        "LANE_CHANGE_RIGHT": 6,
+        "LANE_CHANGE_LEFT": 6,
+        "NUDGE_LEFT": 24,
+        "KEEP": 30,
+        "TURN_LEFT": 1,
+        "NUDGE_RIGHT": 7,
+        "UNKNOWN": 1,
+        "TURN_RIGHT": 8
+      },
+      "annotator_b_counts": {
+        "UNSPECIFIED": 67,
+        "LANE_CHANGE_RIGHT": 6,
+        "LANE_CHANGE_LEFT": 7,
+        "NUDGE_LEFT": 24,
+        "KEEP": 29,
+        "TURN_LEFT": 1,
+        "NUDGE_RIGHT": 7,
+        "UNKNOWN": 1,
+        "TURN_RIGHT": 8
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "id": "R010",
+      "reasoning_text": "Maintain a reduced speed due to the lead vehicle ahead",
+      "field": "long",
+      "annotator_a_label": "DECELERATE",
+      "annotator_b_label": "MAINTAIN"
+    },
+    {
+      "id": "R020",
+      "reasoning_text": "Keep distance to the cut-in vehicle since it merges into our lane ahead",
+      "field": "long",
+      "annotator_a_label": "DECELERATE",
+      "annotator_b_label": "MAINTAIN"
+    },
+    {
+      "id": "R027",
+      "reasoning_text": "Nudge left due to the vehicle encroaching from the right",
+      "field": "long",
+      "annotator_a_label": "DECELERATE",
+      "annotator_b_label": "UNSPECIFIED"
+    },
+    {
+      "id": "R055",
+      "reasoning_text": "Adjust speed and keep safe distance due to the vehicle ahead",
+      "field": "long",
+      "annotator_a_label": "DECELERATE",
+      "annotator_b_label": "UNKNOWN"
+    },
+    {
+      "id": "R077",
+      "reasoning_text": "Keep distance to the lead vehicle as it accelerates through the green intersection.",
+      "field": "long",
+      "annotator_a_label": "ACCELERATE",
+      "annotator_b_label": "MAINTAIN"
+    },
+    {
+      "id": "R089",
+      "reasoning_text": "Change lanes to the right to remain in the through lane and avoid the left-turn-only/construction-constrained left side while proceeding through the green intersection.",
+      "field": "long",
+      "annotator_a_label": "UNSPECIFIED",
+      "annotator_b_label": "MAINTAIN"
+    },
+    {
+      "id": "R093",
+      "reasoning_text": "Slow down to maintain a safe distance to the lead vehicle since it is stopped ahead",
+      "field": "long",
+      "annotator_a_label": "STOP",
+      "annotator_b_label": "DECELERATE"
+    },
+    {
+      "id": "R122",
+      "reasoning_text": "Adapt speed to maintain a safe distance from the lead vehicle since it is stopped ahead",
+      "field": "long",
+      "annotator_a_label": "STOP",
+      "annotator_b_label": "DECELERATE"
+    },
+    {
+      "id": "R147",
+      "reasoning_text": "Adjust speed and keep safe distance due to the lead vehicle ahead",
+      "field": "long",
+      "annotator_a_label": "MAINTAIN",
+      "annotator_b_label": "UNKNOWN"
+    },
+    {
+      "id": "R104",
+      "reasoning_text": "Change to the left lane after clearing the intersection to bypass parked vehicles blocking the right curb lane, proceeding only after the crossing vehicles clear under a green signal and then accelerating once the merge is completed.",
+      "field": "lat",
+      "annotator_a_label": "KEEP",
+      "annotator_b_label": "LANE_CHANGE_LEFT"
+    }
+  ],
+  "adjudication_performed": false,
+  "disagreeing_texts": 10,
+  "source_workbook_sha256": "a7e440d50956b9b809d0e681f76286ded922070b98fbde3f6a1515359411323f",
+  "annotation_date": "2026-11-11",
+  "source_date_normalization": "Excel ISO date values normalized to YYYY-MM-DD; no date inferred",
+  "reference_policy": "Retain Isaac labels and86.0%/94.7% parser accuracy as primary reference on user instruction; not jointly adjudicated",
+  "formal_held_out_check_c_established": false,
+  "known_prior_batch_overlap": 10,
+  "parser_freeze_timing_confirmed": false
+}

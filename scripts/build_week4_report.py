@@ -66,6 +66,7 @@ def build(evidence, output):
     gate=read(evidence/'go_nogo.json') or {}
     annotation=read(evidence/'annotation_score.json')
     single_review=read(evidence/'isaac_primary_reference_score.json')
+    paired_review=read(evidence/'isaac_rohit_interannotator.json')
     saved_diagnostics=read(evidence/'saved_output_diagnostics.json')
     fog_repeat=read(evidence/'fog_repeat_status.json')
     fog_repeat_summary=read(evidence/'fog_repeat_summary.json')
@@ -145,6 +146,8 @@ def build(evidence, output):
         measured='Pending' if result is None else json.dumps(result,sort_keys=True)
         if key=='check_c' and single_review:
             measured='86.0% long /94.7% lat; single-reference, provisional'
+            if paired_review:
+                measured='86.0% long /94.7% lat; kappa 0.914 /0.991; provisional'
         if saved_diagnostics and key=='check_a' and owen_summaries:
             accepted=next(item for item in owen_summaries if item['configuration']=='model15_t06_k16')
             improvement=next(item['reduction_percent'] for item in accepted['headroom'] if item['k']==16)
@@ -390,8 +393,17 @@ def build(evidence, output):
         para('Primary reference: Isaac’s 150 annotations', 'Heading2')
         para('The user selected Isaac Rostron’s uploaded 150-row sheet as the primary working reference. Source: parsing/v3_annotation1.csv and parsing/intent_v3.py at main df8837ef4e94857871b3bb38b813343bb366cb66. Original files are preserved in submission/week4/annotation/isaac_primary_reference/source. Only the annotation-date format was normalized in the working copy.')
         table([['Field','Matches /150','Reference accuracy','Numerical 85% target'],['Longitudinal',single_review['results']['long']['correct'],'86.0%','Above target'],['Lateral',single_review['results']['lat']['correct'],'94.7%','Above target']],[150,110,110,130])
-        para('These numbers reproduce Isaac’s saved prediction comparison and a direct run of the same latest parser snapshot against his annotations. Rohit’s completed sheet is secondary: it labels a different 150 texts with zero normalized text overlap, so identical R001-R150 IDs cannot support rowwise agreement, Cohen kappa or joint adjudication.')
-        para('Validation status: one annotator supplies the reference. This is the earlier superseded traceable batch; 10 normalized texts overlap the original 150 exclusion set, which had partial schema-development use with exact development IDs unavailable. Parser freeze timing and untouched-batch eligibility remain unconfirmed. Both percentages exceed 85% numerically, but the formal held-out requirement is not established. Historical selection/diversity results retain their original frozen parser. New saved-output diagnostics identify their own parser snapshot.')
+        if paired_review:
+            para('Rohit returned a completed second sheet for the same150 exact IDs and texts on November11. Both original sheets are preserved. The earlier Rohit workbook covered different texts and was not used in this comparison.')
+            rows=[['Field','Exact matches /150','Observed agreement','Cohen kappa']]
+            for field,label in [('long','Longitudinal'),('lat','Lateral')]:
+                item=paired_review['inter_annotator'][field]
+                rows.append([label,item['agreed'],f"{100*item['observed_agreement']:.2f}%",f"{item['kappa']:.4f}"])
+            table(rows,[150,110,130,110])
+            para('Kappa is unweighted and nominal, computed before reconciliation across all schema labels, including UNSPECIFIED and UNKNOWN. Nine longitudinal and one lateral judgments differ, on10 texts. These include STOP versus DECELERATE and KEEP versus LANE_CHANGE; original differences are retained in annotation/isaac_rohit_comparison/disagreements.csv. Per user instruction, Isaac remains the primary reference and his parser accuracy above is unchanged. This reference choice is not joint adjudication.')
+        else:
+            para('These numbers reproduce Isaac’s saved prediction comparison and a direct run of the same latest parser snapshot against his annotations. Rohit’s completed sheet is secondary: it labels a different 150 texts with zero normalized text overlap, so identical R001-R150 IDs cannot support rowwise agreement, Cohen kappa or joint adjudication.')
+        para('Validation status: '+('Two matching reviewer sheets are complete; Isaac remains the selected reference. ' if paired_review else 'One annotator supplies the reference. ')+'This is the earlier superseded traceable batch; 10 normalized texts overlap the original 150 exclusion set, which had partial schema-development use with exact development IDs unavailable. Parser freeze timing and untouched-batch eligibility remain unconfirmed. Both percentages exceed 85% numerically, but the formal held-out requirement is not established. Historical selection/diversity results retain their original frozen parser. New saved-output diagnostics identify their own parser snapshot.')
         abbreviations={'STOP':'S','DECELERATE':'D','MAINTAIN':'M','ACCELERATE':'A','UNSPECIFIED':'U','UNKNOWN':'?', 'KEEP':'K','NUDGE_LEFT':'NL','NUDGE_RIGHT':'NR','LANE_CHANGE_LEFT':'LCL','LANE_CHANGE_RIGHT':'LCR','TURN_LEFT':'TL','TURN_RIGHT':'TR'}
         for field,label in [('long','Longitudinal'),('lat','Lateral')]:
             para(label+' confusion matrix against Isaac', 'Heading2')
@@ -400,7 +412,7 @@ def build(evidence, output):
             para('Columns: '+', '.join(abbreviations[v]+'='+v for v in values))
             pairs=item['common_errors'][:10]
             table([['Reference label','Parser label','Count']]+[[r['reference'],r['parser'],r['count']] for r in pairs],[200,200,100])
-        para('No inter-annotator kappa or adjudicated final labels were generated. No parser changes were made using the scored rows. The clean replacement batch remains available if a compliant fresh validation is required; it is not silently combined with Isaac’s reference.')
+        para(('Inter-annotator kappa is recorded above; no jointly adjudicated final labels were generated. ' if paired_review else 'No inter-annotator kappa or adjudicated final labels were generated. ')+'No parser changes were made using the scored rows. The clean replacement batch remains available if a compliant fresh validation is required; it is not silently combined with Isaac’s reference.')
     else:para('Two independent human sheets, adjudication, kappa and held-out accuracy are pending. No model-generated labels substitute for those reviews.')
     para('Limitations: batch eligibility, independence and freeze timing need protocol evidence in addition to source hashes.')
     para('Student D: Adeniyi and Owen, extractor','Heading1')
@@ -574,7 +586,7 @@ def build(evidence, output):
         para(key+': '+' '.join(body.split()))
     sources[str(references)]=hashlib.sha256(references.read_bytes()).hexdigest()
     para('Blockers and remaining work','Heading1')
-    para('Resolve failed and recovered configurations with the instructor before planning any rerun. No additional GPU allocation is planned. Obtain independent text labels and trajectory reviews, verify collision sanity, retain the frozen failure definition and resolve temperature selection, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
+    para('Resolve failed configurations with the instructor. Confirm held-out eligibility and parser freeze for the completed paired review, record any required joint reconciliation, verify collision validity, and obtain teammate report approval. No additional GPU allocation is planned. The frozen failure definition and historical experiment revisions remain preserved.' if paired_review else 'Resolve failed and recovered configurations with the instructor before planning any rerun. No additional GPU allocation is planned. Obtain independent text labels and trajectory reviews, verify collision sanity, retain the frozen failure definition and resolve temperature selection, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
     para('Baseline watch, November 11: '+baseline_recheck['drivever']+' '+baseline_recheck['pinocchio']+' Neither baseline was installed or evaluated.') if baseline_recheck else para('Baseline watch: DriveVer author paper checked November 7; no runnable release link located there. Pinocchio author page remained inaccessible through the reader, so current availability is unresolved.')
     para('Schedule and access questions: the email deadline is November 11,2026, while its prototype target says November 12. Treat November 11 as the report deadline and request clarification. Keep the repository private; instructor collaborator access and other teammates GPU allocations still need confirmation.')
     para('Plan for next week','Heading1')

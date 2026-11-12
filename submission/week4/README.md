@@ -1,3 +1,13 @@
+Current report:40 pages;187 passing workflow tests; all40 PDF pages rendered and inspected. Matching second review and Cohen kappa are complete.
+
+Latest paired annotation review, November11
+
+Rohit returned the completed matching150-text workbook. All IDs/texts match Isaac exactly; both fields,names and dates are populated on all150 rows. Before reconciliation: longitudinal141/150 agreement (94.0%), Cohen kappa0.9143183549; lateral149/150 agreement (99.3333%), kappa0.9908380161. There are9 longitudinal and1 lateral differences on10 texts. UNSPECIFIED/UNKNOWN are included and no partial credit is used in nominal kappa.
+
+Both original reviews are preserved. Isaac's labels and parser accuracy86.0%/94.7% remain the primary reference per the user. The10 differences include STOP/DECELERATE and KEEP/LANE_CHANGE, and are preserved in annotation/isaac_rohit_comparison/disagreements.csv. No joint adjudication is claimed. Earlier batch overlap and unconfirmed freeze timing still prevent a clean held-out check(c). No parser rules changed and no GPU run was added.
+
+The matching second review and kappa calculation are complete. Remaining annotation issues are held-out eligibility/freeze evidence and any instructor-required joint reconciliation. Pedram's guidance/full-dev1.5 checks, collision validity and teammate report approval remain pending. Earlier status notes below are historical.
+
 Current combined report:40 pages. All185 workflow tests pass; all40 final PDF pages rendered and inspected. Full20-clip fog comparison is complete.
 
 November11 fresh fog repeat completed
