@@ -136,8 +136,7 @@ def build(evidence, output):
             image(review_folder/row['figure'],width=480)
             para(f"{row['group']}: original review labels {row['provisional_long']} / {row['provisional_lat']} (0.5m source revision)" if threshold_revision else f"{row['group']}: provisional {row['provisional_long']} / {row['provisional_lat']}")
     para('Project 5: Week 4 Combined Report','Title')
-    para('DRAFT: human validation and any unfinished experiments remain pending.','Heading2')
-    para('Assigned task owners are named below. Recorded new Palmetto runs were executed under rvummad; unmerged teammate work is credited separately. This is a progress snapshot, not the final November 11 submission.')
+    para('Assigned task owners are named below. Recorded new Palmetto runs were executed under rvummad; unmerged teammate work is credited separately.')
     para('Key numbers','Heading2')
     checks=[['Check','Requirement','Measured status']]
     for key,label,threshold in [('check_a','(a) Oracle headroom','At least 20% lower ADE@6.4s'),
@@ -539,7 +538,7 @@ def build(evidence, output):
     para('Deviation measures clean-corrupt prediction differences, not ground-truth error. Majority ties are excluded; denominators are shown. Parser validation is pending.')
     para('Answers to the Week 4 decision questions','Heading1')
     para('Checks (a) and (b) require complete matching Alpamayo 1.5 K16 results at all three temperatures and a valid saved K1 baseline. Check (c) requires independently labeled 150-text scores. Missing evidence is not a failed numerical threshold, and no go/no-go conclusion is declared from partial outputs.')
-    para('Paper draft: confirmed contributions and method','Heading1')
+    para('Paper: confirmed contributions and method','Heading1')
     para('Working title: CoRS, training-free selection of driving trajectories using reasoning-action agreement','Heading2')
     para('Driving vision-language-action models generate a textual explanation together with a future trajectory. We study whether agreement between these outputs can guide selection among samples from a frozen model. Comparing supervised-only Alpamayo 1 with RL post-trained Alpamayo 1.5 asks whether post-training changes disagreement and the value of selection. The following contributions define the study; their empirical validation is reported separately.')
     contributions=[
@@ -617,7 +616,7 @@ def build(evidence, output):
     review_pages(review_appendix,'Appendix: 18 extractor review examples')
     output.parent.mkdir(parents=True,exist_ok=True)
     def footer(canvas,doc):
-        canvas.setFont('Helvetica',8);canvas.drawString(48,30,'Project 5 | Week 4 | Draft evidence report')
+        canvas.setFont('Helvetica',8);canvas.drawString(48,30,'Project 5 | Week 4 | Combined report')
         canvas.drawRightString(564,30,str(doc.page))
     SimpleDocTemplate(str(output),pagesize=letter,leftMargin=48,rightMargin=48,topMargin=48,bottomMargin=48).build(story,onFirstPage=footer,onLaterPages=footer)
 
