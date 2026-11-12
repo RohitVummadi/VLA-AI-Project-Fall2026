@@ -24,6 +24,8 @@ class IsaacPrimaryReferenceTests(unittest.TestCase):
     def test_preserved_import_hashes_match(self):
         manifest=json.loads((ROOT/'IMPORT_MANIFEST.json').read_text())
         for name,record in manifest.items():
+            self.assertNotIn('__pycache__',Path(name).parts)
+            self.assertNotEqual(Path(name).suffix,'.pyc')
             data=(ROOT/name).read_bytes()
             self.assertEqual(len(data),record['bytes'])
             self.assertEqual(hashlib.sha256(data).hexdigest(),record['sha256'])

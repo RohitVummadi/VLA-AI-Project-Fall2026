@@ -1,0 +1,78 @@
+{
+  "job_id": "20181036",
+  "status": "COMPLETE_UNTOUCHED_20_FRESH_REPEAT",
+  "conditions": {
+    "clean": {
+      "status": "complete",
+      "successful_clips": 20,
+      "failures": 0,
+      "samples": 160,
+      "k8_retry_calls": 0
+    },
+    "fog": {
+      "status": "complete",
+      "successful_clips": 20,
+      "failures": 0,
+      "samples": 160,
+      "k8_retry_calls": 0
+    }
+  },
+  "gpu_seconds": 509,
+  "startup_failure_gpu_seconds": 191,
+  "startup_failure_job": "20180427",
+  "total_week4_gpu_seconds": 31876,
+  "source_files": {
+    "allocation.txt": {
+      "bytes": 1636,
+      "sha256": "878b0454f3d61e4aabca7fe8c8c44bab3e2256871985309c59e345f0763b4036"
+    },
+    "clean.errors.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean.jsonl": {
+      "bytes": 1844720,
+      "sha256": "52420b819eea6c14c89e6faa1a2bf26dcd6d83a76e1b06f6e0a7b3e362a1d31e"
+    },
+    "clean.malformed.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean.metrics.jsonl": {
+      "bytes": 11636,
+      "sha256": "d496ec77de97d7ccd700644531604f2c0dc75563b456f51371bb10451a3f9d06"
+    },
+    "clean.run.json": {
+      "bytes": 2920,
+      "sha256": "b1a90b7432ab23038e0da77b6ea491ae5eec03c95aaed44a23451bf367b0b6a5"
+    },
+    "fog.errors.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fog.jsonl": {
+      "bytes": 1882688,
+      "sha256": "df4b5442f3093076465edecfd167492d64c1968dc99684adaa2a97cddaecc010"
+    },
+    "fog.malformed.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fog.metrics.jsonl": {
+      "bytes": 14406,
+      "sha256": "10ed32a4effccf97979a869169a1dde4e22957773c8a434dacd2f493ac663a28"
+    },
+    "fog.run.json": {
+      "bytes": 3022,
+      "sha256": "cb413b6085ef5ff5c8c085d09eeedb30269ff37527aa30772ee503490877f3e4"
+    },
+    "job-exit.txt": {
+      "bytes": 12,
+      "sha256": "bde294368bfed77c2cddf8cec271d398aee9cdbab3b26e1059281bd33adb0120"
+    },
+    "protocol.json": {
+      "bytes": 1285,
+      "sha256": "3063e54716e8db4ce1fa8bc06f10f7b39674064848cd9bd27e1cb9ee0866ae19"
+    }
+  }
+}

@@ -1,3 +1,17 @@
+November11 fresh fog repeat completed
+
+Fog is assigned to Rohit with Zach helping. Rohit ran the same fixed20 dev clips under clean and severity2 fog, with Alpamayo1.5, K8, T0.8, top-p0.98, base seed43 in both arms, and unchanged model/dataset revisions. This was one predeclared inference attempt with automatic recovery disabled. All20 clean and20 fog clips passed,160 samples per arm, zero native failures and zero recovery calls.
+
+Fresh fog result: mean prediction deviation1.116802903m;3/19 comparable majority-intent changes (15.79%), one tied clip. The same preserved Isaac parser is used. This is a separately versioned seed43 repeat; no old sample was replaced. The seed42 18-clip result remains archived. The full20-clip fog task is now measured. Parser validation remains provisional.
+
+The first launch,20180427, failed only during dataset initialization because offline mode blocked a required metadata request; it produced zero samples and used191 GPU-seconds. The corrected launch20181036 completed, using509 GPU-seconds. New total700 GPU-seconds; tracked task allocation31876 seconds=8.85444 GPU-hours, within36000 seconds. Other owners' team totals remain unspecified.
+
+Baseline release watch refreshed November11: no author-linked runnable code/checkpoint found in inspected DriveVer paper pages; Pinocchio project page remains inaccessible and release unverified. Neither baseline installed or evaluated.
+
+Rohit's previously returned workbook labels a different150-text batch, with zero normalized text overlap with Isaac's batch. His second-review workbook remains blank. No Cohen kappa or completed paired review is claimed. Isaac's scores remain the primary reference. Pedram's failure-handling reply, full-dev1.5 checks, held-out eligibility, collision validity and teammate approval remain pending.
+
+Earlier updates below preserve historical status.
+
 November11 saved-output update: latest report includes Alpamayo1.5 partial K16 diversity, both-model standalone K1 consistency, and the18-clip untouched fog subset. No GPU runs added. Full-dev checks and full20-clip fog remain incomplete. Current records: submission/week4/report-inputs/saved_output_diagnostics.json and docs/week4_remaining_work.md. Earlier status below is historical.
 
 Week4 publication status, November7,2026

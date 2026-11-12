@@ -1,3 +1,17 @@
+November11 fresh fog repeat completed
+
+Fog is assigned to Rohit with Zach helping. Rohit ran the same fixed20 dev clips under clean and severity2 fog, with Alpamayo1.5, K8, T0.8, top-p0.98, base seed43 in both arms, and unchanged model/dataset revisions. This was one predeclared inference attempt with automatic recovery disabled. All20 clean and20 fog clips passed,160 samples per arm, zero native failures and zero recovery calls.
+
+Fresh fog result: mean prediction deviation1.116802903m;3/19 comparable majority-intent changes (15.79%), one tied clip. The same preserved Isaac parser is used. This is a separately versioned seed43 repeat; no old sample was replaced. The seed42 18-clip result remains archived. The full20-clip fog task is now measured. Parser validation remains provisional.
+
+The first launch,20180427, failed only during dataset initialization because offline mode blocked a required metadata request; it produced zero samples and used191 GPU-seconds. The corrected launch20181036 completed, using509 GPU-seconds. New total700 GPU-seconds; tracked task allocation31876 seconds=8.85444 GPU-hours, within36000 seconds. Other owners' team totals remain unspecified.
+
+Baseline release watch refreshed November11: no author-linked runnable code/checkpoint found in inspected DriveVer paper pages; Pinocchio project page remains inaccessible and release unverified. Neither baseline installed or evaluated.
+
+Rohit's previously returned workbook labels a different150-text batch, with zero normalized text overlap with Isaac's batch. His second-review workbook remains blank. No Cohen kappa or completed paired review is claimed. Isaac's scores remain the primary reference. Pedram's failure-handling reply, full-dev1.5 checks, held-out eligibility, collision validity and teammate approval remain pending.
+
+Earlier updates below preserve historical status.
+
 Latest saved-output update, November 11
 
 Items2/3/4 now have all results supported by saved files. Isaac's preserved parser (SHA256 2efba6b713290ed6e89eaf463bdd5a184593bec405cddb32a0e41d15727c0a01) is used for the new diagnostics. Historical selector/diversity and perturbation results retain their original producing parser.

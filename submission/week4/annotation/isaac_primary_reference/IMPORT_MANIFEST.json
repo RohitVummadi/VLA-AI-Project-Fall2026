@@ -19,10 +19,6 @@
     "bytes": 7670,
     "sha256": "0fe5b1601ca4a569c8f1888680578cb181704ec2c13a4fb48f4ab668c35c0a90"
   },
-  "source/__pycache__/intent_v3.cpython-312.pyc": {
-    "bytes": 9361,
-    "sha256": "3e09189c21b56b6551f2084975fa124332da6d40e40bfbd134d2e48343af097b"
-  },
   "source/annotation_guidelines.md": {
     "bytes": 3988,
     "sha256": "02ba0dd1a6f339676142b5c58d06dd3609f25ee731c5d97436624842659b08cb"

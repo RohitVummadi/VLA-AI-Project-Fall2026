@@ -67,6 +67,9 @@ def build(evidence, output):
     annotation=read(evidence/'annotation_score.json')
     single_review=read(evidence/'isaac_primary_reference_score.json')
     saved_diagnostics=read(evidence/'saved_output_diagnostics.json')
+    fog_repeat=read(evidence/'fog_repeat_status.json')
+    fog_repeat_summary=read(evidence/'fog_repeat_summary.json')
+    baseline_recheck=read(evidence/'baseline_watch_recheck.json')
     if saved_diagnostics:read(evidence/'saved_output_import_receipt.json')
     batch_protocol=read(evidence/'annotation_batch_protocol.json')
     batch_freeze=read(evidence/'annotation_freeze_record.json')
@@ -479,12 +482,13 @@ def build(evidence, output):
     rows=[['Condition','Clips','Mean prediction deviation (m)','Majority-intent change']]
     for name in ('gaussian_noise','darkening','fog'):
         latest=saved_diagnostics.get('perturbations',{}).get(name) if saved_diagnostics else None
+        if name=='fog' and fog_repeat_summary:latest=fog_repeat_summary
         if latest:
-            expected_count=18 if name=='fog' else 20
+            expected_count=18 if name=='fog' and not fog_repeat_summary else 20
             if latest['clips']!=expected_count or latest['requested_clips']!=20:
                 raise ValueError('Unexpected latest perturbation coverage')
             rate=latest['majority_change_rate']
-            rows.append([name,str(latest['clips'])+(' subset' if name=='fog' else ''),fmt(latest['mean_xy_deviation_m']),
+            rows.append([name,str(latest['clips'])+(' subset' if name=='fog' and latest['clips']<20 else ''),fmt(latest['mean_xy_deviation_m']),
                          'n/a (no comparable majorities)' if rate is None else f"{latest['majority_changed_clips']}/{latest['majority_comparable_clips']} ({100*rate:.2f}%); {latest['majority_tied_clips']} tied"])
             continue
         result=read(evidence/(name+'_summary.json'))
@@ -498,12 +502,26 @@ def build(evidence, output):
                      'Pending' if result is None else fmt(result['mean_xy_deviation_m']),
                      'Pending' if result is None else ('n/a (0 comparable)' if result['majority_change_rate'] is None else f"{result['majority_changed_clips']}/{result['majority_comparable_clips']} ({100*result['majority_change_rate']:.2f}%)")])
     table(rows,[120,55,175,150])
-    if saved_diagnostics and 'fog' in saved_diagnostics['perturbations']:
+    if fog_repeat_summary:
+        para('The table uses the same preserved Isaac parser for every condition. Noise and darkening retain the original 20-clip seed42 pairs. Fog now uses all20 fresh seed43 clean/fog pairs from the predeclared repeat. The earlier seed42 18-clip subset remains archived separately; no individual old sample was replaced with a new one.')
+    elif saved_diagnostics and 'fog' in saved_diagnostics['perturbations']:
         fog=saved_diagnostics['perturbations']['fog']
         para('The updated table uses the same latest Isaac parser for all conditions. Noise and darkening retain all 20 clips. Fog is a separate 18-clip untouched subset: both affected clips and all their clean/fog samples are excluded. Excluded IDs: '+', '.join(fog['excluded_clip_ids'])+'. The original 20-clip fog result remains incomplete, and recovered samples remain archived without entering this comparison.')
-        para('Historical noise/darkening comparisons retain their original parser and hashes in the source package. Changed majority denominators reflect the new parser; prediction deviations are unchanged. No new inference was performed.')
+        para('Historical noise/darkening comparisons retain their original parser and hashes in the source package. Changed majority denominators reflect the new parser; these historical prediction deviations are unchanged.')
     elif perturbation_validation.get('conditions',{}).get('fog',{}).get('paired_status')=='EXCLUDED_RECOVERED_SLOTS':
         para('Fog is excluded from the requested paired comparison: two empty-reasoning slots in two clips required two recovery calls. All raw outputs, malformed-slot records and retry metrics are preserved. No smaller experiment or substitute result is reported.')
+    if fog_repeat:
+        para('Fresh clean/fog repeat, seed 43', 'Heading2')
+        para(f"Rohit ran one predeclared repeat on the same 20 dev clips: Alpamayo 1.5, K=8, T=0.8, top-p=0.98, severity 2 fog, base seed 43 in both clean and fog arms. The original outputs are preserved. Automatic K8 slot recovery was disabled; no failed clip or sample was selectively retried. Job {fog_repeat['job_id']} used {fog_repeat['gpu_seconds']/3600:.4f} allocated GPU-hours.")
+        if fog_repeat.get('startup_failure_gpu_seconds'):
+            para(f"An earlier environment-only launch produced zero samples and used {fog_repeat['startup_failure_gpu_seconds']} GPU-seconds. Its offline-mode failure and logs are preserved; this time is included in the allocation total.")
+        table([['Arm','Valid /20','Failed clips'],['Clean',fog_repeat['conditions']['clean']['successful_clips'],fog_repeat['conditions']['clean']['failures']],['Fog',fog_repeat['conditions']['fog']['successful_clips'],fog_repeat['conditions']['fog']['failures']]],[180,160,160])
+        if fog_repeat_summary:
+            result=fog_repeat_summary
+            if result['clips']!=20:raise ValueError('Full fog repeat requires all20 paired clips')
+            para(f"Full 20-clip repeat: mean prediction deviation {result['mean_xy_deviation_m']:.5f}m. Majority-intent changes: {result['majority_changed_clips']}/{result['majority_comparable_clips']}; {20-result['majority_comparable_clips']} clips have a majority tie in at least one arm. The same preserved Isaac parser is used. This is a separate seed43 repeat, not a replacement of individual seed42 samples.")
+        else:
+            para('This attempt did not provide all20 untouched pairs, so no full20-clip metric is claimed. Native failures and malformed-slot records are preserved. The seed42 18-clip subset above remains separate; no further seed search or replacement was performed.')
     para('Deviation measures clean-corrupt prediction differences, not ground-truth error. Majority ties are excluded; denominators are shown. Parser validation is pending.')
     para('Answers to the Week 4 decision questions','Heading1')
     para('Checks (a) and (b) require complete matching Alpamayo 1.5 K16 results at all three temperatures and a valid saved K1 baseline. Check (c) requires independently labeled 150-text scores. Missing evidence is not a failed numerical threshold, and no go/no-go conclusion is declared from partial outputs.')
@@ -557,7 +575,7 @@ def build(evidence, output):
     sources[str(references)]=hashlib.sha256(references.read_bytes()).hexdigest()
     para('Blockers and remaining work','Heading1')
     para('Resolve failed and recovered configurations with the instructor before planning any rerun. No additional GPU allocation is planned. Obtain independent text labels and trajectory reviews, verify collision sanity, retain the frozen failure definition and resolve temperature selection, and obtain teammate approval of PR #11. Report new actual measurements with their producing source revisions.')
-    para('Baseline watch: DriveVer author paper checked November 7; no runnable release link located there. Pinocchio author page remained inaccessible through the reader, so current availability is unresolved.')
+    para('Baseline watch, November 11: '+baseline_recheck['drivever']+' '+baseline_recheck['pinocchio']+' Neither baseline was installed or evaluated.') if baseline_recheck else para('Baseline watch: DriveVer author paper checked November 7; no runnable release link located there. Pinocchio author page remained inaccessible through the reader, so current availability is unresolved.')
     para('Schedule and access questions: the email deadline is November 11,2026, while its prototype target says November 12. Treat November 11 as the report deadline and request clarification. Keep the repository private; instructor collaborator access and other teammates GPU allocations still need confirmation.')
     para('Plan for next week','Heading1')
     para('Resolve the model-format failures and collision alignment questions, complete independent text/extractor reviews, rerun affected evaluation after documented threshold decisions, review the three go/no-go checks with the instructor, and freeze settings before any test performance evaluation. Complete teammate review before merging PR11.')
@@ -571,6 +589,7 @@ def build(evidence, output):
     if batch_freeze:
         para('Annotation candidate (team confirmation pending): '+batch_freeze['parser_freeze']['parser_sha256']+'. Guidelines: '+batch_freeze['parser_freeze']['guidelines_sha256']+'.')
         if batch_freeze.get('existing_experiment_parser'):para('Unchanged experiment parser: '+batch_freeze['existing_experiment_parser']['parser_sha256']+'.')
+    story.append(PageBreak());para('Appendix: source hashes','Heading1')
     para('Code and result-input hashes follow. Full artifact and per-image hashes are preserved in submission/week4/MANIFEST.json.')
     small=styles['BodyText'].clone('Source hashes');small.fontSize=7;small.leading=9;small.spaceBefore=0;small.spaceAfter=0
     for name,digest in sorted(sources.items()):

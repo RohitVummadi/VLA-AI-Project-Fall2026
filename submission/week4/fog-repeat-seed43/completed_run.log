@@ -1,0 +1,85 @@
+NVIDIA A100 80GB PCIe
+2026-11-11 21:00:58,875 INFO Loading model 1.5; 20 clips, K=8, graph=False
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.01s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.85it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.32it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.55it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.49it/s]
+2026-11-11 21:03:47,298 INFO Preparing clip 1/20: 00978bec-4621-40c3-9a5b-e49970a892d8
+2026-11-11 21:04:02,285 INFO 00978bec-4621-40c3-9a5b-e49970a892d8: 8 samples in 4.635s
+2026-11-11 21:04:02,290 INFO Preparing clip 2/20: 0fb3594f-1e15-4b1e-b052-a11ffcaa555a
+2026-11-11 21:04:07,546 INFO 0fb3594f-1e15-4b1e-b052-a11ffcaa555a: 8 samples in 4.485s
+2026-11-11 21:04:07,566 INFO Preparing clip 3/20: 3e63c024-2f71-4e52-982c-8b0be2c24eec
+2026-11-11 21:04:12,647 INFO 3e63c024-2f71-4e52-982c-8b0be2c24eec: 8 samples in 4.726s
+2026-11-11 21:04:12,658 INFO Preparing clip 4/20: 603a96a2-23e1-4b1d-a3fe-b2bc6c3a58f3
+2026-11-11 21:04:18,195 INFO 603a96a2-23e1-4b1d-a3fe-b2bc6c3a58f3: 8 samples in 4.775s
+2026-11-11 21:04:18,211 INFO Preparing clip 5/20: 7e2bd028-c46e-42da-9990-a3403106ca85
+2026-11-11 21:04:24,732 INFO 7e2bd028-c46e-42da-9990-a3403106ca85: 8 samples in 6.078s
+2026-11-11 21:04:24,743 INFO Preparing clip 6/20: 9823a8a1-26d9-4784-96b5-43b869ad8bb6
+2026-11-11 21:04:30,182 INFO 9823a8a1-26d9-4784-96b5-43b869ad8bb6: 8 samples in 4.744s
+2026-11-11 21:04:30,191 INFO Preparing clip 7/20: c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6
+2026-11-11 21:04:35,125 INFO c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6: 8 samples in 4.631s
+2026-11-11 21:04:35,128 INFO Preparing clip 8/20: e8c79a96-8a11-4828-a79a-0a4830ca53a8
+2026-11-11 21:04:40,006 INFO e8c79a96-8a11-4828-a79a-0a4830ca53a8: 8 samples in 4.473s
+2026-11-11 21:04:40,011 INFO Preparing clip 9/20: 0cab2570-57ba-45b3-968a-b4b9d461ecdb
+2026-11-11 21:04:45,050 INFO 0cab2570-57ba-45b3-968a-b4b9d461ecdb: 8 samples in 4.749s
+2026-11-11 21:04:45,052 INFO Preparing clip 10/20: 258c4947-94dd-4b7c-9aeb-e04a65a9bb68
+2026-11-11 21:04:51,135 INFO 258c4947-94dd-4b7c-9aeb-e04a65a9bb68: 8 samples in 5.309s
+2026-11-11 21:04:51,148 INFO Preparing clip 11/20: 4d0507fe-7258-4af6-b8b2-95f83cf8da81
+2026-11-11 21:04:56,532 INFO 4d0507fe-7258-4af6-b8b2-95f83cf8da81: 8 samples in 4.716s
+2026-11-11 21:04:56,537 INFO Preparing clip 12/20: 6576bc88-8626-4a85-842c-a45c997907f3
+2026-11-11 21:05:02,520 INFO 6576bc88-8626-4a85-842c-a45c997907f3: 8 samples in 5.661s
+2026-11-11 21:05:02,533 INFO Preparing clip 13/20: 888f47fe-beb5-4f5c-ba8a-a9ce74d26c9d
+2026-11-11 21:05:07,720 INFO 888f47fe-beb5-4f5c-ba8a-a9ce74d26c9d: 8 samples in 4.801s
+2026-11-11 21:05:07,725 INFO Preparing clip 14/20: 9cf78110-6513-48fb-b3e1-08b4deab7e9f
+2026-11-11 21:05:12,733 INFO 9cf78110-6513-48fb-b3e1-08b4deab7e9f: 8 samples in 4.690s
+2026-11-11 21:05:12,761 INFO Preparing clip 15/20: ca2f18f1-ee25-46c2-b0b0-26438ad21500
+2026-11-11 21:05:17,656 INFO ca2f18f1-ee25-46c2-b0b0-26438ad21500: 8 samples in 4.611s
+2026-11-11 21:05:17,663 INFO Preparing clip 16/20: de7ed543-4205-40dc-bb2e-aed747e94e6b
+2026-11-11 21:05:23,979 INFO de7ed543-4205-40dc-bb2e-aed747e94e6b: 8 samples in 5.993s
+2026-11-11 21:05:23,989 INFO Preparing clip 17/20: 002640b7-58f6-4381-ae67-3de981fbcbae
+2026-11-11 21:05:30,116 INFO 002640b7-58f6-4381-ae67-3de981fbcbae: 8 samples in 5.828s
+2026-11-11 21:05:30,126 INFO Preparing clip 18/20: 3bd4155b-73fe-442c-bbb2-774c52758a81
+2026-11-11 21:05:36,425 INFO 3bd4155b-73fe-442c-bbb2-774c52758a81: 8 samples in 4.814s
+2026-11-11 21:05:36,442 INFO Preparing clip 19/20: 8cb49594-a2d9-4e87-91ac-71df55b11127
+2026-11-11 21:05:44,891 INFO 8cb49594-a2d9-4e87-91ac-71df55b11127: 8 samples in 7.018s
+2026-11-11 21:05:44,904 INFO Preparing clip 20/20: bbe5f28c-a497-40dc-8ebe-53344ab274d8
+2026-11-11 21:05:49,839 INFO bbe5f28c-a497-40dc-8ebe-53344ab274d8: 8 samples in 4.621s
+2026-11-11 21:05:58,748 INFO Loading model 1.5; 20 clips, K=8, graph=False
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.54s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:02,  1.02it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.40it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.71it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  2.17it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.59it/s]
+2026-11-11 21:06:49,355 INFO Preparing clip 1/20: 00978bec-4621-40c3-9a5b-e49970a892d8
+2026-11-11 21:07:00,564 INFO 00978bec-4621-40c3-9a5b-e49970a892d8: 8 samples in 4.652s
+2026-11-11 21:07:00,567 INFO Preparing clip 2/20: 0fb3594f-1e15-4b1e-b052-a11ffcaa555a
+2026-11-11 21:07:06,303 INFO 0fb3594f-1e15-4b1e-b052-a11ffcaa555a: 8 samples in 4.495s
+2026-11-11 21:07:06,307 INFO Preparing clip 3/20: 3e63c024-2f71-4e52-982c-8b0be2c24eec
+2026-11-11 21:07:12,258 INFO 3e63c024-2f71-4e52-982c-8b0be2c24eec: 8 samples in 4.731s
+2026-11-11 21:07:12,271 INFO Preparing clip 4/20: 603a96a2-23e1-4b1d-a3fe-b2bc6c3a58f3
+2026-11-11 21:07:18,266 INFO 603a96a2-23e1-4b1d-a3fe-b2bc6c3a58f3: 8 samples in 4.773s
+2026-11-11 21:07:18,276 INFO Preparing clip 5/20: 7e2bd028-c46e-42da-9990-a3403106ca85
+2026-11-11 21:07:25,367 INFO 7e2bd028-c46e-42da-9990-a3403106ca85: 8 samples in 5.880s
+2026-11-11 21:07:25,376 INFO Preparing clip 6/20: 9823a8a1-26d9-4784-96b5-43b869ad8bb6
+2026-11-11 21:07:31,334 INFO 9823a8a1-26d9-4784-96b5-43b869ad8bb6: 8 samples in 4.634s
+2026-11-11 21:07:31,429 INFO Preparing clip 7/20: c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6
+2026-11-11 21:07:37,336 INFO c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6: 8 samples in 4.640s
+2026-11-11 21:07:37,340 INFO Preparing clip 8/20: e8c79a96-8a11-4828-a79a-0a4830ca53a8
+2026-11-11 21:07:43,091 INFO e8c79a96-8a11-4828-a79a-0a4830ca53a8: 8 samples in 4.473s
+2026-11-11 21:07:43,101 INFO Preparing clip 9/20: 0cab2570-57ba-45b3-968a-b4b9d461ecdb
+2026-11-11 21:07:49,043 INFO 0cab2570-57ba-45b3-968a-b4b9d461ecdb: 8 samples in 4.738s
+2026-11-11 21:07:49,056 INFO Preparing clip 10/20: 258c4947-94dd-4b7c-9aeb-e04a65a9bb68
+2026-11-11 21:07:55,789 INFO 258c4947-94dd-4b7c-9aeb-e04a65a9bb68: 8 samples in 5.522s
+2026-11-11 21:07:55,836 INFO Preparing clip 11/20: 4d0507fe-7258-4af6-b8b2-95f83cf8da81
+2026-11-11 21:08:01,765 INFO 4d0507fe-7258-4af6-b8b2-95f83cf8da81: 8 samples in 4.707s
+2026-11-11 21:08:01,767 INFO Preparing clip 12/20: 6576bc88-8626-4a85-842c-a45c997907f3
+2026-11-11 21:08:08,279 INFO 6576bc88-8626-4a85-842c-a45c997907f3: 8 samples in 5.293s
+2026-11-11 21:08:08,288 INFO Preparing clip 13/20: 888f47fe-beb5-4f5c-ba8a-a9ce74d26c9d
+2026-11-11 21:08:14,292 INFO 888f47fe-beb5-4f5c-ba8a-a9ce74d26c9d: 8 samples in 4.794s
+2026-11-11 21:08:14,294 INFO Preparing clip 14/20: 9cf78110-6513-48fb-b3e1-08b4deab7e9f
+2026-11-11 21:08:20,762 INFO 9cf78110-6513-48fb-b3e1-08b4deab7e9f: 8 samples in 5.260s
+2026-11-11 21:08:20,774 INFO Preparing clip 15/20: ca2f18f1-ee25-46c2-b0b0-26438ad21500
+2026-11-11 21:08:26,654 INFO ca2f18f1-ee25-46c2-b0b0-26438ad21500: 8 samples in 4.681s
+2026-11-11 21:08:26,692 INFO Preparing clip 16/20: de7ed543-4205-40dc-bb2e-aed747e94e6b
+2026-11-11 21:08:34,237 INFO de7ed543-4205-40dc-bb2e-aed747e94e6b: 8 samples in 6.348s
+2026-11-11 21:08:34,251 INFO Preparing clip 17/20: 002640b7-58f6-4381-ae67-3de981fbcbae
+2026-11-11 21:08:41,259 INFO 002640b7-58f6-4381-ae67-3de981fbcbae: 8 samples in 5.805s
+2026-11-11 21:08:41,271 INFO Preparing clip 18/20: 3bd4155b-73fe-442c-bbb2-774c52758a81
+2026-11-11 21:08:47,295 INFO 3bd4155b-73fe-442c-bbb2-774c52758a81: 8 samples in 4.800s
+2026-11-11 21:08:47,306 INFO Preparing clip 19/20: 8cb49594-a2d9-4e87-91ac-71df55b11127
+2026-11-11 21:08:54,273 INFO 8cb49594-a2d9-4e87-91ac-71df55b11127: 8 samples in 5.759s
+2026-11-11 21:08:54,283 INFO Preparing clip 20/20: bbe5f28c-a497-40dc-8ebe-53344ab274d8
+2026-11-11 21:09:00,092 INFO bbe5f28c-a497-40dc-8ebe-53344ab274d8: 8 samples in 4.608s

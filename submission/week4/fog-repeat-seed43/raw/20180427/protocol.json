@@ -1,0 +1,30 @@
+{
+  "predeclared_utc": "2026-11-12T01:54:11.202284+00:00",
+  "purpose": "single_prospective_clean_fog_repeat",
+  "model": "1.5",
+  "k": 8,
+  "temperature": 0.8,
+  "top_p": 0.98,
+  "seed": 43,
+  "perturb_seed": 4420,
+  "severity": 2,
+  "clip_count": 20,
+  "conditions": [
+    "clean",
+    "fog"
+  ],
+  "recovery_calls_allowed": 0,
+  "selective_retries_allowed": false,
+  "planned_attempts": 1,
+  "prior_attempt_preserved": true,
+  "previous_gpu_seconds": 31176,
+  "maximum_new_gpu_seconds": 1200,
+  "maximum_total_gpu_seconds": 32376,
+  "budget_gpu_seconds": 36000,
+  "source_sha256": {
+    "scripts/run_untouched_perturbation.py": "043d2bb8f89e560b60a9f50bacab519b8a972b256d7ebd504ca7af9b874d7d68",
+    "scripts/week4_fog_untouched.sbatch": "efc23f66f136caa604582417d383995c8f09f94d048ff36f03074cdea6ab334b",
+    "configs/week4_20_clips.txt": "b4bc8600fa2dcb8d9f2a288549af2178aee6e2bec280290de3f7f307e7782c98",
+    "configs/dataset_revision.txt": "b563cef9a808b6c91d0047783043c0f5aa4b191c716f283d58c2f909ce4a979a"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "status": "saved_output_diagnostics_integrated_draft",
+  "status": "fresh_fog20_complete_draft",
   "checked_date": "2026-11-11",
   "source_pr": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11",
   "files": [
@@ -60,13 +60,13 @@
     },
     {
       "path": "Project5_Week4_Report.pdf",
-      "bytes": 23723983,
-      "sha256": "355049c529d70bd9c3498b527977b1f23d862c0a14553c62a6a558422f8c5c6a"
+      "bytes": 23725231,
+      "sha256": "043cea6c3b5a52e2dcb8e6b9e1764ff64a9760860161bb4408d1013dbae6cd37"
     },
     {
       "path": "README.md",
-      "bytes": 27095,
-      "sha256": "8d5d1c26bd100595704ad362905948b42bc85dd19bc1d65a44d2559564fcf893"
+      "bytes": 29118,
+      "sha256": "32912e34e52ae971631a77f27ca3283da9b6cd8ad759c9279fa83034513f2670"
     },
     {
       "path": "annotation/BATCH_STATUS.json",
@@ -85,8 +85,8 @@
     },
     {
       "path": "annotation/isaac_primary_reference/IMPORT_MANIFEST.json",
-      "bytes": 1831,
-      "sha256": "ce793fdbc12ed5005a4385505ec9bdf52d487b62104ee0ebf9a7a87eabd68463"
+      "bytes": 1674,
+      "sha256": "18b31d263d921f6ab83c7abeb4ce39c9440205ded5d08435597a7d6c1a7fecee"
     },
     {
       "path": "annotation/isaac_primary_reference/Isaac_Latest_Comparison_Summary.json",
@@ -112,11 +112,6 @@
       "path": "annotation/isaac_primary_reference/reference_score.json",
       "bytes": 7670,
       "sha256": "0fe5b1601ca4a569c8f1888680578cb181704ec2c13a4fb48f4ab668c35c0a90"
-    },
-    {
-      "path": "annotation/isaac_primary_reference/source/__pycache__/intent_v3.cpython-312.pyc",
-      "bytes": 9361,
-      "sha256": "3e09189c21b56b6551f2084975fa124332da6d40e40bfbd134d2e48343af097b"
     },
     {
       "path": "annotation/isaac_primary_reference/source/annotation_guidelines.md",
@@ -239,11 +234,6 @@
       "sha256": "ebd3a42e30802e9c073b54baf777f6d69041df3108a89663421cbd2294293270"
     },
     {
-      "path": "annotation/traceable_150_clean/__pycache__/parser_candidate_snapshot.py.cpython-312.pyc",
-      "bytes": 9411,
-      "sha256": "327b8c112f778c6a2ce4ee65586f74c32e6ecdcb5c03f601ccd4e7daee4ebc8e"
-    },
-    {
       "path": "annotation/traceable_150_clean/adjudicated_template.csv",
       "bytes": 13288,
       "sha256": "4e06ab083ddf1750ae36015b59097bea65e1c0bea26671c47aa2cc8becd96707"
@@ -357,6 +347,16 @@
       "path": "archive/before_Owen_selection_model1_k16_t06.json",
       "bytes": 4017558,
       "sha256": "1abc23de367a36312b3c2795d95b483ee3fa630c81e1fbbd4419aa996f43c0d0"
+    },
+    {
+      "path": "archive/before_fresh_fog_repeat/MANIFEST.json",
+      "bytes": 66505,
+      "sha256": "18f18643061b15c62804cf63d04cbb201953d309419b08be3264e7fd2e1ae5bc"
+    },
+    {
+      "path": "archive/before_fresh_fog_repeat/Project5_Week4_Report.pdf",
+      "bytes": 23723983,
+      "sha256": "355049c529d70bd9c3498b527977b1f23d862c0a14553c62a6a558422f8c5c6a"
     },
     {
       "path": "archive/before_isaac_primary/MANIFEST.json",
@@ -599,6 +599,176 @@
       "sha256": "2d7ef5499188277fda44d38a95b084ae7212a71430fea4a9653b16e3a11e041a"
     },
     {
+      "path": "fog-repeat-seed43/README.txt",
+      "bytes": 2057,
+      "sha256": "0bfa7f6f9cb729bfc9fc674810bd15b31a676b3f58de76b32de7337d68d61e8e"
+    },
+    {
+      "path": "fog-repeat-seed43/completed_run.log",
+      "bytes": 8322,
+      "sha256": "c10ab3a08bb750e0fddbe9612fb8d3af5089972b9a064a07337137045dcbbd2e"
+    },
+    {
+      "path": "fog-repeat-seed43/job_record.json",
+      "bytes": 2314,
+      "sha256": "3cf174d8bccf5f94ec5b66ad023429494f9b88b1d6b23337d9ad19a37cebc171"
+    },
+    {
+      "path": "fog-repeat-seed43/protocol.json",
+      "bytes": 1020,
+      "sha256": "66877a60a07addb5a97aaef48de44c1dba0fb84de1b9f1c6ee0fa16273d1e43e"
+    },
+    {
+      "path": "fog-repeat-seed43/protocol_launch2.json",
+      "bytes": 1285,
+      "sha256": "3063e54716e8db4ce1fa8bc06f10f7b39674064848cd9bd27e1cb9ee0866ae19"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/allocation.txt",
+      "bytes": 1620,
+      "sha256": "77604b2ee5d1b9c90986a05ac2117cf1ca5eb574a2cb46794232cc20b39ceea4"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/clean.errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/clean.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/clean.malformed.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/clean.metrics.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/clean.run.json",
+      "bytes": 2245,
+      "sha256": "dcaa93ec491483561e513e25934a45b34007d951c6843a27a9037a6db42f4eb3"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/fog.errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/fog.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/fog.malformed.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/fog.metrics.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/fog.run.json",
+      "bytes": 2241,
+      "sha256": "6eb2f302135facdbb65b67c4625ee250068eb40ed90868b68d9a252b18878552"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/job-exit.txt",
+      "bytes": 12,
+      "sha256": "85acfd2e79dd47df07d214334642196301332f72d792b52068cdfd8898755409"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20180427/protocol.json",
+      "bytes": 1020,
+      "sha256": "66877a60a07addb5a97aaef48de44c1dba0fb84de1b9f1c6ee0fa16273d1e43e"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/allocation.txt",
+      "bytes": 1636,
+      "sha256": "878b0454f3d61e4aabca7fe8c8c44bab3e2256871985309c59e345f0763b4036"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/clean.errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/clean.jsonl",
+      "bytes": 1844720,
+      "sha256": "52420b819eea6c14c89e6faa1a2bf26dcd6d83a76e1b06f6e0a7b3e362a1d31e"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/clean.malformed.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/clean.metrics.jsonl",
+      "bytes": 11636,
+      "sha256": "d496ec77de97d7ccd700644531604f2c0dc75563b456f51371bb10451a3f9d06"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/clean.run.json",
+      "bytes": 2920,
+      "sha256": "b1a90b7432ab23038e0da77b6ea491ae5eec03c95aaed44a23451bf367b0b6a5"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/fog.errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/fog.jsonl",
+      "bytes": 1882688,
+      "sha256": "df4b5442f3093076465edecfd167492d64c1968dc99684adaa2a97cddaecc010"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/fog.malformed.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/fog.metrics.jsonl",
+      "bytes": 14406,
+      "sha256": "10ed32a4effccf97979a869169a1dde4e22957773c8a434dacd2f493ac663a28"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/fog.run.json",
+      "bytes": 3022,
+      "sha256": "cb413b6085ef5ff5c8c085d09eeedb30269ff37527aa30772ee503490877f3e4"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/job-exit.txt",
+      "bytes": 12,
+      "sha256": "bde294368bfed77c2cddf8cec271d398aee9cdbab3b26e1059281bd33adb0120"
+    },
+    {
+      "path": "fog-repeat-seed43/raw/20181036/protocol.json",
+      "bytes": 1285,
+      "sha256": "3063e54716e8db4ce1fa8bc06f10f7b39674064848cd9bd27e1cb9ee0866ae19"
+    },
+    {
+      "path": "fog-repeat-seed43/remote_receipt.txt",
+      "bytes": 1227,
+      "sha256": "6b0c2a3dc230730906c8c4bd3ca408577b6607c4bf808ec03d2cd71c45bfcdca"
+    },
+    {
+      "path": "fog-repeat-seed43/startup_failure.json",
+      "bytes": 242,
+      "sha256": "62cedcf7d5eeed5f2cc037eca14ce4778225cd5c0068dfff4b3e39e7f779a55a"
+    },
+    {
+      "path": "fog-repeat-seed43/startup_failure.log",
+      "bytes": 7293,
+      "sha256": "747dff6547499bcb39d97cc6fd7ea99849d47c3c792bb3d3e77a5059beb91c1f"
+    },
+    {
       "path": "human-review/Student_D_Review_Package.zip",
       "bytes": 14536646,
       "sha256": "5ffab7a64b753e5c0728ef885ad148150a88e47ca187f162c8fa3757b73400a2"
@@ -627,6 +797,16 @@
       "path": "report-inputs/annotation_freeze_record.json",
       "bytes": 4525,
       "sha256": "f3e592258a0e68062f440984c86beb007fb589c4c0a869e110fb8c3c1c30d53d"
+    },
+    {
+      "path": "report-inputs/baseline_watch_20261111.txt",
+      "bytes": 931,
+      "sha256": "3c887bfabd596571cb700d5f8f9a16d7d464d6c5bba6314eaf16443073fa1617"
+    },
+    {
+      "path": "report-inputs/baseline_watch_recheck.json",
+      "bytes": 475,
+      "sha256": "7440a2d12a17972dbca9e216eecda880a0066388b3aa15f4a7cbf65f49e45e9c"
     },
     {
       "path": "report-inputs/box_metadata_diagnostic.json",
@@ -875,8 +1055,8 @@
     },
     {
       "path": "report-inputs/execution_status.json",
-      "bytes": 1708,
-      "sha256": "14348406ae1a40d606829017c04929367dae33e943622ac1a2fb2553a6c6ff69"
+      "bytes": 1996,
+      "sha256": "83b47444df044eb93abf9e087fe736d34ecd448692dee31f200a207761392b57"
     },
     {
       "path": "report-inputs/extractor_reconciliation_final.json",
@@ -902,6 +1082,16 @@
       "path": "report-inputs/failure_investigation_summary.json",
       "bytes": 1750,
       "sha256": "2d7ef5499188277fda44d38a95b084ae7212a71430fea4a9653b16e3a11e041a"
+    },
+    {
+      "path": "report-inputs/fog_repeat_status.json",
+      "bytes": 2314,
+      "sha256": "3cf174d8bccf5f94ec5b66ad023429494f9b88b1d6b23337d9ad19a37cebc171"
+    },
+    {
+      "path": "report-inputs/fog_repeat_summary.json",
+      "bytes": 6977,
+      "sha256": "cf90f1d772bdb4a56599d985cba173fec3be729637e536486f511ff508b7da8d"
     },
     {
       "path": "report-inputs/gaussian_noise_summary.json",
@@ -1609,11 +1799,6 @@
       "sha256": "8cefb90eb012e23dfefddf59fece47d61b40f9150cecadfde5097175cf2bd7d1"
     },
     {
-      "path": "student-d/threshold-revision/before/selection/__pycache__/traj_intent.cpython-312.pyc",
-      "bytes": 4705,
-      "sha256": "fc81a362e48c4cb9f4441f0983d9423117de10f308ec747d455e8a822ac1e28f"
-    },
-    {
       "path": "student-d/threshold-revision/before/selection/traj_intent.py",
       "bytes": 3017,
       "sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf"
@@ -1664,11 +1849,6 @@
       "sha256": "450fdc2af346430eb8c62cc6d4c9cd7c5d3f87603fbf22633564243c8ea2aa36"
     },
     {
-      "path": "student-d/threshold-revision/comparison_1m/selection/__pycache__/traj_intent.cpython-312.pyc",
-      "bytes": 4717,
-      "sha256": "1c548ee75ab2c4cb48fcd6e4321d19dc669b581337af23650af1bae0371846a3"
-    },
-    {
       "path": "student-d/threshold-revision/comparison_1m/selection/traj_intent.py",
       "bytes": 3015,
       "sha256": "260a7b9cc0aa7f65ddf9162f113af867f372321eb56339087e58664c6fd083ad"
@@ -1712,6 +1892,11 @@
       "path": "validation/coowner_finalization.json",
       "bytes": 740,
       "sha256": "db2efa9b7290c91f807ec13d6a847c4cb681dab568a4b531fbe10634bc8af1c5"
+    },
+    {
+      "path": "validation/fog_repeat_seed43.json",
+      "bytes": 784,
+      "sha256": "f816dfbb6331092ab6a1fdba64c175f51f495d6374dee834409cc758d8ea9544"
     },
     {
       "path": "validation/isaac_primary_reference.json",

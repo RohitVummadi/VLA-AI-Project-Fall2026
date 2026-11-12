@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-08T07:20:41.897346+00:00",
+  "checked_utc": "2026-11-12T02:11:17.804922+00:00",
   "gpu_budget_seconds": 36000,
   "gpu_jobs": [
     {
@@ -55,10 +55,22 @@
       "state": "COMPLETED",
       "elapsed_seconds": 91,
       "allocated_gpus": 1
+    },
+    {
+      "job_id": "20180427",
+      "state": "FAILED",
+      "elapsed_seconds": 191,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "20181036",
+      "state": "COMPLETED",
+      "elapsed_seconds": 509,
+      "allocated_gpus": 1
     }
   ],
-  "consumed_gpu_seconds": 31176,
-  "maximum_total_gpu_seconds": 35645,
-  "gpu_failure_note": "All requested attempts are closed. Original model: K1 and K16/T0.6 complete 300/300; K16/T0.8 and T1.0 each 299 valid/1 failed. All five Alpamayo 1.5 configurations failed validation. Noise/darkening paired results are accepted; fog recovery is excluded. Failed/recovered outputs remain separate from accepted comparisons.",
+  "consumed_gpu_seconds": 31876,
+  "maximum_total_gpu_seconds": 31876,
+  "gpu_failure_note": "Earlier full-dev sweep failures remain preserved. A fresh seed43 clean/fog repeat passed all20 clips in each arm without recovery. The seed42 18-clip fog subset and its excluded recovered samples remain archived separately. The new repeat used509 GPU-seconds, plus191 seconds for an environment-only startup failure; tracked total31876 seconds remains below36000.",
   "allocations_closed": true
 }
