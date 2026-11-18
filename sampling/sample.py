@@ -68,6 +68,7 @@ def parser():
     p.add_argument('--perturb-seed', type=int, default=4420,
                    help='Base seed for clip-specific image perturbations')
     p.add_argument('--continue-on-error', action='store_true')
+    p.add_argument('--week5-redraw', action='store_true', help='Redraw malformed slots twice with logged seeds')
     return p
 
 
@@ -92,7 +93,7 @@ def validate_args(a):
 
 def seed_all(seed, torch, np, strict=False):
     random.seed(seed)
-    np.random.seed(seed)
+    np.random.seed(seed % 2**32)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.benchmark = False
@@ -226,12 +227,23 @@ class Runner:
         seed_all(seed, torch, self.np, a.strict_determinism)
         torch.cuda.reset_peak_memory_stats()
         tick = time.perf_counter()
-        xyz, rot, extra = infer()
-        if a.k == 8:
+        result = infer()
+        if a.week5_redraw:
+            from sampling.redraw import redraw
+
+            def infer_one(redraw_seed):
+                seed_all(redraw_seed, torch, self.np, a.strict_determinism)
+                return infer(1)
+
+            valid, raw_malformed, retries = redraw(
+                result, a.k, infer_one, self.record_malformed, clip, seed)
+        elif a.k == 8:
             from sampling.k8_recovery import recover_k8
             (xyz, rot, extra), retry_calls = recover_k8(
-                (xyz, rot, extra), a.k, lambda: infer(1),
+                result, a.k, lambda: infer(1),
                 self.record_malformed, clip, seed)
+        else:
+            xyz, rot, extra = result
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - tick
         metrics = dict(clip_id=clip, k=a.k, seed=seed, inference_s=elapsed,
@@ -243,23 +255,30 @@ class Runner:
             peak_allocated_bytes=torch.cuda.max_memory_allocated(),
             peak_reserved_bytes=torch.cuda.max_memory_reserved(),
             cuda_graph_stats=self.model.diffusion_expert_cuda_graph_stats)
-        if tuple(xyz.shape) != (1, 1, a.k, 64, 3):
-            raise ValueError(f'Unexpected xyz shape {tuple(xyz.shape)}')
-        if tuple(extra['cot'].shape) != (1, 1, a.k):
-            raise ValueError('Reasoning shape does not match samples')
-        if tuple(rot.shape) != (1, 1, a.k, 64, 3, 3):
-            raise ValueError(f'Unexpected rotation shape {tuple(rot.shape)}')
-        if a.k == 8:
-            metrics['k8_retry_calls'] = retry_calls
+        if a.week5_redraw:
+            metrics.update(k_eff=len(valid), raw_malformed=raw_malformed, redraw_calls=retries)
+        else:
+            if tuple(xyz.shape) != (1, 1, a.k, 64, 3):
+                raise ValueError(f'Unexpected xyz shape {tuple(xyz.shape)}')
+            if tuple(extra['cot'].shape) != (1, 1, a.k):
+                raise ValueError('Reasoning shape does not match samples')
+            if tuple(rot.shape) != (1, 1, a.k, 64, 3, 3):
+                raise ValueError(f'Unexpected rotation shape {tuple(rot.shape)}')
+            if a.k == 8:
+                metrics['k8_retry_calls'] = retry_calls
+            valid = [(i, str(extra['cot'][0, 0, i]), xyz[0, 0, i], rot[0, 0, i], seed)
+                     for i in range(a.k)]
         rows = []
-        for i in range(a.k):
+        for i, reasoning, trajectory, rotation, generation_seed in valid:
             rows.append(dict(clip_id=clip, sample_id=i, model=MODELS[a.model][2],
                 temperature=a.temperature, top_p=a.top_p, seed=seed, base_seed=a.seed,
-                reasoning_text=str(extra['cot'][0, 0, i]), trajectory=xyz[0, 0, i],
-                trajectory_rotation=rot[0, 0, i], log_prob=None, runtime_s=elapsed,
+                reasoning_text=reasoning, trajectory=trajectory,
+                trajectory_rotation=rotation, log_prob=None, runtime_s=elapsed,
                 runtime_scope='whole_clip_K_samples', perturbation=perturbation,
                 frame='ego_at_t0', time_step_s=0.1, t0_us=a.t0_us,
                 max_generation_length=a.max_generation_length, **self.metadata))
+            if a.week5_redraw:
+                rows[-1]['generation_seed'] = generation_seed
         return rows, metrics
 
 
@@ -275,7 +294,7 @@ def main(argv=None):
         errors_path = output.with_suffix('.errors.jsonl')
         run_path = output.with_suffix('.run.json')
         paths = [output, metrics_path, errors_path, run_path]
-        if a.k == 8:
+        if a.k == 8 or a.week5_redraw:
             paths.append(output.with_suffix('.malformed.jsonl'))
         if any(path.exists() for path in paths):
             raise FileExistsError('A run artifact already exists; choose a new output path')
@@ -311,7 +330,7 @@ def main(argv=None):
             try:
                 logging.info('Loading model %s; %d clips, K=%d, graph=%s', a.model, len(clips), a.k, a.cuda_graph)
                 runner = Runner(a)
-                if a.k == 8:
+                if a.k == 8 or a.week5_redraw:
                     def record_malformed(event):
                         handles[4].write(json.dumps(event, allow_nan=False) + '\n')
                         handles[4].flush()
@@ -323,7 +342,11 @@ def main(argv=None):
                     try:
                         logging.info('Preparing clip %d/%d: %s', index + 1, len(clips), clip)
                         rows, measure = runner.run_clip(clip, clip_seed(a.seed, clip), a.warmup if index == 0 else 0)
-                        if len(rows) != a.k or {r['sample_id'] for r in rows} != set(range(a.k)):
+                        sample_ids = {r['sample_id'] for r in rows}
+                        if a.week5_redraw:
+                            if not sample_ids <= set(range(a.k)) or len(sample_ids) != len(rows) or measure['k_eff'] != len(rows):
+                                raise ValueError('Runner returned inconsistent Week 5 sample IDs or effective K')
+                        elif sample_ids != set(range(a.k)) or len(rows) != a.k:
                             raise ValueError('Runner did not return exactly K aligned samples')
                         if any(r['clip_id'] != clip for r in rows):
                             raise ValueError('Runner returned the wrong clip ID')

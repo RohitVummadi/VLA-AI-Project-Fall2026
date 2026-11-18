@@ -45,6 +45,39 @@ class CorsTests(unittest.TestCase):
             select_clip([sample(0, 0, 'STOP')], 'V2', parse,
                         {False: {'long': 'STOP', 'lat': 'KEEP'}})
 
+    def test_v3_weights_candidate_distances_and_v3b_squares_weights(self):
+        rows = [sample(i, x, 'STOP') for i, x in enumerate((0, 2, 4, 8, 10))]
+        labels = {0: {'long': 'STOP', 'lat': 'KEEP'},
+                  1: {'long': 'STOP', 'lat': 'TURN_LEFT'},
+                  2: {'long': 'STOP', 'lat': 'TURN_LEFT'},
+                  3: {'long': 'STOP', 'lat': 'TURN_LEFT'},
+                  4: {'long': 'MAINTAIN', 'lat': 'TURN_LEFT'}}
+        self.assertEqual(select_clip(rows)['sample_id'], 2)
+        self.assertEqual(select_clip(rows, 'V3', parse, labels)['sample_id'], 1)
+        self.assertEqual(select_clip(rows, 'V3b', parse, labels)['sample_id'], 0)
+
+    def test_v4_keeps_exact_cutoff_and_falls_back_below_three(self):
+        rows = [sample(i, x, 'STOP') for i, x in enumerate((0, 2, 5, 10))]
+        labels = {i: {'long': 'STOP', 'lat': 'KEEP'} for i in range(4)}
+        labels[1] = {'long': 'MAINTAIN', 'lat': 'TURN_LEFT'}
+        labels[2]['lat'] = 'TURN_LEFT'
+        selected = select_clip(rows, 'V4', parse, labels)
+        self.assertEqual((selected['sample_id'], selected['group_size']), (2, 3))
+        labels[2]['long'] = 'MAINTAIN'
+        selected = select_clip(rows, 'V4', parse, labels)
+        self.assertEqual((selected['sample_id'], selected['group_size']), (1, 4))
+
+    def test_v5_groups_by_motion_and_scores_by_total_agreement(self):
+        rows = [sample(0, 0, 'STOP'), sample(1, 2, 'STOP'), sample(2, 100, 'MAINTAIN')]
+        labels = {0: {'long': 'STOP', 'lat': 'KEEP'},
+                  1: {'long': 'MAINTAIN', 'lat': 'KEEP'},
+                  2: {'long': 'MAINTAIN', 'lat': 'KEEP'}}
+        self.assertEqual(select_clip(rows, 'V2', parse, labels)['sample_id'], 0)
+        selected = select_clip(rows, 'V5', parse, labels)
+        self.assertEqual((selected['sample_id'], selected['group_size']), (1, 2))
+        self.assertEqual(selected['selected_intent'], ['MAINTAIN', 'KEEP'])
+        self.assertAlmostEqual(selected['q'], 0.5)
+
     def test_duplicate_gap_nonfinite_and_mixed_settings_rejected(self):
         bad_sets = [[sample(0, 0), sample(0, 1)], [sample(1, 0)],
                     [sample(0, float('nan'))],

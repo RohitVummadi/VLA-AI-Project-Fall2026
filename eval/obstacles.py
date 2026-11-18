@@ -6,7 +6,7 @@ is explicitly excluded from collision scoring.
 """
 from collections import defaultdict
 import numpy as np
-from eval.collision import interpolate_track
+from eval.collision import ego_box, interpolate_track, overlaps
 
 
 def quaternion_matrices(quaternions):
@@ -21,7 +21,7 @@ def quaternion_matrices(quaternions):
                      2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)),axis=1).reshape(-1,3,3)
 
 
-def align_obstacles(table, motion, t0_us):
+def align_obstacles(table, motion, t0_us, *, footprint=None):
     rows=table.to_dict('records') if hasattr(table,'to_dict') else list(table)
     if not rows:raise ValueError('No obstacle observations; empty is not verified free space')
     if any(r['reference_frame']!='rig' for r in rows):raise ValueError('Unverified obstacle reference frame')
@@ -49,10 +49,24 @@ def align_obstacles(table, motion, t0_us):
     coverage &= np.array([np.min(np.abs(observed-t))<=100_000 for t in targets])
     tracks=defaultdict(list)
     for index,row in enumerate(rows):tracks[(str(row['source']),str(row['track_id']))].append(index)
-    for indices in tracks.values():
+    removed = []
+    t0_ego = ego_box((0, 0), 0, footprint) if footprint is not None else None
+    for track, indices in tracks.items():
         indices=sorted(indices,key=lambda i:observed[i])
         times=observed[indices]
         if np.any(np.diff(times)<=0):raise ValueError('Duplicate/non-increasing observations in one track')
+        if t0_ego is not None and times[0] <= t0_us <= times[-1]:
+            exact = np.flatnonzero(times == t0_us)
+            if len(exact):
+                t0_box = boxes[indices[exact[0]]]
+            else:
+                try:
+                    t0_box = interpolate_track(times, boxes[indices], [t0_us])[0]
+                except ValueError:
+                    t0_box = None
+            if t0_box is not None and overlaps(t0_ego, t0_box):
+                removed.append(list(track))
+                continue
         active=np.flatnonzero((targets>=times[0])&(targets<=times[-1]))
         if not len(active):continue
         if len(times)==1:
@@ -64,8 +78,11 @@ def align_obstacles(table, motion, t0_us):
             coverage[active]=False
             continue
         for index,box in zip(active,aligned):scenes[index].append(box.tolist())
-    return dict(obstacle_boxes_by_time=[scene if valid else None for scene,valid in zip(scenes,coverage)],
+    result = dict(obstacle_boxes_by_time=[scene if valid else None for scene,valid in zip(scenes,coverage)],
                 obstacle_timestamps_us=targets.tolist(),obstacle_frame='ego_at_t0',
                 obstacle_status='complete' if coverage.all() else 'partial_temporal_coverage',
                 obstacle_covered_waypoints=int(coverage.sum()),
                 obstacle_sources=sorted({str(r['source']) for r in rows}))
+    if footprint is not None:
+        result.update(obstacle_ego_footprint=list(footprint), obstacle_excluded_t0_tracks=removed)
+    return result

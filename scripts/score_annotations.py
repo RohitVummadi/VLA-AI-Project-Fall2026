@@ -29,7 +29,7 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def read_rows(path, required):
+def read_rows(path, required, *, size=150):
     with Path(path).open(newline='', encoding='utf-8-sig') as stream:
         reader = csv.DictReader(stream)
         fields = reader.fieldnames or []
@@ -49,8 +49,8 @@ def read_rows(path, required):
         if identity in result:
             raise ValueError(f'{path}: duplicate ID {identity}')
         result[identity] = row
-    if len(result) != 150:
-        raise ValueError(f'{path}: expected exactly 150 distinct IDs, got {len(result)}')
+    if len(result) != size:
+        raise ValueError(f'{path}: expected exactly {size} distinct IDs, got {len(result)}')
     return result
 
 
@@ -63,7 +63,7 @@ def labels(row, source):
 def completed_sheet(path, original, adjudicated=False):
     name_field, date_field = (('adjudicator_name', 'adjudication_date') if adjudicated
                              else ('annotator_name', 'annotation_date'))
-    rows = read_rows(path, ['id', 'reasoning_text', 'long', 'lat', name_field, date_field])
+    rows = read_rows(path, ['id', 'reasoning_text', 'long', 'lat', name_field, date_field], size=len(original))
     if rows.keys() != original.keys():
         raise ValueError(f'{path}: IDs differ from original batch')
     for identity, row in rows.items():
@@ -96,13 +96,13 @@ def cohen_kappa(first, second):
                     if expected == 1 else None}
 
 
-def score_annotations(batch, annotator_a, annotator_b, adjudicated, parser_spec, parser_sha256):
+def score_annotations(batch, annotator_a, annotator_b, adjudicated, parser_spec, parser_sha256, *, size=150):
     if not re.fullmatch(r'[0-9a-fA-F]{64}', parser_sha256):
         raise ValueError('Expected parser SHA256 must be 64 hexadecimal characters')
     inputs = [('batch', batch), ('annotator_a', annotator_a),
               ('annotator_b', annotator_b), ('adjudicated', adjudicated)]
     input_hashes = {name: digest(path) for name, path in inputs}
-    original = read_rows(batch, ['id', 'reasoning_text'])
+    original = read_rows(batch, ['id', 'reasoning_text'], size=size)
     a = completed_sheet(annotator_a, original)
     b = completed_sheet(annotator_b, original)
     final = completed_sheet(adjudicated, original, adjudicated=True)
@@ -173,7 +173,8 @@ def score_annotations(batch, annotator_a, annotator_b, adjudicated, parser_spec,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--batch', type=Path, required=True, help='Original blind 150-row CSV')
+    parser.add_argument('--batch', type=Path, required=True, help='Original blind text batch CSV')
+    parser.add_argument('--size', type=int, choices=(100, 150), default=150)
     parser.add_argument('--annotator-a', type=Path, required=True)
     parser.add_argument('--annotator-b', type=Path, required=True)
     parser.add_argument('--adjudicated', type=Path, required=True)
@@ -185,7 +186,7 @@ def main():
         if args.output.exists():
             raise FileExistsError('Output already exists; choose a new output path')
         result = score_annotations(args.batch, args.annotator_a, args.annotator_b,
-                                   args.adjudicated, args.parser, args.parser_sha256)
+                                   args.adjudicated, args.parser, args.parser_sha256, size=args.size)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open('x', encoding='utf-8') as stream:
             stream.write(json.dumps(result, indent=2, allow_nan=False) + '\n')
