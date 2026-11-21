@@ -1,0 +1,36 @@
+{
+  "submitted": {
+    "k16_t06": "19774744",
+    "k16_t08": "19777204",
+    "annotation": "19777205",
+    "k16_t10": "19780186"
+  },
+  "last_progress": {
+    "k16_t06": [
+      "complete",
+      6,
+      0
+    ],
+    "k1_t06": [
+      "complete",
+      6,
+      0
+    ],
+    "k16_t08": [
+      "failed",
+      5,
+      1
+    ],
+    "k16_t10": [
+      "failed",
+      5,
+      1
+    ]
+  },
+  "last_job_status": {
+    "19774744": "COMPLETED",
+    "19777204": "COMPLETED",
+    "19777205": "COMPLETED",
+    "19780186": "COMPLETED"
+  }
+}

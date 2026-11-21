@@ -43,9 +43,12 @@ def parser():
     p.add_argument('--model', choices=list(MODELS) + [v[2] for v in MODELS.values()], default='1.5')
     p.add_argument('--model-path', help='Local HF checkpoint directory, overrides official ID')
     p.add_argument('--model-revision', help='HF model commit or tag')
-    p.add_argument('--dataset-revision', default=(Path(__file__).resolve().parents[1] / 'configs/dataset_revision.txt').read_text().strip(), help='HF dataset revision; defaults to pinned configs/dataset_revision.txt')
+    p.add_argument('--dataset-revision', default=(Path(__file__).resolve().parents[1] /
+                   'configs/dataset_revision.txt').read_text().strip(),
+                   help='HF dataset revision; defaults to the team pin')
     p.add_argument('--dataset-local-dir', type=Path)
     p.add_argument('--cache-dir', type=Path)
+    p.add_argument('--decoded-cache-dir',type=Path,help='Reuse validated clean CPU inputs before image perturbation')
     p.add_argument('--no-stream', action='store_true', help='Download requested feature packs instead of streaming')
     p.add_argument('--k', '-K', type=positive, default=1)
     p.add_argument('--temperature', type=float, default=0.6)
@@ -58,6 +61,12 @@ def parser():
     p.add_argument('--attention', choices=['sdpa', 'flash_attention_2'], default='sdpa')
     p.add_argument('--strict-determinism', action='store_true', help='Require deterministic Torch algorithms; unsupported kernels raise errors')
     p.add_argument('--warmup', type=int, default=0, help='Untimed first-clip calls; reset seed and memory peaks afterward')
+    p.add_argument('--perturbation', choices=['gaussian_noise', 'darkening', 'fog'],
+                   help='Apply the same camera condition to every frame before model preprocessing')
+    p.add_argument('--severity', type=int, choices=[1, 2, 3],
+                   help='Image perturbation level (required with --perturbation)')
+    p.add_argument('--perturb-seed', type=int, default=4420,
+                   help='Base seed for clip-specific image perturbations')
     p.add_argument('--continue-on-error', action='store_true')
     return p
 
@@ -72,6 +81,10 @@ def validate_args(a):
         raise ValueError('temperature must be finite')
     if not 0 <= a.seed <= 2**32-1:
         raise ValueError('seed must be in [0, 2**32-1]')
+    if (a.perturbation is None) != (a.severity is None):
+        raise ValueError('--perturbation and --severity must be supplied together')
+    if not 0 <= a.perturb_seed <= 2**32-1:
+        raise ValueError('perturb-seed must be in [0, 2**32-1]')
     if a.output.suffix != '.jsonl':
         raise ValueError('output must end in .jsonl so run sidecars have distinct names')
     return a
@@ -156,11 +169,33 @@ class Runner:
         helper_file = getattr(self.helper, '__file__', None)
         self.metadata['upstream_python_source_sha256'] = (
             source_digest(Path(helper_file).parent) if helper_file else None)
+        if a.perturbation:
+            self.metadata['perturbation_python_source_sha256'] = source_digest(
+                Path(__file__).resolve().parents[1] / 'perturb')
 
     def run_clip(self, clip, seed, warmup=0):
         a, torch = self.a, self.torch
         started = time.perf_counter()
-        data = self.loader(clip, t0_us=a.t0_us, avdi=self.avdi, maybe_stream=not a.no_stream)
+        from sampling.decoded_cache import load_or_decode
+        identity=dict(dataset_revision=self.avdi.revision,
+                      upstream_source_sha256=self.metadata.get('upstream_python_source_sha256'),
+                      software_versions=self.metadata.get('software_versions'))
+        data,cache_key,cache_hit=load_or_decode(self.loader,clip,a.t0_us,self.avdi,not a.no_stream,
+                                              getattr(a,'decoded_cache_dir',None),identity)
+        perturbation = None
+        if a.perturbation:
+            from perturb.perturb import SEVERITIES
+            from sampling.perturb_adapter import perturb_image_frames
+            perturb_seed = clip_seed(a.perturb_seed, clip)
+            data['image_frames'] = perturb_image_frames(
+                data['image_frames'], data['camera_indices'],
+                a.perturbation, a.severity, perturb_seed)
+            perturbation = dict(type=a.perturbation, severity=a.severity,
+                                value=SEVERITIES[a.perturbation][a.severity - 1],
+                                seed=perturb_seed)
+            if a.perturbation == 'fog':
+                perturbation.update(depth_source='constant_unit_approximation',
+                                    atmospheric_light=[1, 1, 1])
         frames = data['image_frames'].flatten(0, 1)
         messages = (self.helper.create_message(frames=frames, camera_indices=data['camera_indices'])
                     if a.model == '1.5' else self.helper.create_message(frames))
@@ -200,6 +235,8 @@ class Runner:
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - tick
         metrics = dict(clip_id=clip, k=a.k, seed=seed, inference_s=elapsed,
+            decoded_cache_key=cache_key,decoded_cache_hit=cache_hit,
+            perturbation=perturbation,
             preparation_s=preparation_s, warmup_s=warmup_s, warmup_calls=warmup,
             end_to_end_s=preparation_s + elapsed,
             timing_scope='preparation_plus_inference_excludes_startup_warmup_serialization',
@@ -220,7 +257,7 @@ class Runner:
                 temperature=a.temperature, top_p=a.top_p, seed=seed, base_seed=a.seed,
                 reasoning_text=str(extra['cot'][0, 0, i]), trajectory=xyz[0, 0, i],
                 trajectory_rotation=rot[0, 0, i], log_prob=None, runtime_s=elapsed,
-                runtime_scope='whole_clip_K_samples', perturbation=None,
+                runtime_scope='whole_clip_K_samples', perturbation=perturbation,
                 frame='ego_at_t0', time_step_s=0.1, t0_us=a.t0_us,
                 max_generation_length=a.max_generation_length, **self.metadata))
         return rows, metrics

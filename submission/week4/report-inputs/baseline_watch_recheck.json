@@ -1,0 +1,12 @@
+{
+  "checked_date": "2026-11-11",
+  "drivever": "No author-linked runnable code or checkpoint found in inspected official arXiv abstract/full HTML.",
+  "pinocchio": "Project page inaccessible; current critic-code/weights release remains unverified.",
+  "sources": [
+    "https://arxiv.org/abs/2607.00399",
+    "https://arxiv.org/html/2607.00399v1",
+    "https://arxiv.org/html/2607.04681v1",
+    "https://mjf-su.github.io/pinocchio/"
+  ],
+  "installed_or_evaluated": false
+}

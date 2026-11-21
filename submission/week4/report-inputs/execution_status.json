@@ -1,0 +1,76 @@
+{
+  "checked_utc": "2026-11-12T02:11:17.804922+00:00",
+  "gpu_budget_seconds": 36000,
+  "gpu_jobs": [
+    {
+      "job_id": "19668122",
+      "state": "CANCELLED by 491756",
+      "elapsed_seconds": 309,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "19668632",
+      "state": "CANCELLED by 491756",
+      "elapsed_seconds": 0,
+      "allocated_gpus": 0
+    },
+    {
+      "job_id": "19669108",
+      "state": "FAILED",
+      "elapsed_seconds": 2063,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "19669740",
+      "state": "FAILED",
+      "elapsed_seconds": 382,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "19751610",
+      "state": "CANCELLED by 491756",
+      "elapsed_seconds": 0,
+      "allocated_gpus": 0
+    },
+    {
+      "job_id": "19751719",
+      "state": "COMPLETED",
+      "elapsed_seconds": 100,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "19752142",
+      "state": "FAILED",
+      "elapsed_seconds": 28231,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "19772115",
+      "state": "CANCELLED by 491756",
+      "elapsed_seconds": 0,
+      "allocated_gpus": 0
+    },
+    {
+      "job_id": "19773098",
+      "state": "COMPLETED",
+      "elapsed_seconds": 91,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "20180427",
+      "state": "FAILED",
+      "elapsed_seconds": 191,
+      "allocated_gpus": 1
+    },
+    {
+      "job_id": "20181036",
+      "state": "COMPLETED",
+      "elapsed_seconds": 509,
+      "allocated_gpus": 1
+    }
+  ],
+  "consumed_gpu_seconds": 31876,
+  "maximum_total_gpu_seconds": 31876,
+  "gpu_failure_note": "Earlier full-dev sweep failures remain preserved. A fresh seed43 clean/fog repeat passed all20 clips in each arm without recovery. The seed42 18-clip fog subset and its excluded recovered samples remain archived separately. The new repeat used509 GPU-seconds, plus191 seconds for an environment-only startup failure; tracked total31876 seconds remains below36000.",
+  "allocations_closed": true
+}

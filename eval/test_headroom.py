@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from eval.headroom import evaluate, load_rows, reduction_ci
+from eval.student_b_headroom import evaluate, load_rows, reduction_ci
 
 
 def fixtures():

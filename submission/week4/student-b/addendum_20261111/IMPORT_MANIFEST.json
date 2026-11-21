@@ -1,0 +1,62 @@
+{
+  "Owen_Week4_Addendum.pdf": {
+    "bytes": 92043,
+    "sha256": "a98f27408536319cf456dde0d799826503b7149ca25f8511dabe5dd4ed943358"
+  },
+  "shared_extractor/Student_D_Review_Package.zip": {
+    "bytes": 14539666,
+    "sha256": "b77bebd03f0cfb3a36c81764d4ed0dff50993010b435253a502ff3cb5adb8f0e"
+  },
+  "shared_extractor/gt_intents.csv": {
+    "bytes": 72694,
+    "sha256": "52283d4b06be9e0e1d46d250c940be10f05d6bc54bdb433aa7ef666f1971d037"
+  },
+  "shared_extractor/gt_intents.provenance.json": {
+    "bytes": 1472,
+    "sha256": "8cefb90eb012e23dfefddf59fece47d61b40f9150cecadfde5097175cf2bd7d1"
+  },
+  "shared_extractor/review_reconciliation.csv": {
+    "bytes": 9842,
+    "sha256": "f7ea4bc1d8c1ba934334c3df8271dd6748d879f83eff431e2be875ab8e43be24"
+  },
+  "shared_extractor/review_reconciliation_status.json": {
+    "bytes": 786,
+    "sha256": "61e3be5a40b5089c74448357bbab2743928238f0173d76b539a0043fbf8abbc7"
+  },
+  "shared_extractor/reviewer1.csv": {
+    "bytes": 4467,
+    "sha256": "ddad8630ed3021aa988e232661a892e6331d490e2a14e2d0c955ac255b9eeaf5"
+  },
+  "shared_extractor/reviewer2.csv": {
+    "bytes": 3867,
+    "sha256": "56111e5c82c4754a71631fa6de00183433c73665b7e218a63d67c4ae47a31c24"
+  },
+  "shared_extractor/threshold_decisions.csv": {
+    "bytes": 4675,
+    "sha256": "43e4dad2cac2fadb23074cb0f5790ce8900a5a4242b3b71dddb994629f955f3e"
+  },
+  "shared_extractor/turn_only_disagreements.csv": {
+    "bytes": 965,
+    "sha256": "3178c77cdcee6d532b5677e438d7dcba30e8e517281f523ca678bf71edbaa1ef"
+  },
+  "source/eval/collision.py": {
+    "bytes": 5949,
+    "sha256": "2523a15cd52d08d8a248de6efccd0c9c246cb0ba662d711bb92accfa8eef084f"
+  },
+  "source/eval/physicalai_collision.py": {
+    "bytes": 7984,
+    "sha256": "1425c3708961421e3def57807b9f56e66b66b35d3c90b810123a4c933391ad76"
+  },
+  "source/eval/test_collision.py": {
+    "bytes": 2191,
+    "sha256": "68aaf0aad2a2dae06207f5c208d9f8d1d81323653b9fc7308cc70c001b401883"
+  },
+  "source/eval/test_physicalai_collision.py": {
+    "bytes": 2413,
+    "sha256": "5db40a50ed448c2ed24a3f073376317c90686e25c462b18a689419fcf4f827eb"
+  },
+  "source_record.json": {
+    "bytes": 348,
+    "sha256": "8405c4ab764929b07d30016bd97f31d6ca44456c1540892be3f2668f6e56c6a2"
+  }
+}

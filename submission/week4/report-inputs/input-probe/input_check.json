@@ -1,0 +1,114 @@
+{
+  "shape": [
+    4,
+    4,
+    3,
+    1080,
+    1920
+  ],
+  "dtype": "torch.uint8",
+  "camera_indices": [
+    0,
+    1,
+    2,
+    6
+  ],
+  "timestamps_us": [
+    [
+      4787078,
+      4887184,
+      4987181,
+      5087171
+    ],
+    [
+      4766656,
+      4866663,
+      4966727,
+      5066720
+    ],
+    [
+      4787189,
+      4887184,
+      4987181,
+      5087171
+    ],
+    [
+      4766743,
+      4866730,
+      4966727,
+      5066720
+    ]
+  ],
+  "history_shape": [
+    1,
+    1,
+    16,
+    3
+  ],
+  "future_shape": [
+    1,
+    1,
+    64,
+    3
+  ],
+  "frame": "ego_at_t0",
+  "egomotion_only_loader_matches_official": true,
+  "model_boundary_image_sha256": {
+    "clean": "7f1aa52e46a9b74e65a483632ce8dc0ca43f6f65159061e539e702b82f4c46b7",
+    "gaussian_noise": "7c0bffae6502c3641d26831dfc4876f08985ec2778c694477db0b33a71d47de6",
+    "darkening": "fac951bbb8532d0ddb19dc884464fb34252b70b3f9306736291bc55cfc2fe378",
+    "fog": "380198a22d715d4d1078017418c461e17daa1987de9efe0484aaebfa2eec9b45"
+  },
+  "perturbation_seed": 989005451,
+  "grid_camera_index": 1,
+  "grid_frame_timestamp_us": 5066720,
+  "clip_id": "00978bec-4621-40c3-9a5b-e49970a892d8",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "loader_source_sha256": "92bd5359a6583226d62f3165fbce4f63e3ec3e573442e2a572171dd70a900b8a",
+  "model_preprocessing_status": "Requires GPU smoke test",
+  "obstacle_schema": {
+    "obstacle.offline": {
+      "columns": [
+        "timestamp_us",
+        "source",
+        "track_id",
+        "center_x",
+        "center_y",
+        "center_z",
+        "size_x",
+        "size_y",
+        "size_z",
+        "orientation_x",
+        "orientation_y",
+        "orientation_z",
+        "orientation_w",
+        "label_class",
+        "reference_frame",
+        "reference_frame_timestamp_us"
+      ],
+      "index_names": [
+        "None"
+      ],
+      "dtypes": {
+        "timestamp_us": "uint64",
+        "source": "object",
+        "track_id": "object",
+        "center_x": "float64",
+        "center_y": "float64",
+        "center_z": "float64",
+        "size_x": "float64",
+        "size_y": "float64",
+        "size_z": "float64",
+        "orientation_x": "float64",
+        "orientation_y": "float64",
+        "orientation_z": "float64",
+        "orientation_w": "float64",
+        "label_class": "object",
+        "reference_frame": "object",
+        "reference_frame_timestamp_us": "uint64"
+      },
+      "rows": 7229,
+      "sample": "[{\"index\":0,\"timestamp_us\":1285,\"source\":\"scene:obstacles:autolabels:v2\",\"track_id\":\"12\",\"center_x\":58.2623405457,\"center_y\":43.4714775085,\"center_z\":-0.9961138964,\"size_x\":4.603313446,\"size_y\":1.8781549931,\"size_z\":1.7721620798,\"orientation_x\":-0.0000176942,\"orientation_y\":-0.0000155429,\"orientation_z\":0.7091331515,\"orientation_w\":-0.7050745867,\"label_class\":\"automobile\",\"reference_frame\":\"rig\",\"reference_frame_timestamp_us\":1285},{\"index\":1,\"timestamp_us\":2981,\"source\":\"scene:obstacles:autolabels:v2\",\"track_id\":\"9\",\"center_x\":48.05418396,\"center_y\":20.8485622406,\"center_z\":0.0394736864,\"size_x\":3.9421241283,\"size_y\":1.7368321419,\"size_z\":1.4824819565,\"orientation_x\":0.0000236243,\"orientation_y\":-0.00001389,\"orientation_z\":0.7108330977,\"orientation_w\":0.7033607228,\"label_class\":\"automobile\",\"reference_frame\":\"rig\",\"reference_frame_timestamp_us\":2981}]"
+    }
+  }
+}

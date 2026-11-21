@@ -1,0 +1,24 @@
+Collision investigation handoff
+
+Status: investigated, not validated. No box filtering, footprint change, rate correction or ground-truth label changes have been applied.
+
+Confirmed observations
+- The aligned ground-truth check flags30 of1,080 fully covered clips. Partial/unavailable scenes are excluded, not treated as free space.
+- The three largest-overlap cases have nearby raw automobile boxes from scene:obstacles:autolabels:v2. Their raw centers are about0.9-1.0m forward of the rig origin and near its lateral centerline.
+- In clip cc5c0ada-5aca-4c7a-a89f-de4ac98c2579, track171 has42 observations over4.09s; maximum XY distance from its median rig-frame center is0.206m.
+- In clip ec373f6d-c93b-49e4-81d0-9d75077f5cae, track16 has64 observations over6.29s; maximum corresponding distance is0.062m.
+- In clip6fdd865e-d609-4625-9a9d-82905950bf26, track3 has3 observations over0.20s; corresponding maximum distance is0.036m. This short track does not establish sustained behavior.
+- For these selected tracks, reference_frame is rig and reference-frame timestamps equal observation timestamps. Raw-row checks do not identify an ego/self flag among the returned columns.
+- The pinned vehicle metadata for these clips reports rear_axle_to_bbox_center about1.312m. This field alone does not establish that the model trajectory reference point is the rear axle or prescribe an offset for the required4.8m by2.0m proxy.
+- The pinned README hash is recorded in collision_track_followup.json. Its general label-coordinate description does not explain reference_frame_timestamp_us. The official coordinate wiki distinguishes anchor and rig frames: https://github.com/NVlabs/physical_ai_av/wiki/2.--Coordinate-Systems . Use actual pinned per-row metadata and verified SDK transforms when reviewing this ambiguity.
+
+Hypotheses requiring review
+These may be ego/self autolabels, a coordinate-convention issue, or another label problem. Object identity is not established by proximity or apparent vehicle dimensions. Do not remove all nearby boxes to reduce the measured rate.
+
+Requested decisions from Owen/Adeniyi and, if needed, instructor/provider
+1. Identify whether the three tracks represent ego or another physical actor using camera/rig context and source-label definitions. Record evidence for each decision.
+2. Confirm the pose reference point and whether the assignment expects a centered rig footprint or a body-center offset. Keep the required4.8m by2.0m dimensions.
+3. Confirm orientation and timestamp conventions against the pinned schema. A fixed center shift alone is not evidence that the raw box labels are valid.
+4. If a supported correction is agreed, version it, retain original data/results, add a focused regression check, and rerun ground-truth sanity before predicted collision comparisons.
+
+Sources: box_metadata_diagnostic.json, collision_track_followup.json and their scripts under eval/reports/week4/diagnostic_source; real case figures and original metrics under submission/week4/report-inputs/collision-review. CPU jobs19759474 and19759688 completed. No additional GPU allocation was used.

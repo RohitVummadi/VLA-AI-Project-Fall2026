@@ -1,0 +1,106 @@
+{
+  "status": "INVESTIGATED_NOT_VALIDATED",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "cases": [
+    {
+      "clip_id": "cc5c0ada-5aca-4c7a-a89f-de4ac98c2579",
+      "source": "scene:obstacles:autolabels:v2",
+      "track_id": "171",
+      "class_name": "automobile",
+      "observations": 42,
+      "first_timestamp_us": 5164755,
+      "last_timestamp_us": 9251765,
+      "reference_frames": [
+        "rig"
+      ],
+      "references_equal_observation_times": true,
+      "raw_center_median_xyz_m": [
+        1.042327880859375,
+        0.09369182586669922,
+        0.8241356909275055
+      ],
+      "raw_center_min_xyz_m": [
+        0.8757438659667969,
+        0.07148709893226624,
+        0.8137274980545044
+      ],
+      "raw_center_max_xyz_m": [
+        1.2477226257324219,
+        0.11087477207183838,
+        0.832647442817688
+      ],
+      "max_raw_xy_distance_from_track_median_m": 0.20551852855873468,
+      "vehicle_dimensions": "VehicleDimensions(length=4.68800020217896, width=1.99899995326996, height=1.43900001049042, rear_axle_to_bbox_center=1.3120001554489202, wheelbase=2.73000001907349, track_width=1.600499987602235)"
+    },
+    {
+      "clip_id": "ec373f6d-c93b-49e4-81d0-9d75077f5cae",
+      "source": "scene:obstacles:autolabels:v2",
+      "track_id": "16",
+      "class_name": "automobile",
+      "observations": 64,
+      "first_timestamp_us": 5134046,
+      "last_timestamp_us": 11419867,
+      "reference_frames": [
+        "rig"
+      ],
+      "references_equal_observation_times": true,
+      "raw_center_median_xyz_m": [
+        0.9126415252685547,
+        0.06327468156814575,
+        0.8178756535053253
+      ],
+      "raw_center_min_xyz_m": [
+        0.8682937622070312,
+        0.03179430961608887,
+        0.8065280914306641
+      ],
+      "raw_center_max_xyz_m": [
+        0.9682807922363281,
+        0.10077428817749023,
+        0.8254825472831726
+      ],
+      "max_raw_xy_distance_from_track_median_m": 0.062204912341300315,
+      "vehicle_dimensions": "VehicleDimensions(length=4.68800020217896, width=1.99899995326996, height=1.43900001049042, rear_axle_to_bbox_center=1.3120001554489202, wheelbase=2.73000001907349, track_width=1.600499987602235)"
+    },
+    {
+      "clip_id": "6fdd865e-d609-4625-9a9d-82905950bf26",
+      "source": "scene:obstacles:autolabels:v2",
+      "track_id": "3",
+      "class_name": "automobile",
+      "observations": 3,
+      "first_timestamp_us": 11274887,
+      "last_timestamp_us": 11475004,
+      "reference_frames": [
+        "rig"
+      ],
+      "references_equal_observation_times": true,
+      "raw_center_median_xyz_m": [
+        0.8951606750488281,
+        -0.04683494567871094,
+        0.8160503506660461
+      ],
+      "raw_center_min_xyz_m": [
+        0.87432861328125,
+        -0.05248260498046875,
+        0.8097085952758789
+      ],
+      "raw_center_max_xyz_m": [
+        0.9281902313232422,
+        -0.03342628479003906,
+        0.818630039691925
+      ],
+      "max_raw_xy_distance_from_track_median_m": 0.03564749324303301,
+      "vehicle_dimensions": "VehicleDimensions(length=4.68800020217896, width=1.99899995326996, height=1.43900001049042, rear_axle_to_bbox_center=1.3120001554489202, wheelbase=2.73000001907349, track_width=1.600499987602235)"
+    }
+  ],
+  "pinned_readme": {
+    "revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "sha256": "cc4044f3c286f18789486427db8b3a6cdef7cdd30b34f406fa675f373ab16293",
+    "label_coordinate_documentation_found": true,
+    "reference_frame_fields_explained": false,
+    "vehicle_origin_metadata_mentioned": true
+  },
+  "script_sha256": "79cb9ba576d59f42235057d46a90b09533e25af7cb7eebe71b38f5bacea3c150",
+  "hypothesis": "A near-rig automobile track may represent ego self-labeling or a coordinate-convention issue. Not established identity; no spatial filtering, origin shift or collision adjustment is authorized by these diagnostics alone.",
+  "limitation": "Three selected large-overlap cases only; not a population-level estimate."
+}

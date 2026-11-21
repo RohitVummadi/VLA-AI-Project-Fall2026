@@ -1,0 +1,224 @@
+{
+  "status": "incomplete",
+  "completed": [
+    "model1_k16_t06",
+    "gaussian_noise",
+    "darkening",
+    "traceable_annotation_batch"
+  ],
+  "diversity_completed": [
+    "model1_k16_t06"
+  ],
+  "run_records": {
+    "clean.run.json": {
+      "status": "complete",
+      "requested_clips": 20,
+      "successful_clips": 20,
+      "failures": 0,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "4f300a0b401de96b3b9c71c92bf86314fc1f46a057f6b7af8746968495d33da2"
+    },
+    "darkening.run.json": {
+      "status": "complete",
+      "requested_clips": 20,
+      "successful_clips": 20,
+      "failures": 0,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "708a511b328f36368524ea113a84eb7260210c4e15df94b62d717a39f13abb04"
+    },
+    "fog.run.json": {
+      "status": "complete",
+      "requested_clips": 20,
+      "successful_clips": 20,
+      "failures": 0,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "2328c9c5ac48a722c75518115bb4947ff3436b7846620a802d6b67a7e201de75"
+    },
+    "gaussian_noise.run.json": {
+      "status": "complete",
+      "requested_clips": 20,
+      "successful_clips": 20,
+      "failures": 0,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "ecb555f6e369e4d18ef999c5c62a240b9b104c3489e21c4492332b51fda178d0"
+    },
+    "model1/k16_t06.run.json": {
+      "status": "complete",
+      "requested_clips": 300,
+      "successful_clips": 300,
+      "failures": 0,
+      "model_revision_resolved": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "21cc6b4fff5d36dc550d66c9ed3a4156ce680812fbd4b9b2d947efde4ad432b6",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "fb56d254f64d6249a7ec05a048a22eeabbe523b8d155181d680519ea630d8daa"
+    },
+    "model1/k16_t08.run.json": {
+      "status": "failed",
+      "requested_clips": 300,
+      "successful_clips": 299,
+      "failures": 1,
+      "model_revision_resolved": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "21cc6b4fff5d36dc550d66c9ed3a4156ce680812fbd4b9b2d947efde4ad432b6",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "47e557aeb10ade7c97bf3b09e3237e336061b303d564f01be4758cdd258e4e53"
+    },
+    "model1/k16_t10.run.json": {
+      "status": "failed",
+      "requested_clips": 300,
+      "successful_clips": 299,
+      "failures": 1,
+      "model_revision_resolved": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "21cc6b4fff5d36dc550d66c9ed3a4156ce680812fbd4b9b2d947efde4ad432b6",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "7b57c50145b4202067d986140a20b19c06601a21c49f9a60fc12f4dc58f3496e"
+    },
+    "model1/k1_t06.run.json": {
+      "status": "complete",
+      "requested_clips": 300,
+      "successful_clips": 300,
+      "failures": 0,
+      "model_revision_resolved": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "21cc6b4fff5d36dc550d66c9ed3a4156ce680812fbd4b9b2d947efde4ad432b6",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "891a9918370916a5aebf0d17099c990974d4d72e0d484ec223bc8b36a07bf7a7"
+    },
+    "model15/k16_t06.run.json": {
+      "status": "failed",
+      "requested_clips": 300,
+      "successful_clips": 297,
+      "failures": 3,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "142c71c68085a03fb080ef551cd754c11f5e569b41d761293831cdcbadcfe3cb"
+    },
+    "model15/k16_t08.run.json": {
+      "status": "failed",
+      "requested_clips": 300,
+      "successful_clips": 287,
+      "failures": 13,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "34ba03c37a5d364e15e5533f4b64f0769fc8a755fb3b537f6c44a665e71fac2c"
+    },
+    "model15/k16_t10.run.json": {
+      "status": "failed",
+      "requested_clips": 300,
+      "successful_clips": 254,
+      "failures": 46,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "f9df750169b639c61ca71bb18d45e6c7b52395994f3569234c00d9a4b9430000"
+    },
+    "model15/k1_t06.run.json": {
+      "status": "failed",
+      "requested_clips": 300,
+      "successful_clips": 299,
+      "failures": 1,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "7ee47b981b5bb3a15b8de54b62a69cd0bd536853115647056ddc2698649241d2"
+    },
+    "model15/k32_t10.run.json": {
+      "status": "failed",
+      "requested_clips": 300,
+      "successful_clips": 239,
+      "failures": 61,
+      "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "sampling_python_source_sha256": "1c74cddc3ccdaba37ebea3ac16da4b8bdb44e26bad3536de6ccfee5ed818ce58",
+      "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "slurm_job_id": "19752142",
+      "record_sha256": "1ad90151aa3a5ea7cc75842c2bf8c30acdbe3c0fdcfb14a662120ff4309c39bd"
+    }
+  },
+  "unavailable": [
+    {
+      "configuration": "model15_k16_t06",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model15_k16_t08",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model15_k16_t10",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model15_k32_t10",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model1_k16_t08",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "model1_k16_t10",
+      "error_type": "ValueError"
+    },
+    {
+      "configuration": "fog",
+      "error_type": "CalledProcessError"
+    }
+  ],
+  "errors": [],
+  "run_directory": "/scratch/rvummad/week4-gpu/19752142",
+  "ground_truth": "/scratch/rvummad/week4-aligned-ground-truth/ground_truth.jsonl",
+  "analysis_source_sha256": {
+    "eval": "b2c3cdaaa6d0a7d4bc4d3440852686667c3ebb88c7e5a36a24a565783e9ef902",
+    "selection": "f69e445f0368ad3a1559b426d2365b400d74598e1a69f5bd5da679370bd8bba8",
+    "parsing": "780da3ffb833b06fb9f247aa362da20643dd6517bcd7dc8980cb222a25477917",
+    "scripts/evaluate_week4.py": "a4b6068b3d04ba854609aff7270e34449580bb6b55a3d39c3ba8915de25a5932",
+    "scripts/build_annotation_batch.py": "bbb72e8a171c7286ca835ecc97c070e9a8699ac99806e66e61c9403f965a500f"
+  },
+  "validation": "Provisional parser/extractor; independent human review required"
+}

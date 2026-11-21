@@ -1,0 +1,60 @@
+﻿=== Accuracy ===
+long: 129/150 = 86.0%
+lat:  142/150 = 94.7%
+
+Check (c) threshold is 85% ΓÇö long PASS, lat PASS
+
+=== Confusion matrix: long (rows=human, cols=parser) ===
+                        STOP	  DECELERA	  MAINTAIN	  ACCELERA	  UNSPECIF	   UNKNOWN
+STOP                      15	         2	         0	         0	         1	         0	
+DECELERATE                 0	        25	         2	         0	         5	         7	
+MAINTAIN                   1	         1	        18	         0	         0	         1	
+ACCELERATE                 0	         0	         1	         4	         0	         0	
+UNSPECIFIED                0	         0	         0	         0	        67	         0	
+UNKNOWN                    0	         0	         0	         0	         0	         0	
+
+=== Confusion matrix: lat (rows=human, cols=parser) ===
+                        KEEP	  LANE_CHA	  LANE_CHA	  TURN_LEF	  TURN_RIG	  NUDGE_LE	  NUDGE_RI	  UNSPECIF	   UNKNOWN
+KEEP                      27	         2	         0	         0	         0	         0	         0	         1	         0	
+LANE_CHANGE_LEFT           0	         4	         0	         0	         0	         0	         0	         2	         0	
+LANE_CHANGE_RIGHT          0	         0	         6	         0	         0	         0	         0	         0	         0	
+TURN_LEFT                  0	         0	         0	         1	         0	         0	         0	         0	         0	
+TURN_RIGHT                 0	         0	         0	         0	         8	         0	         0	         0	         0	
+NUDGE_LEFT                 0	         1	         0	         0	         0	        23	         0	         0	         0	
+NUDGE_RIGHT                0	         0	         0	         0	         0	         0	         6	         1	         0	
+UNSPECIFIED                0	         0	         0	         0	         0	         0	         0	        67	         0	
+UNKNOWN                    0	         0	         0	         0	         0	         0	         0	         1	         0	
+
+=== Long disagreements ===
+R002: human=DECELERATE   parser=MAINTAIN     | Keep distance to the lead vehicle because traffic ahead is slower
+R004: human=DECELERATE   parser=UNSPECIFIED  | Change one lane left to remain in a through lane and position for the 
+R010: human=DECELERATE   parser=UNSPECIFIED  | Maintain a reduced speed due to the lead vehicle ahead
+R019: human=DECELERATE   parser=UNSPECIFIED  | Change to the left lane to avoid the queued right-turn lanes and merge
+R020: human=DECELERATE   parser=MAINTAIN     | Keep distance to the cut-in vehicle since it merges into our lane ahea
+R027: human=DECELERATE   parser=UNSPECIFIED  | Nudge left due to the vehicle encroaching from the right
+R035: human=DECELERATE   parser=UNKNOWN      | Adapt speed to follow the curvy road.
+R037: human=DECELERATE   parser=UNKNOWN      | Adapt speed to pass the traffic island since the road narrows at the t
+R039: human=DECELERATE   parser=UNKNOWN      | Adapt speed due to the road curvature.
+R040: human=DECELERATE   parser=UNKNOWN      | Adjust speed due to road curvature
+R054: human=MAINTAIN     parser=DECELERATE   | Keep distance to the lead vehicle since it is directly ahead in our la
+R055: human=DECELERATE   parser=UNKNOWN      | Adjust speed and keep safe distance due to the vehicle ahead
+R074: human=MAINTAIN     parser=STOP         | Wait for a gap because a car is coming from behind in the right lane b
+R077: human=ACCELERATE   parser=MAINTAIN     | Keep distance to the lead vehicle as it accelerates through the green 
+R084: human=DECELERATE   parser=UNKNOWN      | Adjust speed due to the road curvature.
+R093: human=STOP         parser=DECELERATE   | Slow down to maintain a safe distance to the lead vehicle since it is 
+R097: human=DECELERATE   parser=UNSPECIFIED  | Change lanes to the right due to a clear adjacent right lane and no bl
+R098: human=STOP         parser=UNSPECIFIED  | Remain stopped due to the red left-turn traffic light
+R122: human=STOP         parser=DECELERATE   | Adapt speed to maintain a safe distance from the lead vehicle since it
+R143: human=DECELERATE   parser=UNKNOWN      | Adapt speed to pass through the narrow barrier since the lane is const
+R147: human=MAINTAIN     parser=UNKNOWN      | Adjust speed and keep safe distance due to the lead vehicle ahead
+
+=== Lat disagreements ===
+R004: human=LANE_CHANGE_LEFT     parser=UNSPECIFIED          | Change one lane left to remain in a through lane and position for the 
+R028: human=UNKNOWN              parser=UNSPECIFIED          | Split to stay on the mainline since the right lanes are exit only
+R041: human=NUDGE_LEFT           parser=LANE_CHANGE_LEFT     | Begin gently steering left to prepare for a lane change to the left to
+R069: human=KEEP                 parser=LANE_CHANGE_LEFT     | Maintain lane and prepare to change to the left lane because a faster 
+R104: human=KEEP                 parser=LANE_CHANGE_LEFT     | Change to the left lane after clearing the intersection to bypass park
+R136: human=NUDGE_RIGHT          parser=UNSPECIFIED          | Begin gently steering right to align with the right side of the parkin
+R140: human=LANE_CHANGE_LEFT     parser=UNSPECIFIED          | Change one lane to the left to stay on the mainline and avoid being fo
+R146: human=KEEP                 parser=UNSPECIFIED          | Keep at the center of our lane since no critical agent needs attention
+

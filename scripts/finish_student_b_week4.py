@@ -10,7 +10,7 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from eval.headroom import evaluate,load_rows,read_dev
+from eval.student_b_headroom import evaluate,load_rows,read_dev
 
 ROOT=Path(__file__).resolve().parents[1]
 REF='14ed63ae55d81608b9056325ae66f7f96df7095c'
@@ -121,7 +121,7 @@ def main():
    ('submission/week4/report-inputs/calibration/reviewer1.csv','reviewer1.csv'),('submission/week4/report-inputs/calibration/reviewer2.csv','reviewer2.csv'),
    ('eval/reports/week4/real_turn_only_disagreements.csv','turn_only_disagreements.csv')]:
   (shared/name).write_bytes(git_blob(src))
- report=['# Owen — Week 4 Student B handoff','',
+ report=['# Owen â€” Week 4 Student B handoff','',
  '## Key numbers','',
  '| Configuration | Matched dev clips | Default ADE6.4 (m) | Random ADE6.4 (m) | Oracle ADE6.4 (m) | Reduction, 95% CI | Scope |',
  '|---|---:|---:|---:|---:|---|---|']
@@ -146,7 +146,7 @@ def main():
  'shared_extractor contains the archived 1,300-row gt_intents CSV/provenance, 30-example human-review packet, two reviewer sheets and turn-disagreement list. These are provisional labels, not completed human validation. Both Owen and Adeniyi must independently review all 30 examples, reconcile judgments, finalize thresholds with reasons, and rerun affected extraction if rules change. Existing archived checks report 100% longitudinal agreement and 98.92% turn-only joint agreement (14 disagreements); including lane changes yields 87% joint agreement (169 disagreements). Agreement with split flags is not human accuracy.',
  '**Limitations:** Final thresholds, reviewed labels and the named Owen/Adeniyi division of extractor implementation cannot be asserted until both owners supply their decisions and contribution statements.',
  '', '## Contribution and GPU accounting', '',
- 'This handoff recomputes Owen Student B evaluation on the team’s saved predictions: headroom, conditional K/horizon/strata analysis, uncertainty, dev collision investigation/diagnostics, threshold configuration and reproducibility records. Sampling and archived GT/extractor outputs retain their source-branch credit. No GPU allocation was used for these local CPU analyses (0 new GPU-hours); this is not a claim about all of Owen’s other Week4 work. Team-wide accounting remains with Rohit and requires each owner’s actual allocations.',
+ 'This handoff recomputes Owen Student B evaluation on the teamâ€™s saved predictions: headroom, conditional K/horizon/strata analysis, uncertainty, dev collision investigation/diagnostics, threshold configuration and reproducibility records. Sampling and archived GT/extractor outputs retain their source-branch credit. No GPU allocation was used for these local CPU analyses (0 new GPU-hours); this is not a claim about all of Owenâ€™s other Week4 work. Team-wide accounting remains with Rohit and requires each ownerâ€™s actual allocations.',
  '', '## Completion status', '',
  '- Completed all reproducible CPU analyses supported by the saved files, including partial configurations with explicit exclusions.',
  '- Full 300-dev comparisons for seven configurations remain unavailable; no recovery or imputation was performed.',

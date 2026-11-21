@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from eval.collision import overlaps, interpolate_track, collision_flags, boxes_to_t0
+from eval.student_b_collision import overlaps, interpolate_track, collision_flags, boxes_to_t0
 
 
 def test_rectangle_overlap_rotation_and_contact():

@@ -1,0 +1,64 @@
+[
+  {
+    "clip_id": "a5c6020d-f712-42d2-a924-3f5175baf852",
+    "k": 1,
+    "temperature": 0.6,
+    "max_generation_length": 256,
+    "seed": 1657561300,
+    "metrics": {
+      "clip_id": "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "k": 1,
+      "seed": 1657561300,
+      "inference_s": 9.725983678363264,
+      "decoded_cache_key": "85502728879ef17f5a3b260c8e4ea84152087a3e4a87f6dbff33d7c325bd0354",
+      "decoded_cache_hit": true,
+      "perturbation": null,
+      "preparation_s": 0.3858706634491682,
+      "warmup_s": 8.830800652503967e-06,
+      "warmup_calls": 0,
+      "end_to_end_s": 10.111854341812432,
+      "timing_scope": "preparation_plus_inference_excludes_startup_warmup_serialization",
+      "peak_allocated_bytes": 23245353472,
+      "peak_reserved_bytes": 23876075520,
+      "cuda_graph_stats": null
+    },
+    "generated_token_count": 170,
+    "generated_text": [
+      "Change lanes to the right and enter the slip lane due to construction cones channelizing traffic into a right-turn lane, then slow to yield to vehicles on the cross street ahead; maintain clearance from the adjacent dump truck during the merge and prepare for cross traffic after the turn; oncoming left-lane traffic is non-conflicting but should be monitored but does not require yielding; the red signal for our approach confirms our right turn is permitted but with caution, not to turn left where it is stopped by our signal; accelerate once clear of the turn but be ready to slow for vehicles entering from the right side street after our turn, as observed later with cross-traffic visible; work-zone cones and curb constrain lateral movement, so maintain rightward alignment within our lane for clearance, then accelerate once aligned as the right lane is clear for our intended path<|answer_end|><|im_end|>"
+    ],
+    "valid_pair": false,
+    "error_type": "ValueError",
+    "trajectory_marker_present": false
+  },
+  {
+    "clip_id": "a5c6020d-f712-42d2-a924-3f5175baf852",
+    "k": 1,
+    "temperature": 0.6,
+    "max_generation_length": 512,
+    "seed": 1657561300,
+    "metrics": {
+      "clip_id": "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "k": 1,
+      "seed": 1657561300,
+      "inference_s": 7.197325946763158,
+      "decoded_cache_key": "85502728879ef17f5a3b260c8e4ea84152087a3e4a87f6dbff33d7c325bd0354",
+      "decoded_cache_hit": true,
+      "perturbation": null,
+      "preparation_s": 0.18307447526603937,
+      "warmup_s": 9.59448516368866e-06,
+      "warmup_calls": 0,
+      "end_to_end_s": 7.380400422029197,
+      "timing_scope": "preparation_plus_inference_excludes_startup_warmup_serialization",
+      "peak_allocated_bytes": 23245357056,
+      "peak_reserved_bytes": 23876075520,
+      "cuda_graph_stats": null
+    },
+    "generated_token_count": 170,
+    "generated_text": [
+      "Change lanes to the right and enter the slip lane due to construction cones channelizing traffic into a right-turn lane, then slow to yield to vehicles on the cross street ahead; maintain clearance from the adjacent dump truck during the merge and prepare for cross traffic after the turn; oncoming left-lane traffic is non-conflicting but should be monitored but does not require yielding; the red signal for our approach confirms our right turn is permitted but with caution, not to turn left where it is stopped by our signal; accelerate once clear of the turn but be ready to slow for vehicles entering from the right side street after our turn, as observed later with cross-traffic visible; work-zone cones and curb constrain lateral movement, so maintain rightward alignment within our lane for clearance, then accelerate once aligned as the right lane is clear for our intended path<|answer_end|><|im_end|>"
+    ],
+    "valid_pair": false,
+    "error_type": "ValueError",
+    "trajectory_marker_present": false
+  }
+]

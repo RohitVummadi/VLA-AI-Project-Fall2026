@@ -1,0 +1,39 @@
+{
+  "checked_utc": "2026-11-08T06:23:23.004836+00:00",
+  "cpu_jobs": {
+    "conditional_audit": "19777204",
+    "annotation": "19777205",
+    "raw_archive": "19777276"
+  },
+  "downloaded_coordinator_zip_sha256": "9cc9bfeb30bffbe62f5895b05934b6b4a3af147f3fa8ad8dfd7e501a3f89b6ea",
+  "checks": [
+    {
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "selected_texts": 75,
+      "source_sha256": "e56e99c10e93274ce13d2a5f7eb16276b8259cfb53523abec74aefc47875ef86",
+      "run_sha256": "34ba03c37a5d364e15e5533f4b64f0769fc8a755fb3b537f6c44a665e71fac2c",
+      "successful_clips": 287,
+      "failed_clips": 13,
+      "source_samples": 4592,
+      "timestamp_frame_dataset_model_checks": "pass",
+      "sample_id_text_provenance": "pass"
+    },
+    {
+      "model": "nvidia/Alpamayo-R1-10B",
+      "selected_texts": 75,
+      "source_sha256": "b08d90cebb334f989f714e341117cc410f26ba16f0f3d1a13aad26cc721e2ea9",
+      "run_sha256": "47e557aeb10ade7c97bf3b09e3237e336061b303d564f01be4758cdd258e4e53",
+      "successful_clips": 299,
+      "failed_clips": 1,
+      "source_samples": 4784,
+      "timestamp_frame_dataset_model_checks": "pass",
+      "sample_id_text_provenance": "pass"
+    }
+  ],
+  "blank_sheets": true,
+  "unique_normalized_texts": 150,
+  "development_text_overlap": 0,
+  "language_targets_met": true,
+  "human_annotations_completed": 0,
+  "protocol_confirmation": "pending"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "requested_clips": 1300,
+  "successful_clips": 1300,
+  "failures": 0,
+  "source_sha256": {
+    "/home/rvummad/vla-week4/scripts/extract_gt_intents.py": "1fd6d678a66ac530b7ce0ccdbd86e7d021c0be1b6203bf4038c06d13b21c667e",
+    "/home/rvummad/vla-week4/selection/traj_intent.py": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+    "/home/rvummad/vla-week4/configs/splits/dev.csv": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+    "/home/rvummad/vla-week4/configs/splits/test.csv": "18b7798acc2ec35613521d3dfde53409213c983c9c6b594a83973a86260dbdd5",
+    "/home/rvummad/vla-week4/configs/dataset_revision.txt": "b563cef9a808b6c91d0047783043c0f5aa4b191c716f283d58c2f909ce4a979a"
+  }
+}

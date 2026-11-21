@@ -1,0 +1,237 @@
+{
+  "status": "CPU_CHECKS_PASSED",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "model_revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+  "cases": [
+    {
+      "clip_id": "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "cache_hit": true,
+      "cache_key": "85502728879ef17f5a3b260c8e4ea84152087a3e4a87f6dbff33d7c325bd0354",
+      "fields_equal": [
+        "image_frames",
+        "camera_indices",
+        "ego_history_xyz",
+        "ego_history_rot",
+        "absolute_timestamps",
+        "relative_timestamps"
+      ],
+      "input_contract": {
+        "shape": [
+          4,
+          4,
+          3,
+          1080,
+          1920
+        ],
+        "dtype": "torch.uint8",
+        "camera_indices": [
+          0,
+          1,
+          2,
+          6
+        ],
+        "timestamps_us": [
+          [
+            4787609,
+            4887601,
+            4987594,
+            5087703
+          ],
+          [
+            4780958,
+            4880951,
+            4980947,
+            5080939
+          ],
+          [
+            4787674,
+            4887667,
+            4987660,
+            5087651
+          ],
+          [
+            4780922,
+            4880915,
+            4980907,
+            5080900
+          ]
+        ],
+        "history_shape": [
+          1,
+          1,
+          16,
+          3
+        ],
+        "future_shape": [
+          1,
+          1,
+          64,
+          3
+        ],
+        "frame": "ego_at_t0"
+      },
+      "processor_outputs_equal": true,
+      "processor_fields": {
+        "input_ids": {
+          "shape": [
+            1,
+            3086
+          ],
+          "dtype": "torch.int64",
+          "sha256": "68ed5f9d9549d550bc70c3c0b09297a05e30dcf6de587d270119b1db5df2e99f"
+        },
+        "attention_mask": {
+          "shape": [
+            1,
+            3086
+          ],
+          "dtype": "torch.int64",
+          "sha256": "806f2d0e2744d06434ac3cfc8080b5b0eb5ca6c5a51906df7cfb6c1dfe3504bf"
+        },
+        "pixel_values": {
+          "shape": [
+            11520,
+            1536
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a02494c1b14c0ba6112ba2aa75fca3160bf49f8a47459383af9067ed072bdf34"
+        },
+        "image_grid_thw": {
+          "shape": [
+            16,
+            3
+          ],
+          "dtype": "torch.int64",
+          "sha256": "4f4f4c392836256660c0b0ea832069ad319269184199ad5248da8c7c16e808d4"
+        }
+      }
+    },
+    {
+      "clip_id": "002640b7-58f6-4381-ae67-3de981fbcbae",
+      "cache_hit": true,
+      "cache_key": "b47ccf6be902fdfc39898296eec1d4d64e95536349399ba11053edb096b33ce9",
+      "fields_equal": [
+        "image_frames",
+        "camera_indices",
+        "ego_history_xyz",
+        "ego_history_rot",
+        "absolute_timestamps",
+        "relative_timestamps"
+      ],
+      "input_contract": {
+        "shape": [
+          4,
+          4,
+          3,
+          1080,
+          1920
+        ],
+        "dtype": "torch.uint8",
+        "camera_indices": [
+          0,
+          1,
+          2,
+          6
+        ],
+        "timestamps_us": [
+          [
+            4790773,
+            4890766,
+            4990759,
+            5090759
+          ],
+          [
+            4798321,
+            4898321,
+            4998308,
+            5098303
+          ],
+          [
+            4790700,
+            4890693,
+            4990686,
+            5090799
+          ],
+          [
+            4798285,
+            4898279,
+            4998272,
+            5098265
+          ]
+        ],
+        "history_shape": [
+          1,
+          1,
+          16,
+          3
+        ],
+        "future_shape": [
+          1,
+          1,
+          64,
+          3
+        ],
+        "frame": "ego_at_t0"
+      },
+      "processor_outputs_equal": true,
+      "processor_fields": {
+        "input_ids": {
+          "shape": [
+            1,
+            3086
+          ],
+          "dtype": "torch.int64",
+          "sha256": "68ed5f9d9549d550bc70c3c0b09297a05e30dcf6de587d270119b1db5df2e99f"
+        },
+        "attention_mask": {
+          "shape": [
+            1,
+            3086
+          ],
+          "dtype": "torch.int64",
+          "sha256": "806f2d0e2744d06434ac3cfc8080b5b0eb5ca6c5a51906df7cfb6c1dfe3504bf"
+        },
+        "pixel_values": {
+          "shape": [
+            11520,
+            1536
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d47ddbbaf0c2b6f428a7625cc167554346a87942e8aaa5c8cfd6c442730c60fe"
+        },
+        "image_grid_thw": {
+          "shape": [
+            16,
+            3
+          ],
+          "dtype": "torch.int64",
+          "sha256": "4f4f4c392836256660c0b0ea832069ad319269184199ad5248da8c7c16e808d4"
+        }
+      }
+    }
+  ],
+  "official_extraction_reproduction": [
+    {
+      "cap": 256,
+      "generated_tokens": 170,
+      "official_cot_empty": true,
+      "cot_end_present": false,
+      "trajectory_marker_present": false
+    },
+    {
+      "cap": 512,
+      "generated_tokens": 170,
+      "official_cot_empty": true,
+      "cot_end_present": false,
+      "trajectory_marker_present": false
+    }
+  ],
+  "upstream_git_head": "36aeb4c5938cbc2eb2aed33b22434773da4ab639",
+  "source_hashes": {
+    "/scratch/rvummad/student-a-setup/alpamayo1.5/src/alpamayo1_5/helper.py": "0d6ef05b3a23fd2f0f35eef4443fd9b0e046840f08d0085ea45e031446735109",
+    "/scratch/rvummad/student-a-setup/alpamayo1.5/src/alpamayo1_5/models/token_utils.py": "54a12322cd1d4cf2c6d17050f376ae806a5043fd81477833252776b9865712fa",
+    "/scratch/rvummad/student-a-setup/alpamayo1.5/src/alpamayo1_5/load_physical_aiavdataset.py": "92bd5359a6583226d62f3165fbce4f63e3ec3e573442e2a572171dd70a900b8a"
+  },
+  "script_sha256": "741219ae30aabb5f1100b4810eeb373fe3ebe543a300207b4993e06c551b55fd",
+  "scope": "Two dev clips and one saved native-generation failure; CPU preprocessing/extraction checks only. No model inference or change to the running sampler."
+}

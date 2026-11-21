@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "workflow_tests": 168,
+  "pdf_pages": 33,
+  "rendered_and_checked_pages": 33,
+  "recovered_review_rows": 30,
+  "clear_no_judgments": 9,
+  "uncertain_judgments": 16,
+  "matching_yes_judgments": 35,
+  "original_labels_reproduced": 1300,
+  "extractor_unchanged": true,
+  "thresholds_unchanged": true,
+  "source_originals_preserved": true,
+  "independent_human_confirmation": "pending",
+  "reconciliation": "pending",
+  "additional_gpu_hours": 0
+}

@@ -1,0 +1,180 @@
+{
+  "status": "CONTROL_PASSED",
+  "job_id": "19773098",
+  "scope": "Single saved failing dev clip; direct API and wrapper share the installed official model instance, seed, inputs, attention and sampling settings. Diagnostic only, not a replacement experiment.",
+  "script_sha256": "f257cc95ca01dfc6991757cd03cf8b550143950e50ed743d949ac11c29aaf673",
+  "budget_reservations": [
+    {
+      "job_id": "19668122",
+      "state": "CANCELLED by 491756",
+      "gpus": 1,
+      "reserved_or_actual_seconds": 309
+    },
+    {
+      "job_id": "19669108",
+      "state": "FAILED",
+      "gpus": 1,
+      "reserved_or_actual_seconds": 2063
+    },
+    {
+      "job_id": "19669740",
+      "state": "FAILED",
+      "gpus": 1,
+      "reserved_or_actual_seconds": 382
+    },
+    {
+      "job_id": "19751719",
+      "state": "COMPLETED",
+      "gpus": 1,
+      "reserved_or_actual_seconds": 100
+    },
+    {
+      "job_id": "19752142",
+      "state": "RUNNING",
+      "gpus": 1,
+      "reserved_or_actual_seconds": 32700
+    },
+    {
+      "job_id": "19773098",
+      "state": "RUNNING",
+      "gpus": 1,
+      "reserved_or_actual_seconds": 300
+    }
+  ],
+  "maximum_gpu_seconds": 35854,
+  "budget_gpu_seconds": 36000,
+  "clip_id": "a5c6020d-f712-42d2-a924-3f5175baf852",
+  "seed": 1657561300,
+  "model_metadata": {
+    "model_source": "nvidia/Alpamayo-1.5-10B",
+    "model_revision_requested": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "model_revision_resolved": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+    "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+    "torch_version": "2.8.0+cu128",
+    "cuda_version": "12.8",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "attention": "sdpa",
+    "cuda_graph": false,
+    "software_versions": {
+      "transformers": "4.57.1",
+      "physical-ai-av": "0.2.0",
+      "numpy": "2.3.5",
+      "huggingface-hub": "0.36.0",
+      "alpamayo1_5": "0.1.0"
+    },
+    "upstream_python_source_sha256": "54d2483044ac610818bd344624a5aa85e4f995d361b6bdb09f6fd326ff61c830"
+  },
+  "generation_config_before": {
+    "max_length": 20,
+    "max_new_tokens": null,
+    "min_length": 0,
+    "min_new_tokens": null,
+    "early_stopping": false,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "cache_implementation": null,
+    "cache_config": null,
+    "return_legacy_cache": null,
+    "prefill_chunk_size": null,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "min_p": null,
+    "typical_p": 1.0,
+    "epsilon_cutoff": 0.0,
+    "eta_cutoff": 0.0,
+    "repetition_penalty": 1.0,
+    "encoder_repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "renormalize_logits": false,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": false,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": 1,
+    "output_attentions": false,
+    "output_hidden_states": false,
+    "output_scores": false,
+    "output_logits": null,
+    "return_dict_in_generate": false,
+    "pad_token_id": null,
+    "bos_token_id": 151643,
+    "eos_token_id": 151645,
+    "encoder_no_repeat_ngram_size": 0,
+    "decoder_start_token_id": null,
+    "is_assistant": false,
+    "num_assistant_tokens": 20,
+    "num_assistant_tokens_schedule": "constant",
+    "assistant_confidence_threshold": 0.4,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": 10,
+    "target_lookbehind": 10,
+    "disable_compile": false,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": 0.0,
+    "num_beam_groups": 1,
+    "constraints": null,
+    "force_words_ids": null,
+    "_from_model_config": true,
+    "transformers_version": "4.57.1"
+  },
+  "direct_api": {
+    "capture": {
+      "token_count": 170,
+      "generated_text": [
+        "Change lanes to the right and enter the slip lane due to construction cones channelizing traffic into a right-turn lane, then slow to yield to vehicles on the cross street ahead; maintain clearance from the adjacent dump truck during the merge and prepare for cross traffic after the turn; oncoming left-lane traffic is non-conflicting but should be monitored but does not require yielding; the red signal for our approach confirms our right turn is permitted but with caution, not to turn left where it is stopped by our signal; accelerate once clear of the turn but be ready to slow for vehicles entering from the right side street after our turn, as observed later with cross-traffic visible; work-zone cones and curb constrain lateral movement, so maintain rightward alignment within our lane for clearance, then accelerate once aligned as the right lane is clear for our intended path<|answer_end|><|im_end|>"
+      ],
+      "generated_ids_sha256": "7fd2912c8534372cb94d696ecc86ce90d90445ba20a423a0f6d58a2a3544b577"
+    },
+    "cot": "",
+    "trajectory_marker_present": false
+  },
+  "wrapper": {
+    "capture": {
+      "token_count": 170,
+      "generated_text": [
+        "Change lanes to the right and enter the slip lane due to construction cones channelizing traffic into a right-turn lane, then slow to yield to vehicles on the cross street ahead; maintain clearance from the adjacent dump truck during the merge and prepare for cross traffic after the turn; oncoming left-lane traffic is non-conflicting but should be monitored but does not require yielding; the red signal for our approach confirms our right turn is permitted but with caution, not to turn left where it is stopped by our signal; accelerate once clear of the turn but be ready to slow for vehicles entering from the right side street after our turn, as observed later with cross-traffic visible; work-zone cones and curb constrain lateral movement, so maintain rightward alignment within our lane for clearance, then accelerate once aligned as the right lane is clear for our intended path<|answer_end|><|im_end|>"
+      ],
+      "generated_ids_sha256": "7fd2912c8534372cb94d696ecc86ce90d90445ba20a423a0f6d58a2a3544b577"
+    },
+    "cot": "",
+    "metrics": {
+      "clip_id": "a5c6020d-f712-42d2-a924-3f5175baf852",
+      "k": 1,
+      "seed": 1657561300,
+      "inference_s": 7.176244916394353,
+      "decoded_cache_key": "85502728879ef17f5a3b260c8e4ea84152087a3e4a87f6dbff33d7c325bd0354",
+      "decoded_cache_hit": true,
+      "perturbation": null,
+      "preparation_s": 0.22265335638076067,
+      "warmup_s": 1.0116957128047943e-05,
+      "warmup_calls": 0,
+      "end_to_end_s": 7.398898272775114,
+      "timing_scope": "preparation_plus_inference_excludes_startup_warmup_serialization",
+      "peak_allocated_bytes": 23316171776,
+      "peak_reserved_bytes": 23876075520,
+      "cuda_graph_stats": null
+    }
+  },
+  "generated_tokens_equal": true,
+  "cot_equal": true,
+  "trajectory_equal": true,
+  "rotations_equal": true,
+  "wrapper_row_valid": false,
+  "validation_error": "Reasoning text must be nonempty"
+}

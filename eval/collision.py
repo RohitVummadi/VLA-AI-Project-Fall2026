@@ -1,127 +1,111 @@
-"""Planar collision proxy for boxes already expressed in the ego frame at t0.
+"""Planar footprint proxy for aligned boxes; raw dataset decoding is separate.
 
-Boxes are [center_x, center_y, length, width, yaw_radians]. Positions must
-refer to rectangle centers. Touching boundaries count as overlap. This is
-waypoint overlap, not continuous swept-volume collision detection.
+Boxes use [x, y, yaw_radians, length, width] in ego_at_t0, metres. Missing
+box observations are not empty scenes. Tracks must cover the target times.
 """
 import numpy as np
 
 
-def rectangle(box):
-    box = np.asarray(box, dtype=float)
-    if box.shape != (5,) or not np.isfinite(box).all() or np.any(box[2:4] <= 0):
-        raise ValueError('Expected finite [x,y,length,width,yaw] with positive dimensions')
-    x, y, length, width, yaw = box
-    rotation = np.array([[np.cos(yaw), -np.sin(yaw)], [np.sin(yaw), np.cos(yaw)]])
-    corners = np.array([[1,1], [1,-1], [-1,-1], [-1,1]]) * [length/2, width/2]
-    return corners @ rotation.T + [x,y]
+def trajectory_headings(rotations):
+    matrices = np.asarray(rotations, dtype=float)
+    if (matrices.shape != (64, 3, 3) or not np.isfinite(matrices).all()
+            or not np.allclose(matrices @ matrices.transpose(0, 2, 1), np.eye(3), atol=1e-4)
+            or not np.allclose(np.linalg.det(matrices), 1, atol=1e-4)):
+        raise ValueError('Expected 64 proper finite trajectory rotation matrices')
+    return np.arctan2(matrices[:, 1, 0], matrices[:, 0, 0])
+
+
+def validate_boxes(boxes):
+    boxes = np.asarray(boxes, dtype=float)
+    if boxes.shape[-1:] != (5,) or not np.isfinite(boxes).all():
+        raise ValueError('Expected finite boxes ending in [x,y,yaw,length,width]')
+    if np.any(boxes[..., 3:] <= 0):
+        raise ValueError('Box dimensions must be positive')
+    return boxes
+
+
+def transform_boxes(boxes, ego_xy, ego_yaw):
+    """Transform world boxes using the world pose of the ego origin at t0."""
+    boxes = validate_boxes(boxes).copy()
+    origin = np.asarray(ego_xy, dtype=float)
+    if origin.shape != (2,) or not np.isfinite(origin).all() or not np.isfinite(ego_yaw):
+        raise ValueError('Expected finite planar ego pose')
+    c, s = np.cos(ego_yaw), np.sin(ego_yaw)
+    boxes[..., :2] = (boxes[..., :2] - origin) @ np.array([[c, -s], [s, c]])
+    boxes[..., 2] = (boxes[..., 2] - ego_yaw + np.pi) % (2*np.pi) - np.pi
+    return boxes
+
+
+def interpolate_track(times_us, boxes, target_us):
+    """Interpolate one persistent track, never across absent observations."""
+    times, target = np.asarray(times_us), np.asarray(target_us)
+    boxes = validate_boxes(boxes)
+    if (times.ndim != 1 or len(times) < 2 or boxes.shape != (len(times), 5)
+            or target.ndim != 1 or not len(target) or not np.isfinite(times).all()
+            or not np.isfinite(target).all() or np.any(np.diff(times) <= 0)
+            or np.any(np.diff(target) <= 0)):
+        raise ValueError('Expected strictly increasing observed and target timestamps')
+    if target.min() < times[0] or target.max() > times[-1]:
+        raise ValueError('Track does not cover target timestamps; no extrapolation')
+    # shortcut: gaps over 0.2s are rejected, revisit after actual box cadence is verified.
+    index = np.clip(np.searchsorted(times, target, side='right'), 1, len(times)-1)
+    exact = np.isin(target, times)
+    if np.any((times[index] - times[index-1] > 200_000) & ~exact):
+        raise ValueError('Missing observations across interpolation gap')
+    values = boxes.copy()
+    # Rectangles are invariant under a half-turn; do not invent a 90-degree
+    # intermediate footprint when an autolabel flips its forward direction.
+    values[:, 2] = np.unwrap(2*values[:, 2])/2
+    return np.column_stack([np.interp(target, times, values[:, j]) for j in range(5)])
 
 
 def overlaps(first, second):
-    """Separating-axis test for two oriented rectangles, including contact."""
-    a, b = rectangle(first), rectangle(second)
-    for polygon in (a,b):
-        for edge in (polygon[1]-polygon[0], polygon[2]-polygon[1]):
-            axis = np.array([-edge[1], edge[0]])
-            pa, pb = a @ axis, b @ axis
-            if pa.max() < pb.min()-1e-9 or pb.max() < pa.min()-1e-9:
-                return False
+    """Separating-axis rectangle overlap; touching edges count as collision."""
+    first, second = validate_boxes(first), validate_boxes(second)
+    if first.shape != (5,) or second.shape != (5,):
+        raise ValueError('Expected two individual boxes')
+    def axes(box):
+        c, s = np.cos(box[2]), np.sin(box[2])
+        return np.array([[c, s], [-s, c]])
+    a, b = axes(first), axes(second)
+    for axis in np.vstack((a, b)):
+        radius_a = np.abs(a @ axis) @ (first[3:] / 2)
+        radius_b = np.abs(b @ axis) @ (second[3:] / 2)
+        if abs((second[:2] - first[:2]) @ axis) > radius_a + radius_b + 1e-10:
+            return False
     return True
 
 
-def trajectory_headings(trajectory):
-    """Use incoming segment heading; retain last heading while stationary.
-
-    The t0 position is the origin and its heading is zero in the t0 frame.
-    Prefer supplied ego orientation labels when available, especially for GT.
-    """
-    trajectory = np.asarray(trajectory, dtype=float)
-    if trajectory.ndim != 2 or trajectory.shape[1] not in (2,3) or not np.isfinite(trajectory).all():
-        raise ValueError('Expected finite N by 2/3 trajectory')
-    deltas = np.diff(np.vstack(([0.,0.], trajectory[:,:2])), axis=0)
-    heading, result = 0., []
-    for delta in deltas:
-        if np.linalg.norm(delta) > 1e-6:
-            heading = float(np.arctan2(delta[1],delta[0]))
-        result.append(heading)
-    return np.asarray(result)
-
-
-def interpolate_track(times, boxes, query_times, max_gap_s=0.25):
-    """Interpolate ONE object's track in a fixed frame; never extrapolate.
-
-    Returns boxes with NaN rows for unavailable timestamps. Unwrap yaw before
-    interpolation. Caller must handle unavailable rows as missing, not safe.
-    Times are seconds relative to t0. Do not interpolate across track IDs.
-    """
-    times, boxes, queries = np.asarray(times,float), np.asarray(boxes,float), np.asarray(query_times,float)
-    if (times.ndim != 1 or not len(times) or boxes.shape != (len(times),5)
-            or not np.isfinite(times).all() or np.any(np.diff(times)<=0)
-            or not np.isfinite(queries).all() or max_gap_s <= 0):
-        raise ValueError('Invalid track times, shape, query or maximum gap')
-    for box in boxes:
-        rectangle(box)
-    values = boxes.copy()
-    # Rectangle footprints are invariant to a 180-degree heading reversal.
-    # Unwrap doubled yaw to avoid inventing a perpendicular midpoint box.
-    values[:,4] = np.unwrap(2 * values[:,4]) / 2
-    output = np.full((len(queries),5), np.nan)
-    for i,t in enumerate(queries):
-        exact = np.flatnonzero(np.isclose(times,t,atol=1e-8,rtol=0))
-        if len(exact):
-            output[i] = values[exact[0]]
+def collision_flag(trajectory, headings, boxes_by_time):
+    """Check all 64 future footprints; headings must come from recorded rotations."""
+    xyz, yaw = np.asarray(trajectory, dtype=float), np.asarray(headings, dtype=float)
+    if (xyz.shape not in ((64, 2), (64, 3)) or yaw.shape != (64,)
+            or not np.isfinite(xyz).all() or not np.isfinite(yaw).all()
+            or len(boxes_by_time) != 64):
+        raise ValueError('Expected finite 64-waypoint trajectory, headings and aligned boxes')
+    collision = False
+    for xy, heading, boxes in zip(xyz[:, :2], yaw, boxes_by_time):
+        if boxes is None:
+            raise ValueError('Missing boxes cannot be counted as an empty scene')
+        boxes = np.asarray(boxes, dtype=float)
+        if boxes.size == 0:
             continue
-        right = np.searchsorted(times,t)
-        if right == 0 or right == len(times) or times[right]-times[right-1] > max_gap_s:
-            continue
-        weight = (t-times[right-1])/(times[right]-times[right-1])
-        output[i] = values[right-1]*(1-weight)+values[right]*weight
-    return output
+        boxes = validate_boxes(boxes)
+        if boxes.ndim != 2:
+            raise ValueError('Expected one list of boxes per timestamp')
+        collision |= bool(overlaps_many([*xy, heading, 4.8, 2.0],boxes).any())
+    return bool(collision)
 
 
-def collision_flags(trajectory, boxes_by_step, headings=None):
-    """Return overlap flags for 64 waypoints through 6.4s.
-
-    boxes_by_step must contain a list of boxes at each waypoint. None means
-    unavailable and raises an error; [] means a verified empty scene.
-    Trajectory locations must be ego rectangle centers; no axle offset is
-    guessed. Ego dimensions are fixed to the assignment's 4.8m by 2.0m.
-    """
-    trajectory = np.asarray(trajectory,float)
-    inferred = trajectory_headings(trajectory)
-    if len(trajectory) != 64 or len(boxes_by_step) != 64:
-        raise ValueError('Expected 64 trajectory steps and matching obstacle frames')
-    headings = inferred if headings is None else np.asarray(headings,float)
-    if headings.shape != (64,) or not np.isfinite(headings).all():
-        raise ValueError('Expected 64 finite headings in radians')
-    flags = []
-    for point, yaw, obstacles in zip(trajectory, headings, boxes_by_step):
-        if obstacles is None:
-            raise ValueError('Missing obstacle frame cannot be scored as collision-free')
-        ego = [*point[:2], 4.8, 2., yaw]
-        flags.append(any(overlaps(ego,box) for box in obstacles))
-    return np.asarray(flags,dtype=bool)
-
-
-def boxes_to_t0(boxes, source_to_t0_rotation, source_to_t0_translation):
-    """Apply an explicit planar rigid transform to box centers and headings.
-
-    For world boxes use inverse t0 ego pose. For timestamp-local boxes compose
-    that inverse with the ego pose at that timestamp BEFORE interpolation.
-    """
-    boxes = np.asarray(boxes,float)
-    rotation = np.asarray(source_to_t0_rotation,float)
-    translation = np.asarray(source_to_t0_translation,float)
-    if (rotation.shape != (2,2) or translation.shape != (2,)
-            or not np.isfinite(rotation).all() or not np.isfinite(translation).all()
-            or not np.allclose(rotation.T@rotation,np.eye(2),atol=1e-6)
-            or not np.isclose(np.linalg.det(rotation),1)):
-        raise ValueError('Expected a planar rigid transform')
-    if boxes.ndim != 2 or boxes.shape[1] != 5:
-        raise ValueError('Expected N by 5 boxes')
-    for box in boxes:
-        rectangle(box)
-    result = boxes.copy()
-    result[:,:2] = boxes[:,:2] @ rotation.T + translation
-    result[:,4] += np.arctan2(rotation[1,0],rotation[0,0])
-    return result
+def overlaps_many(ego, boxes):
+    """The same four separating axes, vectorized over the logged obstacles."""
+    ego, boxes=validate_boxes(ego),validate_boxes(boxes)
+    if ego.shape!=(5,) or boxes.ndim!=2:raise ValueError('Expected one ego box and a box matrix')
+    u=np.array([np.cos(ego[2]),np.sin(ego[2])]);v=np.array([-u[1],u[0]])
+    bu=np.column_stack((np.cos(boxes[:,2]),np.sin(boxes[:,2])))
+    bv=np.column_stack((-bu[:,1],bu[:,0]));delta=boxes[:,:2]-ego[:2]
+    eps=1e-10
+    return ((np.abs(delta@u)<=ego[3]/2+(boxes[:,3]*np.abs(bu@u)+boxes[:,4]*np.abs(bv@u))/2+eps)
+        &(np.abs(delta@v)<=ego[4]/2+(boxes[:,3]*np.abs(bu@v)+boxes[:,4]*np.abs(bv@v))/2+eps)
+        &(np.abs(np.sum(delta*bu,axis=1))<=boxes[:,3]/2+(ego[3]*np.abs(bu@u)+ego[4]*np.abs(bu@v))/2+eps)
+        &(np.abs(np.sum(delta*bv,axis=1))<=boxes[:,4]/2+(ego[3]*np.abs(bv@u)+ego[4]*np.abs(bv@v))/2+eps))

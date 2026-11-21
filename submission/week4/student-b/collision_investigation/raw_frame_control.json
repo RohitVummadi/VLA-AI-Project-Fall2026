@@ -1,0 +1,118 @@
+{
+  "status": "RAW_LABEL_OVERLAPS_CONFIRMED_NOT_VALIDATED_COLLISIONS",
+  "method": "Raw timestamp-local rig boxes vs centered 4.8x2m ego footprint. No motion transform or interpolation.",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "cases": [
+    {
+      "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+      "raw_overlap_observations": 7,
+      "tracks": [
+        {
+          "track_id": "65",
+          "label_classes": [
+            "heavy_truck"
+          ],
+          "observations": 63,
+          "raw_overlap_observations": 7,
+          "median_rig_center_xyz_m": [
+            33.670677185058594,
+            -2.5349409580230713,
+            1.6731274127960205
+          ],
+          "max_xy_displacement_from_median_m": 34.431801674300246
+        }
+      ],
+      "raw_parquet_sha256": "ef3f3ddbe0fe841cd36a35a28594a67e0eff61dd2286c2c635643de1a510336e",
+      "vehicle_metadata": "VehicleDimensions(length=4.87200021743774, width=2.12100005149841, height=1.47300004959106, rear_axle_to_bbox_center=1.3270001411438, wheelbase=2.84999990463257, track_width=1.5785000324249299)"
+    },
+    {
+      "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+      "raw_overlap_observations": 35,
+      "tracks": [
+        {
+          "track_id": "92",
+          "label_classes": [
+            "heavy_truck"
+          ],
+          "observations": 63,
+          "raw_overlap_observations": 35,
+          "median_rig_center_xyz_m": [
+            5.495479583740234,
+            0.04352520406246185,
+            1.6356751918792725
+          ],
+          "max_xy_displacement_from_median_m": 7.100661300323094
+        }
+      ],
+      "raw_parquet_sha256": "23386b2143e477923fa3786efc3bef29675b1a8d1a641f47d3d91459204c229a",
+      "vehicle_metadata": "VehicleDimensions(length=4.92500019073486, width=2.1159999370575, height=1.47599995136261, rear_axle_to_bbox_center=1.35350012779236, wheelbase=2.84999990463257, track_width=1.5785000324249299)"
+    },
+    {
+      "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+      "raw_overlap_observations": 63,
+      "tracks": [
+        {
+          "track_id": "125",
+          "label_classes": [
+            "automobile"
+          ],
+          "observations": 63,
+          "raw_overlap_observations": 63,
+          "median_rig_center_xyz_m": [
+            1.3888397216796875,
+            0.0017856061458587646,
+            0.8390636444091797
+          ],
+          "max_xy_displacement_from_median_m": 0.034517289007752826
+        }
+      ],
+      "raw_parquet_sha256": "b468a9476802a93e2a24cab82672e3f8e5650967106a104414824777e2e716bf",
+      "vehicle_metadata": "VehicleDimensions(length=4.87200021743774, width=2.12100005149841, height=1.47300004959106, rear_axle_to_bbox_center=1.3270001411438, wheelbase=2.84999990463257, track_width=1.5785000324249299)"
+    },
+    {
+      "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+      "raw_overlap_observations": 1,
+      "tracks": [
+        {
+          "track_id": "471",
+          "label_classes": [
+            "automobile"
+          ],
+          "observations": 1,
+          "raw_overlap_observations": 1,
+          "median_rig_center_xyz_m": [
+            1.2144737243652344,
+            0.11561775207519531,
+            0.8291811347007751
+          ],
+          "max_xy_displacement_from_median_m": 0.0
+        }
+      ],
+      "raw_parquet_sha256": "731b0c5522fa106982b1a0642e73e49e095e97dc77e7c50b2608769a06199d4b",
+      "vehicle_metadata": "VehicleDimensions(length=4.87200021743774, width=2.12100005149841, height=1.47300004959106, rear_axle_to_bbox_center=1.3270001411438, wheelbase=2.84999990463257, track_width=1.5785000324249299)"
+    },
+    {
+      "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+      "raw_overlap_observations": 2,
+      "tracks": [
+        {
+          "track_id": "227",
+          "label_classes": [
+            "automobile"
+          ],
+          "observations": 2,
+          "raw_overlap_observations": 2,
+          "median_rig_center_xyz_m": [
+            1.4840545654296875,
+            0.05551150441169739,
+            0.8483860492706299
+          ],
+          "max_xy_displacement_from_median_m": 0.035615959375835074
+        }
+      ],
+      "raw_parquet_sha256": "8ff7ac714ae807d4821c51e82c0a09c2d1de2d990a613b3542fd4a80df418d9f",
+      "vehicle_metadata": "VehicleDimensions(length=4.87200021743774, width=2.12100005149841, height=1.47300004959106, rear_axle_to_bbox_center=1.3270001411438, wheelbase=2.84999990463257, track_width=1.5785000324249299)"
+    }
+  ],
+  "conclusion": "All five dev cases overlap directly in raw coordinates. T0 alignment/interpolation cannot be the sole cause. Identity and reference convention unresolved."
+}

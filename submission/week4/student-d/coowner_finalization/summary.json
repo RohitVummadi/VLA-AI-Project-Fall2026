@@ -1,0 +1,37 @@
+{
+  "status": "COOWNER_FINAL_RETAINED_VALUES_RESTORED",
+  "decision_date": "2026-11-11",
+  "nudge_peak_min_m": 0.5,
+  "reviewer1": "Owen",
+  "reviewer2": "Adeniyi Onaolapo",
+  "confirmation_source": "Owen reports Adeniyi agreement; finalized CSV and reconciliation published on B-Week-4",
+  "source_commit": "9ae6d8bc8528f5873988249f2f0575b30881a5a7",
+  "source_csv_sha256": "43e4dad2cac2fadb23074cb0f5790ce8900a5a4242b3b71dddb994629f955f3e",
+  "extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+  "earlier_user_directed_1m_revision": "Preserved as comparison, superseded by this user-authorized co-owner finalization",
+  "independent_human_provenance": "Not established by the reported reconciliation",
+  "clips": 1300,
+  "restored_labels_from_1m": 162,
+  "changed_labels_from_original": 0,
+  "long_histogram": {
+    "MAINTAIN": 619,
+    "DECELERATE": 132,
+    "ACCELERATE": 421,
+    "STOP": 128
+  },
+  "lat_histogram": {
+    "LANE_CHANGE_RIGHT": 85,
+    "UNKNOWN": 267,
+    "NUDGE_RIGHT": 166,
+    "NUDGE_LEFT": 140,
+    "KEEP": 383,
+    "LANE_CHANGE_LEFT": 70,
+    "TURN_LEFT": 99,
+    "TURN_RIGHT": 90
+  },
+  "labels_sha256": "71632d3fe681859c2393828b1fb40621eb913290948028a51122ccb044da11b0",
+  "comparison_scope": "1.0m archived comparison;0.5m canonical",
+  "comparison_1m_nudge_left": 67,
+  "comparison_1m_nudge_right": 77,
+  "comparison_1m_unknown": 429
+}

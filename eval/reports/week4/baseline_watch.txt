@@ -1,0 +1,17 @@
+Baseline watch, November 6, 2026
+
+DriveVer: Rechecked the author paper record and full HTML at
+https://arxiv.org/abs/2607.00399 and
+https://arxiv.org/html/2607.00399v1.
+No official runnable code or checkpoint link was located in these inspected
+pages. This is a bounded search result, not confirmation of non-release.
+
+Pinocchio: Recheck of https://mjf-su.github.io/pinocchio/ failed through the
+web reader. The GitHub connector returned an empty body for the associated
+index.html, and the raw-file fetch failed. The current release status could
+not be verified. Retain the October 25 finding as historical and retry the
+author page before submitting the report.
+
+Neither baseline was installed or evaluated in this work.
+
+November7 evening publication recheck: the DriveVer arXiv abstract record was opened successfully again; no author code/checkpoint link was located on that page. The Pinocchio author page remained inaccessible through the web reader. Neither result establishes that no release exists. Historical related-work release classifications remain datedOctober25.

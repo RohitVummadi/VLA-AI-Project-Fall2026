@@ -1,0 +1,72 @@
+Pedram response status, November 11, 2026: The team contacted Pedram about handling invalid Alpamayo 1.5 outputs. No response has been received. Failure-handling guidance and the full-dev go/no-go checks remain pending.
+
+Latest paired annotation review, November11
+
+Rohit returned the completed matching150-text workbook. All IDs/texts match Isaac exactly; both fields,names and dates are populated on all150 rows. Before reconciliation: longitudinal141/150 agreement (94.0%), Cohen kappa0.9143183549; lateral149/150 agreement (99.3333%), kappa0.9908380161. There are9 longitudinal and1 lateral differences on10 texts. UNSPECIFIED/UNKNOWN are included and no partial credit is used in nominal kappa.
+
+Both original reviews are preserved. Isaac's labels and parser accuracy86.0%/94.7% remain the primary reference per the user. The10 differences include STOP/DECELERATE and KEEP/LANE_CHANGE, and are preserved in annotation/isaac_rohit_comparison/disagreements.csv. No joint adjudication is claimed. Earlier batch overlap and unconfirmed freeze timing still prevent a clean held-out check(c). No parser rules changed and no GPU run was added.
+
+The matching second review and kappa calculation are complete. Remaining annotation issues are held-out eligibility/freeze evidence and any instructor-required joint reconciliation. Pedram's guidance/full-dev1.5 checks, collision validity and teammate report approval remain pending. Earlier status notes below are historical.
+
+November11 fresh fog repeat completed
+
+Fog is assigned to Rohit with Zach helping. Rohit ran the same fixed20 dev clips under clean and severity2 fog, with Alpamayo1.5, K8, T0.8, top-p0.98, base seed43 in both arms, and unchanged model/dataset revisions. This was one predeclared inference attempt with automatic recovery disabled. All20 clean and20 fog clips passed,160 samples per arm, zero native failures and zero recovery calls.
+
+Fresh fog result: mean prediction deviation1.116802903m;3/19 comparable majority-intent changes (15.79%), one tied clip. The same preserved Isaac parser is used. This is a separately versioned seed43 repeat; no old sample was replaced. The seed42 18-clip result remains archived. The full20-clip fog task is now measured. Parser validation remains provisional.
+
+The first launch,20180427, failed only during dataset initialization because offline mode blocked a required metadata request; it produced zero samples and used191 GPU-seconds. The corrected launch20181036 completed, using509 GPU-seconds. New total700 GPU-seconds; tracked task allocation31876 seconds=8.85444 GPU-hours, within36000 seconds. Other owners' team totals remain unspecified.
+
+Baseline release watch refreshed November11: no author-linked runnable code/checkpoint found in inspected DriveVer paper pages; Pinocchio project page remains inaccessible and release unverified. Neither baseline installed or evaluated.
+
+Rohit's previously returned workbook labels a different150-text batch, with zero normalized text overlap with Isaac's batch. His second-review workbook remains blank. No Cohen kappa or completed paired review is claimed. Isaac's scores remain the primary reference. Pedram's failure-handling reply, full-dev1.5 checks, held-out eligibility, collision validity and teammate approval remain pending.
+
+Earlier updates below preserve historical status.
+
+Latest saved-output update, November 11
+
+Items2/3/4 now have all results supported by saved files. Isaac's preserved parser (SHA256 2efba6b713290ed6e89eaf463bdd5a184593bec405cddb32a0e41d15727c0a01) is used for the new diagnostics. Historical selector/diversity and perturbation results retain their original producing parser.
+
+Alpamayo1.5 K16 diversity: T0.6=184/297 (61.95%),3 failures; T0.8=218/287 (75.96%),13 failures; T1.0=228/254 (89.76%),46 failures. Counts are all complete candidate groups, independent of K1 coverage. Owen's accepted matched headroom/CI results remain unchanged:296/286/254 clips for these temperatures. Full300-clip checks and best-temperature selection remain incomplete.
+
+Standalone K1 baseline rates: Alpamayo1,300/300 valid, mean field agreement44.50%, non-STOP motion10/28 STOP texts=35.71%; Alpamayo1.5,299/300 valid, agreement38.88%, non-STOP motion13/31 STOP texts=41.94%. These use all available baseline clips, not K16 intersections. Motion mismatch is an extractor proxy, not verified physical stopping.
+
+Perturbations under the same parser: noise20 clips,0.74279m deviation,0/17 majority changes,3 tied; darkening20 clips,1.28385m,0/16 changes,4 tied; fog untouched18-clip subset,1.08934m,1/15 changes,3 tied. Both recovered clips and their clean counterparts are excluded completely. The requested20-clip fog result remains incomplete. No new GPU inference or allocated GPU-hours.
+
+Remaining: full-dev native-output failure handling/instructor guidance; protocol-compliant held-out validation if required; the full20-clip fog comparison; collision physical validity; other owners' GPU totals; refreshed baseline watch and final teammate review. Source files and36 remote/local hashes were checked. Current evidence is report-inputs/saved_output_diagnostics.json plus saved_output_import_receipt.json.
+
+Earlier dated updates below are historical. This update takes precedence for items2/3/4.
+
+Latest annotation decision: use Isaac's150 uploaded labels as primary reference. Reproduced86.0% longitudinal /94.7% lateral against latest maindf8837ef. Scores are single-reference/provisional; prior-batch overlap and freeze eligibility remain unresolved. Rohit reviewed a different150 texts; no cross-annotator kappa is computed. Existing experiment parser is unchanged.
+
+Latest November11: co-owners finalized original0.5m minimum and all14 retained parameters, with both names/date recorded. Owen reports all25 disputed/uncertain field judgments reconciled under geometric rules. The1m run remains comparison only; canonical labels and300-dev evaluation are restored. Independent human annotation provenance and collision validity remain separate limitations.
+
+November11 applied revision: user authorized Student D CSV. Nudge minimum1.0m,13 other settings unchanged.162 labels NUDGE->UNKNOWN; seven review examples need renewed confirmation. Complete original-model dev selection rerun changes2 V2 choices; mean ADE1.4985m->1.5114m. Original reviews/results are archived; no reviewer sign-off or instructor approval is inferred. No GPU run added.
+
+Student D update: Adeniyi supplied all30 judgments with disclosed AI assistance and exposure to the first four Owen rows. There are9 clear no and16 uncertain dimension judgments versus Owen,35 matching yes. The report includes the full comparison, exact saved-future diagnostics and pending proposals. Reconciliation and independent human confirmation remain required. Current labels/thresholds are unchanged.
+
+Hi everyone, the current code, evidence, 25-page report draft and review materials are in PR #11:
+https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/11
+
+All cluster jobs are closed. The task used 8.66 allocated GPU-hours, including failures and diagnostics, within the approved 10-hour cap. Original-model K1 and K16/T0.6 pass all 300 dev clips. Original-model T0.8/T1.0 each have 299 valid clips and one failure. All five Alpamayo1.5 configurations remain failed. Noise and darkening pass the 20-clip paired checks; fog is excluded because two slots required recovery. Failed/recovered evidence is preserved separately. No additional GPU allocation is planned.
+
+Isaac and Rohit: Use submission/week4/annotation/traceable_150_clean. It has 150 unique texts,75 per model, with all five language targets covered. It excludes all339 unique texts across the original supplied150, the previously published traceable150 and historical development reviews. The prior traceable packet is superseded because10 texts overlap the original development batch. Both older batches are preserved.
+
+Isaac, confirm the exact parsing/intent_v3.py snapshot and full human guidelines before labeling. The candidate source was saved before selecting the new texts. Existing experiment results retain their original parsing.intent:parse_intent implementation. No new parser was adopted or scored.
+
+After confirmation, Isaac uses annotator1_packet.zip and Rohit annotator2_packet.zip. Give each person only their packet. Label independently with names/dates. Preserve both completed sheets, compute longitudinal/lateral kappa before discussing labels, then adjudicate into the separate template and score the confirmed frozen parser against the final labels. Keep coordinator provenance and parser proposals away from the independent sheets. Do not tune this parser using the new batch.
+
+Zach: Review the closed sampling settings, counts, revisions and accepted diversity outputs. Conditional failed-run diagnostics must stay out of full-dev comparisons and temperature selection.
+
+Adeniyi: Owen completed reviewer1 for all30 examples on November10, marking both dimensions yes. Independently complete reviewer2 for all 30 examples in submission/week4/human-review/Student_D_Review_Package.zip, one reviewer per sheet. Fill correctness judgments, names/dates and notes before discussing decisions. Then resolve disagreements and record threshold changes and reasons. Reconcile PR12's nudge thresholds with the instructor specification before changing the active extractor. Adeniyi, update your draft to the pinned dataset and supply final methods/contribution notes.
+
+Owen's accepted work is integrated: saved-output evaluation, paired intervals, dev-only collision investigation, frozen ADE@6.4s >2.95m failure rule, and completed reviewer1. His additional GPU usage is0 hours. Collision validation remains unresolved:5/242 fully covered dev clips overlap, distinct from30/1080 across all splits. Preserve conditional comparisons and await Adeniyi's independent review before reconciliation.
+
+Rohit: Follow up on the question you sent Pedram about native-output failure handling and the November11 report deadline versus November12 prototype target. A reply remains pending. Confirm instructor repository access, collect other teammates' actual Week4 GPU allocations and integrate the human reviews when supplied.
+
+Everyone: Supply your job IDs/hours, source revision and short contribution/limitations note. One teammate must review PR11 before merging. We will submit one combined PDF. Use November11 as the report deadline until clarified. No message, invitation, merge or final submission was performed by the assistant.
+
+
+November 11 completion investigation
+The saved K1/K16 outputs were audited again for exact sample IDs, complete groups and valid/failed clip accounting. The four attempts remain299/1,297/3,287/13 and254/46 valid/failed; all failures record empty reasoning. Upstream Alpamayo1.5 remains at36aeb4c, matching the earlier controlled native-format failure reproduction. The three K16 sweeps have2.1473 hours of successful preparation/inference alone;1.1456 hours remain under the10-hour tracked cap. No new GPU inference or selective retries were launched. Completing these comparisons requires a supported, separately documented protocol and sufficient allocation, or an instructor decision on failure handling.
+
+The saved ground-truth check reproduces Owen's exact five dev case IDs,242-clip denominator and source hash. Official AlpaSim rear-axle origin documentation and the NVIDIA PhysicalAI converter's metadata-based box offset identify a concrete reference-point concern with our centered footprint. Raw automobile tracks125,471 and227 are possible ego self-labels; identity is not proven. No box was removed or geometry changed. Confirm the trajectory reference and actor identity, then evaluate any versioned geometry correction before claiming collision validity. Full results and pinned primary-source links: report-inputs/completion_investigation.json. Both completion items remain open; historical evidence is unchanged.

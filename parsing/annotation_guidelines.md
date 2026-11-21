@@ -1,31 +1,54 @@
-# Annotation guidelines, Week 3
+# Annotation guidelines, Week 4 (v3 schema)
 
 ## Schema and unit
 
-Annotate one source-attributed reasoning text. Preserve clip ID, sample ID, model, seed, the original reviewed labels, and notes. Required fields are `long`, `lat`, `yield`, and `cause_entities`.
+Annotate one source-attributed reasoning text. Preserve clip ID, sample ID, model, seed, and per-row annotator metadata. Required fields are `long`, `lat`, `yield`, and `cause_entities`.
 
-`long`: STOP, DECELERATE, MAINTAIN, ACCELERATE, UNKNOWN.
-`lat`: KEEP, LANE_CHANGE_LEFT, LANE_CHANGE_RIGHT, TURN_LEFT, TURN_RIGHT, UNKNOWN.
-`yield`: Boolean. `cause_entities`: a list of named cause categories.
+`long`: STOP, DECELERATE, MAINTAIN, ACCELERATE, UNSPECIFIED, UNKNOWN.
+`lat`: KEEP, LANE_CHANGE_LEFT, LANE_CHANGE_RIGHT, TURN_LEFT, TURN_RIGHT, NUDGE_LEFT, NUDGE_RIGHT, UNSPECIFIED, UNKNOWN.
+`yield`: Boolean. `cause_entities`: list of named causes.
 
-## Protocol used by the supplied review
+**UNSPECIFIED** means the text does not mention that dimension. It is not a default and it is not a guess , it is the correct label when the text is silent.
 
-Label the immediate ego action. Ignore later clauses introduced by then, after, once, or next. Do not turn a lead vehicle's turn into an ego turn. If no clear action is stated, use UNKNOWN. The following are review conventions, not facts inferred from a trajectory:
+## Protocol
 
-- Stop, halt, or wait for: STOP. Slow down, brake, reduce speed, decelerate, decelerating, or deceleration: DECELERATE. Speed up or accelerate: ACCELERATE. Continue, cruise, maintain speed, or keep lane with no stated speed change: MAINTAIN.
-- The supplied reviews interpret adapt speed as DECELERATE and keep distance as MAINTAIN unless the lead slows, brakes, or turns, which gives DECELERATE. These context-based choices need independent review.
-- An explicit ego turn gives TURN_LEFT/RIGHT. Change or merge left/right gives LANE_CHANGE_LEFT/RIGHT. The supplied review also maps nudge left/right to lane change because the schema has no NUDGE label. This mapping can disagree with geometric lane-change thresholds and remains a limitation.
-- Keep/stay in lane or continue straight gives KEEP. Under this review convention, a recognized longitudinal instruction without a lateral maneuver also gives KEEP. This is an assumption, not proof that the text explicitly states lane keeping.
-- Yield/give way/let pass gives yield=true. Yield alone maps to DECELERATE under this review convention. Wait for gives STOP. Yield does not by itself establish a stop.
+Label the immediate ego action. Ignore later clauses introduced by *then*, *after*, *once*, or *next*. Do not turn a lead vehicle's turn into an ego turn. If two dimensions are stated and one is future, annotate only the current one.
+
+**Longitudinal.** Explicit stop, halt, come to a halt, or a slow-down that terminates in a stop: STOP. Slow down, brake, reduce speed, decelerate, slowing, decelerating, or adapt/adjust speed with a stated slowing reason (curve, speed bump, speed limit, slowing lead, intersection, narrow lane): DECELERATE. Speed up, accelerate, increase speed, resume speed: ACCELERATE. Maintain speed, keep speed, continue, proceed, cruise, or "continue" as the immediate action: MAINTAIN.
+
+**Lateral.** Explicit ego turn: TURN_LEFT / TURN_RIGHT. Change or merge or split to the left/right: LANE_CHANGE_LEFT / LANE_CHANGE_RIGHT. Nudge, shift slightly, move over to clear: NUDGE_LEFT / NUDGE_RIGHT. Explicit keep lane, stay in lane, continue straight, hold lane, maintain lane, keep at the center of the lane: KEEP. Following a roadway curve without a lane change: UNSPECIFIED , curve-following is not "keep lane" language.
+
+**Context rules.** "Adapt speed" with a slowing reason is DECELERATE; with no reason at all, UNKNOWN. "Keep distance" is MAINTAIN when the lead is steady or directly ahead in the same lane; it is DECELERATE when the lead is slowing, moving slowly, stopped, or turning ahead. "Wait for a gap" while driving is MAINTAIN, not STOP. "Remain stopped" and "stay stopped" are STOP.
+
+**Yield.** Yield / give way / let pass / wait for: `yield = true`. Yield verb with no other stated speed action: DECELERATE. "Yield sign" and "yield-controlled" are nouns/adjectives, not ego yield actions.
 
 ## Negation and ambiguity
 
-No need to stop and do not stop must not produce STOP. Do not turn left must not produce TURN_LEFT. Negation is checked within the current clause; the parser supports a short local negation window, not arbitrary language. Human reviewers should read the complete sentence. Prefer UNKNOWN for unclear scope or incompatible actions whose order cannot be established.
+"No need to stop" and "do not stop" must not produce STOP. "Do not turn left" must not produce TURN_LEFT. Negation is checked within the current clause; the parser supports a short local negation window, not arbitrary language. Human annotators read the full sentence. Prefer UNKNOWN for unclear scope or incompatible actions whose order cannot be established.
 
 ## Causes
 
-Parser output uses vehicle, pedestrian, cyclist, traffic_light, intersection, lane, barricade, curve, sign, cones, and obstruction. The supplied human sheet uses free-form phrases. Keep both representations intact. Their exact-string agreement is not a meaningful accuracy score. Keyword mention alone may not establish causation, and negated entities remain a known limitation.
+Parser output uses vehicle, pedestrian, cyclist, traffic_light, intersection, lane, barricade, curve, sign, cones, and obstruction. The human sheet uses free-form phrases. Both representations are retained. Keyword mention alone may not establish causation; negated entities remain a known limitation.
 
-## Review and evidence limits
+## Results
 
-Keep proposed labels separate from reviewed labels. Record the reviewer's name, date, protocol revision, and reasons for corrections in a future review. Do not fill those fields retroactively without evidence. The supplied sheet has all 50 reviewed rows but no reviewer identity per row. V2 has zero longitudinal/lateral/yield disagreements on these same 50 texts after rule changes. This is a development-set fit result. No held-out accuracy, inter-annotator agreement, or validated cause extraction is claimed. C1 remains a planned human-validation contribution until independent checks are recorded.
+Parser v3 was scored against the 150-row primary reference annotation set from the Week 4 traceable batch. Labels per `schema_v3_spec.md`, annotated by Student C.
+
+| Field | Correct | Accuracy | Numerical ≥ 85% |
+|---|---|---|---|
+| `long` | 129 / 150 | 86.0% | above target |
+| `lat` | 142 / 150 | 94.7% | above target |
+
+Longitudinal errors cluster in the DECELERATE class (16 of 21 disagreements): unrecognized morphological variants ("slowing" vs "slow down"), comparative forms ("slower"), and "adapt speed + reason" constructions where the reason must independently imply deceleration. The parser is near-perfect on STOP, ACCELERATE, MAINTAIN, and UNSPECIFIED (100% on UNSPECIFIED in both fields). Lateral errors (8 of 150) are mostly the "gently steering left/right" ambiguity (NUDGE vs LANE_CHANGE vs UNSPECIFIED) and future-tense lane-change phrasings.
+
+## Paired review and validation status
+
+Rohit independently completed the same 150 texts on November 11, 2026. Before reconciliation, exact longitudinal agreement was 141/150 (94.0%), with nominal Cohen kappa 0.9143183549. Lateral agreement was 149/150 (99.3333%), with kappa 0.9908380161. All schema labels, including UNSPECIFIED and UNKNOWN, enter these unweighted calculations.
+
+Isaac remains the selected primary reference. The ten differing texts are preserved, and no joint adjudication is claimed. These reference accuracies exceed the numerical target, but do not establish held-out check (c): ten texts overlap the original exclusion set, exact development exposure is unresolved, and parser freeze timing is unconfirmed. See `submission/week4/annotation/isaac_rohit_comparison/` for source sheets and differences.
+
+## Independent validation protocol
+
+Preserve stable text IDs, source provenance, and each annotator's name and date. Freeze parser and guidelines before scoring. Select untouched texts excluding development material; provide identical blind packets without parser predictions. Preserve both independent sheets and compute kappa before discussion. Resolve disagreements separately, then report field accuracies, confusion matrices and common errors. Do not tune on a scored batch; a revised parser needs a new untouched batch.
+
+Earlier frozen annotation guidelines and experiment parser attributions remain preserved under `submission/week4/annotation/`. This merge does not revise those historical packets or retune either parser.

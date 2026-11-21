@@ -7,7 +7,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 from types import SimpleNamespace
 
-from eval.collision import collision_flags, interpolate_track
+from eval.student_b_collision import collision_flags, interpolate_track
 
 
 def motion_interpolator(raw):

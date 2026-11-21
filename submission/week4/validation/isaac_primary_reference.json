@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "workflow_tests": 177,
+  "pdf_pages": 37,
+  "rendered_and_checked_pages": 37,
+  "reference_rows": 150,
+  "longitudinal_matches": 129,
+  "lateral_matches": 142,
+  "formal_held_out_check_c_established": false,
+  "cohen_kappa": null,
+  "new_gpu_runs": 0,
+  "existing_experiment_parser_changed": false
+}

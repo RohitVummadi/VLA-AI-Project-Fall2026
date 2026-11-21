@@ -1,0 +1,11 @@
+id,reasoning_text,field,annotator_a_label,annotator_b_label
+R010,Maintain a reduced speed due to the lead vehicle ahead,long,DECELERATE,MAINTAIN
+R020,Keep distance to the cut-in vehicle since it merges into our lane ahead,long,DECELERATE,MAINTAIN
+R027,Nudge left due to the vehicle encroaching from the right,long,DECELERATE,UNSPECIFIED
+R055,Adjust speed and keep safe distance due to the vehicle ahead,long,DECELERATE,UNKNOWN
+R077,Keep distance to the lead vehicle as it accelerates through the green intersection.,long,ACCELERATE,MAINTAIN
+R089,Change lanes to the right to remain in the through lane and avoid the left-turn-only/construction-constrained left side while proceeding through the green intersection.,long,UNSPECIFIED,MAINTAIN
+R093,Slow down to maintain a safe distance to the lead vehicle since it is stopped ahead,long,STOP,DECELERATE
+R122,Adapt speed to maintain a safe distance from the lead vehicle since it is stopped ahead,long,STOP,DECELERATE
+R147,Adjust speed and keep safe distance due to the lead vehicle ahead,long,MAINTAIN,UNKNOWN
+R104,"Change to the left lane after clearing the intersection to bypass parked vehicles blocking the right curb lane, proceeding only after the crossing vehicles clear under a green signal and then accelerating once the merge is completed.",lat,KEEP,LANE_CHANGE_LEFT

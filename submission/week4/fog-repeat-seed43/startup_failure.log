@@ -1,0 +1,85 @@
+NVIDIA A100 80GB PCIe
+2026-11-11 20:55:54,715 INFO Loading model 1.5; 20 clips, K=8, graph=False
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.15it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.54it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.68it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.21it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.32it/s]
+2026-11-11 20:58:12,188 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/rvummad/week4-fog-seed43-code-20261111/sampling/sample.py", line 313, in main
+    runner = Runner(a)
+             ^^^^^^^^^
+  File "/scratch/rvummad/week4-fog-seed43-code-20261111/sampling/sample.py", line 153, in __init__
+    self.avdi = physical_ai_av.PhysicalAIAVDatasetInterface(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/physical_ai_av/dataset.py", line 69, in __init__
+    if self.api.file_exists(
+       ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3018, in file_exists
+    get_hf_file_metadata(url, token=token)
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 106, in send
+    raise OfflineModeIsEnabled(
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles/resolve/71c92e95a7b02b4febfd8c87dd38989bbec757ef/metadata/feature_presence.parquet: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.
+2026-11-11 20:58:17,425 INFO Loading model 1.5; 20 clips, K=8, graph=False
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 54.01it/s]
+2026-11-11 20:58:41,819 ERROR Sampling failed; inspect partial output and error sidecar before rerun
+Traceback (most recent call last):
+  File "/scratch/rvummad/week4-fog-seed43-code-20261111/sampling/sample.py", line 313, in main
+    runner = Runner(a)
+             ^^^^^^^^^
+  File "/scratch/rvummad/week4-fog-seed43-code-20261111/sampling/sample.py", line 153, in __init__
+    self.avdi = physical_ai_av.PhysicalAIAVDatasetInterface(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/physical_ai_av/dataset.py", line 69, in __init__
+    if self.api.file_exists(
+       ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3018, in file_exists
+    get_hf_file_metadata(url, token=token)
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/rvummad/student-a-setup/alpamayo1.5/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 106, in send
+    raise OfflineModeIsEnabled(
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles/resolve/71c92e95a7b02b4febfd8c87dd38989bbec757ef/metadata/feature_presence.parquet: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.

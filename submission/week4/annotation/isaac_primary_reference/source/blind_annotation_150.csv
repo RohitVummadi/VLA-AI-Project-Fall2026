@@ -1,0 +1,152 @@
+id,reasoning_text
+R001,Reduce speed and stop due to a white pickup truck directly ahead decelerating and coming to a stop in our lane.
+R002,Stop for the red traffic light ahead since our approach signal is red
+R003,"Slow down to maintain a safe following distance from the decelerating lead car ahead that is coming to a stop in our lane, constricting traffic flow."
+R004,Stop for the stop sign since the approach is controlled by a stop sign
+R005,Stop due to the all-way stop sign controlling our lane
+R006,Decelerate to a stop since the traffic light is red ahead
+R007,"Slow down and stop because a pedestrian is walking directly in our path toward our vehicle in the parking lot, blocking our trajectory and requiring us to yield to avoid a collision and for a nearby pedestrian by the queued cars on our left who could step into our path as we come to a halt; all other vehicles are parked, so our immediate action is to brake for safety, then proceed after they clear while reducing our speed further for space."
+R008,Stop because the traffic light is red
+R009,Stop due to the lead vehicle ahead
+R010,Stop at the stop line since the straight traffic light is red
+R011,Stop due to the stop sign ahead
+R012,Stop for the red traffic light controlling our lane
+R013,Stop to yield to the pedestrians crossing ahead since they block our lane
+R014,Stop for the red traffic light.
+R015,Stop to keep distance to the lead vehicle since it is stopped at the roundabout.
+R016,Stop due to the stop sign controlling our approach
+R017,Resume speed from stop since the lead vehicle moves ahead
+R018,Stop for the red traffic light since the signal ahead is red
+R019,Decelerate due to a stop sign ahead
+R020,Stop due to red traffic light
+R021,Stop for the red traffic light since our signal is red
+R022,Stop due to red light
+R023,Stop for the stop sign controlling our lane
+R024,Stop to yield to cross-traffic since a vehicle is crossing ahead
+R025,Stop to keep distance to the lead vehicle ahead
+R026,Slow down due to an upcoming speed bump
+R027,Keep distance to the lead vehicle since traffic is slowing ahead
+R028,Slow down due to the traffic light ahead
+R029,Adapt speed to pre-brake for the roundabout since a roundabout entry is ahead
+R030,Decelerate to maintain distance to the vehicle ahead
+R031,Keep distance to the lead vehicle since traffic ahead is moving slowly
+R032,Slow down because of the lead vehicle ahead
+R033,Slow down to keep distance to the lead vehicle since it is stopped ahead at the red light
+R034,"Change to the left lane due to slower/occupied right-lane traffic and a safe gap forming behind the lead vehicle in the left lane, then match its speed after merging."
+R035,Adapt speed to slow for the speed bump ahead since it is directly in our lane
+R036,Slow down to maintain a safe distance from the stopped vehicle blocking the lane ahead
+R037,"Change to the left lane due to slow/queued vehicles blocking the right lane, using an available gap in wet conditions and then accelerate after merging to match left-lane traffic."
+R038,Keep distance to the lead vehicle since it is moving slowly
+R039,Keep distance to the lead vehicle since it is directly ahead in our lane and moving slowly
+R040,"Reduce speed because the gap to the leading car is closing as it brakes ahead, requiring a larger following distance."
+R041,Keep distance to the lead vehicle since it is slowing ahead in our lane
+R042,Keep distance to the lead vehicle since it is directly ahead and slowing
+R043,Slow down for the roundabout since a yield controlled roundabout is ahead
+R044,Keep distance to the lead vehicle since it is directly ahead in our lane and decelerating
+R045,Slow down to maintain a safe distance to the lead vehicle since it is stopped ahead
+R046,"Change to the left lane and slow slightly due to snow buildup near the right edge and slower traffic ahead, then match speed with left‑lane traffic after merging."
+R047,Slow down for the red straight traffic light ahead since it is red
+R048,Slow down due to the upcoming speed bumps
+R049,"Slow down and hold lane because a black SUV is merging in from the left into our lane, occupying our footage and requiring a safe following gap since there is traffic in our lane but not in our path for an evasive move left."
+R050,Keep distance to the lead vehicle since it is slowing and moving to the right ahead
+R051,Nudge left due to the stopped vehicle blocking the right side of our lane
+R052,Nudge left due to a parked van blocking the right side of our lane
+R053,Nudge right due to the close oncoming car
+R054,Nudge to the right to create clearance from the oncoming vehicle
+R055,Nudge to the left to increase clearance around the barrier blocking the right side of the lane
+R056,Nudge left due to an oncoming vehicle.
+R057,Nudge right due to the oncoming vehicle near our center line
+R058,Nudge right to increase clearance to the center divider posts
+R059,Nudge left due to the vehicle pulling out from the right
+R060,Nudge left due to lane narrowing from construction cones blocking the right side
+R061,Nudge right due to a person walking ahead on the left side of our lane
+R062,Nudge right due to the roadside barrier blocking an immediate right merge
+R063,Nudge to the left to clear the stopped UPS truck blocking the right side of our lane
+R064,Nudge to the left to clear the closeades blocking the right edge of our lane
+R065,Nudge left due to the cyclist ahead encroaching into our lane
+R066,Nudge left due to the המכulate yield sign at a right-side junction
+R067,Nudge to the left to clear the cones blocking the center of our lane
+R068,Nudge to the left since construction cones close the right side of our lane
+R069,Nudge left due to the construction cones blocking the right side of our lane
+R070,Nudge right due to the rightward lane curve
+R071,"Lane change to the left and slow to merge because a lead vehicle is limiting speed ahead, a safe gap opens after crossing the left lane boundary, and a right-side work/ historical truck obstaclesbside possibility, prompting an early left merge with.Native cities, then acceleration after暿 SanctTEGRation."
+R072,"Change lanes to the right due to preparing for an upcoming right exit and a clear gap alongside trucks, then adjust speed for safer following after merging."
+R073,"Change one lane to the left due to the rightmost lane beginning to conflict with an upcoming right-side ramp/merge, Vehicles present in through lanes, and public metropolitan travel, prompting a cautious merge after a0‑� pass and then very gradual acceleration once established in the new lane."
+R074,Lane change to the left to pass the slow lead vehicle since it is moving slowly ahead
+R075,"Change lane to the left and slow because right-side snow affect the lane and a yield-controlled T-intersection is ahead, requiring positioning left for clearance to proceed safely after yielding to potential cross traffic/s עשוי row to the right after the junction, then accelerate once clear of cross-traffic, while keeping up for control given icy, low사이트 conditions for any attention while storefronts are nearby but not blocking."
+R076,"Change lanes to the left to position for the upcoming left curve/ accessible to cross the lane divider, with reacting speed albeit reduced due tomerge툩 Victoria A179 on a low-traction,Yes natural bend ahead and limited traction as shown by relatedTaking."
+R077,Lane change to the left since the right lane ends ahead
+R078,"Change lanes to the left and slow/prepare to stop due to the right‑turn‑only upcoming right lane and the red signal controlling the intersection, while ensuring safe gaps with vehicles already in the left‑through lanes and approaching crosswalks/s邓小平."
+R079,"Lane change to the right due to vehicle presence ahead in the left side of our path and to align with the open right-lane aisle for smoother progression; after confirming no immediate cross-traffic, accelerate once hand Duke"
+R080,"Lane change to the left due to the right lane ending ahead and the lead vehicle merging, then proceed with mild slowing approaching the signalized intersection."
+R081,"Change to the right lane and merge behind the right‑lane car because an available gap exists and it allows ego to maintain progress by avoiding slower traffic in its initial lane; gently slow to gap‑arez during and after the merge, then continue with steady speed afterᴊxfb Fotos the right‑lane vehicle ahead can clear our passing path, with caution for cyclists marked by/t ^= and oncoming traffic under oncoming‑lane conditions; bay markings and a right‑lane vehicle ahead support this decision, with turning-rerating markings visible unsuitable for a left merge after this demands a faster emerge."
+R082,"Lane change to the right due to a slower lead vehicle in the current lane and a safe gap ahead in the right lane, then match speed with right-lane traffic after merging."
+R083,Merge into the mainline since the cross-traffic has cleared
+R084,"Change lanes to the right and slow down due to a left-lane closure marked by cones, merging into a clear right-lane gap before-c ngoàiing original speed after the merge area; at night, lower speeds and stable positioning drops provide safe cross-traffic clearance after completing the merge."
+R085,"Change lanes to the left due to a clear opposing lane and a tight left curve, increasing clearance from the right guardrail while aligning with the left-curving roadway; then match speed with the traffic ahead after merging."
+R086,"Maintain lane and hold position because a lead vehicle is directly ahead and adjacent lanes have moving traffic, so there is no immediate safe gap for a lane change while approaching an intersection where our lane will slow for a red signal ahead, so we need Additionally positioning for that exit once space These Adults observe box is available for moving to the right/(Channelized right‑turn lanes once it is safe."
+R087,"Change lanes to the right due to temporary construction channelization that closes/房久久 the original left lanes, then maintain a larger left slightly for clearance after crossing because the signal is green and the right lane is clear of conflicting traffic."
+R088,Keep distance to the cut-in truck since it merges into our lane ahead
+R089,"Merge left to stay in the through lane as the right ramp lane ends, whilelane‑细致 tests indicate it, and create a safe gap with traffic already in the left lanes, culminating in moving left after the split before to pass/avoid a slower vehicle that appears in our right lane later in the clip,"
+R090,Yield to the cut-in vehicle since it merges into our lane ahead
+R091,Stop for the stop sign since the intersection is controlled by a stop sign
+R092,Adapt speed for the right turn since approaching an unsignalized intersection
+R093,Stop because the left turn traffic light is red
+R094,Accelerate to proceed through the intersection since the lead vehicle turns right
+R095,Adapt speed for the right turn since the lead vehicle is turning right ahead
+R096,Adapt speed for the upcoming intersection since the warning sign indicates an approaching junction
+R097,Turn right to follow the lead vehicle since it is turning right ahead
+R098,Reduce speed due to a vehicle crossing our right turn path
+R099,Adapt speed for the left curve since the lane bends around a traffic island ahead
+R100,Stop for the red right-turn traffic light ahead since it is red
+R101,Slow down due to the right curve ahead
+R102,"Slow down to yield to the light-rail train moving left across our lane and blocking our path through the intersection; adjacent lanes are constrained by a slow light-rail vehicle and a car entering from the right, so queuing is safest behind it until it clears ahead."
+R103,Resume speed since the traffic light turns green.
+R104,Adjust speed for the right curve ahead
+R105,Turn right to follow the lead vehicle since it proceeds into the roundabout
+R106,Keep speed toward the intersection since the straight traffic light is green
+R107,Stop for the red traffic light since it remains red after the light turns green
+R108,Remain stopped due to the red left-turn traffic light
+R109,Adapt speed for the right curve since the lane bends into a ramp ahead
+R110,Adapt speed for the left curve since the lane bends left ahead
+R111,Turn right since cross traffic clears ahead
+R112,Slow down for the right curve since the roadway bends right ahead
+R113,Adjust speed for the right curve since the lane bends right ahead
+R114,Accelerate to clear the intersection because of a green traffic light
+R115,Keep distance to the lead vehicle since it is directly ahead in our lane approaching the intersection
+R116,Keep distance to the lead vehicle since it is directly ahead through the intersection
+R117,Turn right at the end of the aisle since a wall blocks the forward path
+R118,Resume speed since the traffic light turns green since the lane is clear ahead
+R119,Adjust speed due to the right curve ahead
+R120,Adapt speed for the right curve since the lane bends under the overpass
+R121,Keep lane since no immediate obstacle is in our path
+R122,Yield to the pedestrian since they are entering our lane ahead
+R123,Keep lane since no critical agent is affecting the path
+R124,Resume speed since the lane is clear ahead
+R125,Keep lane due to a continuous row of construction cones defining a narrowed lane
+R126,Keep lane since the lane is clear with no immediate hazard
+R127,Keep lane since the road is clear with no lead vehicle ahead
+R128,Split to the right to take the exit since the lane markings indicate a right exit ahead
+R129,Maintain reduced speed due to the lead vehicle ahead
+R130,Keep lane since the oncoming van remains in its lane
+R131,"Maintain lane and proceed through the green because our lane is clear, our lead car is moving, and cross traffic is stopped so we can safely accelerate across our path while keeping distance from other moving cars to our right and left, with the large; post‑ zones bollards landscaped mediany_day split, not blocking our path but Kensington divisions in each lane for safety, not for our lane"
+R132,Keep lane since the lane is clear and no agent requires action
+R133,Stay stopped due to red traffic light
+R134,Keep lane since the path ahead is clear with no lead vehicle or traffic control
+R135,Keep lane since the roadway ahead is clear and no lead vehicle is present
+R136,Keep lane since an oncoming truck is passing in the opposite lane
+R137,Adapt speed to maintain a safe distance from the lead vehicle
+R138,Keep lane since no lead vehicle or traffic control is affecting our path
+R139,Keep lane since the lane is clear after passing the traffic cones
+R140,Keep lane since the roadway is clear with no objects impacting the path
+R141,Resume speed since the crossing truck has cleared our lane
+R142,Adapt speed to maintain a safe distance from the lead vehicle since it is directly ahead
+R143,Keep lane to continue driving since the lane is clear ahead
+R144,Keep lane since the lane is clear with no lead vehicle ahead
+R145,Keep lane to continue along a clear road with no immediate obstacles ahead
+R146,Keep lane since the path is clear of immediate obstacles ahead after clearing the stopped vehicle
+R147,Keep lane since the lane is clear after clearing the obstruction ahead
+R148,Keep lane since the lane is clear of moving reducing appearing at 2 to 4 seconds
+R149,Keep distance from the car pulling out from the right since it is entering our lane ahead
+R150,Keep distance to the lead vehicle since it is directly ahead in the same lane
+

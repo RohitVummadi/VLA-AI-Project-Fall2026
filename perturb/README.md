@@ -1,8 +1,8 @@
 # Camera perturbations, Student E
 
 Six image perturbations at three severity levels, with component tests and an
-example-grid generator. The module is available alongside the sampler and
-evaluation code in `main`, but it is not connected to GPU inference. No paired
+example-grid generator. The sampler now has an adapter for noise, darkening,
+and fog, pending an official GPU smoke test. No paired
 clean/corrupt model results are established by these component tests.
 
 ## Camera interface and integration
@@ -34,11 +34,10 @@ Internal calculations use float64 normalized pixels. Results are clipped to
 Integer conversion therefore introduces expected quantization. One call applies
 one perturbation and severity to every camera frame; conditions are not combined.
 
-The merged sampler does not call this module. Before connecting it, confirm camera
-names, RGB order, layout, dtype, range, and timestamps at the loader boundary.
-Pass `changed` to the model in place of `cameras`; keep clip IDs, timestamps,
-vehicle state, trajectories, and labels unchanged. This interface has not been
-validated against the model loader.
+The sampler's adapter converts the official loader's sorted CPU `uint8`
+`(camera, frame, channel, height, width)` tensor to RGB arrays and back before
+the model processor. It leaves clip IDs, timestamps, and vehicle state unchanged.
+This path still needs an official model smoke test.
 
 For future runs, retain the [shared JSONL fields](../README.md#shared-output-contract) and record a
 `perturbation` value such as:

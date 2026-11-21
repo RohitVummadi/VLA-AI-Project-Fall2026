@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "workflow_tests": 175,
+  "pdf_pages": 34,
+  "rendered_and_checked_pages": 34,
+  "final_nudge_minimum_m": 0.5,
+  "all_original_labels_reproduced": 1300,
+  "restored_from_1m": 162,
+  "review_reconciliation_rows": 25,
+  "reconciled_no": 9,
+  "reconciled_uncertain": 16,
+  "reported_by": "Owen",
+  "independent_human_provenance_confirmed": false,
+  "dev_rerun_clips": 300,
+  "original_choices_and_metrics_reproduced": true,
+  "canonical_v2_ade_m": 1.4985302326686383,
+  "comparison_1m_v2_ade_m": 1.5114388507308438,
+  "collision_gt_overlap": "5/242 unvalidated",
+  "owen_reported_collision_tests": 10,
+  "owen_local_suite_rerun": false,
+  "active_half_turn_and_rigid_transform_checks": "passed",
+  "new_gpu_runs": 0
+}

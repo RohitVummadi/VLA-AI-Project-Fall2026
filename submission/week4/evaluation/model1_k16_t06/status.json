@@ -1,0 +1,17 @@
+{
+  "status": "complete_provisional",
+  "configuration": "k16_t06",
+  "scope": "Full300-dev complete-pair evaluation. Parser/extractor and confidence threshold remain provisional; collision proxy unvalidated.",
+  "script_sha256": "f2d5735cf2f9e6e4c3952f8dc4a69bcfd13030cf8c170a6c68647f5959c226da",
+  "source_sha256": {
+    "/scratch/rvummad/week4-gpu/19752142/model1/k16_t06.jsonl": "4d4356848ccc76edc99ee4424b2a369f2b96a1636ad48d6c54ad0f5187a22a48",
+    "/scratch/rvummad/week4-gpu/19752142/model1/k16_t06.run.json": "fb56d254f64d6249a7ec05a048a22eeabbe523b8d155181d680519ea630d8daa",
+    "/scratch/rvummad/week4-gpu/19752142/model1/k1_t06.jsonl": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07",
+    "/scratch/rvummad/week4-gpu/19752142/model1/k1_t06.run.json": "891a9918370916a5aebf0d17099c990974d4d72e0d484ec223bc8b36a07bf7a7",
+    "eval/headroom.py": "a22985d1784d2d7a2d5e90b9d04892fbf52a0ba1aaaa8c8e03a6569027e09c0b",
+    "eval/selection_results.py": "61431115b876313095a6826325594ff28ab74cf5e33f83f0f4b967829ecbc3c6"
+  },
+  "confidence_failure_threshold_m": 2.947481819330422,
+  "threshold_status": "dev_proposal_not_frozen",
+  "raw_archive_sha256": "d29624f73814583a1f2fb39572b9b69fff55bddeacf8fb1ae29e347ae8704d24"
+}

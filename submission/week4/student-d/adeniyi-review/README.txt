@@ -1,0 +1,5 @@
+Original DOCX and ZIP are preserved unchanged. reviewer2_original.csv preserves the damaged input. reviewer2_repaired.csv was checked row-by-row against the DOCX table and uses its exact reasons; name/date are attributed from the supplied document. AI assistance and exposure to the first four Owen rows limit independence. Comparison distinguishes 9 clear no,16 uncertain and35 matching yes dimension judgments. No final labels or joint threshold decisions were inferred.
+
+Run python -m scripts.review_extractor_diagnostics from the repository root to reproduce the exact saved-future diagnostics. It refuses any mismatch with all1300 archived labels. No dataset download or GPU inference is needed. Dev/test counts are separately reported only for the assigned extractor validation, not model test performance or threshold tuning.
+
+The working derivative package is submission/week4/human-review/Student_D_Review_Working.zip. It contains the repaired second sheet and updated status/hash records; the original input packages remain unchanged.

@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-11-08T07:07:26.026246+00:00",
+  "main_revision": "e1bae94",
+  "author": "Isaac Rostron",
+  "commits": [
+    "24c45c2",
+    "a771022",
+    "e1bae94",
+    "1fae4a2"
+  ],
+  "new_candidate": "parsing.intent_v3:parse_intent",
+  "new_candidate_sha256": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656",
+  "frozen_parser": "parsing.intent:parse_intent",
+  "frozen_parser_sha256": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
+  "file_sha256": {
+    "parsing/intent_v3.py": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656",
+    "parsing/schema_v3_spec.md": "ea1298b32733323bd3128a386b83ee46c60c3ffcafe7c52e274336db31beb77f",
+    "scripts/run_parser_v3_on_batch.py": "5ff9860da57cd54378fd462140166f59edc34a2085cfee1b1bdaa720b3598215",
+    "tests/test_intent_v3.py": "4631f7ccd03a218c5894dcddf7b1353eba924d8a8091aff51029948e594db93f"
+  },
+  "isolated_tests": 24,
+  "isolated_tests_result": "pass",
+  "held_out_batch_scored": false,
+  "adopted": false,
+  "decision": "Keep the current parser/model/dataset/sampling protocol unchanged. New candidate requires a separately recorded freeze and confirmation of untouched-batch eligibility before validation. Proposed parser columns are not independent human annotations.",
+  "latest_main_revision": "1fae4a28f0ca7ab062898959fbf1d88d409f7f68",
+  "new_parser_trial": {
+    "main_revision": "1fae4a28f0ca7ab062898959fbf1d88d409f7f68",
+    "blind_csv_sha256": "3e26068d0953e1960968f8e1b90ddb780c6330b9d905e39b24873d9ceb9283e9",
+    "proposed_csv_sha256": "2f0621713a0d8ddf50c975d0804e9a9e574e859c4ae24fa5d7bfc88f34e7a7ff",
+    "rows": 150,
+    "source_identity": "Matches original provenance-unverified150 texts in order; not the frozen traceable150-text batch",
+    "original_ordered_text_match": true,
+    "traceable_ordered_text_match": false,
+    "scope": "Parser proposals are not human labels or a held-out accuracy score. No scoring or source substitution performed."
+  },
+  "reviewer_blinding": {
+    "status": "REPLACEMENT_BATCH_PREPARED",
+    "new_packet_directory": "annotation/traceable_150_clean",
+    "known_prior_text_overlap": 0,
+    "excluded_unique_texts": 339,
+    "remaining_confirmation": "Isaac confirms parser snapshot, complete guidelines and any other unrecorded development texts before labeling"
+  },
+  "team_update": {
+    "source": "User-supplied Isaac messages",
+    "original_batch_used_for_development": true,
+    "approximate_fraction": 0.2,
+    "exact_development_ids": "not supplied; entire original150 excluded",
+    "intended_annotators": [
+      "Isaac",
+      "Rohit"
+    ]
+  }
+}

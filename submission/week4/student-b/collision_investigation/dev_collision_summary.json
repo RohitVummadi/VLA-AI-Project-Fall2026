@@ -1,0 +1,270 @@
+{
+  "status": "INVESTIGATED_NOT_VALIDATED",
+  "dev_clips": 300,
+  "coverage": {
+    "complete": 242,
+    "partial_temporal_coverage": 33,
+    "unavailable": 25
+  },
+  "scored_dev_clips": 242,
+  "gt_collision_clips": 5,
+  "gt_collision_rate": 0.02066115702479339,
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "ground_truth_sha256": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f",
+  "collision_source_commit": "f8bee36423116a7cbf8f209539e2a2024b347383",
+  "collision_source_sha256": "e5fef09fda614d26e9e3f3014b5dde1abc0c9f31b30be0341c87439a8b9ebeee",
+  "box_layout": "x,y,yaw_radians,length,width",
+  "ego_footprint": "4.8m by 2.0m centered at rig origin",
+  "cases": [
+    {
+      "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+      "maximum_step": 61,
+      "maximum_sat_margin_m": 0.09220367380277672,
+      "ego_box": [
+        67.27663939040592,
+        0.7190354698773432,
+        0.017997466771906938,
+        4.8,
+        2.0
+      ],
+      "obstacle_box": [
+        69.47578209727939,
+        -1.6862715661645908,
+        -0.0168789876930632,
+        8.06145191192627,
+        2.793997287750244
+      ],
+      "obstacle_center_relative_to_ego_xy_m": [
+        2.155499459114412,
+        -2.4444943576504934
+      ],
+      "first_step": 57,
+      "overlap_steps": 7,
+      "overlap_duration_s": 0.7,
+      "overlap_times_s": [
+        5.7,
+        5.8,
+        5.9,
+        6.0,
+        6.1,
+        6.2,
+        6.3
+      ]
+    },
+    {
+      "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+      "maximum_step": 61,
+      "maximum_sat_margin_m": 1.1257222527565744,
+      "ego_box": [
+        0.8646205781248915,
+        0.0004138367170008607,
+        0.0011647741823536404,
+        4.8,
+        2.0
+      ],
+      "obstacle_box": [
+        5.531637274454166,
+        0.08076208295172828,
+        -3.164634270265688,
+        6.732295989990234,
+        2.5619943141937256
+      ],
+      "obstacle_center_relative_to_ego_xy_m": [
+        4.6671071180030825,
+        0.07491217240322115
+      ],
+      "first_step": 29,
+      "overlap_steps": 36,
+      "overlap_duration_s": 3.6,
+      "overlap_times_s": [
+        2.9,
+        3.0,
+        3.1,
+        3.2,
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8,
+        3.9,
+        4.0,
+        4.1,
+        4.2,
+        4.3,
+        4.4,
+        4.5,
+        4.6,
+        4.7,
+        4.8,
+        4.9,
+        5.0,
+        5.1,
+        5.2,
+        5.3,
+        5.4,
+        5.5,
+        5.6,
+        5.7,
+        5.8,
+        5.9,
+        6.0,
+        6.1,
+        6.2,
+        6.3,
+        6.4
+      ]
+    },
+    {
+      "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+      "maximum_step": 37,
+      "maximum_sat_margin_m": 2.006900988496771,
+      "ego_box": [
+        45.673070839168815,
+        0.22819067410524368,
+        0.014867842382484935,
+        4.8,
+        2.0
+      ],
+      "obstacle_box": [
+        47.03398444628604,
+        0.24311939600651847,
+        0.006112085878076088,
+        4.70630407333374,
+        1.9850724935531616
+      ],
+      "obstacle_center_relative_to_ego_xy_m": [
+        1.3609851427560222,
+        -0.00530603164283559
+      ],
+      "first_step": 1,
+      "overlap_steps": 64,
+      "overlap_duration_s": 6.4,
+      "overlap_times_s": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0,
+        2.1,
+        2.2,
+        2.3,
+        2.4,
+        2.5,
+        2.6,
+        2.7,
+        2.8,
+        2.9,
+        3.0,
+        3.1,
+        3.2,
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8,
+        3.9,
+        4.0,
+        4.1,
+        4.2,
+        4.3,
+        4.4,
+        4.5,
+        4.6,
+        4.7,
+        4.8,
+        4.9,
+        5.0,
+        5.1,
+        5.2,
+        5.3,
+        5.4,
+        5.5,
+        5.6,
+        5.7,
+        5.8,
+        5.9,
+        6.0,
+        6.1,
+        6.2,
+        6.3,
+        6.4
+      ]
+    },
+    {
+      "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+      "maximum_step": 64,
+      "maximum_sat_margin_m": 1.9212467007692666,
+      "ego_box": [
+        11.804648023376348,
+        23.109789278049476,
+        1.571366006109586,
+        4.8,
+        2.0
+      ],
+      "obstacle_box": [
+        11.718612274290548,
+        24.34566334383014,
+        1.5524236812725138,
+        4.671541690826416,
+        1.9693869352340698
+      ],
+      "obstacle_center_relative_to_ego_xy_m": [
+        1.2359228780226965,
+        0.08533168327226064
+      ],
+      "first_step": 64,
+      "overlap_steps": 1,
+      "overlap_duration_s": 0.1,
+      "overlap_times_s": [
+        6.4
+      ]
+    },
+    {
+      "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+      "maximum_step": 22,
+      "maximum_sat_margin_m": 2.0814266515852484,
+      "ego_box": [
+        31.366542157514,
+        -0.004315156035597468,
+        -0.004975186730199438,
+        4.8,
+        2.0
+      ],
+      "obstacle_box": [
+        32.84756643955567,
+        0.03390124709811004,
+        0.05078820832608665,
+        4.783907890319824,
+        1.9904870986938477
+      ],
+      "obstacle_center_relative_to_ego_xy_m": [
+        1.4808158196079284,
+        0.04558427211681791
+      ],
+      "first_step": 22,
+      "overlap_steps": 1,
+      "overlap_duration_s": 0.1,
+      "overlap_times_s": [
+        2.2
+      ]
+    }
+  ],
+  "limitations": "No self-label filtering or footprint correction. Planar waypoint overlap with autogenerated non-reactive futures. Partial/unavailable clips excluded."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "APPLIED_ON_USER_INSTRUCTION",
+  "applied_date": "2026-11-11",
+  "instruction": "apply and it change the report accordingly based on the csv from student d",
+  "source_csv_sha256": "d0520681b25a1ffb5722ab05473e11c2b120c739dc338e9d40c405b5296ec71c",
+  "reviewer_signoff": "Both reviewer names and decision date remain blank in the supplied CSV",
+  "instructor_confirmation": "not_recorded",
+  "changed_parameters": {
+    "nudge_peak_min_m": {
+      "before": 0.5,
+      "after": 1.0
+    }
+  },
+  "unchanged_parameters": 13,
+  "keep_rule": "peak absolute offset below0.5m; sub1m former nudges become UNKNOWN, not KEEP"
+}

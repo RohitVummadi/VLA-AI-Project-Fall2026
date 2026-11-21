@@ -10,10 +10,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from parsing.intent import parse_intent
+from parsing.intent_v2 import parse_intent
 from parsing.intent_v0 import parse_intent as parse_v0
 from scripts.audit_splits import audit
-from selection.traj_intent import extract_traj_intent
+from selection.traj_intent_v2 import extract_traj_intent
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -110,7 +110,7 @@ def main():
     (figures / "intent_review_synthetic.png").write_bytes((output / "synthetic_examples.png").read_bytes())
     with (output / "synthetic_examples.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=records[0], lineterminator="\n"); writer.writeheader(); writer.writerows(records)
-    for name in ["parsing/intent.py", "selection/traj_intent.py", "scripts/week3_review.py", "configs/Week3.ipynb"]:
+    for name in ["parsing/intent_v2.py", "selection/traj_intent_v2.py", "scripts/week3_review.py", "configs/Week3.ipynb"]:
         summary["source_sha256"][name] = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     (output / "week3_checks.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))

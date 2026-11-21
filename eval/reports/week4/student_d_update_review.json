@@ -1,0 +1,76 @@
+{
+  "checked_date": "2026-11-07",
+  "source_document": {
+    "filename": "Adeniyi_VLA_Week 4.docx.docx",
+    "sha256": "cac2064bf244a24089f77496f8679d300bec42bd7abc5f599c674d6d8be13fff",
+    "status": "Student D draft; explicitly no real-data results"
+  },
+  "pull_request": {
+    "number": 12,
+    "head": "6373f3b84d4cb8601a0a63753402b56dd76bc2b1",
+    "url": "https://github.com/RohitVummadi/VLA-AI-Project-Fall2026/pull/12",
+    "state": "open draft, unmerged",
+    "ci": "Combined-status endpoint returned no statuses; no passing CI claim"
+  },
+  "findings": [
+    {
+      "topic": "Nudge thresholds",
+      "instructor": "Peak magnitude 0.5 to 2.0m; heading change below15 degrees",
+      "current_branch": "Matches instructor; lane-change precedence at2m",
+      "student_d": "Peak magnitude1m inclusive to2m exclusive; heading change below20 degrees",
+      "action": "Keep current frozen extractor for existing outputs; reconcile against instructor and independent calibration before changing labels"
+    },
+    {
+      "topic": "Dataset revision",
+      "current_branch": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+      "student_d": "Draft proposes older39414de6f0ab867238ad6a0299fcd18b26081b42 and asks for confirmation",
+      "action": "Use experiment pin; preserve unknown original split revision limitation"
+    },
+    {
+      "topic": "Parser",
+      "current_branch": "Separate NUDGE_LEFT/RIGHT already implemented",
+      "student_d": "Draft says text nudge still maps to lane change",
+      "action": "Correct this statement when combining reports"
+    },
+    {
+      "topic": "Real-data work",
+      "student_d": "Runner written; counts, histograms, disagreement list, calibration images and review decisions are placeholders",
+      "action": "Do not treat draft as completed extraction or human validation"
+    },
+    {
+      "topic": "Duplicate loader",
+      "student_d": "New egomotion-only export runner overlaps existing scripts/extract_gt_intents.py",
+      "action": "Reuse current export where provenance and complete counts verify; no duplicate GPU run needed"
+    }
+  ],
+  "live_jobs": "Not refreshed: SSH master socket expired; private Clemson sign-in requested",
+  "changes_to_experiments": "None; no new GPU jobs or threshold changes",
+  "synthetic_policy_comparison": [
+    {
+      "synthetic_peak_lateral_m": 0.25,
+      "current_branch": "KEEP",
+      "student_d_pr12": "KEEP"
+    },
+    {
+      "synthetic_peak_lateral_m": 0.75,
+      "current_branch": "NUDGE_LEFT",
+      "student_d_pr12": "KEEP"
+    },
+    {
+      "synthetic_peak_lateral_m": 1.5,
+      "current_branch": "NUDGE_LEFT",
+      "student_d_pr12": "NUDGE_LEFT"
+    },
+    {
+      "synthetic_peak_lateral_m": 2.0,
+      "current_branch": "NUDGE_LEFT",
+      "student_d_pr12": "KEEP"
+    },
+    {
+      "synthetic_peak_lateral_m": 2.5,
+      "current_branch": "UNKNOWN",
+      "student_d_pr12": "KEEP"
+    }
+  ],
+  "comparison_scope": "Synthetic paths only, not real-data calibration or measured accuracy"
+}

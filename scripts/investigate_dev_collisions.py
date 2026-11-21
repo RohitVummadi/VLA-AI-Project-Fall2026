@@ -25,7 +25,7 @@ def main():
     revision = (ROOT/'configs/dataset_revision.txt').read_text().strip()
     gt_path = ROOT/'data/week4/dev_gt.jsonl'
     coverage = {}; records = []; cases = []; seen = set()
-    from eval.collision import overlaps as local_overlap
+    from eval.student_b_collision import overlaps as local_overlap
     for line in gt_path.open():
         row = json.loads(line); clip = row['clip_id']
         assert clip in dev and clip not in seen
@@ -71,7 +71,7 @@ def main():
         cases.append(worst)
         step=worst['maximum_step']-1
         fig,ax=plt.subplots(figsize=(7,6)); ax.plot(xy[:,0],xy[:,1],label='Logged GT future')
-        from eval.collision import rectangle
+        from eval.student_b_collision import rectangle
         for box,color in [(worst['ego_box'],'blue')]+[(b,'orange') for b in boxes[step]]:
             corners=rectangle(np.array(box)[[0,1,3,4,2]]); closed=np.vstack((corners,corners[0]))
             ax.plot(closed[:,0],closed[:,1],color=color,alpha=.8)

@@ -1,0 +1,11 @@
+Hi Pedram,
+
+We need a scoring decision for native output-format failures before declaring Week4 go/no-go.
+
+All Alpamayo1.5 configurations attempted300 dev clips. Failed clip-group counts are1 atK1/T0.6,3 atK16/T0.6,13 atK16/T0.8,46 atK16/T1.0, and61 atK32/T1.0. Each recorded error is empty extracted reasoning; these are group counts, not individual-sample failure rates.
+
+For one failing clip, fresh official inputs matched our cache and preprocessing exactly. A direct official API call and our wrapper produced identical tokens and trajectories, both missing the closing reasoning delimiter and trajectory-start marker. Increasing the token limit from256 to512 had already produced the same170-token answer. The model's last-token fallback can return a trajectory despite the missing marker; we have not accepted it as a verified valid pair.
+
+How should these native failures enter the required300-clip default/oracle comparisons, intent-diversity criterion and go/no-go decision? Should we report format-validity separately and withhold full-dev paired metrics until an agreed uniform handling rule, or is there an approved decoding/model protocol that should be applied uniformly? We will not silently drop clips, fill reasoning, or selectively retry them into complete results.
+
+The reproduction, run records and counts are in PR11. The original-model sweep continues within the10 allocatedGPU-hour limit. Please also confirm the November11 report deadline versus the November12 prototype target.
