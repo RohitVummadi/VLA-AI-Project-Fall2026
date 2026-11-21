@@ -1,0 +1,59 @@
+{
+  "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+  "suggested_category": "Possible ego/self label or transient label artifact - sparse evidence",
+  "conclusion": "UNRESOLVED; not a validated physical collision",
+  "first_step": 64,
+  "overlap_steps": [
+    64
+  ],
+  "overlap_duration_s": 0.1,
+  "maximum": {
+    "step": 64,
+    "sat_margin_m": 1.9212467007692666,
+    "ego_box": [
+      11.804648023376348,
+      23.109789278049476,
+      1.571366006109586,
+      4.8,
+      2.0
+    ],
+    "obstacle_box": [
+      11.718612274290548,
+      24.345663343830143,
+      1.5524236812725138,
+      4.671541690826416,
+      1.9693869352340698
+    ]
+  },
+  "camera_target_timestamps_us": [
+    5100000,
+    11500000,
+    11500000
+  ],
+  "camera_actual_timestamps_us": [
+    5099998,
+    11499994,
+    11499994
+  ],
+  "tracks": [
+    {
+      "track_id": "471",
+      "label_classes": [
+        "automobile"
+      ],
+      "observations": 1,
+      "raw_overlap_observations": 1,
+      "median_rig_center_xyz_m": [
+        1.2144737243652344,
+        0.11561775207519531,
+        0.8291811347007751
+      ],
+      "max_xy_displacement_from_median_m": 0.0
+    }
+  ],
+  "raw_overlap_observations": 1,
+  "raw_parquet_sha256": "731b0c5522fa106982b1a0642e73e49e095e97dc77e7c50b2608769a06199d4b",
+  "vehicle_metadata": "VehicleDimensions(length=4.87200021743774, width=2.12100005149841, height=1.47300004959106, rear_axle_to_bbox_center=1.3270001411438, wheelbase=2.84999990463257, track_width=1.5785000324249299)",
+  "figure": "overlaps/6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5.png",
+  "evidence_origin": "Previously retrieved raw labels, hash-verified; fresh pinned camera decode and realigned geometry"
+}

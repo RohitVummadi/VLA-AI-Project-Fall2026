@@ -1,0 +1,21 @@
+{
+  "status": "PACKAGE_CHECKS_PASSED_PHYSICAL_COLLISIONS_UNRESOLVED",
+  "dev_clips": 300,
+  "coverage": {
+    "complete": 242,
+    "partial_temporal_coverage": 33,
+    "unavailable": 25
+  },
+  "overlap_clips": 5,
+  "scored_clips": 242,
+  "overlap_rate": 0.02066115702479339,
+  "extractor_plots": 20,
+  "overlap_plots": 5,
+  "original_preserved": true,
+  "non_obstacle_fields_unchanged": true,
+  "raw_overlap_controls_reproduced": true,
+  "camera_timestamps_within_100ms": true,
+  "prepared_case_order_preserved": true,
+  "archive_export_roundtrip_verified": true,
+  "automated_checks_only": true
+}

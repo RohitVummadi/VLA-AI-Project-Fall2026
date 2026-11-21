@@ -1,0 +1,94 @@
+{
+  "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+  "suggested_category": "Other-actor heavy-truck overlap - box/reference/footprint ambiguity",
+  "conclusion": "UNRESOLVED; not a validated physical collision",
+  "first_step": 29,
+  "overlap_steps": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "overlap_duration_s": 3.6,
+  "maximum": {
+    "step": 61,
+    "sat_margin_m": 1.1257222527565744,
+    "ego_box": [
+      0.8646205781248915,
+      0.0004138367170008607,
+      0.0011647741823536404,
+      4.8,
+      2.0
+    ],
+    "obstacle_box": [
+      5.531637274454166,
+      0.08076208295172829,
+      -3.164634270265688,
+      6.732295989990234,
+      2.5619943141937256
+    ]
+  },
+  "camera_target_timestamps_us": [
+    5100000,
+    8000000,
+    11200000
+  ],
+  "camera_actual_timestamps_us": [
+    5099990,
+    7999945,
+    11199938
+  ],
+  "tracks": [
+    {
+      "track_id": "92",
+      "label_classes": [
+        "heavy_truck"
+      ],
+      "observations": 63,
+      "raw_overlap_observations": 35,
+      "median_rig_center_xyz_m": [
+        5.495479583740234,
+        0.04352520406246185,
+        1.6356751918792725
+      ],
+      "max_xy_displacement_from_median_m": 7.100661300323094
+    }
+  ],
+  "raw_overlap_observations": 35,
+  "raw_parquet_sha256": "23386b2143e477923fa3786efc3bef29675b1a8d1a641f47d3d91459204c229a",
+  "vehicle_metadata": "VehicleDimensions(length=4.92500019073486, width=2.1159999370575, height=1.47599995136261, rear_axle_to_bbox_center=1.35350012779236, wheelbase=2.84999990463257, track_width=1.5785000324249299)",
+  "figure": "overlaps/16260e36-c171-43b6-8183-c3e53ca97b9a.png",
+  "evidence_origin": "Previously retrieved raw labels, hash-verified; fresh pinned camera decode and realigned geometry"
+}

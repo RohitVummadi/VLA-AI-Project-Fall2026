@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "clips": 300,
+  "obstacle_status_counts": {
+    "complete": 242,
+    "partial_temporal_coverage": 33,
+    "unavailable": 25
+  },
+  "input_sha256": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f",
+  "source_sha256": {
+    "C:\\Users\\owenr\\Desktop\\Projects\\School\\VLA-AI-Project-Fall2026\\scripts\\realign_obstacles.py": "29c01d39c9e3b080f87e55791b6298e60edbee6f48e7f5ae16d7b8ec7ac1adad",
+    "C:\\Users\\owenr\\Desktop\\Projects\\School\\VLA-AI-Project-Fall2026\\eval\\obstacles.py": "e6d2563874d422b34d935b1cd4a028cf53f98d7fd63d60f11f156c415afe2619",
+    "C:\\Users\\owenr\\Desktop\\Projects\\School\\VLA-AI-Project-Fall2026\\eval\\collision.py": "672846918823ef4131e12523e100dbca9e78645bea32d3ac04304936d66e2791"
+  }
+}

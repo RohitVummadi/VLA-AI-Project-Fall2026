@@ -1,0 +1,11 @@
+{
+  "method": "Assistant visual inspection of all 20 plots via contact sheet and all five full-size overlap panels; not independent human review",
+  "cases": {
+    "10bc947c-754d-4b76-8dbd-7b1924fec237": "A large delivery truck is visible very close on the right near the flagged times. This supports an other-actor scene context, but does not identify track 65 through projection or establish physical contact.",
+    "16260e36-c171-43b6-8183-c3e53ca97b9a": "A box truck is visible directly ahead at all three times. The images do not by themselves validate the inferred rectangle penetration or track 92 identity.",
+    "183d0abf-8a0a-4162-b34d-5093ed0fe104": "Highway scene with traffic ahead and to the left. No distinct vehicle is visually identifiable at the persistent near-rig label center; the hood is visible. This is consistent with, but does not prove, a self-label hypothesis.",
+    "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5": "At the flagged time the roadway ahead is visible with parked vehicles along the right. No separate actor can be associated confidently with the near-rig label; one future-window observation is insufficient for identity.",
+    "81ff3581-b6ea-4c06-bfc8-8a299158a5d9": "Night scene with motion blur and roadside vehicles. The two-observation near-rig track cannot be associated confidently with a separate actor from the front image."
+  },
+  "limitation": "Camera frames have no calibrated track-to-image overlay. Absence of an identifiable actor in this view is not proof of absence or self-labeling."
+}
