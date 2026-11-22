@@ -20,6 +20,7 @@ from PIL import Image, ImageOps, ImageDraw
 from eval.collision import overlaps_many, trajectory_headings
 from scripts.review_gt_collisions import sat_margin
 from selection.traj_intent import extract_traj_intent
+from scripts.review_sheet import write_preserving_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'submission/week4/student-b/cpu_realignment_20261121'
@@ -127,7 +128,7 @@ def main():
         save_json(metadata, record); records.append(record)
         print(f'Extractor plot {number}/20: {clip}', flush=True)
     save_json(OUT/'extractor_manifest.json', records)
-    write_csv(OUT/'extractor_review.csv', [{k:v for k,v in r.items() if k!='diagnostics'} | dict(human_judgment='', reviewer='', notes='') for r in records])
+    write_preserving_reviews(OUT/'extractor_review.csv', [{k:v for k,v in r.items() if k!='diagnostics'} | dict(human_judgment='', reviewer='', notes='') for r in records])
     contact_sheet([OUT/r['figure'] for r in records], OUT/'extractor_contact_sheet.jpg')
     raw_control = json.loads((ROOT/'output/week4/collision_investigation/raw_frame_control.json').read_text())
     raw_by_id = {r['clip_id']:r for r in raw_control['cases']}
@@ -192,7 +193,7 @@ def main():
               track_ids=';'.join(t['track_id'] for t in r['tracks']),figure=r['figure']) for r in summaries])
     contact_sheet([OUT/r['figure'] for r in summaries],OUT/'overlap_contact_sheet.jpg',columns=2)
     save_json(OUT/'evidence/raw_frame_control.json',raw_control)
-    for name in ['scripts/build_cpu_review_package.py','scripts/realign_obstacles.py','scripts/check_gt_collisions.py','eval/obstacles.py','eval/collision.py','selection/traj_intent.py']:
+    for name in ['scripts/build_cpu_review_package.py','scripts/review_sheet.py','scripts/realign_obstacles.py','scripts/check_gt_collisions.py','eval/obstacles.py','eval/collision.py','selection/traj_intent.py']:
         destination=OUT/'source'/name; destination.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/name,destination)
     save_json(OUT/'provenance.json',dict(dataset_revision=revision,source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
               case_selection='Exact existing configs/week4_20_clips.txt; the prepared perturbation dev list reused for extractor diagnostics; no distinct 20-case extractor list found',
