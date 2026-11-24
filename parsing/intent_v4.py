@@ -117,7 +117,7 @@ def _long(text):
         return "STOP"
     if _matches(text, r"\b(?:accelerate|speed up|increase speed|resume speed)\b"):
         return "ACCELERATE"
-    direct = (r"\b(?:slows? down|slowing down|decelerat(?:e|es|ed|ing)|reduc(?:e|es|ed|ing) speed|brak(?:e|es|ed|ing)|slow for|slow to|slowing to|begin(?:s|ning)? slowing|with (?:gentle |gradual |controlled )?deceleration|"
+    direct = (r"\b(?:slows? down|slowing down|slowing(?!\s+(?:traffic|vehicles?|cars?|trucks?|buses|bus|pedestrians?|cyclists?)\b)|decelerat(?:e|es|ed|ing)|reduc(?:e|es|ed|ing) speed|brak(?:e|es|ed|ing)|slow for|slow to|slowing to|begin(?:s|ning)? slowing|with (?:gentle |gradual |controlled )?deceleration|"
               r"slow(?=\s+(?:due to|because|since|while|and)\b)|slows? briefly|(?<=while )slowing|"
               r"ease off(?!\s+(?:the\s+)?brakes?\b)|approach cautiously|creep(?:s|ing)?|creep forward)\b")
     if has_prepare or _matches(text, direct):

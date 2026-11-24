@@ -9,6 +9,21 @@ from pathlib import Path
 from parsing import intent_v3, intent_v4
 
 class CandidateTests(unittest.TestCase):
+    def test_ego_slowing_without_down(self):
+        cases = [
+            ('We are slowing behind the car ahead', 'DECELERATE'),
+            ('We are slowing for the intersection', 'DECELERATE'),
+            ('The car ahead is slowing', 'UNSPECIFIED'),
+            ('We are not slowing behind the car ahead', 'UNSPECIFIED'),
+            ('We maintain speed because the car ahead is slowing', 'MAINTAIN'),
+            ('Slowing traffic is ahead; we maintain speed', 'MAINTAIN'),
+            ('We will be slowing later', 'UNSPECIFIED'),
+            ('We are slowing to a stop', 'STOP'),
+        ]
+        for sentence, expected in cases:
+            with self.subTest(sentence=sentence):
+                self.assertEqual(intent_v4.parse_intent(sentence)['long'], expected)
+
     def test_longitudinal_rules(self):
         cases = [
             ("Ease off near the bend.", "DECELERATE"),
