@@ -1,0 +1,266 @@
+{
+  "rows": 100,
+  "annotators": [
+    "Isaac Rostron",
+    "Zach"
+  ],
+  "input_sha256": {
+    "batch": "a2e1d45b64096d221be5a855e5c2f69302efddc31b5a65efabb044a15772a8a4",
+    "annotator_a": "8ddc408ecf4d41bba9f169287d4111503184176134fa20cabdedd366c8dc9ec6",
+    "annotator_b": "2f3c144e29c72af11bec70ec3bbedd69bf8432f4ba690c222880b9cf49ffab87",
+    "adjudicated": "1b7c926a5029344d6b872554a88dd9bccc1c4ed19e5b96a078cddc882f65e468"
+  },
+  "parser": "parsing.intent_v4:parse_intent",
+  "parser_file": "C:\\Users\\Steel598\\Documents\\school\\ai\\VLA\\VLA-AI-Project-Fall2026\\parsing\\intent_v4.py",
+  "parser_sha256": "6ed3f601ba396841ec6cba3c61950f91914ed01c61d94bd3e0a039f7e7a08148",
+  "parser_sha256_expected": "6ed3f601ba396841ec6cba3c61950f91914ed01c61d94bd3e0a039f7e7a08148",
+  "inter_annotator": {
+    "long": {
+      "observed_agreement": 0.81,
+      "chance_agreement": 0.3027,
+      "kappa": 0.7275204359673025,
+      "note": null,
+      "disagreement_ids": [
+        "V003",
+        "V016",
+        "V017",
+        "V018",
+        "V019",
+        "V020",
+        "V026",
+        "V035",
+        "V042",
+        "V044",
+        "V046",
+        "V058",
+        "V063",
+        "V065",
+        "V066",
+        "V068",
+        "V089",
+        "V092",
+        "V099"
+      ]
+    },
+    "lat": {
+      "observed_agreement": 0.96,
+      "chance_agreement": 0.2408,
+      "kappa": 0.9473129610115911,
+      "note": null,
+      "disagreement_ids": [
+        "V001",
+        "V012",
+        "V020",
+        "V061"
+      ]
+    }
+  },
+  "parser_accuracy": {
+    "long": {
+      "correct": 84,
+      "total": 100,
+      "accuracy": 0.84,
+      "confusion_matrix": {
+        "STOP": {
+          "STOP": 11,
+          "DECELERATE": 0,
+          "MAINTAIN": 0,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "DECELERATE": {
+          "STOP": 0,
+          "DECELERATE": 23,
+          "MAINTAIN": 0,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 1,
+          "UNKNOWN": 2
+        },
+        "MAINTAIN": {
+          "STOP": 0,
+          "DECELERATE": 0,
+          "MAINTAIN": 10,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 1,
+          "UNKNOWN": 0
+        },
+        "ACCELERATE": {
+          "STOP": 1,
+          "DECELERATE": 0,
+          "MAINTAIN": 0,
+          "ACCELERATE": 1,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "UNSPECIFIED": {
+          "STOP": 2,
+          "DECELERATE": 0,
+          "MAINTAIN": 9,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 38,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "STOP": 0,
+          "DECELERATE": 0,
+          "MAINTAIN": 0,
+          "ACCELERATE": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 1
+        }
+      },
+      "common_error_pairs": [
+        {
+          "human": "UNSPECIFIED",
+          "parser": "MAINTAIN",
+          "count": 9
+        },
+        {
+          "human": "DECELERATE",
+          "parser": "UNKNOWN",
+          "count": 2
+        },
+        {
+          "human": "UNSPECIFIED",
+          "parser": "STOP",
+          "count": 2
+        },
+        {
+          "human": "ACCELERATE",
+          "parser": "STOP",
+          "count": 1
+        },
+        {
+          "human": "DECELERATE",
+          "parser": "UNSPECIFIED",
+          "count": 1
+        },
+        {
+          "human": "MAINTAIN",
+          "parser": "UNSPECIFIED",
+          "count": 1
+        }
+      ]
+    },
+    "lat": {
+      "correct": 99,
+      "total": 100,
+      "accuracy": 0.99,
+      "confusion_matrix": {
+        "KEEP": {
+          "KEEP": 9,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "NUDGE_LEFT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 16,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "NUDGE_RIGHT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 4,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "LANE_CHANGE_LEFT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 13,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "LANE_CHANGE_RIGHT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 5,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "TURN_LEFT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 1,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "TURN_RIGHT": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 8,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        },
+        "UNSPECIFIED": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 0,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 43,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "KEEP": 0,
+          "NUDGE_LEFT": 0,
+          "NUDGE_RIGHT": 0,
+          "LANE_CHANGE_LEFT": 1,
+          "LANE_CHANGE_RIGHT": 0,
+          "TURN_LEFT": 0,
+          "TURN_RIGHT": 0,
+          "UNSPECIFIED": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "common_error_pairs": [
+        {
+          "human": "UNKNOWN",
+          "parser": "LANE_CHANGE_LEFT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "protocol_limitations": [
+    "Supplied names/dates do not prove independent human work or that the parser was frozen before scoring.",
+    "The parser hash covers its defining source file, not imported helpers or the dependency environment.",
+    "Source provenance and untouched-batch eligibility must be established separately.",
+    "Do not tune parser rules on this scored batch; use a new untouched batch for a revised parser."
+  ]
+}

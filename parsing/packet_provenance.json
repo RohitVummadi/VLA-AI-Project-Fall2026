@@ -1,0 +1,1050 @@
+{
+  "status": "provisional; new freeze and prior exposure require confirmation",
+  "sampling_seed": 20261124,
+  "exclusion_count": 714,
+  "exclusion_sources": [
+    "/Users/rohit/Downloads/all_reviewed_development_texts.csv",
+    "parsing/v3_annotation1.csv",
+    "parsing/annotations_150_proposed.csv",
+    "parsing/blind_annotation_150.csv",
+    "parsing/annotations_review.csv",
+    "parsing/annotations_review_v2.csv",
+    "parsing/annotations_review_v1.csv",
+    "submission/week4/annotation/original_blind_annotation_150.csv",
+    "submission/week4/annotation/traceable_150/annotator2.csv",
+    "submission/week4/annotation/traceable_150/annotator1.csv",
+    "submission/week4/annotation/traceable_150/blind_annotation_150.csv",
+    "submission/week4/annotation/traceable_150/adjudicated_template.csv",
+    "submission/week4/annotation/isaac_rohit_comparison/disagreements.csv",
+    "submission/week4/annotation/isaac_rohit_comparison/rohit_annotations.csv",
+    "submission/week4/annotation/isaac_primary_reference/Latest_Parser_vs_Isaac.csv",
+    "submission/week4/annotation/isaac_primary_reference/reference_annotations.csv",
+    "submission/week4/annotation/traceable_150_clean/annotator2.csv",
+    "submission/week4/annotation/traceable_150_clean/annotator1.csv",
+    "submission/week4/annotation/traceable_150_clean/blind_annotation_150.csv",
+    "submission/week4/annotation/traceable_150_clean/adjudicated_template.csv",
+    "submission/week4/annotation/traceable_150_clean/drafts/rohit/Rohit_Annotations_150.csv",
+    "submission/week4/annotation/isaac_primary_reference/source/v3_annotation1.csv",
+    "submission/week4/annotation/isaac_primary_reference/source/annotations_150_proposed.csv",
+    "submission/week4/annotation/isaac_primary_reference/source/blind_annotation_150.csv",
+    "submission/week5/review/parser_development_100.csv",
+    "submission/student-a/week3-final/handoff/reasoning_50_unique.jsonl",
+    "submission/student-a/week3-final/handoff/reasoning_all_320.jsonl",
+    "submission/week4/fog-repeat-seed43/raw/20181036/clean.jsonl",
+    "submission/week4/fog-repeat-seed43/raw/20181036/fog.jsonl"
+  ],
+  "strata": {
+    "lane_change": 13,
+    "stop": 10,
+    "nudge": 20,
+    "other": 35,
+    "decelerate": 12,
+    "turn": 10
+  },
+  "rows": [
+    {
+      "clip_id": "c8f343ab-9441-4ca7-9fb7-7f9162abbdeb",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 58987236,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V001",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "be19c385-2dba-454f-8505-e3d21c24ec08",
+      "sample_id": 5,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 4288548106,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V002",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "ffe0369d-e19a-4b86-b2f9-1b07a0702c5b",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1098007912,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V003",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "0227dedf-a9c1-454d-b010-2161136ec605",
+      "sample_id": 15,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3426504674,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V004",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "d230eb8c-b637-42ea-8e6e-938a12b57fda",
+      "sample_id": 9,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 224163270,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V005",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "f81516d8-eb3a-4ee5-97d4-e6426b9bb818",
+      "sample_id": 15,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2061762914,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V006",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "48b33da3-afe4-4c46-888f-69b05dcdb226",
+      "sample_id": 3,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3405323279,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V007",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "c6d2b784-2678-42e2-902d-99a4b106bb30",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3621325784,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V008",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "ca2f18f1-ee25-46c2-b0b0-26438ad21500",
+      "sample_id": 13,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 493610736,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V009",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "c0672e5c-6339-43df-b84f-161da8fde4d9",
+      "sample_id": 10,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2847602120,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V010",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "5bba0318-bdac-4f26-b78a-a90e31620e37",
+      "sample_id": 2,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2719749622,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V011",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "711a5083-3466-4f48-860d-31e6705f748e",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 315725415,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V012",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "ba74287b-b8d2-44bd-9d6d-0554c3a870fb",
+      "sample_id": 8,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3277433895,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V013",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "c6d2b784-2678-42e2-902d-99a4b106bb30",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3621325784,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V014",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "2a9706b0-eb3d-4bd7-a7c6-a02184e5f14c",
+      "sample_id": 3,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3589167270,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V015",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "71b66890-6b5a-4c9c-a3b9-fa03139d9445",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1131863410,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V016",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "17af33db-8865-41d6-bf70-3615145a6985",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 4103977385,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V017",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "9cf78110-6513-48fb-b3e1-08b4deab7e9f",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3115626893,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V018",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "5b4df66c-31a2-4ad1-8d3e-bc3162d03d1c",
+      "sample_id": 14,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 799437137,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V019",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "e8691777-7dbd-4b81-a2bf-e83620928572",
+      "sample_id": 15,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 790453472,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V020",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "2a18c270-8c3c-41d2-a976-ab4be9d25a52",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2655378069,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V021",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "e47786dd-6cd3-4a41-89cf-67db4a5eabdd",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3873611600,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V022",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "8cb49594-a2d9-4e87-91ac-71df55b11127",
+      "sample_id": 14,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3875117641,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V023",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "ff5b450b-655e-444b-ba3c-9ac8597913ad",
+      "sample_id": 3,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 502596791,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V024",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "ce248bf1-3bed-4151-9bab-d696eaa79751",
+      "sample_id": 8,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2439754234,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V025",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "acb8db39-2bcb-44f2-b44a-ed78f2d65f9b",
+      "sample_id": 3,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1532217091,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V026",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "5ca6b5a2-9d82-4780-b093-d32a49bcb215",
+      "sample_id": 12,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3447679493,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V027",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "5e0b6e9c-7eed-43fc-9379-f0a0c0cd1ee6",
+      "sample_id": 2,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3210705678,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V028",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "9823a8a1-26d9-4784-96b5-43b869ad8bb6",
+      "sample_id": 10,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2199102187,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V029",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "48b33da3-afe4-4c46-888f-69b05dcdb226",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3405323279,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V030",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "9f8d1b9d-86c3-402c-af52-f9e96597e839",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2670429006,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V031",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "93bd8796-477d-4957-a056-699991e18a23",
+      "sample_id": 9,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2292308874,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V032",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "94380260-e595-4846-bcab-9047e88fd573",
+      "sample_id": 3,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2985932210,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V033",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "48b33da3-afe4-4c46-888f-69b05dcdb226",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3405323279,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V034",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "0f053e94-9166-4c03-ad56-b1d8304874ad",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2117904462,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V035",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "44d053da-5eb5-4753-8bee-1fd696f2e044",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 703653119,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V036",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "a86a34d6-ceed-4828-8021-4932edb3d1ae",
+      "sample_id": 9,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1035364492,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V037",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "fa4d0329-903c-4c53-a494-a0be4b126cd8",
+      "sample_id": 14,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1791578995,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V038",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "5ca6b5a2-9d82-4780-b093-d32a49bcb215",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3447679493,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V039",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "676d148d-db0d-4106-bcf9-57210adcfbf3",
+      "sample_id": 1,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2071317564,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V040",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "844b45f1-437d-433c-8929-5a202ffd8e4f",
+      "sample_id": 2,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2631883429,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V041",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "cb49893f-db6d-4a58-bb52-1e79109eeca0",
+      "sample_id": 15,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2404521505,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V042",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "676d148d-db0d-4106-bcf9-57210adcfbf3",
+      "sample_id": 2,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2071317564,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V043",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "cb49893f-db6d-4a58-bb52-1e79109eeca0",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2404521505,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V044",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "19a1b27e-4030-4246-900f-ee6e66145337",
+      "sample_id": 8,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1172361347,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V045",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "1f4aecdb-0670-4391-9a51-6ff751d778b2",
+      "sample_id": 3,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1752403305,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V046",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "77218325-c6ae-4212-96fe-41ea5425b85f",
+      "sample_id": 6,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3285591993,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V047",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "eb101495-95b3-4a94-947b-ba84bf556cb6",
+      "sample_id": 14,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1428442786,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V048",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "88bc8ff7-2a57-4714-8d05-8398333b3c39",
+      "sample_id": 9,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2509398434,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V049",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "888f47fe-beb5-4f5c-ba8a-a9ce74d26c9d",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 35076249,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V050",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "a3676716-18c8-4703-bab3-3b5ba02d53c0",
+      "sample_id": 13,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 878814143,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V051",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "be19c385-2dba-454f-8505-e3d21c24ec08",
+      "sample_id": 8,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 4288548106,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V052",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "a57c136d-d3bc-473a-8537-0d3e7701d84a",
+      "sample_id": 5,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2525265878,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V053",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "5b4eef8f-847f-4770-b9ba-b7aa0007a319",
+      "sample_id": 13,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 4193919245,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V054",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "ba74287b-b8d2-44bd-9d6d-0554c3a870fb",
+      "sample_id": 6,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3277433895,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V055",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "5b4eef8f-847f-4770-b9ba-b7aa0007a319",
+      "sample_id": 5,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 4193919245,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V056",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "6e3c4700-c207-4f23-a282-bd102e29c315",
+      "sample_id": 2,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 292490213,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V057",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "49be05d6-1e57-4455-ac06-416bbb6e1750",
+      "sample_id": 2,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1450157805,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V058",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "452628b4-68eb-4fec-af10-fb6cf443ee1e",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 572687388,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V059",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "0f601933-322f-49ea-bf05-31099f269b07",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1051678149,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V060",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "3a2b90d6-8b5c-441b-a7f3-25685b696c27",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1722001441,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V061",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "0fd493e5-f6f0-464b-816c-b2f794fbdde4",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3985693047,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V062",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "ffe0369d-e19a-4b86-b2f9-1b07a0702c5b",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1098007912,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V063",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "e47786dd-6cd3-4a41-89cf-67db4a5eabdd",
+      "sample_id": 12,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3873611600,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V064",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "963c1c77-5a42-4e00-a3e5-f43b0be459ec",
+      "sample_id": 6,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 903062883,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V065",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "bd33cf0e-591b-4e53-b278-195f79f44b6d",
+      "sample_id": 5,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2753335631,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V066",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "18ced1a6-9ad4-45d0-be99-810bcbaadd53",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1676275198,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V067",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "c26888fc-2e89-4b47-9852-bc5db3c9d98d",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2568750909,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V068",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "79b9b187-5325-41a1-b35d-66510f899d4c",
+      "sample_id": 10,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1240881820,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V069",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "ffe0369d-e19a-4b86-b2f9-1b07a0702c5b",
+      "sample_id": 13,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1098007912,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V070",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "f303c8f8-0d2b-43f9-9a5e-29d3b4396235",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 356728919,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V071",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "ff948f6e-c986-469a-8108-174e3754aec3",
+      "sample_id": 14,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 111373247,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V072",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "48b33da3-afe4-4c46-888f-69b05dcdb226",
+      "sample_id": 6,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3405323279,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V073",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "13e61f3e-68f3-4749-9be4-1538301ce191",
+      "sample_id": 13,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 216775346,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V074",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "59617d99-1587-44ca-9aba-d688109c587e",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1898144359,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V075",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "88bc8ff7-2a57-4714-8d05-8398333b3c39",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2509398434,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V076",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "016ecb47-7507-4905-ac97-91f33e5493a5",
+      "sample_id": 9,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3611673914,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V077",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "fb6d7e5a-df7a-462a-bb97-acca3f6c66be",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3695993285,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V078",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "343613ab-d83a-4145-a427-1b9df402188e",
+      "sample_id": 5,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3633268017,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V079",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "88bc8ff7-2a57-4714-8d05-8398333b3c39",
+      "sample_id": 1,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2509398434,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V080",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "10105463-def2-4a7e-a6e6-25c03b240161",
+      "sample_id": 3,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3321015890,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V081",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "8ce5d770-1309-4fb8-8457-d881fdcc07f1",
+      "sample_id": 1,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1345651436,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V082",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "8c42a126-055c-46ee-8c8e-b5e8d6f160a5",
+      "sample_id": 5,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 58426321,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V083",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "7e2bd028-c46e-42da-9990-a3403106ca85",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 4284521349,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V084",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "9cf78110-6513-48fb-b3e1-08b4deab7e9f",
+      "sample_id": 14,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3115626893,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V085",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "db3b11e2-6ce0-44d8-9a76-088c7fe13fa2",
+      "sample_id": 13,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2734970623,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V086",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "10105463-def2-4a7e-a6e6-25c03b240161",
+      "sample_id": 6,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3321015890,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V087",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "cfdd95ef-b36c-4540-ad3f-06cd86a8a74e",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3273282236,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V088",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "fa4d0329-903c-4c53-a494-a0be4b126cd8",
+      "sample_id": 4,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 1791578995,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V089",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "858cc209-3694-440c-b845-80493a28664b",
+      "sample_id": 2,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1005606365,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V090",
+      "screening_stratum": "decelerate"
+    },
+    {
+      "clip_id": "e47786dd-6cd3-4a41-89cf-67db4a5eabdd",
+      "sample_id": 15,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3873611600,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V091",
+      "screening_stratum": "turn"
+    },
+    {
+      "clip_id": "7bfbd92d-882f-45e5-a13f-b619462a60ad",
+      "sample_id": 6,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2741196603,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V092",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "4a6ee5c5-1006-4529-959e-2f338caa0cac",
+      "sample_id": 9,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 924507780,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V093",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "8ce5d770-1309-4fb8-8457-d881fdcc07f1",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1345651436,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V094",
+      "screening_stratum": "stop"
+    },
+    {
+      "clip_id": "d14131fa-4e3a-41a9-a283-c213aa1d3827",
+      "sample_id": 11,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3185408263,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V095",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "a57c136d-d3bc-473a-8537-0d3e7701d84a",
+      "sample_id": 7,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 2525265878,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V096",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "8e7c7074-c671-4a45-99d4-01c2561d8dfc",
+      "sample_id": 8,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 1442702391,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V097",
+      "screening_stratum": "lane_change"
+    },
+    {
+      "clip_id": "94380260-e595-4846-bcab-9047e88fd573",
+      "sample_id": 14,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 2985932210,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V098",
+      "screening_stratum": "nudge"
+    },
+    {
+      "clip_id": "ba74287b-b8d2-44bd-9d6d-0554c3a870fb",
+      "sample_id": 0,
+      "model": "nvidia/Alpamayo-R1-10B",
+      "temperature": 0.6,
+      "seed": 3277433895,
+      "source_archive": "recovery-model1-k16-t06-complete.tar.gz",
+      "id": "V099",
+      "screening_stratum": "other"
+    },
+    {
+      "clip_id": "343613ab-d83a-4145-a427-1b9df402188e",
+      "sample_id": 10,
+      "model": "nvidia/Alpamayo-1.5-10B",
+      "temperature": 0.6,
+      "seed": 3633268017,
+      "source_archive": "recovery-k16-t06-closed-attempt.tar.gz",
+      "id": "V100",
+      "screening_stratum": "decelerate"
+    }
+  ],
+  "previous_freeze_commit": "1c8a93eadce9bf442f71d8b9ce8ea51b9b0d59f5",
+  "previous_freeze_time_utc": "2026-11-24 05:34:19",
+  "proposed_freeze_commit": "55801738616bdac16f65bef3fe4c96b7a1c34846",
+  "proposed_freeze_time_utc": "2026-11-24 16:58:47"
+}

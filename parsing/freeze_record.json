@@ -1,0 +1,16 @@
+{
+  "status": "proposed freeze record; team confirmation and packet eligibility not independently established",
+  "commit": "55801738616bdac16f65bef3fe4c96b7a1c34846",
+  "time_utc": "2026-11-24 16:58:47 UTC",
+  "sha256_git_committed_bytes": {
+    "parsing/intent_v4.py": "e4d8961547336a4055666657cce061186cfd60ece3e6adf7e9e3b65f1251b736",
+    "parsing/intent_v3.py": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656",
+    "parsing/annotation_guidelines.md": "f81f4145d602e3277d37c1baf6d894bad9e867a1c0e5e466152f534fc412c9dc"
+  },
+  "git_blob_ids": {
+    "parsing/intent_v4.py": "8127ce198acf8108fedc2cb148bc67f6b58cfbd8",
+    "parsing/intent_v3.py": "e229843e4977882bfd6f96b5b9984ea531d09d94",
+    "parsing/annotation_guidelines.md": "2d43adde7c0fb99e628a2a19a6cb37971da2b3a0"
+  },
+  "note": "Git committed bytes are LF; Windows working-tree SHA-256 may differ due solely to CRLF line endings."
+}
