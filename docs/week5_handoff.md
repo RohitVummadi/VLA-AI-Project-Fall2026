@@ -2,25 +2,25 @@
 
 ## Results available now
 
-The first pass reproduced every Week 4 V0, V1 and V2 choice and error on all 300 Alpamayo 1 dev clips. V0 had 1.462 m mean ADE at 6.4 s. With the Week 4 parser and extractor, the closest new variant was V4 at 1.480 m. Its paired difference from V0 was +0.018 m with a 95% interval of [−0.020, +0.056] m. V3, V3b and V5 were worse than V0, with paired intervals above zero.
+Use V0 on every clip for both primary configurations. With the recorded v4 parser, each eligible text variant trails V0 on both 300-clip primary runs even if it is assigned zero ADE on the unavailable repaired clips. The smallest possible gap is 0.0386 m. The spread-based switch to the single-sample default added two failures on the Alpamayo 1 development holdout. See the [rescore and bound](../submission/week5/results/dev_rescore_summary.json) and the [fallback evaluation](../submission/week5/results/fallback_evaluation.json).
 
-The following dev-only check uses the parser v4 candidate, the Week 5 highway agreement rule and each extractor. The Alpamayo 1.5 rows cover matching complete archived clips before redraw. They are preliminary and are excluded from the final selector decision.
+The table uses matched development clips and reports ADE through 6.4 seconds. The Alpamayo 1.5 rows use the available pre-redraw clips. V0 on the saved full Alpamayo 1.5 primary run is 1.389 m.
 
 | Model and temperature | Clips | V0 | Best text variant with extractor v1 | Best text variant with extractor v2 |
 | --- | ---: | ---: | --- | --- |
-| Alpamayo 1, 0.6 | 300 | 1.462 m | V2, 1.522 m | V2, 1.521 m |
-| Alpamayo 1.5, 0.6 | 296 | 1.373 m | V2, 1.446 m | V2, 1.443 m |
-| Alpamayo 1.5, 0.8 | 286 | 1.308 m | V4, 1.396 m | V4, 1.374 m |
+| Alpamayo 1, 0.6 | 300 | 1.462 m | V2, 1.531 m | V2, 1.534 m |
+| Alpamayo 1.5, 0.6 | 296 | 1.373 m | V2, 1.459 m | V2, 1.447 m |
+| Alpamayo 1.5, 0.8 | 286 | 1.308 m | V4, 1.391 m | V4, 1.365 m |
 
-In the Alpamayo 1 confidence pilot using Week 4 labels, V2 held-out AUROC was 0.772 for trajectory spread and 0.774 for spread plus agreement. Both had AURC of about 0.025. The 150 held-out clips included 11 V2 failures. The pilot supports keeping spread as a baseline. The final comparison needs both repaired primary configurations and the agreed parser and extractor.
+With v4 and extractor v1, V0's AUROC on the 150 held-out Alpamayo 1 development clips was 0.772 for trajectory spread and 0.782 for spread plus agreement. There were 11 failures in that half. The exact updated Alpamayo 1.5 variant and confidence tables need the repaired predictions.
 
-Extractor v2 changed 29 of 300 dev ground-truth labels and 911 of 14,743 saved sample labels across the two models. The highway-curve candidate uses a provisional 1.0 m/s³ peak lateral jerk cutoff after five-step velocity smoothing. The independent review and final dev ADE comparison decide whether to retain it.
-
-The rear-axle shift alone left 5 overlaps among 242 covered dev trajectories. The saved aligned scenes omit track IDs and t0 boxes. Use the pinned raw obstacle tracks for the full check. Collision remains diagnostic pending that check and review.
+The corrected collision check found 4 overlaps across 242 covered dev clips, above the 1% target. Keep it in the appendix as a diagnostic. Extractor v1 remains the working baseline while the paired extractor review is open.
 
 ## Cluster handoff
 
-Run the two jobs from the Week 5 branch in the pinned Alpamayo 1.5 environment. Set `HF_HOME` if your cached checkpoint requires it. Both jobs request one GPU for up to one hour. Record actual allocated GPU time and the Slurm job IDs against the shared 15 GPU-hour Weeks 5–6 budget.
+Reuse the saved repair outputs from Slurm job 21062838 and the aligned dev ground truth from job 21062840. Run `eval.selection_results --repaired-k16 --highway-agreement` with and without `--extractor-candidate`, then run `eval.week5_confidence` for the two primary configurations. The selector and fallback decision above already uses the dev rule and the frozen 2.95 m failure threshold.
+
+The original repair and perturbation jobs completed. These are their reproduction commands in the pinned Alpamayo 1.5 environment. Both scripts request one GPU for up to one hour. The two completed jobs used 0.667 GPU-hours of the shared 15 GPU-hour budget.
 
 ```bash
 export WEEK5_SETUP="/scratch/$USER/student-a-setup"
@@ -45,8 +45,10 @@ python -m scripts.week5_extractor_review --render-cases submission/week5/review/
 
 ## Human review and freeze
 
-Isaac reviews the parser candidate using the original 50 development texts and `submission/week5/review/parser_development_100.csv`. Confirm the 100-text held-out packet is disjoint from every earlier batch, including any additional texts already seen by reviewers. Before labeling, record the UTC freeze time, the commit, and hashes of `parsing/intent_v4.py`, its v3 dependency, and the guidelines. Isaac and Zach independently label the packet without AI tools. Preserve both sheets, compute fieldwise kappa, jointly adjudicate and use `scripts.score_annotations --size 100` to score the frozen parser.
+Isaac's [validation inputs](../parsing/week5_validation_README.md) reproduce 84% longitudinal and 99% lateral accuracy, with inter-annotator kappas of 0.728 and 0.947. The source hashes match the reported parser snapshot. V033 shares a clip with Week 4 annotation R013 and differs only by an article. Preserve these results as provisional.
 
-Adeniyi and Owen use their separate extractor sheets on the same 20 rendered cases. Use `v2 correct`, `v1 correct`, or `unsure` with your name and date. Adeniyi also independently redoes the 30 Week 4 examples. Keep judgments private until both are submitted. Owen checks and categorizes every remaining collision overlap. The proxy needs a ground-truth rate of at most 1% and explanations for all remaining overlaps to enter the main report.
+Isaac and Zach should independently label the screened replacement packet after confirming the guideline version recorded in [the freeze record](../parsing/freeze_record.json). Record the annotation start time and time zone. Save the two independent, dated sheets before comparing labels. Use the original blank sheet as the batch input, then compute fieldwise kappa and accuracy with `scripts.score_annotations --size 100` after joint adjudication.
 
-Use `eval.selection_results --repaired-k16 --week5 --highway-agreement` on the repaired clean outputs, with and without `--extractor-candidate`. Run `eval.week5_confidence` for the two primary configurations and `eval.week5_perturbation` on the paired conditions. Each command supports `--help`. Use the predeclared selector rule on dev and the frozen 2.95 m ADE failure definition. Write `configs/final.yaml` only after completing the paired comparison, human reviews and dev fallback-threshold decision. The report is due Tuesday, Nov 24. The settings freeze is Wednesday, Nov 25 at noon ET.
+Owen should revisit E04 through E20 using the corrected speed and displacement plots. Adeniyi returned all 20 choices. Confirm whether his fact-check feedback involved interpreting plots or choosing labels before combining the reviews.
+
+The [settings candidate](../configs/week5_settings_candidate.yaml) captures the available decisions and source hashes. Once the team resolves the review and rescoring items, commit the agreed settings as `configs/final.yaml` and record the actual freeze time before the Week 6 test evaluation.
