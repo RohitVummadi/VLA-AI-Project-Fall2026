@@ -50,7 +50,7 @@ def evaluate_collisions(groups, baseline, truth, choices, headroom):
 
 def evaluate_selections(samples, defaults, gt, manifest, parser, failure_threshold, *,
                         week5=False, requested_k=None, extractor=extract_traj_intent,
-                        highway_agreement=False):
+                        highway_agreement=False, frozen_test=False):
     groups = group_samples(samples, requested_k=requested_k)
     baseline = group_samples(defaults)
     coverage = None
@@ -69,10 +69,12 @@ def evaluate_selections(samples, defaults, gt, manifest, parser, failure_thresho
         gt = [row for row in gt if row['clip_id'] in matched]
         samples = [row for rows in groups.values() for row in rows]
         defaults = [row for rows in baseline.values() for row in rows]
-    headroom = evaluate(samples, defaults, gt, manifest, requested_k=requested_k)
+    headroom = evaluate(samples, defaults, gt, manifest, requested_k=requested_k,
+                        failure_threshold=failure_threshold if frozen_test else None)
     truth = {row['clip_id']: row for row in gt}
     clips = sorted(groups)
-    selected, per_clip = {v: [] for v in (VARIANTS if week5 else WEEK4_VARIANTS)}, []
+    variants = ('V0', 'V2') if frozen_test else (VARIANTS if week5 else WEEK4_VARIANTS)
+    selected, per_clip = {v: [] for v in variants}, []
     lateral_specified = []
     agreement, stop_count, moving_count = 0., 0, 0
     baseline_agreement, baseline_stops, baseline_moving = 0., 0, 0
@@ -126,8 +128,9 @@ def evaluate_selections(samples, defaults, gt, manifest, parser, failure_thresho
     ground = np.asarray([truth[c]['trajectory'] for c in clips])
     base_metrics = trajectory_metrics(np.asarray([baseline[c][0]['trajectory'] for c in clips]), ground)
     metrics = {v: trajectory_metrics(np.asarray(rows), ground) for v, rows in selected.items()}
-    confidence = risk_coverage([r['selections']['V2']['q'] for r in per_clip],
-                              metrics['V2']['ade_6.4s'], base_metrics['ade_6.4s'], failure_threshold)
+    confidence = None if frozen_test else risk_coverage(
+        [r['selections']['V2']['q'] for r in per_clip], metrics['V2']['ade_6.4s'],
+        base_metrics['ade_6.4s'], failure_threshold)
     for i, record in enumerate(per_clip):
         record['metrics'] = {v: {name: float(values[i]) for name, values in values_by_name.items()}
                              for v, values_by_name in metrics.items()}
@@ -168,8 +171,10 @@ def evaluate_selections(samples, defaults, gt, manifest, parser, failure_thresho
         says_stop_but_not_extracted_stop=dict(text_stop_samples=stop_count, non_stop_samples=moving_count,
                                             rate=moving_count/stop_count if stop_count else None),
         confidence=confidence, per_clip=per_clip,
-        collisions=evaluate_collisions(groups, baseline, truth, per_clip, headroom),
-        validation_status='Exploratory until independent parser and extractor validation is supplied')
+        collisions=({'status': 'Development appendix diagnostic'} if frozen_test
+                    else evaluate_collisions(groups, baseline, truth, per_clip, headroom)),
+        validation_status=('Frozen test evaluation' if frozen_test
+                           else 'Exploratory until independent parser and extractor validation is supplied'))
     if coverage is not None:
         result['coverage'] = coverage
     return result

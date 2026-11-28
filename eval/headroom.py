@@ -16,12 +16,17 @@ def read_jsonl(path):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
 
 
-def read_dev_manifest(path):
+def read_manifest(path, expected_clips):
     with Path(path).open(newline='') as source:
         rows = list(csv.DictReader(source))
-    if len(rows) != 300 or len({row['clip_id'] for row in rows}) != 300:
-        raise ValueError('The dev manifest must contain exactly 300 distinct clips')
+    ids = {row['clip_id'] for row in rows}
+    if len(rows) != expected_clips or len(ids) != expected_clips or not all(ids):
+        raise ValueError(f'The manifest must contain exactly {expected_clips} distinct clips')
     return rows
+
+
+def read_dev_manifest(path):
+    return read_manifest(path, 300)
 
 
 def dev_ground_truth(rows, manifest):
@@ -63,7 +68,8 @@ def relative_improvement_ci(baseline, oracle, seed=42):
     return dict(result,ci_lower=float(lo),ci_upper=float(hi),resamples=1000,confidence=.95)
 
 
-def evaluate(candidates, defaults, ground_truth, manifest, seed=42, *, requested_k=None):
+def evaluate(candidates, defaults, ground_truth, manifest, seed=42, *, requested_k=None,
+             failure_threshold=None):
     """Small fixtures may call this function; the CLI enforces all 300 dev IDs."""
     candidates, defaults = group_samples(candidates, requested_k=requested_k), group_samples(defaults)
     clip_ids = sorted(row['clip_id'] for row in manifest)
@@ -174,8 +180,17 @@ def evaluate(candidates, defaults, ground_truth, manifest, seed=42, *, requested
                                                  for name, values in metrics.items()}
                                          for method, metrics in methods.items()}})
     ade = default_metrics['ade_6.4s']
-    proposed = float(np.quantile(ade, .8))
-    proposed_rate = float(np.mean(ade > proposed))
+    failure = {'metric': 'default ADE@6.4s', 'comparison': 'strictly greater than threshold'}
+    if failure_threshold is None:
+        proposed = float(np.quantile(ade, .8))
+        proposed_rate = float(np.mean(ade > proposed))
+        failure.update(starting_threshold_m=2.0, starting_failure_rate=float(np.mean(ade > 2)),
+                       proposed_dev_only_threshold_m=proposed, proposed_failure_rate=proposed_rate,
+                       within_15_to_30_percent=.15 <= proposed_rate <= .30,
+                       note='80th-percentile proposal targets 20%; tied errors may prevent the requested fraction. Requires review and freezing.')
+    else:
+        failure.update(frozen_threshold_m=failure_threshold,
+                       failure_rate=float(np.mean(ade > failure_threshold)))
     return {'clips': len(clip_ids), 'candidate_k': k_max,
             'candidate_configuration': candidate_settings,
             'default_configuration': default_settings,
@@ -188,12 +203,7 @@ def evaluate(candidates, defaults, ground_truth, manifest, seed=42, *, requested
             'strata_note': 'Stop/deceleration and turn/lane-change groups overlap when both flags are true.',
             'clips_with_both_flags': int((stop & turn).sum()),
             'curves': curves, 'per_clip': per_clip,
-            'failure_threshold': {'metric': 'default ADE@6.4s', 'comparison': 'strictly greater than threshold',
-                                  'starting_threshold_m': 2.0, 'starting_failure_rate': float(np.mean(ade > 2)),
-                                  'proposed_dev_only_threshold_m': proposed,
-                                  'proposed_failure_rate': proposed_rate,
-                                  'within_15_to_30_percent': .15 <= proposed_rate <= .30,
-                                  'note': '80th-percentile proposal targets 20%; tied errors may prevent the requested fraction. Requires review and freezing.'}}
+            'failure_threshold': failure}
 
 
 def main():

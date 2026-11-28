@@ -42,7 +42,7 @@ def interval(values):
     return np.quantile(values, [.025, .975]).tolist() if values else None
 
 
-def combined_risk(train, labels, heldout):
+def fit_combined(train, labels):
     mean, scale = train.mean(axis=0), train.std(axis=0)
     scale[scale == 0] = 1
     design = np.column_stack((np.ones(len(train)), (train - mean) / scale))
@@ -56,7 +56,28 @@ def combined_risk(train, labels, heldout):
         weights -= step
         if np.linalg.norm(step) < 1e-8:
             break
-    return weights[0] + ((heldout - mean) / scale) @ weights[1:]
+    return dict(mean=mean.tolist(), scale=scale.tolist(), weights=weights.tolist())
+
+
+def apply_combined(fit, features):
+    mean, scale, weights = (np.asarray(fit[key]) for key in ('mean', 'scale', 'weights'))
+    return weights[0] + ((features - mean) / scale) @ weights[1:]
+
+
+def combined_risk(train, labels, heldout):
+    return apply_combined(fit_combined(train, labels), heldout)
+
+
+def failure_signals(rows, variant, threshold):
+    raw = [row['confidence_signals'] for row in rows]
+    failed = np.array([row['metrics'][variant]['ade_6.4s'] > threshold for row in rows])
+    signals = {
+        'cors_q': -np.array([row['cors_q'] for row in raw]),
+        'trajectory_spread': np.array([row['trajectory_spread'] for row in raw]),
+        'selected_distance': np.array([row['selected_distance'][variant] for row in raw]),
+        'mean_agreement': -np.array([row['mean_agreement'] for row in raw])
+    }
+    return failed, signals
 
 
 def analyze(rows, variants, threshold):
@@ -64,14 +85,7 @@ def analyze(rows, variants, threshold):
     train, heldout = np.array_split(split, 2)
     result = {}
     for variant in variants:
-        raw = [row['confidence_signals'] for row in rows]
-        failed = np.array([row['metrics'][variant]['ade_6.4s'] > threshold for row in rows])
-        signals = {
-            'cors_q': -np.array([row['cors_q'] for row in raw]),
-            'trajectory_spread': np.array([row['trajectory_spread'] for row in raw]),
-            'selected_distance': np.array([row['selected_distance'][variant] for row in raw]),
-            'mean_agreement': -np.array([row['mean_agreement'] for row in raw])
-        }
+        failed, signals = failure_signals(rows, variant, threshold)
         heldout_scores = {name: values[heldout] for name, values in signals.items()}
         if len(np.unique(failed[train])) == 2:
             features = np.column_stack((signals['trajectory_spread'], signals['mean_agreement']))
