@@ -2,23 +2,30 @@
 
 ## Results available now
 
-Use V0 on every clip for both primary configurations. With the recorded v4 parser, each eligible text variant trails V0 on both 300-clip primary runs even if it is assigned zero ADE on the unavailable repaired clips. The smallest possible gap is 0.0386 m. The spread-based switch to the single-sample default added two failures on the Alpamayo 1 development holdout. See the [rescore and bound](../submission/week5/results/dev_rescore_summary.json) and the [fallback evaluation](../submission/week5/results/fallback_evaluation.json).
+Use V0 on every clip for both primary configurations. The complete CPU rescore uses parser v4 and 300 development clips per configuration. V2 is the closest eligible text variant across the two primary runs with either extractor, and its paired intervals are above zero on both. The spread-based switch to the single-sample default added two failures on the Alpamayo 1 development holdout. The rescore reproduced the V0 selections and trajectory spread used for that decision. See the [exact rescore](../submission/week5/results/dev_rescore_summary.json) and the [fallback evaluation](../submission/week5/results/fallback_evaluation.json).
 
-The table uses matched development clips and reports ADE through 6.4 seconds. The Alpamayo 1.5 rows use the available pre-redraw clips. V0 on the saved full Alpamayo 1.5 primary run is 1.389 m.
+The table reports mean ADE through 6.4 seconds in meters. Each text result shows the best eligible text variant on that row, with the paired 95% interval for text minus V0 in brackets. T0.8 is secondary.
 
-| Model and temperature | Clips | V0 | Best text variant with extractor v1 | Best text variant with extractor v2 |
-| --- | ---: | ---: | --- | --- |
-| Alpamayo 1, 0.6 | 300 | 1.462 m | V2, 1.531 m | V2, 1.534 m |
-| Alpamayo 1.5, 0.6 | 296 | 1.373 m | V2, 1.459 m | V2, 1.447 m |
-| Alpamayo 1.5, 0.8 | 286 | 1.308 m | V4, 1.391 m | V4, 1.365 m |
+| Model and temperature | V0 | Best text with extractor v1 | Best text with extractor v2 |
+| --- | ---: | --- | --- |
+| Alpamayo 1, 0.6 | 1.462 | V2 1.531 [+0.008, +0.136] | V2 1.534 [+0.014, +0.137] |
+| Alpamayo 1.5, 0.6 | 1.389 | V2 1.486 [+0.028, +0.179] | V2 1.468 [+0.012, +0.161] |
+| Alpamayo 1.5, 0.8 | 1.365 | V4 1.454 [+0.038, +0.144] | V4 1.429 [+0.014, +0.119] |
 
-With v4 and extractor v1, V0's AUROC on the 150 held-out Alpamayo 1 development clips was 0.772 for trajectory spread and 0.782 for spread plus agreement. There were 11 failures in that half. The exact updated Alpamayo 1.5 variant and confidence tables need the repaired predictions.
+The confidence results use a 150/150 development split and report AUROC / AURC for failure prediction on the held-out half. Adding agreement to spread gave a small AUROC increase on Alpamayo 1 and a decrease on Alpamayo 1.5 with either extractor.
+
+| Primary configuration | Extractor | Held-out failures with V0 | Spread | Spread plus agreement |
+| --- | --- | ---: | --- | --- |
+| Alpamayo 1, 0.6 | v1 | 11 | 0.772 / 0.0254 | 0.782 / 0.0242 |
+| Alpamayo 1, 0.6 | v2 | 11 | 0.772 / 0.0254 | 0.778 / 0.0249 |
+| Alpamayo 1.5, 0.6 | v1 | 14 | 0.815 / 0.0245 | 0.727 / 0.0402 |
+| Alpamayo 1.5, 0.6 | v2 | 14 | 0.815 / 0.0245 | 0.735 / 0.0387 |
 
 The corrected collision check found 4 overlaps across 242 covered dev clips, above the 1% target. Keep it in the appendix as a diagnostic. Extractor v1 remains the working baseline while the paired extractor review is open.
 
 ## Cluster handoff
 
-Reuse the saved repair outputs from Slurm job 21062838 and the aligned dev ground truth from job 21062840. Run `eval.selection_results --repaired-k16 --highway-agreement` with and without `--extractor-candidate`, then run `eval.week5_confidence` for the two primary configurations. The selector and fallback decision above already uses the dev rule and the frozen 2.95 m failure threshold.
+The local run `run.K3XKxL5A` used saved predictions from Slurm job 21062838 and aligned development ground truth from job 21062840. It ran `eval.selection_results --repaired-k16 --highway-agreement` with both extractors, then `eval.week5_confidence` for the two primary configurations with the frozen 2.95 m threshold. The exact rescore records the input, result, and plot hashes.
 
 The original repair and perturbation jobs completed. These are their reproduction commands in the pinned Alpamayo 1.5 environment. Both scripts request one GPU for up to one hour. The two completed jobs used 0.667 GPU-hours of the shared 15 GPU-hour budget.
 
@@ -51,4 +58,4 @@ Isaac and Zach should independently label the screened replacement packet after 
 
 Owen should revisit E04 through E20 using the corrected speed and displacement plots. Adeniyi returned all 20 choices. Confirm whether his fact-check feedback involved interpreting plots or choosing labels before combining the reviews.
 
-The [settings candidate](../configs/week5_settings_candidate.yaml) captures the available decisions and source hashes. Once the team resolves the review and rescoring items, commit the agreed settings as `configs/final.yaml` and record the actual freeze time before the Week 6 test evaluation.
+The [settings candidate](../configs/week5_settings_candidate.yaml) records the exact run and source hashes. Once the team resolves the human reviews, commit the agreed settings as `configs/final.yaml` and record the actual freeze time before the Week 6 test evaluation.
