@@ -1,6 +1,14 @@
 # VLA / CoRS, Fall 2026
 
-Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and camera perturbations. Parser v3, agreement, V0/V1/V2 selection and evaluation tools are implemented. All 1,300 pinned futures and provisional labels are exported. Real clean/noisy GPU smoke tests passed; the full dev sweep is running with model-format failures preserved. Independent human validation and complete model-performance results remain pending.
+This project evaluates Consistency-of-Reasoning Selection (CoRS) on Alpamayo driving trajectories and measures how camera perturbations affect predictions.
+
+## Final submission
+
+- [Presentation slides (PDF)](submission/final/Project5_Presentation.pdf)
+- [IEEE technical report (PDF)](submission/final/Project5_Technical_Report.pdf)
+- [Source code, editable report, and score tables (ZIP)](submission/final/Project5_Source_Code.zip)
+
+The frozen Week 6 evaluation scored all 1,000 reserved clips at each of three settings. The trajectory medoid (V0) had lower mean 6.4-second average displacement error than CoRS (V2) at all three settings. The final settings and scoring commands are recorded in the [Week 6 test protocol](docs/week6_run.md).
 
 ## Where to start
 
@@ -9,7 +17,7 @@ Team repository for Alpamayo reasoning and trajectory sampling, evaluation, and 
 | Sampling, Student A | [sampling/](sampling/README.md) | Alpamayo 1 and 1.5 sampling, runtime and GPU-memory benchmarks |
 | Splits and evaluation, Student B | [eval/metrics.py](eval/metrics.py), [configs/splits/](configs/splits/) | Dev/test CSVs, ADE/FDE, paired bootstrap confidence intervals |
 | Camera perturbations, Student E | [perturb/](perturb/README.md) | Six perturbations at three severity levels, tests, example-grid generator |
-| Parsing and selection | [parsing/](parsing/), [selection/](selection/) | Parser v3, provisional motion extractor, V0/V1/V2 selector and agreement |
+| Parsing and selection | [parsing/](parsing/), [selection/](selection/) | Parser v4, motion extractor, trajectory medoid, and reasoning-to-motion agreement |
 | Run settings and tools | [configs/](configs/), [scripts/](scripts/) | Clip manifests, benchmark settings, cluster and evidence scripts |
 
 ## Week 4
@@ -34,7 +42,7 @@ Run these commands from the repository root in an environment with NumPy, Matplo
 
 ```sh
 python -m pip install -r requirements-review.txt -r perturb/requirements.txt
-python -m unittest discover -s tests -v
+python -m pytest -q tests
 python -m pytest -q eval/test_metrics.py perturb/test_perturb.py
 ```
 
@@ -63,4 +71,4 @@ Keep the team repository private as required by the assignment. Create a branch 
 
 The [Week 4 run plan](docs/week4_plan.md) contains the 20-clip manifest, four run commands, comparison command, and remaining team inputs.
 
-Branch cleanup candidates and retained work: [review](docs/week4_branch_cleanup_review.txt). Nine reviewed merged/duplicate remote branches were removed after approval; main and the three open-PR branches remain.
+The [Week 4 branch cleanup review](docs/week4_branch_cleanup_review.txt) records the branch decisions from that handoff.

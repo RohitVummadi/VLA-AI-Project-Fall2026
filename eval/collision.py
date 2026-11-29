@@ -5,6 +5,14 @@ box observations are not empty scenes. Tracks must cover the target times.
 """
 import numpy as np
 
+WEEK5_FALLBACK_FOOTPRINT = (1.4, 4.8, 2.0)
+
+
+def ego_box(xy, heading, footprint):
+    offset, length, width = footprint
+    center = np.asarray(xy) + offset * np.array([np.cos(heading), np.sin(heading)])
+    return [*center, heading, length, width]
+
 
 def trajectory_headings(rotations):
     matrices = np.asarray(rotations, dtype=float)
@@ -76,7 +84,7 @@ def overlaps(first, second):
     return True
 
 
-def collision_flag(trajectory, headings, boxes_by_time):
+def collision_flag(trajectory, headings, boxes_by_time, *, footprint=(0.0, 4.8, 2.0)):
     """Check all 64 future footprints; headings must come from recorded rotations."""
     xyz, yaw = np.asarray(trajectory, dtype=float), np.asarray(headings, dtype=float)
     if (xyz.shape not in ((64, 2), (64, 3)) or yaw.shape != (64,)
@@ -93,7 +101,7 @@ def collision_flag(trajectory, headings, boxes_by_time):
         boxes = validate_boxes(boxes)
         if boxes.ndim != 2:
             raise ValueError('Expected one list of boxes per timestamp')
-        collision |= bool(overlaps_many([*xy, heading, 4.8, 2.0],boxes).any())
+        collision |= bool(overlaps_many(ego_box(xy, heading, footprint), boxes).any())
     return bool(collision)
 
 

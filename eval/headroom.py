@@ -16,12 +16,17 @@ def read_jsonl(path):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
 
 
-def read_dev_manifest(path):
+def read_manifest(path, expected_clips):
     with Path(path).open(newline='') as source:
         rows = list(csv.DictReader(source))
-    if len(rows) != 300 or len({row['clip_id'] for row in rows}) != 300:
-        raise ValueError('The dev manifest must contain exactly 300 distinct clips')
+    ids = {row['clip_id'] for row in rows}
+    if len(rows) != expected_clips or len(ids) != expected_clips or not all(ids):
+        raise ValueError(f'The manifest must contain exactly {expected_clips} distinct clips')
     return rows
+
+
+def read_dev_manifest(path):
+    return read_manifest(path, 300)
 
 
 def dev_ground_truth(rows, manifest):
@@ -63,9 +68,10 @@ def relative_improvement_ci(baseline, oracle, seed=42):
     return dict(result,ci_lower=float(lo),ci_upper=float(hi),resamples=1000,confidence=.95)
 
 
-def evaluate(candidates, defaults, ground_truth, manifest, seed=42):
+def evaluate(candidates, defaults, ground_truth, manifest, seed=42, *, requested_k=None,
+             failure_threshold=None):
     """Small fixtures may call this function; the CLI enforces all 300 dev IDs."""
-    candidates, defaults = group_samples(candidates), group_samples(defaults)
+    candidates, defaults = group_samples(candidates, requested_k=requested_k), group_samples(defaults)
     clip_ids = sorted(row['clip_id'] for row in manifest)
     if not clip_ids or len(set(clip_ids)) != len(clip_ids):
         raise ValueError('Manifest must contain distinct clips')
@@ -114,8 +120,10 @@ def evaluate(candidates, defaults, ground_truth, manifest, seed=42):
             raise ValueError(f'{clip}: sample t0 differs from the dev manifest')
 
     gt = np.stack([truth[clip] for clip in clip_ids])
-    k_max = len(candidates[clip_ids[0]])
+    k_max = requested_k if requested_k is not None else len(candidates[clip_ids[0]])
+    counts = np.array([len(candidates[clip]) for clip in clip_ids])
     candidate_xyz = np.asarray([[row['trajectory'] for row in candidates[clip]]
+                                + [candidates[clip][-1]['trajectory']] * (k_max - len(candidates[clip]))
                                 for clip in clip_ids])
     all_metrics = trajectory_metrics(candidate_xyz.reshape(-1, 64, 3),
                                     np.repeat(gt, k_max, axis=0))
@@ -132,13 +140,16 @@ def evaluate(candidates, defaults, ground_truth, manifest, seed=42):
     curves = []
     per_clip = []
     for k in (value for value in (1, 2, 4, 8, 16, 32) if value <= k_max):
-        indices = rng.integers(k, size=(10, len(clip_ids)))
-        oracle = np.argmin(all_metrics['ade_6.4s'][:, :k], axis=1)
+        limits = np.minimum(k, counts)
+        indices = rng.integers(limits if requested_k is not None else k, size=(10, len(clip_ids)))
+        eligible = np.arange(k)[None, :] < limits[:, None]
+        oracle = np.argmin(np.where(eligible, all_metrics['ade_6.4s'][:, :k], np.inf), axis=1)
         random_metrics = {name: values[np.arange(len(clip_ids))[None, :], indices].mean(axis=0)
                           for name, values in all_metrics.items()}
         oracle_metrics = {name: values[np.arange(len(clip_ids)), oracle]
                           for name, values in all_metrics.items()}
-        metric_oracle = {name: values[:, :k].min(axis=1) for name, values in all_metrics.items()}
+        metric_oracle = {name: np.where(eligible, values[:, :k], np.inf).min(axis=1)
+                         for name, values in all_metrics.items()}
         methods = {'default_single_sample': default_metrics,
                    'random_of_k_10_draws': random_metrics, 'oracle_best_of_k': oracle_metrics,
                    'oracle_per_metric_bound': metric_oracle}
@@ -161,31 +172,38 @@ def evaluate(candidates, defaults, ground_truth, manifest, seed=42):
                 if count>=2 else None)
         curves.append({'k': k, 'strata': strata_results})
         for index, clip in enumerate(clip_ids):
+            ids = [row['sample_id'] for row in candidates[clip]]
             per_clip.append({'clip_id': clip, 'k': k,
-                             'oracle_sample_id': int(oracle[index]),
-                             'random_sample_ids': indices[:, index].tolist(),
+                             'oracle_sample_id': ids[oracle[index]],
+                             'random_sample_ids': [ids[draw] for draw in indices[:, index]],
                              'methods': {method: {name: float(values[index])
                                                  for name, values in metrics.items()}
                                          for method, metrics in methods.items()}})
     ade = default_metrics['ade_6.4s']
-    proposed = float(np.quantile(ade, .8))
-    proposed_rate = float(np.mean(ade > proposed))
+    failure = {'metric': 'default ADE@6.4s', 'comparison': 'strictly greater than threshold'}
+    if failure_threshold is None:
+        proposed = float(np.quantile(ade, .8))
+        proposed_rate = float(np.mean(ade > proposed))
+        failure.update(starting_threshold_m=2.0, starting_failure_rate=float(np.mean(ade > 2)),
+                       proposed_dev_only_threshold_m=proposed, proposed_failure_rate=proposed_rate,
+                       within_15_to_30_percent=.15 <= proposed_rate <= .30,
+                       note='80th-percentile proposal targets 20%; tied errors may prevent the requested fraction. Requires review and freezing.')
+    else:
+        failure.update(frozen_threshold_m=failure_threshold,
+                       failure_rate=float(np.mean(ade > failure_threshold)))
     return {'clips': len(clip_ids), 'candidate_k': k_max,
             'candidate_configuration': candidate_settings,
             'default_configuration': default_settings,
             'random_draws': 10, 'random_seed': seed,
-            'oracle_criterion': 'Minimum ADE@6.4s among first K sample IDs; ties use lowest ID. Same selected sample is used at every horizon.',
+            'oracle_criterion': ('Minimum ADE@6.4s among the first min(K, effective K) valid samples by ID.'
+                                 if requested_k is not None else
+                                 'Minimum ADE@6.4s among first K sample IDs; ties use lowest ID. Same selected sample is used at every horizon.'),
             'oracle_per_metric_bound_note': 'Each metric/horizon independently uses its minimum over K; these bounds can use different samples.',
             'bootstrap_note': 'Paired resampling over clips after averaging the ten fixed random draws; intervals condition on those draws.',
             'strata_note': 'Stop/deceleration and turn/lane-change groups overlap when both flags are true.',
             'clips_with_both_flags': int((stop & turn).sum()),
             'curves': curves, 'per_clip': per_clip,
-            'failure_threshold': {'metric': 'default ADE@6.4s', 'comparison': 'strictly greater than threshold',
-                                  'starting_threshold_m': 2.0, 'starting_failure_rate': float(np.mean(ade > 2)),
-                                  'proposed_dev_only_threshold_m': proposed,
-                                  'proposed_failure_rate': proposed_rate,
-                                  'within_15_to_30_percent': .15 <= proposed_rate <= .30,
-                                  'note': '80th-percentile proposal targets 20%; tied errors may prevent the requested fraction. Requires review and freezing.'}}
+            'failure_threshold': failure}
 
 
 def main():

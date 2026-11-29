@@ -84,6 +84,16 @@ class HeadroomTests(unittest.TestCase):
         self.assertEqual(threshold['proposed_failure_rate'], 0)
         self.assertFalse(threshold['within_15_to_30_percent'])
 
+    def test_repaired_random_and_oracle_use_only_real_sample_ids(self):
+        samples, defaults, gt, manifest = fixture()
+        samples[1]['sample_id'] = 4
+        samples.pop(2)
+        result = evaluate(samples, defaults, gt, manifest, requested_k=16)
+        a, b = result['per_clip'][-2:]
+        self.assertEqual(a['oracle_sample_id'], 4)
+        self.assertLessEqual(set(a['random_sample_ids']), {0, 4})
+        self.assertEqual(b['random_sample_ids'], [1] * 10)
+
     def test_cli_manifest_requires_300_distinct_dev_clips(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'dev.csv'

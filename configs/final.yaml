@@ -1,0 +1,136 @@
+{
+  "status": "frozen",
+  "freeze_time_utc": "2026-11-28T21:08:41Z",
+  "freeze_commit": "ad27468c45a3d95b8dd51f82e2276e768d3430b5",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "configurations": {
+    "alpamayo1-t06": {
+      "role": "primary",
+      "checkpoint": "nvidia/Alpamayo-R1-10B",
+      "revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "temperature": 0.6,
+      "k": 16,
+      "default_temperature": 0.6,
+      "model": "1",
+      "default_run": "alpamayo1-k1"
+    },
+    "alpamayo15-t06": {
+      "role": "primary",
+      "checkpoint": "nvidia/Alpamayo-1.5-10B",
+      "revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "temperature": 0.6,
+      "k": 16,
+      "default_temperature": 0.6,
+      "model": "1.5",
+      "default_run": "alpamayo15-k1"
+    },
+    "alpamayo15-t08": {
+      "role": "secondary",
+      "checkpoint": "nvidia/Alpamayo-1.5-10B",
+      "revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "temperature": 0.8,
+      "k": 16,
+      "default_temperature": 0.6,
+      "model": "1.5",
+      "default_run": "alpamayo15-k1"
+    }
+  },
+  "inference": {
+    "top_p": 0.98,
+    "base_seed": 42,
+    "t0_us": 5100000,
+    "max_generation_length": 256,
+    "attention": "sdpa",
+    "cuda_graph": false,
+    "time_step_s": 0.1,
+    "waypoints": 64
+  },
+  "malformed_output": {
+    "invalid": [
+      "empty_reasoning",
+      "missing_trajectory",
+      "nonfinite_trajectory"
+    ],
+    "max_redraws": 2,
+    "redraw_seed": "slot original clip seed + 1000 * attempt",
+    "drop_still_invalid": true,
+    "min_effective_k_for_k16": 8,
+    "min_effective_k_for_k1": 1
+  },
+  "parser": {
+    "version": "v4",
+    "commit": "55801738616bdac16f65bef3fe4c96b7a1c34846",
+    "longitudinal_accuracy": 0.84,
+    "lateral_accuracy": 0.99,
+    "reference_rows": 100
+  },
+  "extractor": {
+    "version": "v1",
+    "paired_v2_recheck": "Owen recorded unsure on E04 through E20",
+    "review_original_sha256": "e05eb047e8f9b8e2f6233506fd3e16ee7bfb2781774ec97118271670bbccae12"
+  },
+  "agreement": {
+    "turn_keep_credit": 0.5,
+    "initial_speed_strictly_above_mps": 12,
+    "map_keep_curve_to_keep": true
+  },
+  "selector": {
+    "primary": "V0",
+    "text_comparison": "V2",
+    "fallback_enabled": false
+  },
+  "failure_threshold_m": 2.95,
+  "failure_comparison": "strictly_greater_than",
+  "collision_proxy": "development_appendix_diagnostic",
+  "test_clips": 1000,
+  "calibration_split": "development",
+  "confidence_calibration": "submission/week6/confidence_dev.json",
+  "ground_truth_sha256": "e5bc4d639867c2bc409acc7ec3472a2fa934bd2793ff90143b327e593f194189",
+  "file_sha256": {
+    "configs/load_physical_aiavdataset.py": "92bd5359a6583226d62f3165fbce4f63e3ec3e573442e2a572171dd70a900b8a",
+    "eval/collision.py": "1d4982f760e3117d85e695a0a1ff135ae23782f100511c61bced969f53bbe9de",
+    "eval/confidence.py": "b2f8241784f700c8195daa0a233d598660567484435e87532c82990be62651f5",
+    "eval/go_nogo.py": "f193f0f6f0dc0d049d8d1b148861d6f871aff9703e3a37733e71874cb2625fdb",
+    "eval/headroom.py": "e676b5c3536fbd13fd5288fb557c4debb14b8bf1be57266eb365c7ced0377eaf",
+    "eval/metrics.py": "3a148c6306dbd03351741a6d81390a89fe5a3cfd98c314bfe3a7c35dab776f88",
+    "eval/obstacles.py": "dd049631d851d0aa447817761ab3a543febe94c9f3fca40d81f8bab3c9d4ec20",
+    "eval/selection_results.py": "98c00666784f8aaec08d92d1d1f94834eaccd0c2cd8935d62de676fc3d5f1f84",
+    "eval/test_metrics.py": "477196958eed0b3a80bc93289075239960e9267e21900a9ad882203d32131834",
+    "eval/week4_perturbation.py": "7c5838d531e1da775949b740653321758afeb8755dc047c3ce6077fc7c1d1c0c",
+    "eval/week5_confidence.py": "59fca52741a220845ad940fe782620187587906619b210220a7443cd33aac704",
+    "eval/week5_perturbation.py": "689d934788863d3ad3fd247fc7dcd25e55b4b91f245c634864701743f045f9b1",
+    "parsing/intent.py": "c0bdf018fe3639c6379a45a006cec9a5d949454f82ae7940fc83aecac49fe436",
+    "parsing/intent_v0.py": "b205897d29c848ce69410d52974e6ba1950416b88b6ebd2acfe2fe08f81f4b83",
+    "parsing/intent_v2.py": "197004a6871832f1ee7c32f3dd251aa646d7446144b55edd5587a2e042d3f11a",
+    "parsing/intent_v3.py": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656",
+    "parsing/intent_v4.py": "e4d8961547336a4055666657cce061186cfd60ece3e6adf7e9e3b65f1251b736",
+    "perturb/__init__.py": "32b57de0e10baa0ad380abcf3b3025ecfb851c30fd5f9b4ef417eb3e8c1267f1",
+    "perturb/perturb.py": "a8b4c6077475983eb5c5329f2d825d5607a68d0bd5fa21980d2c9121627e0dfd",
+    "perturb/test_perturb.py": "b1019ea63e49b7e6c7f65ba132026f03d73d7a69fc73bea8291aa8f8883b8669",
+    "sampling/__init__.py": "3c7f2c16b623fe996ef0ca0acf649d4e69ea829535c07e9353464666fde08b69",
+    "sampling/audit.py": "1a16d874d5708079a096b3418d36d41cb4e78f0994c5438d063673c8fbeb169e",
+    "sampling/benchmark.py": "473bab729737acffa1e9d7fdc0b78984aac2b7c0c392e306ea28d79635dcfdb8",
+    "sampling/common.py": "28cfcc4c51c81e9c432dadaac88ba0f8bba70580f2bbb755f5eead4825ffe3b7",
+    "sampling/decoded_cache.py": "00e0890365e5dad79cb6622044522a42ae0b5954eb07bcf17afd686706a2b8dd",
+    "sampling/diversity.py": "45ab05a420f68f0593cd1350cbde368b2d07a957e1f09ac056a606d3921f4d11",
+    "sampling/k8_recovery.py": "14024cffdb567c3fb694fe5bfcd7acbf3f43e8dcd305c4e620f85752e2483233",
+    "sampling/perturb_adapter.py": "0e0125bb1f306a717e2e382a0e5997fb33d04a055576a48a56298d94194b31c8",
+    "sampling/plot_examples.py": "a199d4a9f59476596232c9fdaaa731b693922487bd4de84eea7347d12654cf37",
+    "sampling/redraw.py": "18b3a818d997010e43c45a71fcc0af9ba87e205cecdda86b19b82e50a38f125d",
+    "sampling/sample.py": "ed3c96fef6f3834f2612a798f5183c07c77d1b1b730cd5dafceb3aba4648bbde",
+    "selection/agreement.py": "f45f0621948d2f40addd287e38b5c63376bc136301cda3cd75e576f6b6e3fbed",
+    "selection/cors.py": "d1e6481616374572807fabbd991611fe817b65145c2c58ed9f849055be5932d5",
+    "selection/label_trajectories.py": "1a0c57f578676960f8b851f9c95a73fbd467f49474c909bfc121a9cf2b878f3a",
+    "selection/traj_intent.py": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+    "selection/traj_intent_v2.py": "61daa978ac18de8d9cb4baa8b3150110c63f43e917aeaeaae0fe4eac0bc4061d",
+    "selection/traj_intent_week5.py": "3ee6b8eb5a85eb819d8adda5faf5c36d43255ea4fe06f44a53fcf29f723301a8",
+    "configs/splits/dev.csv": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+    "configs/splits/test.csv": "18b7798acc2ec35613521d3dfde53409213c983c9c6b594a83973a86260dbdd5",
+    "configs/dataset_revision.txt": "b563cef9a808b6c91d0047783043c0f5aa4b191c716f283d58c2f909ce4a979a",
+    "configs/failure_threshold.json": "51f2c7a7df4bb9ec9475197fab1c2b5c4a1e8fa674692267a03c99d18a1190c9",
+    "parsing/annotation_guidelines.md": "f81f4145d602e3277d37c1baf6d894bad9e867a1c0e5e466152f534fc412c9dc",
+    "scripts/week6_test.py": "0e24c3cdcf47ad8d9f8cbef6b1e487dc68ad3293f81b2d5c1130b6651f4c5101",
+    "scripts/week6_gpu.sbatch": "fdd6879ae629cf146116eec71f43e6f0703dbbc9a5167f1bc335e46a2093affa",
+    "submission/week6/confidence_dev.json": "db83893fd1af17c27e6bf54702c7bc929ee2ae1cb13561b49a58104b04cdc692"
+  }
+}

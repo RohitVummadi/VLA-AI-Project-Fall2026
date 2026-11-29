@@ -1,4 +1,4 @@
-"""Select V0/V1/V2 medoids from one saved, aligned sampling configuration."""
+"""Select a medoid from one saved, aligned sampling configuration."""
 
 import argparse
 import hashlib
@@ -11,6 +11,9 @@ import numpy as np
 
 from sampling.common import validate_row
 
+
+WEEK4_VARIANTS = ('V0', 'V1', 'V2')
+VARIANTS = (*WEEK4_VARIANTS, 'V3', 'V3b', 'V4', 'V5')
 
 CONFIG_FIELDS = (
     'model', 'temperature', 'top_p', 'base_seed', 'frame', 'time_step_s',
@@ -29,7 +32,7 @@ def configuration(row):
     return result
 
 
-def group_samples(rows):
+def group_samples(rows, *, requested_k=None):
     """Reject duplicates, mixed settings, and missing sample indices."""
     groups, seen, settings = {}, set(), None
     for row in rows:
@@ -49,21 +52,24 @@ def group_samples(rows):
     counts = set()
     for clip, samples in groups.items():
         samples.sort(key=lambda row: row['sample_id'])
-        if [row['sample_id'] for row in samples] != list(range(len(samples))):
+        if requested_k is not None:
+            if samples[-1]['sample_id'] >= requested_k:
+                raise ValueError(f'{clip}: sample ID exceeds requested K')
+        elif [row['sample_id'] for row in samples] != list(range(len(samples))):
             raise ValueError(f'{clip}: expected contiguous sample IDs starting at zero')
         if len({row['seed'] for row in samples}) != 1:
             raise ValueError(f'{clip}: mixed sampling seeds')
         if any(row['perturbation'] != samples[0]['perturbation'] for row in samples):
             raise ValueError(f'{clip}: mixed perturbation seeds/settings')
         counts.add(len(samples))
-    if len(counts) != 1:
+    if requested_k is None and len(counts) != 1:
         raise ValueError('Clips have different sample counts')
     return groups
 
 
-def read_samples(path):
-    return group_samples(json.loads(line) for line in Path(path).read_text().splitlines()
-                         if line.strip())
+def read_samples(path, *, requested_k=None):
+    rows = (json.loads(line) for line in Path(path).read_text().splitlines() if line.strip())
+    return group_samples(rows, requested_k=requested_k)
 
 
 def pairwise_ade(rows):
@@ -75,30 +81,31 @@ def pairwise_ade(rows):
     return distances
 
 
-def select_clip(rows, variant='V0', parser=None, trajectory_intents=None):
-    """V2 uses explicitly supplied motion labels keyed by sample_id.
+def select_clip(rows, variant='V0', parser=None, trajectory_intents=None, *,
+                requested_k=None, initial_speed=None):
+    """Agreement variants use motion labels keyed by sample_id.
 
-    Ties choose the group/medoid with the smallest sample ID. q records only
-    the agreement-weighted vote share, with stability fixed at one.
+    Ties choose the group/medoid with the smallest sample ID. For V2 and V5,
+    q is the winning group's total agreement divided by the candidate count.
     """
-    groups = group_samples(rows)
+    groups = group_samples(rows, requested_k=requested_k)
     if len(groups) != 1:
         raise ValueError('select_clip accepts exactly one clip')
     clip, rows = next(iter(groups.items()))
-    if variant not in ('V0', 'V1', 'V2'):
-        raise ValueError('variant must be V0, V1, or V2')
+    if variant not in VARIANTS:
+        raise ValueError(f'variant must be one of {VARIANTS}')
+    candidates = rows
     votes, q, intent = {}, None, None
-    if variant == 'V0':
-        candidates = rows
-    else:
+    weights = []
+    if variant != 'V0':
         if parser is None:
-            raise ValueError('V1/V2 require an explicit parser')
+            raise ValueError(f'{variant} requires an explicit parser')
         from parsing.intent import LONG, LAT
-        if variant == 'V2':
+        if variant != 'V1':
             from selection.agreement import agreement_score
             if trajectory_intents is None or set(trajectory_intents) != {
                     row['sample_id'] for row in rows}:
-                raise ValueError('V2 requires a motion intent for every sample ID')
+                raise ValueError(f'{variant} requires a motion intent for every sample ID')
             if any(type(key) is not int for key in trajectory_intents):
                 raise ValueError('Motion-label sample IDs must be integers')
         for row in rows:
@@ -106,21 +113,34 @@ def select_clip(rows, variant='V0', parser=None, trajectory_intents=None):
             if (not isinstance(label, dict) or label.get('long') not in LONG
                     or label.get('lat') not in LAT):
                 raise ValueError('Parser must return valid shared-schema long/lat labels')
-            key = (label['long'], label['lat'])
-            weight = (agreement_score(label, trajectory_intents[row['sample_id']])
-                      if variant == 'V2' else 1.0)
+            weight = (agreement_score(label, trajectory_intents[row['sample_id']], initial_speed=initial_speed)
+                      if variant != 'V1' else 1.0)
             if not np.isfinite(weight) or not 0 <= weight <= 1:
                 raise ValueError('Agreement score must be finite and in [0,1]')
-            entry = votes.setdefault(key, {'rows': [], 'weight': 0.0})
-            entry['rows'].append(row)
-            entry['weight'] += weight
+            weights.append(weight)
+            if variant in ('V1', 'V2', 'V5'):
+                group_label = trajectory_intents[row['sample_id']] if variant == 'V5' else label
+                key = (group_label['long'], group_label['lat'])
+                entry = votes.setdefault(key, {'rows': [], 'weight': 0.0})
+                entry['rows'].append(row)
+                entry['weight'] += weight
+    if votes:
         intent, winner = max(votes.items(), key=lambda item: (
             item[1]['weight'], -item[1]['rows'][0]['sample_id']))
         candidates = winner['rows']
-        if variant == 'V2':
+        if variant in ('V2', 'V5'):
             q = winner['weight'] / len(rows)
+    if variant == 'V4':
+        filtered = [row for row, weight in zip(rows, weights) if weight >= 0.5]
+        if len(filtered) >= 3:
+            candidates = filtered
     distances = pairwise_ade(candidates)
-    index = int(np.argmin(distances.mean(axis=1)))
+    if variant in ('V3', 'V3b'):
+        weights = np.asarray(weights)
+        costs = distances @ (weights ** 2 if variant == 'V3b' else weights)
+    else:
+        costs = distances.mean(axis=1)
+    index = int(np.argmin(costs))
     return {'clip_id': clip, 'variant': variant, 'sample_id': candidates[index]['sample_id'],
             'k': len(rows), 'selected_intent': list(intent) if intent else None,
             'q': q, 'stability': 1.0 if variant == 'V2' else None,
@@ -131,13 +151,14 @@ def select_clip(rows, variant='V0', parser=None, trajectory_intents=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('input', type=Path)
-    p.add_argument('--variant', choices=('V0', 'V1', 'V2'), required=True)
-    p.add_argument('--parser', help='Explicit frozen module:function for V1/V2')
+    p.add_argument('--variant', choices=VARIANTS, required=True)
+    p.add_argument('--parser', help='Explicit frozen module:function for V1 and later variants')
     p.add_argument('--trajectory-intents', type=Path,
-                   help='JSONL with clip_id, sample_id, long, lat for V2')
+                   help='JSONL with clip_id, sample_id, long, lat for agreement variants')
+    p.add_argument('--requested-k', type=int, help='Allow dropped slots from a repaired run')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
-    groups = read_samples(a.input)
+    groups = read_samples(a.input, requested_k=a.requested_k)
     parser = None
     if a.parser:
         module, separator, function = a.parser.partition(':')
@@ -162,7 +183,7 @@ def main():
             raise ValueError('Motion-label IDs must exactly match saved sample IDs')
     results = [select_clip(rows, a.variant, parser,
                           {row['sample_id']: labels[(clip, row['sample_id'])] for row in rows}
-                          if a.trajectory_intents else None)
+                          if a.trajectory_intents else None, requested_k=a.requested_k)
                for clip, rows in sorted(groups.items())]
     provenance = {'input_sha256': hashlib.sha256(a.input.read_bytes()).hexdigest(),
                   'configuration': configuration(next(iter(groups.values()))[0]),

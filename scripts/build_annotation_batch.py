@@ -26,8 +26,8 @@ def screen(text):
     return 'other'
 
 
-def choose(rows, excluded, seed=42):
-    """75 unique texts/model; target five/category/model, disclose shortages."""
+def choose(rows, excluded, seed=42, *, per_model=75):
+    """Pick unique texts with a target of five per stratum and model."""
     rows = sorted(rows, key=lambda r:(r['model'],r['clip_id'],r['sample_id'],r['reasoning_text']))
     random.Random(seed).shuffle(rows)
     models = sorted({r['model'] for r in rows})
@@ -48,7 +48,7 @@ def choose(rows, excluded, seed=42):
             candidates=[r for r in pool if screen(r['reasoning_text']) == category]
             count=min(5,len({normalize(r['reasoning_text']) for r in candidates}-used-{''}))
             if count:take(candidates,count)
-        take(pool,75-len(chosen))
+        take(pool,per_model-len(chosen))
         selected.extend(chosen)
     if not {'nudge','lane_change','turn','stop','decelerate'}.issubset(screen(r['reasoning_text']) for r in selected):
         raise ValueError('Available outputs do not cover every required language stratum')

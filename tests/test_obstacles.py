@@ -25,6 +25,15 @@ class ObstacleTests(unittest.TestCase):
         np.testing.assert_allclose(matrix@np.array([1,0,0]),[0,1,0],atol=1e-12)
         rows=self.rows();rows[0]['reference_frame']='unknown'
         with self.assertRaisesRegex(ValueError,'frame'):align_obstacles(rows,self.motion,500000)
+
+    def test_excludes_a_whole_t0_track_and_keeps_a_later_track(self):
+        rows = self.rows()
+        rows += [dict(row, track_id='self', center_x=1.4) for row in list(rows)]
+        rows += [dict(row, track_id='later', center_x=6) for row in self.rows()
+                 if row['timestamp_us'] > 500000]
+        aligned = align_obstacles(rows, self.motion, 500000, footprint=(1.4, 4.8, 2.0))
+        self.assertEqual(aligned['obstacle_excluded_t0_tracks'], [['verified-test', 'self']])
+        self.assertTrue(all(len(scene) == 2 for scene in aligned['obstacle_boxes_by_time']))
     def test_missing_temporal_coverage_and_invalid_quaternion(self):
         rows=self.rows()[:10]
         result=align_obstacles(rows,self.motion,500000)

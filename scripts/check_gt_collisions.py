@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
-from eval.collision import collision_flag, trajectory_headings, overlaps_many
+from eval.collision import collision_flag, ego_box, trajectory_headings, overlaps_many
 
 
 def inspect(rows):
@@ -17,9 +17,10 @@ def inspect(rows):
         if row.get('obstacle_frame')!='ego_at_t0' or not np.array_equal(row['obstacle_timestamps_us'],expected):
             raise ValueError('Ground-truth obstacle frame/time mismatch')
         covered+=1;headings=trajectory_headings(row['trajectory_rotation'])
-        if not collision_flag(row['trajectory'],headings,row['obstacle_boxes_by_time']):continue
+        footprint = row.get('obstacle_ego_footprint', (0.0, 4.8, 2.0))
+        if not collision_flag(row['trajectory'],headings,row['obstacle_boxes_by_time'],footprint=footprint):continue
         for index,(xyz,yaw,boxes) in enumerate(zip(row['trajectory'],headings,row['obstacle_boxes_by_time'])):
-            ego=[*xyz[:2],yaw,4.8,2.0]
+            ego=ego_box(xyz[:2],yaw,footprint)
             overlap=overlaps_many(ego,boxes) if boxes else np.array([],dtype=bool)
             if overlap.any():
                 hits.append(dict(clip_id=row['clip_id'],timestamp_us=int(expected[index]),
@@ -30,7 +31,7 @@ def inspect(rows):
     return dict(clips=sum(counts.values()),coverage=dict(counts),covered_clips=covered,
                 gt_collision_clips=len(hits),gt_collision_rate=len(hits)/covered if covered else None,
                 cases=hits,status='REQUIRES_CASE_REVIEW',
-                assumptions='Centered 4.8m x 2.0m footprint at rig origin; touching counts. Autolabels, logged non-reactive futures. Missing boxes are excluded, never free space.')
+                assumptions='Uses recorded ego dimensions if present or the legacy centered 4.8m x 2.0m footprint. Touching counts. Missing boxes are excluded.')
 
 
 if __name__=='__main__':

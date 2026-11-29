@@ -21,6 +21,20 @@ class SelectionResultsTests(unittest.TestCase):
         self.assertIn('field_agreement',result['per_clip'][0]['selections']['V2'])
         self.assertIn('Unavailable',result['collisions']['status'])
 
+    def test_week5_variants_have_paired_comparisons_with_v0(self):
+        samples, default, gt, manifest = fixture()
+        for row in gt:
+            row['current_speed'] = 0
+        def parser(_):
+            return dict(long='UNSPECIFIED', lat='KEEP')
+        result = evaluate_selections(samples, default, gt, manifest, parser, 2, week5=True)
+        methods = result['selection_strata']['all']['methods']
+        self.assertEqual(set(methods), {'V0', 'V1', 'V2', 'V3', 'V3b', 'V4', 'V5'})
+        for variant in ('V3', 'V3b', 'V4', 'V5'):
+            paired = methods[variant]['paired_minus_v0_95ci']['ade_6.4s']
+            self.assertAlmostEqual(paired['mean_difference'],
+                                   methods[variant]['metrics']['ade_6.4s'] - methods['V0']['metrics']['ade_6.4s'])
+
     def test_no_current_speed_guess(self):
         samples,default,gt,manifest=fixture()
         with self.assertRaisesRegex(ValueError,'current_speed'):

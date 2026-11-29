@@ -1,0 +1,160 @@
+# Week 5 settings under review.
+{
+  "status": "candidate_pending_review_and_commit",
+  "freeze_deadline_et": "2026-11-25T12:00:00-05:00",
+  "freeze_commit": null,
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "calibration_split": "dev",
+  "test_split": "reserved_until_freeze",
+  "configurations": [
+    {
+      "role": "primary",
+      "checkpoint": "nvidia/Alpamayo-R1-10B",
+      "revision": "dd4a24cacefc9a6477a6dfc7354de2443401409d",
+      "temperature": 0.6,
+      "k": 16,
+      "default_temperature": 0.6,
+      "default_k": 1
+    },
+    {
+      "role": "primary",
+      "checkpoint": "nvidia/Alpamayo-1.5-10B",
+      "revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "temperature": 0.6,
+      "k": 16,
+      "default_temperature": 0.6,
+      "default_k": 1
+    },
+    {
+      "role": "secondary",
+      "checkpoint": "nvidia/Alpamayo-1.5-10B",
+      "revision": "7aba8293c09993f2e125c6819df05d7fa3e873ea",
+      "temperature": 0.8,
+      "k": 16,
+      "default_temperature": 0.6,
+      "default_k": 1
+    }
+  ],
+  "inference": {
+    "top_p": 0.98,
+    "base_seed": 42,
+    "t0_us": 5100000,
+    "max_generation_length": 256,
+    "attention": "sdpa",
+    "cuda_graph": false,
+    "time_step_s": 0.1,
+    "waypoints": 64
+  },
+  "malformed_output": {
+    "invalid": [
+      "empty_reasoning",
+      "missing_trajectory",
+      "nonfinite_trajectory"
+    ],
+    "max_redraws": 2,
+    "redraw_seed": "slot original clip seed + 1000 * attempt",
+    "drop_still_invalid": true,
+    "min_effective_k_for_k16": 8,
+    "min_effective_k_for_k1": 1
+  },
+  "parser": {
+    "candidate": "v4",
+    "source_sha256": "e4d8961547336a4055666657cce061186cfd60ece3e6adf7e9e3b65f1251b736",
+    "v3_dependency_sha256": "177c4283c8790ceed41021d133c8b4cb2af1d75a583bee9d25c032d13b9a5656",
+    "guidelines_sha256": "f81f4145d602e3277d37c1baf6d894bad9e867a1c0e5e466152f534fc412c9dc",
+    "freeze_time_utc": null,
+    "confirmed_packet_sha256": null,
+    "heldout_validation": "provisional_with_near_duplicate",
+    "final_version": null,
+    "source_commit": "55801738616bdac16f65bef3fe4c96b7a1c34846",
+    "proposed_freeze_time_utc": "2026-11-24 16:58:47 UTC",
+    "validation_commit": "c898b1fa131a8b172a8cceef6a3e6df824a0fb74",
+    "scored_packet_sha256": "d1e8411320749b36210f0461ea754321cdb29c1cff8501fd578d2417219caea5",
+    "longitudinal_accuracy": 0.84,
+    "lateral_accuracy": 0.99,
+    "replacement_packet_sha256": "14f78dfb7be5e1031be2ecf328a0f82e5bfab0f4cbc678029b9779d5f745e401"
+  },
+  "extractor": {
+    "scored_baseline": "v1",
+    "baseline_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+    "candidate": "v2",
+    "candidate_sha256": "3ee6b8eb5a85eb819d8adda5faf5c36d43255ea4fe06f44a53fcf29f723301a8",
+    "independent_review": "v2_pending_paired_review",
+    "final_version": null,
+    "recommended_version": "v1"
+  },
+  "agreement": {
+    "source_sha256": "f45f0621948d2f40addd287e38b5c63376bc136301cda3cd75e576f6b6e3fbed",
+    "turn_keep_credit": 0.5,
+    "initial_speed_strictly_above_mps": 12,
+    "map_keep_curve_to_keep": true
+  },
+  "selector": {
+    "recommended": "V0",
+    "text_comparison": "V2",
+    "final_choice": null,
+    "rule": "Lowest mean text-selector dev ADE across the two primary configurations wins if it beats V0 with a paired 95% interval below zero on at least one primary configuration. Otherwise use V0.",
+    "dev_decision": "V0",
+    "scope": "Both primary development configurations. Each has 300 scored clips.",
+    "evidence": "submission/week5/results/dev_rescore_summary.json"
+  },
+  "failure": {
+    "metric": "planar_ade_6_4_m",
+    "comparison": "strictly_greater_than",
+    "threshold_m": 2.95
+  },
+  "collision_proxy": {
+    "status": "appendix_diagnostic",
+    "covered_clips": 242,
+    "overlaps": 4,
+    "acceptance_max_rate": 0.01,
+    "geometry_sha256": "1d4982f760e3117d85e695a0a1ff135ae23782f100511c61bced969f53bbe9de",
+    "alignment_sha256": "dd049631d851d0aa447817761ab3a543febe94c9f3fca40d81f8bab3c9d4ec20",
+    "fallback_footprint": {
+      "center_forward_m": 1.4,
+      "length_m": 4.8,
+      "width_m": 2.0
+    },
+    "exclude_t0_overlapping_tracks": true
+  },
+  "fallback": {
+    "status": "recommend_no_switch_to_k1",
+    "enabled_for_test": false,
+    "source": "submission/week5/results/fallback_evaluation.json",
+    "calibrated_on": "first 150 dev clips from saved split",
+    "candidates": {
+      "alpamayo1": {
+        "policy": "keep_v0_if_spread_at_most_threshold_else_k1",
+        "threshold_m": 4.14838632341676,
+        "heldout_failure_delta": 2,
+        "heldout_ade_delta_m": 0.06714214071273727
+      },
+      "alpamayo15-t06": {
+        "policy": "always_v0",
+        "threshold_m": null,
+        "heldout_failure_delta": 0,
+        "heldout_ade_delta_m": 0.0
+      }
+    },
+    "recommended_policy": "always_v0",
+    "policy_candidate": "always_v0"
+  },
+  "handoff_branch_snapshot": "3d5b6924c2ac20544e7058380ed669cca07c09e6",
+  "scoring_source_sha256": {
+    "manifest": "2ce447fae8b4da80b1bce8a6b52477f4a8f4223894d87aeb92d041510a7660b1",
+    "selector": "d1e6481616374572807fabbd991611fe817b65145c2c58ed9f849055be5932d5",
+    "evaluator": "672e16f0b9cdb28a9fa7b5f846b8e6531ea4606271610d1ca72a72d63c86991b"
+  },
+  "dev_rescore": {
+    "run_id": "run.K3XKxL5A",
+    "summary_sha256": "eaceeb085352f8b0b81e23c85c568c9ea535949706a30d4eeda0784384ab4242",
+    "input_sha256": {
+      "a1-default.jsonl": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07",
+      "a1-k16.jsonl": "4d4356848ccc76edc99ee4424b2a369f2b96a1636ad48d6c54ad0f5187a22a48",
+      "ground_truth.jsonl": "295a133ca7cef50d737a6a88e3c2bec01efb78681db5d0f90484afe74e7b21ef",
+      "k16_t06.jsonl": "b94580773c6dfe68ad67c47399e718116cf3ca638cee50a3abd0ff89de5963ca",
+      "k16_t08.jsonl": "bc65cf9aa042927dd33aabed3ff497351b0a6cb766239dcd7ad35197d6f9cd8e",
+      "k1_t06.jsonl": "45b388676c133cd3263da97a0e49d5f76ab8c94cb7a54e631a35988f914abe0d"
+    }
+  }
+}
