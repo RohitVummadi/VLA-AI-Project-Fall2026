@@ -1,0 +1,422 @@
+[
+  {
+    "case": 1,
+    "clip_id": "00978bec-4621-40c3-9a5b-e49970a892d8",
+    "long": "STOP",
+    "lat": "NUDGE_LEFT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5066720,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/01_00978bec-4621-40c3-9a5b-e49970a892d8.png",
+    "diagnostics": {
+      "minimum_speed_mps": 3.8574477489456835e-114,
+      "max_speed_drop_mps": 0.0,
+      "distance_traveled_m": 17.964024617760145,
+      "stopped_for_1s": true,
+      "final_speed_mps": 8.207115216319163,
+      "speed_change_mps": 8.207115216319163,
+      "heading_change_deg": 0.0,
+      "lateral_offset_m": 1.2793066427436963,
+      "peak_signed_lateral_offset_m": 1.2793066427436963
+    }
+  },
+  {
+    "case": 2,
+    "clip_id": "0fb3594f-1e15-4b1e-b052-a11ffcaa555a",
+    "long": "DECELERATE",
+    "lat": "NUDGE_LEFT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5099992,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/02_0fb3594f-1e15-4b1e-b052-a11ffcaa555a.png",
+    "diagnostics": {
+      "minimum_speed_mps": 1.974460822231971,
+      "max_speed_drop_mps": 5.97320010871097,
+      "distance_traveled_m": 49.21710440690424,
+      "stopped_for_1s": false,
+      "final_speed_mps": 1.974460822231971,
+      "speed_change_mps": -13.08363833393566,
+      "heading_change_deg": 1.8517633829761473,
+      "lateral_offset_m": 1.1666632953229423,
+      "peak_signed_lateral_offset_m": 1.1666632953229423
+    }
+  },
+  {
+    "case": 3,
+    "clip_id": "3e63c024-2f71-4e52-982c-8b0be2c24eec",
+    "long": "DECELERATE",
+    "lat": "NUDGE_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5072821,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/03_3e63c024-2f71-4e52-982c-8b0be2c24eec.png",
+    "diagnostics": {
+      "minimum_speed_mps": 1.2644937144415014,
+      "max_speed_drop_mps": 4.1541417038265145,
+      "distance_traveled_m": 40.587672763588124,
+      "stopped_for_1s": false,
+      "final_speed_mps": 1.2644937144415014,
+      "speed_change_mps": -6.74177430802067,
+      "heading_change_deg": -2.5364327210266913,
+      "lateral_offset_m": -0.6453074809912155,
+      "peak_signed_lateral_offset_m": -0.6453074809912155
+    }
+  },
+  {
+    "case": 4,
+    "clip_id": "603a96a2-23e1-4b1d-a3fe-b2bc6c3a58f3",
+    "long": "DECELERATE",
+    "lat": "NUDGE_LEFT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5085155,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/04_603a96a2-23e1-4b1d-a3fe-b2bc6c3a58f3.png",
+    "diagnostics": {
+      "minimum_speed_mps": 9.36741467310754,
+      "max_speed_drop_mps": 5.929030985070167,
+      "distance_traveled_m": 113.9159197936709,
+      "stopped_for_1s": false,
+      "final_speed_mps": 9.36741467310754,
+      "speed_change_mps": -17.77379475308312,
+      "heading_change_deg": 0.9290151609137435,
+      "lateral_offset_m": 0.6847180288867832,
+      "peak_signed_lateral_offset_m": 0.6847180288867832
+    }
+  },
+  {
+    "case": 5,
+    "clip_id": "7e2bd028-c46e-42da-9990-a3403106ca85",
+    "long": "DECELERATE",
+    "lat": "NUDGE_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5088179,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/05_7e2bd028-c46e-42da-9990-a3403106ca85.png",
+    "diagnostics": {
+      "minimum_speed_mps": 8.724019255442261,
+      "max_speed_drop_mps": 3.2577856343678917,
+      "distance_traveled_m": 79.90569323619204,
+      "stopped_for_1s": false,
+      "final_speed_mps": 8.724019255442261,
+      "speed_change_mps": -5.601284985700646,
+      "heading_change_deg": -0.8331988684070712,
+      "lateral_offset_m": -0.6478382974547177,
+      "peak_signed_lateral_offset_m": -0.6478382974547177
+    }
+  },
+  {
+    "case": 6,
+    "clip_id": "9823a8a1-26d9-4784-96b5-43b869ad8bb6",
+    "long": "DECELERATE",
+    "lat": "KEEP",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5077525,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/06_9823a8a1-26d9-4784-96b5-43b869ad8bb6.png",
+    "diagnostics": {
+      "minimum_speed_mps": 2.2474648693017767,
+      "max_speed_drop_mps": 3.0696145338233074,
+      "distance_traveled_m": 36.81790125023253,
+      "stopped_for_1s": false,
+      "final_speed_mps": 2.2474648693017767,
+      "speed_change_mps": -4.951564542385199,
+      "heading_change_deg": 0.34752147741189127,
+      "lateral_offset_m": -0.27080201842724005,
+      "peak_signed_lateral_offset_m": -0.33091023305902284
+    }
+  },
+  {
+    "case": 7,
+    "clip_id": "c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6",
+    "long": "DECELERATE",
+    "lat": "KEEP",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5095626,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/07_c9e7ccb2-9d89-4fb7-b3ba-3d8af2f1eda6.png",
+    "diagnostics": {
+      "minimum_speed_mps": 6.060602319176944,
+      "max_speed_drop_mps": 6.305071886596519,
+      "distance_traveled_m": 79.40697800333218,
+      "stopped_for_1s": false,
+      "final_speed_mps": 6.060602319176944,
+      "speed_change_mps": -8.736243277612433,
+      "heading_change_deg": -0.6704406483030898,
+      "lateral_offset_m": -0.18787016667093534,
+      "peak_signed_lateral_offset_m": -0.18787016667093534
+    }
+  },
+  {
+    "case": 8,
+    "clip_id": "e8c79a96-8a11-4828-a79a-0a4830ca53a8",
+    "long": "STOP",
+    "lat": "KEEP",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5093196,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/08_e8c79a96-8a11-4828-a79a-0a4830ca53a8.png",
+    "diagnostics": {
+      "minimum_speed_mps": 3.0450106456739983e-146,
+      "max_speed_drop_mps": 0.0,
+      "distance_traveled_m": 6.907102144588662,
+      "stopped_for_1s": true,
+      "final_speed_mps": 3.8946145633899034,
+      "speed_change_mps": 3.8946145633899034,
+      "heading_change_deg": 0.0,
+      "lateral_offset_m": 0.0047618066990264,
+      "peak_signed_lateral_offset_m": 0.005373429236590634
+    }
+  },
+  {
+    "case": 9,
+    "clip_id": "0cab2570-57ba-45b3-968a-b4b9d461ecdb",
+    "long": "ACCELERATE",
+    "lat": "UNKNOWN",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5087939,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/09_0cab2570-57ba-45b3-968a-b4b9d461ecdb.png",
+    "diagnostics": {
+      "minimum_speed_mps": 5.267897905878449,
+      "max_speed_drop_mps": 1.3433197308770275,
+      "distance_traveled_m": 62.019070727990695,
+      "stopped_for_1s": false,
+      "final_speed_mps": 10.123412033540781,
+      "speed_change_mps": 5.072514945753869,
+      "heading_change_deg": 29.303159040970282,
+      "lateral_offset_m": 12.167338463384429,
+      "peak_signed_lateral_offset_m": 12.167338463384429
+    }
+  },
+  {
+    "case": 10,
+    "clip_id": "258c4947-94dd-4b7c-9aeb-e04a65a9bb68",
+    "long": "MAINTAIN",
+    "lat": "TURN_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5067848,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/10_258c4947-94dd-4b7c-9aeb-e04a65a9bb68.png",
+    "diagnostics": {
+      "minimum_speed_mps": 2.785256785420567,
+      "max_speed_drop_mps": 1.9466287288088973,
+      "distance_traveled_m": 26.438162872215134,
+      "stopped_for_1s": false,
+      "final_speed_mps": 5.743404063929042,
+      "speed_change_mps": 0.6757817455426318,
+      "heading_change_deg": -38.6108321435894,
+      "lateral_offset_m": -1.6694297822364135,
+      "peak_signed_lateral_offset_m": -1.6694297822364135
+    }
+  },
+  {
+    "case": 11,
+    "clip_id": "4d0507fe-7258-4af6-b8b2-95f83cf8da81",
+    "long": "ACCELERATE",
+    "lat": "TURN_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5081609,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/11_4d0507fe-7258-4af6-b8b2-95f83cf8da81.png",
+    "diagnostics": {
+      "minimum_speed_mps": 3.6923363520010226,
+      "max_speed_drop_mps": 0.0,
+      "distance_traveled_m": 38.52342583097274,
+      "stopped_for_1s": false,
+      "final_speed_mps": 7.188188634420712,
+      "speed_change_mps": 3.5969349440968497,
+      "heading_change_deg": -41.628616789819084,
+      "lateral_offset_m": -5.419982649926123,
+      "peak_signed_lateral_offset_m": -5.419982649926123
+    }
+  },
+  {
+    "case": 12,
+    "clip_id": "6576bc88-8626-4a85-842c-a45c997907f3",
+    "long": "MAINTAIN",
+    "lat": "TURN_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5084054,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/12_6576bc88-8626-4a85-842c-a45c997907f3.png",
+    "diagnostics": {
+      "minimum_speed_mps": 1.075991896600895,
+      "max_speed_drop_mps": 0.8139123697534987,
+      "distance_traveled_m": 9.710526105455797,
+      "stopped_for_1s": false,
+      "final_speed_mps": 1.075991896600895,
+      "speed_change_mps": -0.16463973971865142,
+      "heading_change_deg": -70.74954634152867,
+      "lateral_offset_m": -4.153574815045877,
+      "peak_signed_lateral_offset_m": -4.153574815045877
+    }
+  },
+  {
+    "case": 13,
+    "clip_id": "888f47fe-beb5-4f5c-ba8a-a9ce74d26c9d",
+    "long": "ACCELERATE",
+    "lat": "TURN_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5086708,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/13_888f47fe-beb5-4f5c-ba8a-a9ce74d26c9d.png",
+    "diagnostics": {
+      "minimum_speed_mps": 4.130066278949438,
+      "max_speed_drop_mps": 0.0,
+      "distance_traveled_m": 40.07230513702065,
+      "stopped_for_1s": false,
+      "final_speed_mps": 8.43694230020233,
+      "speed_change_mps": 3.470818008441059,
+      "heading_change_deg": -55.05043851497026,
+      "lateral_offset_m": -29.8531405864953,
+      "peak_signed_lateral_offset_m": -29.8531405864953
+    }
+  },
+  {
+    "case": 14,
+    "clip_id": "9cf78110-6513-48fb-b3e1-08b4deab7e9f",
+    "long": "MAINTAIN",
+    "lat": "TURN_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5075780,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/14_9cf78110-6513-48fb-b3e1-08b4deab7e9f.png",
+    "diagnostics": {
+      "minimum_speed_mps": 2.7076549084768535,
+      "max_speed_drop_mps": 0.5437704765232314,
+      "distance_traveled_m": 19.72220668150506,
+      "stopped_for_1s": false,
+      "final_speed_mps": 2.7076549084768535,
+      "speed_change_mps": -0.1494081798366924,
+      "heading_change_deg": -46.95528033538401,
+      "lateral_offset_m": -12.756304324145221,
+      "peak_signed_lateral_offset_m": -12.756304324145221
+    }
+  },
+  {
+    "case": 15,
+    "clip_id": "ca2f18f1-ee25-46c2-b0b0-26438ad21500",
+    "long": "ACCELERATE",
+    "lat": "TURN_LEFT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5066677,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/15_ca2f18f1-ee25-46c2-b0b0-26438ad21500.png",
+    "diagnostics": {
+      "minimum_speed_mps": 4.173540309083645,
+      "max_speed_drop_mps": 0.3642122532192733,
+      "distance_traveled_m": 41.631237482979614,
+      "stopped_for_1s": false,
+      "final_speed_mps": 11.330496964767958,
+      "speed_change_mps": 6.560733899000235,
+      "heading_change_deg": 160.6251242336358,
+      "lateral_offset_m": 16.93244624029661,
+      "peak_signed_lateral_offset_m": 16.93244624029661
+    }
+  },
+  {
+    "case": 16,
+    "clip_id": "de7ed543-4205-40dc-bb2e-aed747e94e6b",
+    "long": "ACCELERATE",
+    "lat": "TURN_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5070015,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/16_de7ed543-4205-40dc-bb2e-aed747e94e6b.png",
+    "diagnostics": {
+      "minimum_speed_mps": 12.268932335610485,
+      "max_speed_drop_mps": 0.012597281935384785,
+      "distance_traveled_m": 85.54048375968003,
+      "stopped_for_1s": false,
+      "final_speed_mps": 16.03955478163891,
+      "speed_change_mps": 3.562142977580507,
+      "heading_change_deg": -75.11662326128877,
+      "lateral_offset_m": -63.307338089543165,
+      "peak_signed_lateral_offset_m": -63.307338089543165
+    }
+  },
+  {
+    "case": 17,
+    "clip_id": "002640b7-58f6-4381-ae67-3de981fbcbae",
+    "long": "ACCELERATE",
+    "lat": "NUDGE_RIGHT",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5098303,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/17_002640b7-58f6-4381-ae67-3de981fbcbae.png",
+    "diagnostics": {
+      "minimum_speed_mps": 12.23524629950338,
+      "max_speed_drop_mps": 0.0,
+      "distance_traveled_m": 88.68425271410818,
+      "stopped_for_1s": false,
+      "final_speed_mps": 15.71638399953494,
+      "speed_change_mps": 3.5185776789588754,
+      "heading_change_deg": -1.1661673551501883,
+      "lateral_offset_m": -0.733719911776185,
+      "peak_signed_lateral_offset_m": -0.733719911776185
+    }
+  },
+  {
+    "case": 18,
+    "clip_id": "3bd4155b-73fe-442c-bbb2-774c52758a81",
+    "long": "MAINTAIN",
+    "lat": "KEEP",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5069640,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/18_3bd4155b-73fe-442c-bbb2-774c52758a81.png",
+    "diagnostics": {
+      "minimum_speed_mps": 2.5810372118928413,
+      "max_speed_drop_mps": 1.4855829627504544,
+      "distance_traveled_m": 23.69418951923102,
+      "stopped_for_1s": false,
+      "final_speed_mps": 2.9508183509660095,
+      "speed_change_mps": -1.5218541183080112,
+      "heading_change_deg": 1.1103918193748545,
+      "lateral_offset_m": 0.2731943396945015,
+      "peak_signed_lateral_offset_m": 0.34300754759312024
+    }
+  },
+  {
+    "case": 19,
+    "clip_id": "8cb49594-a2d9-4e87-91ac-71df55b11127",
+    "long": "MAINTAIN",
+    "lat": "UNKNOWN",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5090994,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/19_8cb49594-a2d9-4e87-91ac-71df55b11127.png",
+    "diagnostics": {
+      "minimum_speed_mps": 2.699407807134175,
+      "max_speed_drop_mps": 0.8040808736342404,
+      "distance_traveled_m": 23.429920277991933,
+      "stopped_for_1s": false,
+      "final_speed_mps": 2.699407807134175,
+      "speed_change_mps": -1.1161989927553404,
+      "heading_change_deg": 13.658009841501316,
+      "lateral_offset_m": 5.151286787542938,
+      "peak_signed_lateral_offset_m": 5.151286787542938
+    }
+  },
+  {
+    "case": 20,
+    "clip_id": "bbe5f28c-a497-40dc-8ebe-53344ab274d8",
+    "long": "MAINTAIN",
+    "lat": "KEEP",
+    "target_timestamp_us": 5100000,
+    "camera_timestamp_us": 5076984,
+    "camera": "camera_front_wide_120fov",
+    "figure": "extractor_plots/20_bbe5f28c-a497-40dc-8ebe-53344ab274d8.png",
+    "diagnostics": {
+      "minimum_speed_mps": 7.730452063347535,
+      "max_speed_drop_mps": 0.19409266272447034,
+      "distance_traveled_m": 50.499745569089264,
+      "stopped_for_1s": false,
+      "final_speed_mps": 8.090160895162617,
+      "speed_change_mps": 0.07731041684703222,
+      "heading_change_deg": -0.6171966082200353,
+      "lateral_offset_m": -0.22131817199643408,
+      "peak_signed_lateral_offset_m": -0.22131817199643408
+    }
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "model": "nvidia/Alpamayo-1.5-10B",
+  "temperature": 1.0,
+  "headroom": [
+    {
+      "k": 1,
+      "reduction_percent": -4.2654713973885094,
+      "ci95_percent": [
+        -18.04951093771214,
+        7.666979068848915
+      ]
+    },
+    {
+      "k": 2,
+      "reduction_percent": 30.369225038884185,
+      "ci95_percent": [
+        21.401091746462434,
+        38.379785127326564
+      ]
+    },
+    {
+      "k": 4,
+      "reduction_percent": 48.186041896897535,
+      "ci95_percent": [
+        42.130335427890486,
+        53.8785308950385
+      ]
+    },
+    {
+      "k": 8,
+      "reduction_percent": 59.87811718536536,
+      "ci95_percent": [
+        55.14299375549159,
+        64.48788457320364
+      ]
+    },
+    {
+      "k": 16,
+      "reduction_percent": 68.41842175998671,
+      "ci95_percent": [
+        64.03892419854026,
+        72.8114271810585
+      ]
+    }
+  ],
+  "configuration": "model15_t10_k16",
+  "matched_dev_clips": 254,
+  "requested_dev_clips": 300,
+  "saved_candidate_clips": 254,
+  "saved_default_clips": 299,
+  "scope": "conditional_on_valid_matched_clips_NOT_full_dev",
+  "excluded_clip_ids": [
+    "0026708c-a386-4dd2-82b1-286da952c68f",
+    "085d9291-db46-4400-aa70-2d5520b3101f",
+    "0fd493e5-f6f0-464b-816c-b2f794fbdde4",
+    "10105463-def2-4a7e-a6e6-25c03b240161",
+    "13e61f3e-68f3-4749-9be4-1538301ce191",
+    "18ced1a6-9ad4-45d0-be99-810bcbaadd53",
+    "1fce2e1f-0563-42f4-84ab-60c76a85d844",
+    "20a83d7a-8113-40fc-ae53-5a32c3ccdd97",
+    "22d99c05-2fa8-4aca-b22a-62d77835c034",
+    "258c4947-94dd-4b7c-9aeb-e04a65a9bb68",
+    "355cec42-1975-447b-af83-d2fcf85a1441",
+    "42469884-5a89-4a8c-89a2-057347153e54",
+    "452628b4-68eb-4fec-af10-fb6cf443ee1e",
+    "4a6ee5c5-1006-4529-959e-2f338caa0cac",
+    "59d97434-07e3-4645-a9fc-3cea8196c1a4",
+    "60dc9cfd-178b-433f-a1bc-5680021ae9b1",
+    "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+    "6b04353e-87b3-4481-ac91-0947867c7f0a",
+    "6b1eabdb-8168-4239-aa85-c66a3acf6c29",
+    "6c84197e-b95e-4981-ad19-9eaf89eda040",
+    "6e3c4700-c207-4f23-a282-bd102e29c315",
+    "71b66890-6b5a-4c9c-a3b9-fa03139d9445",
+    "79b9b187-5325-41a1-b35d-66510f899d4c",
+    "7bfbd92d-882f-45e5-a13f-b619462a60ad",
+    "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+    "844b45f1-437d-433c-8929-5a202ffd8e4f",
+    "8cb49594-a2d9-4e87-91ac-71df55b11127",
+    "8e201dc3-6a5e-41a2-b909-6105bc3d1e01",
+    "8e7c7074-c671-4a45-99d4-01c2561d8dfc",
+    "8ee36f8b-0687-4bd1-9f89-f34dd599fa35",
+    "9678fe83-5f4e-4a1b-823f-d0dc3a5155dc",
+    "97196379-f3be-477d-8192-42783b9a74dc",
+    "977f87e2-afee-47dd-8b86-8455525a54a2",
+    "98726f11-8687-4dbe-a481-62cc5d5a4bc6",
+    "9cf78110-6513-48fb-b3e1-08b4deab7e9f",
+    "a1e6c6ff-6ecd-4bbc-a58b-8be21e2839bf",
+    "a5c6020d-f712-42d2-a924-3f5175baf852",
+    "ac2879ef-a4e5-4996-9d4e-bd9025504a19",
+    "b6604a6a-482e-45f1-9a05-9ac191b07c36",
+    "ea6acc44-6eea-4328-be2b-a2b06b82aa08",
+    "eb101495-95b3-4a94-947b-ba84bf556cb6",
+    "f8ea5d33-cc23-417a-b18f-bbd5c5645568",
+    "fa4d0329-903c-4c53-a494-a0be4b126cd8",
+    "ff5b450b-655e-444b-ba3c-9ac8597913ad",
+    "ff948f6e-c986-469a-8108-174e3754aec3",
+    "ffe0369d-e19a-4b86-b2f9-1b07a0702c5b"
+  ],
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef"
+}

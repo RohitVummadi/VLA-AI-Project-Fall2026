@@ -1,0 +1,143 @@
+{
+  "clips": 300,
+  "coverage": {
+    "complete": 242,
+    "partial_temporal_coverage": 33,
+    "unavailable": 25
+  },
+  "covered_clips": 242,
+  "gt_collision_clips": 5,
+  "gt_collision_rate": 0.02066115702479339,
+  "cases": [
+    {
+      "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+      "timestamp_us": 10800000,
+      "future_step": 57,
+      "ego_box": [
+        62.952644437048846,
+        0.644086372530146,
+        0.020343838664998892,
+        4.8,
+        2.0
+      ],
+      "overlapping_boxes": [
+        [
+          69.30788374723203,
+          -1.7422210943365257,
+          -0.017169603728050417,
+          8.06145191192627,
+          2.793997287750244
+        ]
+      ],
+      "obstacle_sources": [
+        "scene:obstacles:autolabels:v2"
+      ]
+    },
+    {
+      "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+      "timestamp_us": 8000000,
+      "future_step": 29,
+      "ego_box": [
+        0.8132384498645284,
+        0.0003617670947944178,
+        0.0010824169370363364,
+        4.8,
+        2.0
+      ],
+      "overlapping_boxes": [
+        [
+          6.447880494644342,
+          0.04970285040118692,
+          -3.097552045866882,
+          6.732295989990234,
+          2.5619943141937256
+        ]
+      ],
+      "obstacle_sources": [
+        "scene:obstacles:autolabels:v2"
+      ]
+    },
+    {
+      "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+      "timestamp_us": 5200000,
+      "future_step": 1,
+      "ego_box": [
+        1.1884651676759426,
+        6.218819526145698e-05,
+        -0.00024253919990340189,
+        4.8,
+        2.0
+      ],
+      "overlapping_boxes": [
+        [
+          2.5913747302416454,
+          0.004082872433611765,
+          -0.012046634163755864,
+          4.70630407333374,
+          1.9850724935531616
+        ]
+      ],
+      "obstacle_sources": [
+        "scene:obstacles:autolabels:v2"
+      ]
+    },
+    {
+      "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+      "timestamp_us": 11500000,
+      "future_step": 64,
+      "ego_box": [
+        11.804648023376348,
+        23.109789278049476,
+        1.571366006109586,
+        4.8,
+        2.0
+      ],
+      "overlapping_boxes": [
+        [
+          11.718612274290548,
+          24.345663343830143,
+          1.5524236812725138,
+          4.671541690826416,
+          1.9693869352340698
+        ]
+      ],
+      "obstacle_sources": [
+        "scene:obstacles:autolabels:v2"
+      ]
+    },
+    {
+      "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+      "timestamp_us": 7300000,
+      "future_step": 22,
+      "ego_box": [
+        31.366542157514,
+        -0.004315156035597468,
+        -0.004975186730199438,
+        4.8,
+        2.0
+      ],
+      "overlapping_boxes": [
+        [
+          32.84756643955567,
+          0.03390124709811004,
+          0.05078820832608665,
+          4.783907890319824,
+          1.9904870986938477
+        ]
+      ],
+      "obstacle_sources": [
+        "scene:obstacles:autolabels:v2"
+      ]
+    }
+  ],
+  "status": "REQUIRES_CASE_REVIEW",
+  "assumptions": "Centered 4.8m x 2.0m footprint at rig origin; touching counts. Autolabels, logged non-reactive futures. Missing boxes are excluded, never free space.",
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "ground_truth_sha256": "3122d18473b88fe4a06a00b3956b9ecb8dfde7711a7e47606b2db4925ddf346c",
+  "original_preserved": true,
+  "non_obstacle_fields_unchanged": true,
+  "exact_dev_membership": true,
+  "error_types": {
+    "KeyError": 25
+  }
+}

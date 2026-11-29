@@ -1,0 +1,21 @@
+{
+  "case": 8,
+  "clip_id": "e8c79a96-8a11-4828-a79a-0a4830ca53a8",
+  "long": "STOP",
+  "lat": "KEEP",
+  "target_timestamp_us": 5100000,
+  "camera_timestamp_us": 5093196,
+  "camera": "camera_front_wide_120fov",
+  "figure": "extractor_plots/08_e8c79a96-8a11-4828-a79a-0a4830ca53a8.png",
+  "diagnostics": {
+    "minimum_speed_mps": 3.0450106456739983e-146,
+    "max_speed_drop_mps": 0.0,
+    "distance_traveled_m": 6.907102144588662,
+    "stopped_for_1s": true,
+    "final_speed_mps": 3.8946145633899034,
+    "speed_change_mps": 3.8946145633899034,
+    "heading_change_deg": 0.0,
+    "lateral_offset_m": 0.0047618066990264,
+    "peak_signed_lateral_offset_m": 0.005373429236590634
+  }
+}

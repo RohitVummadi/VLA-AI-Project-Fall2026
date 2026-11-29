@@ -1,0 +1,14 @@
+{
+  "reviewer": "Owen",
+  "review_date": "2026-11-21",
+  "extractor_cases": 20,
+  "extractor_lateral_corrections": [
+    9,
+    19
+  ],
+  "extractor_suggested_label": "TURN_LEFT",
+  "other_extractor_labels": "Reviewed as correct",
+  "overlap_cases": 5,
+  "overlap_judgment": "No physical collisions; label/geometry errors or very close vehicles",
+  "qualification": "User visual review, not independent provider validation. Exact causes unresolved; 5/242 is retained as a geometric overlap diagnostic. Extractor labels and geometry unchanged."
+}

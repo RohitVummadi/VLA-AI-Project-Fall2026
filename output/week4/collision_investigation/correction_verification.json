@@ -1,0 +1,36 @@
+{
+  "status": "CODE_DEFECT_FIXED_GT_OVERLAPS_UNRESOLVED",
+  "correction": "Local rectangle yaw interpolation now unwraps doubled angles before halving, respecting 180-degree footprint equivalence.",
+  "regression_checks": "10 collision/adapter tests passed, including half-turn and common-rigid-transform invariance.",
+  "verified_cases": [
+    {
+      "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+      "overlap_steps": 7,
+      "unchanged": true
+    },
+    {
+      "clip_id": "16260e36-c171-43b6-8183-c3e53ca97b9a",
+      "overlap_steps": 36,
+      "unchanged": true
+    },
+    {
+      "clip_id": "183d0abf-8a0a-4162-b34d-5093ed0fe104",
+      "overlap_steps": 64,
+      "unchanged": true
+    },
+    {
+      "clip_id": "6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5",
+      "overlap_steps": 1,
+      "unchanged": true
+    },
+    {
+      "clip_id": "81ff3581-b6ea-4c06-bfc8-8a299158a5d9",
+      "overlap_steps": 1,
+      "unchanged": true
+    }
+  ],
+  "gt_overlap_rate": "5/242 (2.07%), unchanged",
+  "explanation": "Archived alignment already used half-turn-safe interpolation. All five cases persist in raw boxes and corrected local geometry. No data-supported label or reference-point correction established.",
+  "original_ground_truth_sha256": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f",
+  "corrected_code_sha256": "b23f31845392573015157238d148b989e424e43819e62e56cad4bffad306ca3b"
+}

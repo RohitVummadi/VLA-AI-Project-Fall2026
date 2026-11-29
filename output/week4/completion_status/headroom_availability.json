@@ -1,0 +1,89 @@
+{
+  "source_ref": "origin/week4/offline-completion",
+  "configurations": [
+    {
+      "model": "Alpamayo 1",
+      "k": 1,
+      "temperature": 0.6,
+      "valid_dev_clips": 300,
+      "missing_dev_clips": 0,
+      "status": "complete"
+    },
+    {
+      "model": "Alpamayo 1",
+      "k": 16,
+      "temperature": 0.6,
+      "valid_dev_clips": 300,
+      "missing_dev_clips": 0,
+      "status": "complete"
+    },
+    {
+      "model": "Alpamayo 1",
+      "k": 16,
+      "temperature": 0.8,
+      "valid_dev_clips": 299,
+      "missing_dev_clips": 1,
+      "status": "incomplete",
+      "failed_clip_ids": [
+        "3a2b90d6-8b5c-441b-a7f3-25685b696c27"
+      ]
+    },
+    {
+      "model": "Alpamayo 1",
+      "k": 16,
+      "temperature": 1.0,
+      "valid_dev_clips": 299,
+      "missing_dev_clips": 1,
+      "status": "incomplete",
+      "failed_clip_ids": [
+        "fa4d0329-903c-4c53-a494-a0be4b126cd8"
+      ]
+    },
+    {
+      "model": "Alpamayo 1.5",
+      "k": 16,
+      "temperature": 0.6,
+      "valid_dev_clips": 297,
+      "missing_dev_clips": 3,
+      "status": "incomplete",
+      "record_sha256": "142c71c68085a03fb080ef551cd754c11f5e569b41d761293831cdcbadcfe3cb"
+    },
+    {
+      "model": "Alpamayo 1.5",
+      "k": 16,
+      "temperature": 0.8,
+      "valid_dev_clips": 287,
+      "missing_dev_clips": 13,
+      "status": "incomplete",
+      "record_sha256": "34ba03c37a5d364e15e5533f4b64f0769fc8a755fb3b537f6c44a665e71fac2c"
+    },
+    {
+      "model": "Alpamayo 1.5",
+      "k": 16,
+      "temperature": 1.0,
+      "valid_dev_clips": 254,
+      "missing_dev_clips": 46,
+      "status": "incomplete",
+      "record_sha256": "f9df750169b639c61ca71bb18d45e6c7b52395994f3569234c00d9a4b9430000"
+    },
+    {
+      "model": "Alpamayo 1.5",
+      "k": 1,
+      "temperature": 0.6,
+      "valid_dev_clips": 299,
+      "missing_dev_clips": 1,
+      "status": "incomplete",
+      "record_sha256": "7ee47b981b5bb3a15b8de54b62a69cd0bd536853115647056ddc2698649241d2"
+    },
+    {
+      "model": "Alpamayo 1.5",
+      "k": 32,
+      "temperature": 1.0,
+      "valid_dev_clips": 239,
+      "missing_dev_clips": 61,
+      "status": "incomplete",
+      "record_sha256": "1ad90151aa3a5ea7cc75842c2bf8c30acdbe3c0fdcfb14a662120ff4309c39bd"
+    }
+  ],
+  "check_a": "unestablished; no complete Alpamayo 1.5 baseline and best-temperature sweep"
+}

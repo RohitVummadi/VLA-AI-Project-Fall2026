@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "configurations": 7,
+  "matched_clip_counts": [
+    300,
+    299,
+    299,
+    296,
+    286,
+    254,
+    239
+  ],
+  "checks": [
+    "per-clip errors finite and nonnegative",
+    "oracle ADE <= random ADE per clip/K",
+    "oracle ADE nonincreasing with K",
+    "exclusion counts match coverage",
+    "28 diagnostic overlap rates within [0,1]",
+    "1300 unique GT intent labels with matching archived hash",
+    "current extractor reproduces all 300 dev intent labels",
+    "two independent 30-example sheets still blank",
+    "notebook code syntax valid"
+  ],
+  "regression_tests_passed": 54,
+  "subtests_passed": 2,
+  "human_review_status": "not_performed"
+}

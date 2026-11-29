@@ -1,0 +1,6 @@
+clip_id,suggested_category,conclusion,overlap_duration_s,maximum_sat_margin_m,track_ids,figure
+10bc947c-754d-4b76-8dbd-7b1924fec237,Other-actor heavy-truck overlap - box/reference/footprint ambiguity,UNRESOLVED; not a validated physical collision,0.7000000000000001,0.09220367380277672,65,overlaps/10bc947c-754d-4b76-8dbd-7b1924fec237.png
+16260e36-c171-43b6-8183-c3e53ca97b9a,Other-actor heavy-truck overlap - box/reference/footprint ambiguity,UNRESOLVED; not a validated physical collision,3.6,1.1257222527565744,92,overlaps/16260e36-c171-43b6-8183-c3e53ca97b9a.png
+183d0abf-8a0a-4162-b34d-5093ed0fe104,Possible ego/self label - persistent near-rig automobile,UNRESOLVED; not a validated physical collision,6.4,2.006900988496771,125,overlaps/183d0abf-8a0a-4162-b34d-5093ed0fe104.png
+6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5,Possible ego/self label or transient label artifact - sparse evidence,UNRESOLVED; not a validated physical collision,0.1,1.9212467007692666,471,overlaps/6a8314aa-2d7a-4b15-82eb-ef0cb82aafb5.png
+81ff3581-b6ea-4c06-bfc8-8a299158a5d9,Possible ego/self label or transient label artifact - sparse evidence,UNRESOLVED; not a validated physical collision,0.1,2.0814266515852484,227,overlaps/81ff3581-b6ea-4c06-bfc8-8a299158a5d9.png

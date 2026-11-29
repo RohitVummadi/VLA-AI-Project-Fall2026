@@ -1,0 +1,12 @@
+{
+  "dataset_revision": "71c92e95a7b02b4febfd8c87dd38989bbec757ef",
+  "source_commit": "24ef38b88d2ed3cbff18b194d43911af3dba810a",
+  "case_selection": "Exact existing configs/week4_20_clips.txt; the prepared perturbation dev list reused for extractor diagnostics; no distinct 20-case extractor list found",
+  "camera_feature": "camera_front_wide_120fov",
+  "camera_policy": "SDK closest-before; maximum allowed timestamp difference 100ms",
+  "export_sha256": "3122d18473b88fe4a06a00b3956b9ecb8dfde7711a7e47606b2db4925ddf346c",
+  "extractor_sha256": "3c8bda4ea25e0b78a618c851f86187b794300fd5abcabc61a75f783ee46fafbf",
+  "gpu_used": false,
+  "independent_human_review": false,
+  "labels_or_footprints_changed": false
+}

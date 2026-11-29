@@ -1,0 +1,34 @@
+{
+  "source_ref": "origin/week4/offline-completion",
+  "source_commit": "f8bee36423116a7cbf8f209539e2a2024b347383",
+  "archives": {
+    "aligned-ground-truth.tar.gz": {
+      "archive_sha256": "591d6d479003150c6a26a44ac4236ca8bdf7d1e2ff1d6a3f169e39e6d2194ee9",
+      "member": "week4-aligned-ground-truth/ground_truth.jsonl",
+      "member_sha256": "e5bc4d639867c2bc409acc7ec3472a2fa934bd2793ff90143b327e593f194189",
+      "dev_rows": 300,
+      "dev_clips": 300,
+      "local_file": "dev_gt.jsonl",
+      "local_sha256": "961521275670b5380988caacea26a10523ba43ab5031a8b1a22cff4fa779180f"
+    },
+    "recovery-model1-k1-complete.tar.gz": {
+      "archive_sha256": "f14df2503b30a5ffadde437d92bb874f1c545c04fe1b8557e28366f81a2da568",
+      "member": "k1_t06.jsonl",
+      "member_sha256": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07",
+      "dev_rows": 300,
+      "dev_clips": 300,
+      "local_file": "model1_default.jsonl",
+      "local_sha256": "00f4b778dfbe9ae99be7cb06a08ece65fe353b5f0a5dab3274e08b2929caad07"
+    },
+    "recovery-model1-k16-t06-complete.tar.gz": {
+      "archive_sha256": "d29624f73814583a1f2fb39572b9b69fff55bddeacf8fb1ae29e347ae8704d24",
+      "member": "k16_t06.jsonl",
+      "member_sha256": "4d4356848ccc76edc99ee4424b2a369f2b96a1636ad48d6c54ad0f5187a22a48",
+      "dev_rows": 4800,
+      "dev_clips": 300,
+      "local_file": "model1_t06_k16.jsonl",
+      "local_sha256": "4d4356848ccc76edc99ee4424b2a369f2b96a1636ad48d6c54ad0f5187a22a48"
+    }
+  },
+  "verification": "Recomputed default and oracle aggregate metrics match archived report at every K/horizon. Random results use local evaluator seeded ten-draw scheme."
+}

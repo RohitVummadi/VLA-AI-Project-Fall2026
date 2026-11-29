@@ -1,0 +1,65 @@
+{
+  "clip_id": "10bc947c-754d-4b76-8dbd-7b1924fec237",
+  "suggested_category": "Other-actor heavy-truck overlap - box/reference/footprint ambiguity",
+  "conclusion": "UNRESOLVED; not a validated physical collision",
+  "first_step": 57,
+  "overlap_steps": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "overlap_duration_s": 0.7000000000000001,
+  "maximum": {
+    "step": 61,
+    "sat_margin_m": 0.09220367380277672,
+    "ego_box": [
+      67.27663939040592,
+      0.7190354698773432,
+      0.017997466771906938,
+      4.8,
+      2.0
+    ],
+    "obstacle_box": [
+      69.47578209727939,
+      -1.6862715661645908,
+      -0.0168789876930632,
+      8.06145191192627,
+      2.793997287750244
+    ]
+  },
+  "camera_target_timestamps_us": [
+    5100000,
+    10800000,
+    11200000
+  ],
+  "camera_actual_timestamps_us": [
+    5094195,
+    10794243,
+    11194191
+  ],
+  "tracks": [
+    {
+      "track_id": "65",
+      "label_classes": [
+        "heavy_truck"
+      ],
+      "observations": 63,
+      "raw_overlap_observations": 7,
+      "median_rig_center_xyz_m": [
+        33.670677185058594,
+        -2.5349409580230713,
+        1.6731274127960205
+      ],
+      "max_xy_displacement_from_median_m": 34.431801674300246
+    }
+  ],
+  "raw_overlap_observations": 7,
+  "raw_parquet_sha256": "ef3f3ddbe0fe841cd36a35a28594a67e0eff61dd2286c2c635643de1a510336e",
+  "vehicle_metadata": "VehicleDimensions(length=4.87200021743774, width=2.12100005149841, height=1.47300004959106, rear_axle_to_bbox_center=1.3270001411438, wheelbase=2.84999990463257, track_width=1.5785000324249299)",
+  "figure": "overlaps/10bc947c-754d-4b76-8dbd-7b1924fec237.png",
+  "evidence_origin": "Previously retrieved raw labels, hash-verified; fresh pinned camera decode and realigned geometry"
+}
