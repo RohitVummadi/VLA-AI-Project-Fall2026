@@ -42,7 +42,7 @@ Run these commands from the repository root in an environment with NumPy, Matplo
 
 ```sh
 python -m pip install -r requirements-review.txt -r perturb/requirements.txt
-python -m unittest discover -s tests -v
+python -m pytest -q tests
 python -m pytest -q eval/test_metrics.py perturb/test_perturb.py
 ```
 
